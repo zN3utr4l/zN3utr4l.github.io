@@ -20,8 +20,10 @@
         <p class="eyebrow">IL TACCUINO DELLA TUA AUTO</p>
         <h1>Quanto ti costa<br><em>davvero</em> guidare?</h1>
         <p class="lead">Registra rifornimenti, ricariche e spese. Carburo trasforma le ricevute sparse in consumi reali, costo al chilometro e scadenze che non dimentichi.</p>
+        <p id="friend-notice" hidden>Codice amico <strong id="friend-code"></strong> pronto. Apri Carburo per aggiungerlo alle classifiche.</p>
         <div class="actions">
           <a class="button primary" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo">Scarica su Google Play</a>
+          <span hidden><a id="open-app" class="button quiet">Apri nell’app</a></span>
           <a class="button quiet" href="#come-funziona">Scopri cosa misura ↓</a>
         </div>
         <p class="micro">Nessun account · Dati sul tuo telefono · Backup ed export CSV</p>
@@ -63,5 +65,18 @@
   </main>
 
   <footer class="wrap"><span>Carburo · Giuseppe Chirico</span><span><a href="privacy.html">Privacy</a> · <a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Assistenza</a> · <a href="delete-account.html">Cancellazione dati</a></span></footer>
+  <script>
+    (() => {
+      const code = (new URLSearchParams(location.search).get('friend') || '').trim();
+      if (!/^[0-9a-f]{16}$/i.test(code)) return;
+
+      document.getElementById('friend-code').textContent = code.toLowerCase();
+      document.getElementById('friend-notice').hidden = false;
+      const openApp = document.getElementById('open-app');
+      openApp.href = 'intent://zn3utr4l.github.io/Carburo/' + location.search
+        + '#Intent;scheme=https;package=io.github.zn3utr4l.carburo;end';
+      openApp.parentElement.hidden = false;
+    })();
+  </script>
 </body>
 </html>

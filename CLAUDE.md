@@ -16,12 +16,16 @@ that owns it — the generator, the workflow, or the legal page itself.
 | Path | Owns |
 |---|---|
 | [`index.html`](index.html) | Personal landing, one self-contained file with inline CSS. |
-| `Carburo/` | [app page](Carburo/index.html), [`privacy.html`](Carburo/privacy.html), `style.css`, and the generated [`prezzi/index.html`](Carburo/prezzi/index.html). |
+| `Carburo/` | [app and App Link landing](Carburo/index.html), [`privacy.html`](Carburo/privacy.html), `style.css`, and the generated [`prezzi/index.html`](Carburo/prezzi/index.html). |
 | `PumpLog/` | [app landing](PumpLog/index.html), [`privacy.html`](PumpLog/privacy.html), [`community-terms.html`](PumpLog/community-terms.html), [`community-rules.html`](PumpLog/community-rules.html), [`delete-account.html`](PumpLog/delete-account.html), `style.css`, [`sw.js`](PumpLog/sw.js). |
-| [`.well-known/assetlinks.json`](.well-known/assetlinks.json) | Android App Links trust contract for `io.github.zn3utr4l.pumplog`. |
+| [`.well-known/assetlinks.json`](.well-known/assetlinks.json) | Android App Links trust contract for `io.github.zn3utr4l.carburo` and `io.github.zn3utr4l.pumplog`. |
 | [`scripts/build-prezzi.mjs`](scripts/build-prezzi.mjs) | Sole owner of `Carburo/prezzi/index.html`, tested by [`build-prezzi.test.mjs`](scripts/build-prezzi.test.mjs). |
 | [`.github/workflows/prezzi.yml`](.github/workflows/prezzi.yml) | Parser tests on push/PR to main affecting scripts or this workflow. |
 | `.nojekyll` | Serves the tree as it is, without Jekyll. |
+
+`Carburo/index.html` is the Carburo App Link landing. It reads `friend` from
+the query string and shows an invite notice and an `intent://` fallback for a
+valid friend code.
 
 `PumpLog/index.html` is also the App Link landing: it reads `join`, `partner`
 and `auth=google` from the query string, shows the matching notice and offers an
