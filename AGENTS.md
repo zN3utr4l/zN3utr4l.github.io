@@ -41,7 +41,7 @@ node --test scripts/build-prezzi.test.mjs
 node scripts/build-prezzi.mjs
 ```
 
-The first is the routine check and the only one: Node 24, no install step. The
+The first is the routine check and the only one: Node 26, no install step. The
 second is a networked, mutating regeneration command, not a test — it fetches
 the MIMIT CSV and rewrites `Carburo/prezzi/index.html`. Run it only when you
 mean to regenerate the page, never as verification.
