@@ -12,5 +12,19 @@
         "79:7D:DD:DC:59:94:3A:72:7C:C9:E1:AB:A7:30:33:44:C2:4F:CF:62:36:96:B9:24:84:71:91:26:8F:B5:B7:EA"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.zn3utr4l.carburo",
+      "sha256_cert_fingerprints": [
+        "F2:E5:B3:28:62:E4:22:B4:35:56:74:3F:B7:D7:2C:54:5D:6A:F8:B7:FE:7E:B0:45:1F:FC:78:73:6A:B5:41:4B",
+        "FA:18:98:0E:AF:81:71:68:77:66:0B:0F:34:9E:34:00:81:24:29:59:44:A4:E5:A9:93:03:AD:4D:81:04:7C:FB",
+        "79:7D:DD:DC:59:94:3A:72:7C:C9:E1:AB:A7:30:33:44:C2:4F:CF:62:36:96:B9:24:84:71:91:26:8F:B5:B7:EA"
+      ]
+    }
   }
 ]
