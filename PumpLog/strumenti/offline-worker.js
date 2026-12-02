@@ -1,0 +1,34 @@
+// Solo gli strumenti pubblici usano questa cache. Il kill-switch della vecchia PWA resta nella directory superiore.
+const cacheName = 'pumplog-strumenti-v1'
+const files = [
+  'calcolo-massimale/', 'timer-recupero/', 'offline.js', '../style.css',
+  '../assets/barlow-condensed-800.woff2', '../assets/inter.woff2', '../assets/icon.png'
+].map(path => new URL(path, self.registration.scope).href)
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)))
+})
+
+self.addEventListener('activate', event => {
+  event.waitUntil(self.clients.claim())
+})
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET' || !files.includes(event.request.url)) return
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(event.request)
+      if (response.ok) {
+        try {
+          const cache = await caches.open(cacheName)
+          await cache.put(event.request, response.clone())
+        } catch { /* La risposta di rete resta utilizzabile se lo spazio offline è esaurito. */ }
+      }
+      return response
+    } catch (error) {
+      const saved = await caches.match(event.request, { cacheName })
+      if (saved) return saved
+      throw error
+    }
+  })())
+})

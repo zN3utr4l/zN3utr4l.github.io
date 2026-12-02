@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timer recupero palestra tra le serie | PumpLog</title>
+  <meta name="description" content="Imposta la pausa tra le serie. Avvia, sospendi e riprendi il timer palestra gratuito. Puoi riaprire il timer anche offline dopo la prima visita.">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="canonical" href="https://zn3utr4l.github.io/PumpLog/strumenti/timer-recupero/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="PumpLog">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Timer recupero palestra tra le serie | PumpLog">
+  <meta property="og:description" content="Imposta la pausa tra le serie. Avvia, sospendi e riprendi il timer palestra gratuito. Puoi riaprire il timer anche offline dopo la prima visita.">
+  <meta property="og:url" content="https://zn3utr4l.github.io/PumpLog/strumenti/timer-recupero/">
+  <meta property="og:image" content="https://zn3utr4l.github.io/PumpLog/assets/condividi/timer-recupero.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Timer recupero · PumpLog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Timer recupero palestra tra le serie | PumpLog">
+  <meta name="twitter:description" content="Imposta la pausa tra le serie. Avvia, sospendi e riprendi il timer palestra gratuito. Puoi riaprire il timer anche offline dopo la prima visita.">
+  <meta name="twitter:image" content="https://zn3utr4l.github.io/PumpLog/assets/condividi/timer-recupero.png">
+  <meta name="twitter:image:alt" content="Timer recupero">
+  <link rel="icon" type="image/png" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PumpLog",
+          "item": "https://zn3utr4l.github.io/PumpLog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Strumenti",
+          "item": "https://zn3utr4l.github.io/PumpLog/#strumenti"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Timer recupero",
+          "item": "https://zn3utr4l.github.io/PumpLog/strumenti/timer-recupero/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="wordmark" href="../../" aria-label="PumpLog, pagina iniziale"><i class="brand-mark" aria-hidden="true"></i>PumpLog</a>
+    <nav aria-label="Principale"><a href="../../#app">L’app</a><a href="../../#strumenti">Strumenti</a><a href="../../#guide">Guide</a></nav>
+    <a class="store-nav" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dtimer-recupero">Google Play <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap" id="contenuto">
+    <nav class="crumb" aria-label="Percorso"><a href="../../">PumpLog</a><i aria-hidden="true">/</i><a href="../../#strumenti">Strumenti</a><i aria-hidden="true">/</i><span aria-current="page">Timer recupero</span></nav>
+    <h1 class="page-title">Timer recupero palestra.</h1>
+    <p class="intro">Scegli la durata della pausa e avvia il conto alla rovescia appena registri l’ultima ripetizione.</p>
+    <div class="tool-box timer-box">
+      <section class="tool-controls" aria-labelledby="pausa"><h2 id="pausa">La tua pausa</h2>
+        <div class="fields"><label for="durata">Durata (secondi)<input id="durata" type="number" inputmode="numeric" min="1" max="3600" step="1" value="90" required aria-describedby="durata-aiuto"></label></div>
+        <p class="help" id="durata-aiuto">Da 1 a 3.600 secondi. Un minuto e mezzo corrisponde a 90 secondi.</p>
+        <div class="tool-buttons"><button class="button" type="button" id="avvia">Avvia timer</button><button class="button outline" type="button" id="azzera" disabled>Ripristina</button></div>
+      </section>
+      <div class="tool-result"><strong>Tempo rimanente</strong><div class="readout" role="timer" aria-label="Tempo rimanente" aria-live="off" id="orologio">01:30</div><p role="status" id="stato">Pronto a partire.</p></div>
+    </div>
+    <noscript><p class="note">Per usare lo strumento attiva JavaScript nel browser.</p></noscript>
+    <p class="offline-state" id="offline-state"></p>
+    <div class="reading">
+      <article class="prose"><section><h2>Come tenere il tempo tra le serie</h2><p>Per ripetere una pausa annotata nel diario, copia la durata in secondi. Per esempio, con un recupero segnato di 1 minuto e 30 secondi inserisci 90 e premi <strong>Avvia timer</strong>. Puoi mettere in pausa e riprendere dallo stesso punto. <strong>Ripristina</strong> torna alla durata impostata.</p>
+        <p>Alla scadenza il display mostra 00:00 e compare «Recupero terminato». Tieni aperta la pagina. Se passi a un’altra scheda, il display recupera il tempo trascorso quando torni. Chiudendo o ricaricando la pagina si azzera il conto.</p></section>
+        <section><h2>Porta il recupero nel diario</h2><p>Il tempo impostato descrive la pausa prevista. Se l’attrezzo era occupato e la pausa è durata di più, annota il tempo effettivo nella seduta. Alla prossima visita potrai rileggere peso, ripetizioni e recupero insieme.</p>
+        <p>Il timer web avvisa a schermo. Nell’app PumpLog il recupero fa parte della seduta e può avvisarti anche con una notifica. <a href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dtimer-recupero">Funzioni del timer nella scheda ufficiale di PumpLog</a>.</p></section></article>
+      <aside class="rail"><h2>Continua con il diario</h2><a href="../../guide/diario-palestra/">Annotare il recupero nel diario</a><a href="../../guide/creare-scheda-palestra/">Preparare una scheda</a></aside>
+    </div>
+    <aside class="app-cta"><div><h2>Porta il diario in palestra.</h2><p>Nell’app puoi associare il recupero all’esercizio, registrare la serie e ricevere l’avviso di fine pausa.</p></div><a class="button" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dtimer-recupero">PumpLog su Google Play <span aria-hidden="true">↗</span></a></aside>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner">
+    <div><a class="wordmark" href="../../"><i class="brand-mark" aria-hidden="true"></i>PumpLog</a><p>Un’app di Giuseppe Chirico.</p></div>
+    <nav aria-label="Informazioni e assistenza"><a href="../../privacy.html">Privacy</a><a href="../../community-terms.html">Termini community</a><a href="../../community-rules.html">Regole community</a><a href="../../delete-account.html">Eliminazione account</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Assistenza">Assistenza</a></nav>
+    <p class="credit">Google Play è un marchio di Google LLC.</p>
+  </div></footer>
+  <script>
+    const durata = document.getElementById('durata')
+    const avvia = document.getElementById('avvia')
+    const azzera = document.getElementById('azzera')
+    const orologio = document.getElementById('orologio')
+    const stato = document.getElementById('stato')
+    let residuo = 0
+    let scadenza = 0
+    let intervallo
+
+    function mostraTempo(ms) {
+      const secondi = Math.ceil(ms / 1000)
+      orologio.textContent = String(Math.floor(secondi / 60)).padStart(2, '0') + ':' + String(secondi % 60).padStart(2, '0')
+    }
+    function prepara() {
+      clearInterval(intervallo)
+      scadenza = 0
+      durata.disabled = false
+      const secondi = durata.valueAsNumber
+      const valida = Number.isInteger(secondi) && secondi >= 1 && secondi <= 3600
+      residuo = valida ? secondi * 1000 : 0
+      mostraTempo(residuo)
+      durata.setAttribute('aria-invalid', String(!valida))
+      avvia.disabled = !valida
+      azzera.disabled = true
+      avvia.textContent = 'Avvia timer'
+      stato.textContent = valida ? 'Pronto a partire.' : 'Inserisci una durata intera da 1 a 3.600 secondi.'
+    }
+    function aggiornaTempo() {
+      if (!scadenza) return
+      residuo = Math.max(0, scadenza - Date.now())
+      mostraTempo(residuo)
+      if (residuo === 0) {
+        clearInterval(intervallo)
+        scadenza = 0
+        durata.disabled = false
+        avvia.textContent = 'Riavvia timer'
+        stato.textContent = 'Recupero terminato.'
+      }
+    }
+    avvia.addEventListener('click', () => {
+      if (scadenza) {
+        aggiornaTempo()
+        if (!scadenza) return
+        clearInterval(intervallo)
+        scadenza = 0
+        avvia.textContent = 'Riprendi'
+        stato.textContent = 'In pausa.'
+        return
+      }
+      if (!residuo) prepara()
+      if (!residuo) return
+      durata.disabled = true
+      azzera.disabled = false
+      scadenza = Date.now() + residuo
+      avvia.textContent = 'Pausa'
+      stato.textContent = 'Recupero in corso.'
+      intervallo = setInterval(aggiornaTempo, 200)
+    })
+    azzera.addEventListener('click', prepara)
+    durata.addEventListener('input', prepara)
+    document.addEventListener('visibilitychange', aggiornaTempo)
+    prepara()
+  </script>
+  <script defer src="../offline.js"></script>
+</body>
+</html>

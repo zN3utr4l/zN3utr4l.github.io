@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00443f">
+  <title>Convertitore consumi da km/L a L/100 km e viceversa</title>
+  <meta name="description" content="Converti i chilometri al litro in litri per 100 km e viceversa. Confronta il consumo del cruscotto con quello misurato tra due pieni.">
+  <link rel="canonical" href="https://zn3utr4l.github.io/Carburo/strumenti/convertitore-consumi/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zn3utr4l.github.io/Carburo/strumenti/convertitore-consumi/">
+  <meta property="og:title" content="Convertitore consumi da km/L a L/100 km e viceversa">
+  <meta property="og:description" content="Converti i chilometri al litro in litri per 100 km e viceversa. Confronta il consumo del cruscotto con quello misurato tra due pieni.">
+  <meta property="og:image" content="https://zn3utr4l.github.io/Carburo/assets/social/convertitore-consumi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zn3utr4l.github.io/Carburo/assets/social/convertitore-consumi.jpg">
+  <link rel="icon" href="/Carburo/assets/carburo.png">
+  <link rel="stylesheet" href="/Carburo/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Carburo","item":"https://zn3utr4l.github.io/Carburo/"},{"@type":"ListItem","position":2,"name":"Convertitore consumi","item":"https://zn3utr4l.github.io/Carburo/strumenti/convertitore-consumi/"}]}</script>
+  <script defer src="../calcoli.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="wrap nav">
+  <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="">Carburo</a>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+</header>
+<main class="tool-page wrap" id="contenuto">
+  <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/#strumenti">Strumenti</a><span>/</span><span aria-current="page">Convertitore consumi</span></nav>
+  <p class="kicker"><i></i> Strumento gratuito</p>
+  <h1>Converti il consumo della tua auto.</h1>
+  <p class="lead">Inserisci il valore che leggi sul cruscotto e scegli la sua unità. Il risultato si aggiorna mentre scrivi.</p>
+  <div class="ticket">
+    <form id="calcolatore" aria-label="Convertitore consumi">
+      <div class="fields">
+        <label>Consumo<input name="consumo" inputmode="decimal" value="15" autocomplete="off"></label>
+        <label>Unità del consumo<select name="unita"><option value="kml">km/L</option><option value="l100">L/100 km</option></select></label>
+      </div>
+    </form>
+    <div class="estimate"><h2>Consumo equivalente</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p></div></div>
+  </div>
+  <noscript><p>Attiva JavaScript per aggiornare il risultato. La formula qui sotto permette anche il calcolo a mano.</p></noscript>
+  <section class="prose tool-note"><h2>Come si passa da un’unità all’altra</h2>
+  <p>Dividi 100 per il consumo di partenza. La relazione è reciproca: 20 km/L corrispondono a 5 L/100 km e 5 L/100 km corrispondono a 20 km/L. Il risultato è arrotondato a due decimali quando serve.</p>
+  <p>Un valore più alto in km/L indica che percorri più strada con un litro. In L/100 km accade il contrario: per la stessa distanza, un numero più basso significa meno carburante. Il convertitore usa litri e chilometri, quindi per una ricarica in kWh serve un calcolo distinto.</p>
+  <p><a href="/Carburo/guide/consumo-auto/">Calcola il consumo partendo dagli scontrini</a> oppure usa il valore nel <a href="/Carburo/strumenti/costo-carburante-viaggio/">calcolatore del viaggio</a>.</p>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="">Carburo</a>
+  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+</body>
+</html>

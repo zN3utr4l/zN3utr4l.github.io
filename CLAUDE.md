@@ -16,10 +16,12 @@ that owns it — the generator, the workflow, or the legal page itself.
 | Path | Owns |
 |---|---|
 | [`index.html`](index.html) | Personal landing, one self-contained file with inline CSS. |
-| `Carburo/` | [app and App Link landing](Carburo/index.html), [`privacy.html`](Carburo/privacy.html), `style.css`, and the generated [`prezzi/index.html`](Carburo/prezzi/index.html). |
-| `PumpLog/` | [app landing](PumpLog/index.html), [`privacy.html`](PumpLog/privacy.html), [`community-terms.html`](PumpLog/community-terms.html), [`community-rules.html`](PumpLog/community-rules.html), [`delete-account.html`](PumpLog/delete-account.html), `style.css`, [`sw.js`](PumpLog/sw.js). |
+| `Carburo/` | [app and App Link landing](Carburo/index.html), offline calculators in `strumenti/`, guides in `guide/`, privacy pages, `assets/`, `style.css`, `sitemap.xml`, and the generated `prezzi/` (national index, one page per region, `medie.json`). |
+| `PumpLog/` | [app landing](PumpLog/index.html), offline tools in `strumenti/`, guides in `guide/`, [`privacy.html`](PumpLog/privacy.html), [`community-terms.html`](PumpLog/community-terms.html), [`community-rules.html`](PumpLog/community-rules.html), [`delete-account.html`](PumpLog/delete-account.html), `assets/`, `style.css`, `sitemap.xml`, [`sw.js`](PumpLog/sw.js). |
+| [`robots.txt`](robots.txt) | Points crawlers at the PumpLog, Carburo and portfolio sitemaps. |
+| `scripts/site-*.test.mjs` | Per-app page checks: metadata, internal links, sitemap coverage, App Link notices. |
 | [`.well-known/assetlinks.json`](.well-known/assetlinks.json) | Android App Links trust contract for `io.github.zn3utr4l.carburo` and `io.github.zn3utr4l.pumplog`. |
-| [`scripts/build-prezzi.mjs`](scripts/build-prezzi.mjs) | Sole owner of `Carburo/prezzi/index.html`, tested by [`build-prezzi.test.mjs`](scripts/build-prezzi.test.mjs). |
+| [`scripts/build-prezzi.mjs`](scripts/build-prezzi.mjs) | Sole owner of `Carburo/prezzi/**`, tested by [`build-prezzi.test.mjs`](scripts/build-prezzi.test.mjs). |
 | [`.github/workflows/prezzi.yml`](.github/workflows/prezzi.yml) | Parser tests on push/PR to main affecting scripts or this workflow. |
 | `.nojekyll` | Serves the tree as it is, without Jekyll. |
 
@@ -37,7 +39,7 @@ the legal pages.
 ## Commands
 
 ```powershell
-node --test scripts/build-prezzi.test.mjs
+node --test scripts/*.test.mjs
 node scripts/build-prezzi.mjs
 ```
 
@@ -53,7 +55,7 @@ mean to regenerate the page, never as verification.
   debug key that signs sideload APKs built on the maintainer's PC: never
   guess a fingerprint, drop one, or reformat the file casually — PumpLog's App
   Links and its in-app Google sign-in break silently.
-- `Carburo/prezzi/index.html` is generated. Change it through
+- `Carburo/prezzi/**` is generated. Change it through
   `scripts/build-prezzi.mjs` only; a hand edit is overwritten by the next run.
 - The generator validates before writing: a CSV without the `REGIONE;` header or
   without a single valid price makes it throw and write nothing, so yesterday's

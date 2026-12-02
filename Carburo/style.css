@@ -1,31 +1,209 @@
-:root{--ink:#102321;--teal:#063f3a;--mint:#dcebe4;--paper:#fff8e9;--amber:#e18627;--line:#b8c9c1;--white:#fffdf7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}a{color:inherit}.nav{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{text-decoration:none;font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}.drop{display:grid;place-items:center;width:34px;height:40px;background:var(--teal);color:var(--paper);border-radius:55% 55% 60% 60% / 70% 70% 42% 42%;font-family:'DM Mono',monospace}.nav nav{display:flex;gap:26px;font-size:14px;font-weight:700}.nav nav a{text-decoration:none}.hero{min-height:690px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:64px;padding-block:70px}.eyebrow{font:500 12px/1.4 'DM Mono',monospace;letter-spacing:.15em;color:#4e6b65}.hero h1{font-size:clamp(53px,6.2vw,88px);line-height:.95;letter-spacing:-.065em;margin:16px 0 28px}.hero h1 em{color:var(--amber);font-style:normal}.lead{font-size:19px;line-height:1.65;max-width:620px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.button{display:inline-flex;align-items:center;justify-content:center;padding:15px 21px;border-radius:8px;text-decoration:none;font-weight:800;font-size:14px}.primary{background:var(--teal);color:var(--paper);box-shadow:5px 5px 0 var(--amber)}.quiet{border:1px solid var(--line)}.micro{font:12px 'DM Mono',monospace;margin-top:22px;color:#60746f}.dashboard{position:relative;background:var(--teal);color:var(--paper);padding:30px;border-radius:10px;box-shadow:14px 14px 0 var(--mint);transform:rotate(1.2deg)}.dash-head{display:flex;justify-content:space-between;font-weight:800;border-bottom:1px solid #52736e;padding-bottom:16px}.month,.dashboard small{font:11px 'DM Mono',monospace;letter-spacing:.08em;color:#a9cbc2}.big-number{padding:28px 0 22px}.big-number small{display:block}.big-number strong{font-size:58px;letter-spacing:-.06em}.big-number span{color:#a9cbc2}.dash-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #52736e}.dash-grid div{padding:16px;border-right:1px solid #52736e;border-bottom:1px solid #52736e}.dash-grid b{display:block;margin-top:6px}.good{color:#f6b65f}.route{width:100%;margin-top:18px}.ticker{overflow:hidden;background:var(--amber);color:var(--teal);padding:14px 0;font:500 13px 'DM Mono',monospace;white-space:nowrap}.ticker div{width:max-content;min-width:100%;text-align:center;letter-spacing:.08em}.ticker i{padding:0 16px}.features{padding-block:120px}.section-title{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}.section-title h2,.privacy-band h2,.cta h2{font-size:clamp(35px,4.5vw,62px);line-height:1.05;letter-spacing:-.045em;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);margin-top:65px;border-top:1px solid var(--line);border-left:1px solid var(--line)}.feature-grid article{min-height:260px;padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,253,247,.45)}.n{font:13px 'DM Mono',monospace;color:var(--amber)}h3{font-size:24px;margin:48px 0 10px}article p{line-height:1.65;color:#536963}.privacy-band{background:var(--mint);padding:90px 0;border-block:1px solid var(--line)}.split{display:grid;grid-template-columns:1.15fr .85fr;gap:90px}.split>div:last-child{font-size:18px;line-height:1.7}.split a{font-weight:800;color:var(--teal)}.cta{padding-block:100px;display:flex;align-items:end;justify-content:space-between;gap:30px}.cta .button{flex:none}footer{border-top:1px solid var(--line);min-height:100px;display:flex;justify-content:space-between;align-items:center;font:12px 'DM Mono',monospace;color:#5a6e69}footer a{text-decoration:none}
-@media(max-width:800px){.nav nav a:first-child{display:none}.hero{grid-template-columns:1fr;padding-block:50px}.dashboard{transform:none}.section-title,.split{grid-template-columns:1fr;gap:24px}.feature-grid{grid-template-columns:1fr}.cta{align-items:start;flex-direction:column}footer{align-items:flex-start;flex-direction:column;justify-content:center;gap:12px}.hero h1{font-size:55px}}@media(max-width:520px){.nav nav{gap:12px}.nav nav a:last-child{display:none}.wrap{width:min(100% - 28px,1160px)}.hero{gap:45px}.dashboard{padding:20px}.big-number strong{font-size:47px}.dash-grid{grid-template-columns:1fr}.feature-grid article{min-height:auto}.actions{flex-direction:column}.button{width:100%}}
-.legal{width:min(800px,calc(100% - 40px));margin:70px auto 110px}.legal h1{font-size:clamp(42px,7vw,72px);line-height:1;letter-spacing:-.05em;margin:18px 0 22px}.legal .updated{font:12px 'DM Mono',monospace;color:#5d746e}.legal article{background:var(--white);border:1px solid var(--line);padding:clamp(22px,5vw,48px);margin-top:36px}.legal h2{font-size:23px;margin:38px 0 10px}.legal h2:first-child{margin-top:0}.legal p,.legal li{line-height:1.75;color:#3e5550}.legal li{margin:8px 0}.legal .callout{border-left:5px solid var(--amber);padding:14px 18px;background:var(--paper);color:var(--ink)}
-.prices-scroll{overflow-x:auto;margin:14px 0 6px}
-.prices{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
-.prices th,.prices td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.prices thead th{font:600 12px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#4e6b65;border-bottom:2px solid var(--line)}
-.prices th[scope=row]{text-align:left;font-weight:700}
-.prices thead th:first-child{text-align:left}
-.prices tbody tr:hover{background:var(--paper)}
-/* Su telefono benzina E gasolio devono starci: sono le due colonne che
-   interessano a tutti, e con le celle larghe il gasolio finiva fuori campo. */
-@media(max-width:560px){
-  .prices{min-width:400px}
-  .prices th,.prices td{padding:8px 6px;font-size:14px}
-  .prices thead th{font-size:10px;letter-spacing:.03em}
-  /* «Friuli Venezia Giulia» su una riga sola prendeva 145px e spingeva il
-     gasolio fuori campo: qui il nome va a capo e i due prezzi che interessano
-     a tutti entrano per intero. */
-  .prices th[scope=row]{white-space:normal;min-width:88px}
+@font-face {
+  font-family: Inter;
+  src: url("assets/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
-/* Un numero tagliato a meta' cifra sembra un difetto: l'ombra sul bordo destro
-   dice che la tabella continua, invece di far sembrare la pagina rotta. */
-.prices-scroll{background:
-  linear-gradient(to right, var(--white) 30%, rgba(255,253,247,0)) left / 24px 100% no-repeat,
-  linear-gradient(to left, var(--white) 30%, rgba(255,253,247,0)) right / 24px 100% no-repeat,
-  radial-gradient(farthest-side at 0 50%, rgba(16,35,33,.16), rgba(16,35,33,0)) left / 12px 100% no-repeat,
-  radial-gradient(farthest-side at 100% 50%, rgba(16,35,33,.16), rgba(16,35,33,0)) right / 12px 100% no-repeat;
-  background-attachment: local, local, scroll, scroll}
-.legal .button{margin-top:8px}
+@font-face {
+  font-family: Fredoka;
+  src: url("assets/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --ink: #1b1b1f;
+  --deep: #00443f;
+  --teal: #006c67;
+  --bright: #00a896;
+  --orange: #ff7a3d;
+  --paper: #fff6e6;
+  --white: #fffcf6;
+  --muted: #465d55;
+  --line: #c9cabc;
+  --display: Fredoka, "Trebuchet MS", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 Inter, system-ui, sans-serif }
+img { display: block; max-width: 100%; height: auto }
+a { color: var(--teal); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: .14em }
+:focus-visible { outline: 3px solid #995000; outline-offset: 3px }
+[hidden] { display: none !important }
+.wrap { width: min(1240px, calc(100% - clamp(36px, 8vw, 128px))); margin-inline: auto }
+h1, h2, h3, .brand { font-family: var(--display); color: var(--deep); text-wrap: balance }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1 { font-size: clamp(2.7rem, 5.3vw, 5.2rem); line-height: 1.01; letter-spacing: -.042em; font-weight: 550 }
+h2 { font-size: clamp(2rem, 4.1vw, 3.75rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 520 }
+h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 540 }
+.skip { position: absolute; z-index: 4; left: 1rem; top: .5rem; background: white; padding: .6rem; transform: translateY(-180%) }
+.skip:focus { transform: none }
+.nav, .nav nav, .brand, footer, footer nav { display: flex; align-items: center }
+.nav { justify-content: space-between; gap: 16px; min-height: 82px; border-bottom: 1px solid var(--line) }
+.brand { gap: .55rem; font-size: 1.88rem; font-weight: 600; letter-spacing: -.045em; text-decoration: none }
+.brand img, .drop { border-radius: 27% }
+.drop { width: 34px; height: 34px; background: var(--deep) url("assets/carburo.png") center / cover; font-size: 0 }
+.nav nav, footer nav { gap: clamp(.85rem, 2.4vw, 2.4rem); flex-wrap: wrap }
+.nav nav a, footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; font-size: .9rem; text-decoration: none }
+.nav nav a:hover, footer nav a:hover { text-decoration: underline }
+.kicker, .eyebrow { color: var(--teal); font-size: .79rem; font-weight: 740; letter-spacing: .035em }
+.kicker { display: flex; align-items: center; gap: .65rem }
+.kicker i { width: 1.65rem; height: .53rem; border-block: 2px solid currentColor; transform: skewX(-26deg) }
+.hero { display: grid; grid-template-columns: .91fr 1.09fr; align-items: center; gap: clamp(24px, 4vw, 76px); padding-block: clamp(36px, 5.3vw, 84px) }
+.hero h1 { font-size: clamp(3.8rem, 6.8vw, 6.55rem); line-height: .96; letter-spacing: -.048em; margin: .22em 0; max-width: 10ch }
+.lead { font-size: clamp(1.05rem, 1.45vw, 1.32rem); line-height: 1.55; max-width: 44ch; color: #334d45 }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.05rem; margin-top: 1.2rem }
+.badge { display: inline-block; flex: none; line-height: 0 }
+.badge img { width: 194px; max-width: 100% }
+.text-link, .link-mark { color: var(--deep); font-weight: 700; font-size: .9rem }
+.text-link span { display: inline-block; margin-left: .3em }
+.byline { font-size: .81rem; color: var(--muted); line-height: 1.55; margin: .65rem 0 0 .75rem }
+#friend-notice { margin-top: .9rem; border-left: 4px solid var(--teal); padding-left: .8rem }
+.poster { background: var(--deep); border-radius: 24px; overflow: hidden; color: var(--paper); box-shadow: 0 3px 0 #173c3240 }
+.scene { aspect-ratio: 1.38; position: relative; isolation: isolate; overflow: hidden }
+.landscape, .landscape img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.phone { position: absolute; width: 33%; max-width: 210px; left: 47%; top: 50%; transform: translateY(-50%) rotate(5deg); background: #192b28; border-radius: 12% / 6.5%; padding: 1%; box-shadow: 6px 12px 18px #12231f5c, inset 0 0 0 2px #52615b }
+.phone picture { display: block; overflow: hidden; border-radius: 10% / 5.7% }
+#saluta { position: absolute; width: 34%; left: 18%; bottom: 4%; padding: 0; border: 0; background: transparent; cursor: pointer; aspect-ratio: 4 / 5 }
+#saluta:disabled { cursor: default }
+#saluta svg, #saluta video { display: block; width: 100%; height: auto }
+.trademark { padding-bottom: 1.2rem }
+.phone:focus-visible, #saluta:focus-visible, .screen-picker button:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px var(--deep) }
+.screen-picker { padding: .52rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: .3rem; font-size: .83rem }
+.screen-picker > span { font-weight: 620 }
+.screen-picker button { background: transparent; color: var(--paper); border: 0; border-radius: 18px; padding: .42rem .68rem; min-height: 36px; font: inherit; cursor: pointer }
+.screen-picker button[aria-pressed="true"] { background: var(--paper); color: var(--deep); font-weight: 700 }
+.roadbar { background: var(--deep); color: var(--paper) }
+.roadbar .wrap { display: flex; align-items: center; gap: 1.1rem; padding-block: 1.5rem }
+.road-sign { border: 2px solid var(--orange); color: var(--orange); border-radius: .4rem; padding: .02rem .45rem; font: 520 1.55rem var(--display); transform: rotate(-4deg) }
+.roadbar strong { font: 550 1.5rem var(--display); margin-right: 1rem }
+.roadbar .wrap > div span { font-size: .9rem; color: #d7e6d9 }
+.roadbar a { margin-left: auto; font-size: .92rem; color: var(--paper); font-weight: 650 }
+.roadbar b, .link-mark b { color: inherit; margin-left: .45rem }
+.how, .guide-list, .faq { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 9vw, 140px); padding-block: clamp(52px, 7vw, 108px) }
+.how h2, .tool-section h2, .guide-list h2 { margin: .35em 0 }
+.how-title > p:last-child { color: var(--muted); max-width: 46ch }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0 }
+.steps li { position: relative; padding: 0 0 1.35rem 3.4rem; counter-increment: step }
+.steps li:not(:last-child)::after { content: ''; position: absolute; top: 2.35rem; bottom: .28rem; left: 1.08rem; border-left: 2px dashed #9aa99a }
+.steps li::before { content: counter(step); position: absolute; top: 0; left: 0; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; background: var(--deep); border-radius: 50%; color: var(--paper); font: 500 1.15rem var(--display) }
+.steps p, .tool-links p { margin-top: .45rem; color: var(--muted) }
+.tool-section { background: #e6ecdc; padding-block: clamp(48px, 6vw, 88px); border-block: 1px solid var(--line) }
+.tool-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem }
+.tool-links > a { display: block; position: relative; padding: clamp(24px, 3vw, 42px); background: var(--white); color: var(--ink); text-decoration: none; border: 1px solid #aeb8a6; border-radius: 20px 20px 20px 4px }
+.tool-links a:hover .link-mark, .guide-list a:hover { text-decoration: underline }
+.unit { display: inline-block; border: 1px solid #78968a; border-radius: .45rem; color: var(--teal); padding: .16rem .6rem; font-weight: 680; margin-bottom: 1.6rem; font-variant-numeric: tabular-nums }
+.link-mark { display: inline-block; margin-top: 1.4rem }
+.guide-list ul { list-style: none; padding: 0; margin: 0 }
+.guide-list li, details { border-bottom: 1px solid var(--line) }
+.guide-list li:first-child, .faq details:first-of-type { border-top: 1px solid var(--line) }
+.guide-list li a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; text-decoration: none; font-weight: 640; color: var(--deep) }
+.faq { padding-top: 0 }
+summary { cursor: pointer; color: var(--deep); font-weight: 650; padding: 1rem 0 }
+details p { padding-bottom: 1rem }
+.faq div > p { margin-top: 1.1rem }
+footer { border-top: 1px solid var(--line); padding-block: 1.8rem; gap: 1rem; flex-wrap: wrap }
+footer span { color: var(--muted); font-size: .84rem }
+footer nav, footer > span:last-child { margin-left: auto }
+footer .brand { font-size: 1.45rem }
+.crumb { display: flex; flex-wrap: wrap; gap: .5rem; color: var(--muted); font-size: .85rem; margin: 1.5rem 0 }
+.crumb a { color: var(--teal) }
+.reading, .legal { width: min(790px, calc(100% - 40px)); margin: 0 auto clamp(55px, 8vw, 110px); overflow-wrap: break-word }
+.legal { padding-top: 3rem }
+.legal h1 { font-size: clamp(2.28rem, 5vw, 4.65rem); hyphens: auto }
+.reading h1, .legal h1 { margin: .25em 0 }
+.reading .lead { max-width: 65ch }
+.prose, .legal article, .price-body { margin-top: 2rem }
+.prose p, .legal article p, .price-body p { margin: .85em 0 }
+.prose h2, .legal h2, .price-body h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin: 1.3em 0 .42em }
+.prose li, .legal li { margin-block: .5em }
+.example, .legal article, .ticket, .price-body { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3.4vw, 44px) }
+.example { border-left: 6px solid var(--orange); margin: 1.5rem 0 }
+.example h2, .price-body > :first-child, .legal article > :first-child { margin-top: 0 }
+.source, .updated, .byline, .fine { font-size: .85rem; color: var(--muted) }
+.action, .app-link { display: inline-flex; align-items: center; font-weight: 680; color: var(--deep) }
+.action { background: var(--orange); color: var(--ink); border-radius: 100px; padding: .72em 1.1em; text-decoration: none }
+.action:hover { text-decoration: underline }
+.tool-page, .bollettino { padding-bottom: clamp(52px, 6vw, 100px) }
+.tool-page h1, .bollettino h1 { margin-block: .22em }
+.tool-page .lead { max-width: 64ch }
+.ticket { display: grid; grid-template-columns: 1.18fr .82fr; padding: 0; margin-block: 2rem; overflow: hidden }
+.ticket form, .estimate { padding: clamp(22px, 3.5vw, 44px) }
+.ticket form { display: grid; gap: 1rem; align-content: start }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+label { display: grid; align-content: start; gap: .35rem; font-size: .93rem; font-weight: 630; color: var(--deep); min-width: 0 }
+input, select { font: inherit; font-size: 1rem; min-height: 46px; background: #fff; padding: .52rem .7rem; border: 1px solid #788d82; border-radius: .5rem; color: var(--ink); width: 100%; min-width: 0 }
+.check { display: flex; align-items: center; min-height: 44px; gap: .6rem }
+.check input { width: 1.25rem; height: 1.25rem; min-height: 0; accent-color: var(--teal) }
+.estimate, .price-head { background: var(--deep); color: var(--paper) }
+.estimate { display: flex; flex-direction: column; justify-content: center; border-left: 2px dashed #9fb6a3 }
+.estimate h2 { font-size: 1.35rem; color: var(--paper); margin-bottom: .8rem }
+.estimate output { display: block; overflow-wrap: anywhere; font: 520 clamp(2.35rem, 4.7vw, 4.6rem)/1.08 var(--display); color: #ffae79; font-variant-numeric: tabular-nums }
+.estimate p { margin-top: .75rem }
+.tool-note { max-width: 70ch }
+.price-head { border-radius: 18px; padding: clamp(24px, 4vw, 58px); margin-top: 1rem }
+.price-head h1 { color: var(--paper); max-width: 23ch }
+.territorio { display: block }
+.data-rilievo { display: block; margin-top: .9rem; font: 500 1rem/1.5 Inter, sans-serif; letter-spacing: normal }
+.price-body .media-aree h2 { margin-top: 0 }
+.media-aree .quotazioni { max-width: 720px }
+.price-head .kicker { color: #ffb987 }
+.price-body { margin-top: 1.1rem }
+.price-body p { max-width: 78ch }
+.prices-scroll { overflow-x: auto }
+.prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.prices caption { text-align: left; font-weight: 680; padding: .8rem 0 }
+.prices th, .prices td { text-align: right; padding: .72rem; border-bottom: 1px solid var(--line) }
+.prices th:first-child { text-align: left }
+.prices thead th { color: var(--deep); font-size: .85rem; vertical-align: bottom }
+.quotazioni { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: .75rem }
+.quotazioni > div { background: #e6ecdc; border-radius: .65rem; padding: 1rem }
+.quotazioni dt { font-weight: 650; font-size: .88rem }
+.quotazioni dd { font: 540 clamp(1.8rem,3vw,2.7rem) var(--display); color: var(--deep); font-variant-numeric: tabular-nums }
+.quotazioni small { font: 600 .85rem Inter, sans-serif }
+@media (max-width: 760px) {
+  .nav { min-height: 65px }
+  .hero { grid-template-columns: 1fr; gap: 1.7rem; padding-block: 2.15rem }
+  .hero h1 { max-width: 13ch; font-size: clamp(3.35rem, 9vw, 4.7rem) }
+  .hero .lead { max-width: 50ch }
+  .scene { aspect-ratio: 1.5 }
+  .how, .guide-list, .faq, .ticket { grid-template-columns: 1fr; gap: 1.5rem }
+  .ticket { gap: 0 }
+  .estimate { border-left: 0; border-top: 2px dashed #9fb6a3 }
+  .roadbar .wrap > div span { display: block }
+  .roadbar .wrap { gap: .7rem }
+  .roadbar a { max-width: 11ch }
+  footer nav { margin-left: 0 }
+}
+@media (max-width: 500px) {
+  .nav .brand { font-size: 1.45rem; gap: .32rem }
+  .nav .brand img { width: 30px }
+  .nav nav { gap: .8rem }
+  .nav nav a { font-size: .82rem }
+  .hero-actions { gap: .95rem }
+  .badge img { width: 166px }
+  .byline { margin-left: .55rem }
+  .screen-picker { padding: .4rem .65rem; font-size: .76rem }
+  .screen-picker button { padding-inline: .44rem }
+  .tool-links { grid-template-columns: 1fr }
+  .road-sign { display: none }
+  footer { gap: .55rem }
+  footer nav { width: 100% }
+  .fields { grid-template-columns: 1fr }
+  .ticket form, .estimate { padding: 1.1rem }
+  .quotazioni { grid-template-columns: repeat(2,1fr) }
+  .quotazioni > div { padding: .7rem }
+  .prices th, .prices td { padding: .55rem .4rem; font-size: .88rem }
+  .prices th:first-child { min-width: 84px }
+  .legal article { padding: 1rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link-mark b { display: inline-block; transition: transform .18s ease-out }
+  .tool-links a:hover .link-mark b { transform: translate(2px,-2px) }
+}
+@media print {
+  .nav, footer, .skip, .badge, .hero-actions { display: none }
+  body { background: white }
+  .wrap, .reading, .legal { width: 100% }
+}
