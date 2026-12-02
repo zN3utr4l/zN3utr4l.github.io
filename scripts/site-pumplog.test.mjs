@@ -55,13 +55,13 @@ test('Link, risorse locali e destinazioni dei frammenti esistono', () => {
   }
   for (const path of pages) {
     const html = read(path)
-    for (const [tag] of html.matchAll(/<(?:a|link|img|script|source)\b[^>]*>/gi)) {
-      const { href, src, srcset } = attributes(tag)
-      const urls = [href, src, ...(srcset || '').split(',').map(part => part.trim().split(/\s+/)[0])].filter(Boolean)
+    for (const [tag] of html.matchAll(/<(?:a|link|img|script|source|track|video)\b[^>]*>/gi)) {
+      const { href, src, srcset, poster } = attributes(tag)
+      const urls = [href, src, poster, ...(srcset || '').split(',').map(part => part.trim().split(/\s+/)[0])].filter(Boolean)
       for (const value of urls) {
         const url = new URL(value, site + route(path))
         if (url.origin !== site) {
-          assert.ok(!src && !srcset, path + ' risorsa remota ' + value)
+          assert.ok(!src && !srcset && !poster, path + ' risorsa remota ' + value)
           continue
         }
         let target = url.pathname.slice(1)
@@ -114,14 +114,41 @@ test('Tutti i link Play attribuiscono il canale e la singola pagina', () => {
     const medium = path.includes('/guide/') ? 'guida' : path.includes('/strumenti/') ? 'strumento' : 'landing'
     const slug = route(path).split('/').filter(Boolean).at(-1).replace(/\.html$/, '').toLowerCase()
     const html = read(path)
+    const videoCta = html.match(/<a class="badge-link video-cta" href="([^"]+)"/)?.[1]
+    if (path === 'PumpLog/index.html') assert.ok(videoCta)
     const links = [...html.matchAll(/https:\/\/play\.google\.com\/[^"\s<]+/g)]
     if (!html.includes('http-equiv="refresh"')) assert.ok(links.length, path)
     for (const [link] of links) {
       const url = new URL(link.replaceAll('&amp;', '&'))
       assert.equal(url.pathname, '/store/apps/details', path)
       assert.equal(url.searchParams.get('id'), 'io.github.zn3utr4l.pumplog', path)
-      assert.equal(url.searchParams.get('referrer'), 'utm_source=sito&utm_medium=' + medium + '&utm_campaign=' + slug, path)
+      const channel = link === videoCta ? 'video' : medium
+      assert.equal(url.searchParams.get('referrer'), 'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + slug, path)
     }
+  }
+})
+
+test('I tre video pubblicano file locali e metadati coerenti con i player', () => {
+  const graph = JSON.parse(landing.match(/<script type="application\/ld\+json" id="dati-video">([\s\S]*?)<\/script>/)[1])['@graph']
+  const videos = [...landing.matchAll(/(<video\b[^>]*>)([\s\S]*?)<\/video>/g)]
+  assert.equal(videos.length, 3)
+  assert.equal(graph.length, videos.length)
+  for (const [index, [, tag, children]] of videos.entries()) {
+    assert.ok(!/\sautoplay\b/.test(tag) || /\smuted\b/.test(tag))
+    const { poster, width, height, preload } = attributes(tag)
+    assert.ok(Number(width) > 0 && Number(height) > 0)
+    assert.equal(preload, 'none')
+    assert.match(tag, /\scontrols\b/)
+    const { src } = attributes(children.match(/<source\b[^>]*type="video\/mp4"[^>]*>/)[0])
+    const item = graph[index]
+    assert.equal(item['@type'], 'VideoObject')
+    assert.ok(item.name && item.description && Number.isFinite(Date.parse(item.uploadDate)))
+    assert.match(item.duration, /^PT(?:\d+M)?\d+(?:\.\d+)?S$/)
+    for (const [url, file] of [[item.thumbnailUrl, poster], [item.contentUrl, src]]) {
+      assert.equal(url, site + '/PumpLog/' + file)
+      assert.ok(statSync(new URL(url.slice(site.length + 1), root)).isFile(), url)
+    }
+    if (!src.includes('/previews/')) assert.match(children, /<track\b[^>]*kind="captions"[^>]*srclang="it"/)
   }
 })
 

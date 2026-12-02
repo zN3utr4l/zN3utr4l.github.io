@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zn3utr4l.github.io/PumpLog/</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://zn3utr4l.github.io/PumpLog/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/PumpLog/media/posters/preview-pumplog.avif</video:thumbnail_loc>
+      <video:title>PumpLog in uso: registrazione di un allenamento</video:title>
+      <video:description>Una registrazione dello schermo mostra come segnare una serie nel diario di allenamento PumpLog.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/PumpLog/media/previews/preview-pumplog.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/PumpLog/media/posters/launch-pumplog-vertical.avif</video:thumbnail_loc>
+      <video:title>PumpLog: una vera sessione di palestra, dall'inizio alla festa</video:title>
+      <video:description>Una seduta di palestra con Ghisa, dalla scheda alla registrazione delle serie e al riepilogo finale.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/PumpLog/media/promo/launch-pumplog-vertical.mp4</video:content_loc>
+      <video:duration>46</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/PumpLog/media/posters/pumplog-2026-W48-1.avif</video:thumbnail_loc>
+      <video:title>Il bicipite si ricorda dei pesi?</video:title>
+      <video:description>Ghisa spiega la memoria muscolare e cosa succede quando torni ad allenarti dopo una pausa.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/PumpLog/media/promo/pumplog-2026-W48-1.mp4</video:content_loc>
+      <video:duration>53</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://zn3utr4l.github.io/PumpLog/strumenti/calcolo-massimale/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://zn3utr4l.github.io/PumpLog/strumenti/timer-recupero/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://zn3utr4l.github.io/PumpLog/guide/diario-palestra/</loc><lastmod>2026-12-02</lastmod></url>
