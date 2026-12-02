@@ -6,6 +6,8 @@ import { runInNewContext } from 'node:vm'
 const root = new URL('../', import.meta.url)
 const origin = 'https://zn3utr4l.github.io'
 const app = 'https://cattedra.pages.dev'
+const media = new Set(['testata', 'hero', 'strumenti', 'invito', 'testo',
+  'provincia', 'anteprima', 'video', 'guide', 'faq', 'chiusura'])
 const read = path => readFileSync(new URL(path, root), 'utf8')
 const files = () => readdirSync(new URL('Cattedra/', root), { recursive: true })
   .filter(path => path.endsWith('.html')).map(path => 'Cattedra/' + path.replaceAll('\\', '/'))
@@ -70,8 +72,10 @@ test('risorse locali, frammenti e destinazioni UTM portano allo strumento della 
         const url = new URL(value, page)
         if (kind !== 'a') assert.equal(url.origin, origin, file + ' ' + value)
         if (url.origin === app) {
-          assert.equal(url.searchParams.get('utm_source'), 'sito')
-          assert.match(url.searchParams.get('utm_medium') ?? '', /^[a-z0-9-]{1,32}$/)
+          assert.deepEqual(url.searchParams.getAll('utm_source'), ['sito'])
+          const positions = url.searchParams.getAll('utm_medium')
+          assert.equal(positions.length, 1, file + ' ' + value)
+          assert.ok(media.has(positions[0]), file + ' ' + value)
           assert.deepEqual(url.searchParams.getAll('utm_campaign'), [slug], file + ' ' + value)
           targets.push(url.pathname)
         }
@@ -104,10 +108,15 @@ test('sitemap, indice e guide sono raggiungibili dal sito principale', () => {
 test('la landing mostra la schermata e collega gli strumenti alle rispettive viste', () => {
   const html = read('Cattedra/index.html')
   const shot = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => attrs(tag))
-    .find(img => img.src.endsWith('/scadenze-app.webp'))
+    .find(img => img.id === 'schermata')
   assert.ok(shot && Number(shot.height) > Number(shot.width) && shot.alt.trim(), 'schermata con descrizione e dimensioni')
-  const webp = readFileSync(new URL(shot.src.slice(1), root))
-  assert.equal(webp.toString('ascii', 8, 12), 'WEBP')
+  assert.equal(shot.src, '/Cattedra/assets/app/oggi.webp')
+  const screens = [...html.matchAll(/data-screen="([^"]+)"/g)].map(([, screen]) => screen)
+  assert.deepEqual(screens, ['oggi', 'interpelli', 'graduatorie', 'punteggio', 'scadenze'])
+  for (const screen of screens) {
+    const webp = readFileSync(new URL('Cattedra/assets/app/' + screen + '.webp', root))
+    assert.equal(webp.toString('ascii', 8, 12), 'WEBP', screen)
+  }
   const section = html.match(/<section\b[^>]*\bid="strumenti"[^>]*>([\s\S]*?)<\/section>/)?.[1]
   assert.ok(section)
   const paths = [...section.matchAll(/<a\b[^>]*>/g)].map(([tag]) => {
@@ -118,6 +127,64 @@ test('la landing mostra la schermata e collega gli strumenti alle rispettive vis
   })
   assert.deepEqual(paths.sort(), ['/punteggio', '/simulatore', '/interpelli', '/concorsi', '/scadenze',
     '/strumenti/stipendio', '/strumenti/cedolino', '/strumenti/carta-docente'].sort())
+})
+
+test('il selettore conserva il ripiego su Interpelli e apre le province scelte', () => {
+  const html = read('Cattedra/index.html')
+  const picker = html.match(/<select id="provincia" hidden>([\s\S]*?)<\/select>/)[1]
+  const provinces = [...picker.matchAll(/<option value="([A-Z]{2})">/g)].map(([, code]) => code)
+  assert.equal(provinces.length, 107)
+  assert.equal(new Set(provinces).size, provinces.length)
+
+  const va = attrs(html.match(/<a\b[^>]*id="vai-provincia"[^>]*>/)[0])
+  const campaign = '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
+  assert.equal(va.href, app + '/interpelli' + campaign)
+  let update
+  const province = { value: '', labels: [{}], addEventListener: (_, cb) => { update = cb } }
+  const link = { href: va.href, addEventListener() {}, querySelector: () => null }
+  const inline = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1]
+  runInNewContext(inline, {
+    matchMedia: () => ({ addEventListener() {} }),
+    document: { getElementById: id => ({ provincia: province, 'vai-provincia': link }[id] ?? link),
+      querySelectorAll: () => [] },
+    cancelAnimationFrame() {},
+    IntersectionObserver: class { observe() {} },
+  })
+  for (const code of ['MI', 'RM', 'SU']) {
+    assert.ok(provinces.includes(code))
+    province.value = code
+    update()
+    assert.equal(link.href, app + '/provincia/' + code + campaign)
+  }
+})
+
+test('video, sitemap, sottotitoli e saluto fanno riferimento ai file locali', () => {
+  const html = read('Cattedra/index.html')
+  const sitemap = read('Cattedra/sitemap.xml')
+  const videos = JSON.parse(html.match(/id="dati-video">([\s\S]*?)<\/script>/)[1])['@graph']
+  assert.equal(videos.length, 2)
+  assert.equal((sitemap.match(/<video:video>/g) ?? []).length, videos.length)
+  const visible = [...html.matchAll(/<video\b[^>]*poster="([^"]+)"[^>]*>\s*<source src="([^"]+)"/g)]
+  assert.equal(visible.length, videos.length)
+  for (const [i, video] of videos.entries()) {
+    const [, poster, source] = visible[i]
+    assert.equal(video['@type'], 'VideoObject')
+    assert.equal(video.contentUrl, origin + source)
+    assert.equal(video.thumbnailUrl, origin + poster)
+    assert.ok(statSync(new URL(source.slice(1), root)).size > 0)
+    assert.ok(statSync(new URL(poster.slice(1), root)).size > 0)
+    assert.ok(sitemap.includes('<video:content_loc>' + video.contentUrl + '</video:content_loc>'))
+    assert.ok(sitemap.includes('<video:thumbnail_loc>' + video.thumbnailUrl + '</video:thumbnail_loc>'))
+  }
+  const captions = '/Cattedra/media/captions/launch-cattedra-vertical.it.vtt'
+  assert.ok(html.includes('<track src="' + captions + '" kind="captions" srclang="it"'))
+  assert.match(read(captions.slice(1)), /^WEBVTT/)
+  assert.match(html, /id="saluta"[^>]*><video\b[^>]*><source[^>]*src="\/Cattedra\/assets\/saluto\.webm"/)
+  assert.match(html, /script\.src = '\/Cattedra\/assets\/fibbia-live\.js'/)
+  assert.match(read('Cattedra/style.css'), /background: url\("\/Cattedra\/assets\/fibbia-440\.webp"\)/)
+  for (const file of ['saluto.webm', 'fibbia-live.js', 'fibbia-440.webp']) {
+    assert.ok(statSync(new URL('Cattedra/assets/' + file, root)).size > 0)
+  }
 })
 
 test('le domande e le risposte visibili coincidono con FAQPage', () => {

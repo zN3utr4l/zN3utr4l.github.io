@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zn3utr4l.github.io/Cattedra/</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://zn3utr4l.github.io/Cattedra/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Cattedra/media/posters/preview-cattedra.avif</video:thumbnail_loc>
+      <video:title>Cattedra in uso: consultazione di interpelli e nomine</video:title>
+      <video:description>Una registrazione dello schermo mostra la consultazione degli interpelli e delle nomine in Cattedra.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Cattedra/media/previews/preview-cattedra.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-02T12:00:00+01:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Cattedra/media/posters/launch-cattedra-vertical.avif</video:thumbnail_loc>
+      <video:title>Cattedra: la tua domanda GPS, un timbro alla volta con Fibbia</video:title>
+      <video:description>Fibbia, la mascotte di Cattedra, prepara la domanda GPS riempiendo il fascicolo dei timbri, un passo alla volta.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Cattedra/media/promo/launch-cattedra-vertical.mp4</video:content_loc>
+      <video:duration>91</video:duration>
+      <video:publication_date>2026-12-02T12:00:00+01:00</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://zn3utr4l.github.io/Cattedra/guide/punteggio-gps/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://zn3utr4l.github.io/Cattedra/guide/interpelli-scuola/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://zn3utr4l.github.io/Cattedra/guide/cedolino-noipa/</loc><lastmod>2026-12-02</lastmod></url>
