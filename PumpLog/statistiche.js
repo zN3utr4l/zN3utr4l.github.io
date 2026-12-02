@@ -53,9 +53,9 @@
     }
     if (!link || link.hostname !== 'play.google.com' || link.pathname !== '/store/apps/details' ||
       new URL(link.href).searchParams.get('id') !== 'io.github.zn3utr4l.' + site) return
-    const position = link.closest('header') ? 'testata' : link.closest('footer') ? 'piede'
+    const position = link.dataset.playPosition || (link.closest('header') ? 'testata' : link.closest('footer') ? 'piede'
       : link.matches('.video-cta') ? 'video' : link.closest('.hero-actions') ? 'hero'
-        : link.closest('.app-cta, .faq-actions, .app-link') ? 'invito' : 'testo'
+        : link.closest('.app-cta, .faq-actions, .app-link') ? 'invito' : 'testo')
     registra('clic-play', position)
   }
 

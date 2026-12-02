@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="./assets/apple-touch-icon.png">
   <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/pedana.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 720px)">
   <link rel="stylesheet" href="./style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -41,7 +42,7 @@
     "width": 1200,
     "height": 630
   },
-  "significantLink": "https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dpumplog"
+  "significantLink": "https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dhero"
 }</script>
   <script type="application/ld+json" id="dati-video">{
     "@context": "https://schema.org",
@@ -81,8 +82,8 @@
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="mast"><div class="wrap mast-inner">
     <a class="wordmark" href="./" aria-label="PumpLog, pagina iniziale"><img src="./assets/icon.png" srcset="./assets/icon-96.png 96w, ./assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" width="40" height="40">PumpLog</a>
-    <nav aria-label="Principale"><a href="./#app">L’app</a><a href="./#strumenti">Strumenti</a><a href="./#guide">Guide</a></nav>
-    <a class="store-nav" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dpumplog">Google Play <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Principale"><a href="./#app">L’app</a><a href="./#ghisa">Ghisa</a><a href="./#strumenti">Strumenti</a><a href="./#guide">Guide</a></nav>
+    <a class="store-nav" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dtestata">Installa da Google Play</a>
   </div></header>
   <main id="contenuto">
     <div class="wrap invitations">
@@ -91,40 +92,47 @@
       <p class="notice" id="auth-notice" hidden><strong>Accesso con Google.</strong> Torna in PumpLog per completare l’operazione.</p>
       <a class="button" id="open-app" href="#" hidden>Apri nell’app</a>
     </div>
-    <section class="hero wrap" aria-labelledby="titolo">
+    <section class="hero" aria-labelledby="titolo"><div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="titolo"><span class="product-line">PumpLog, diario di allenamento per Android</span>Con che peso riparti oggi?</h1>
-        <p>Ritrova i pesi dell’ultima seduta appena apri la scheda. Segna serie e ripetizioni anche offline, senza creare un account.</p>
-        <p class="install-facts">Gratis per Android · Senza pubblicità</p>
-        <div class="hero-actions"><a class="badge-link" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dpumplog"><img width="646" height="250" src="assets/google-play-it.png" alt="Disponibile su Google Play"></a><a class="secondary" href="#app">Come funziona <span aria-hidden="true">↓</span></a></div>
+        <h1 id="titolo">Con che peso riparti oggi?<span class="product-line">PumpLog, diario di allenamento per Android</span></h1>
+        <p class="lede">Apri la scheda e ritrovi i pesi dell’ultima seduta. Segni serie e ripetizioni anche offline, senza creare un account.</p>
+        <div class="hero-actions"><a class="badge-link" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dhero"><img width="646" height="250" src="assets/google-play-it.png" alt="Disponibile su Google Play"></a><a class="secondary" href="#ghisa">Incontra Ghisa <span aria-hidden="true">↓</span></a></div>
+        <p class="install-facts">Gratis per Android, senza pubblicità.</p>
       </div>
       <div class="exhibit"><div class="stage">
         <div class="phone">
           <picture class="screen screen-serie">
-            <source type="image/avif" srcset="assets/serie-270.avif 270w, assets/serie-486.avif 486w" sizes="(max-width: 720px) 29vw, (max-width: 1330px) 17vw, 212px">
-            <source type="image/webp" srcset="assets/serie-270.webp 270w, assets/serie-486.webp 486w" sizes="(max-width: 720px) 29vw, (max-width: 1330px) 17vw, 212px">
+            <source type="image/avif" srcset="assets/serie-270.avif 270w, assets/serie-486.avif 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
+            <source type="image/webp" srcset="assets/serie-270.webp 270w, assets/serie-486.webp 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
             <img src="assets/serie.jpg" width="486" height="1080" alt="Registrazione di una serie di panca piana con peso, ripetizioni, valori precedenti e timer." fetchpriority="high" decoding="async">
           </picture>
           <picture class="screen screen-scheda">
-            <source type="image/avif" srcset="assets/scheda-270.avif 270w, assets/scheda-486.avif 486w" sizes="(max-width: 720px) 29vw, (max-width: 1330px) 17vw, 212px">
-            <source type="image/webp" srcset="assets/scheda-270.webp 270w, assets/scheda-486.webp 486w" sizes="(max-width: 720px) 29vw, (max-width: 1330px) 17vw, 212px">
+            <source type="image/avif" srcset="assets/scheda-270.avif 270w, assets/scheda-486.avif 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
+            <source type="image/webp" srcset="assets/scheda-270.webp 270w, assets/scheda-486.webp 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
             <img src="assets/scheda.jpg" width="486" height="1080" alt="Elenco delle schede di allenamento nell’app PumpLog." loading="lazy" decoding="async">
           </picture>
           <picture class="screen screen-progressi">
-            <source type="image/avif" srcset="assets/progressi-270.avif 270w, assets/progressi-486.avif 486w" sizes="(max-width: 720px) 29vw, (max-width: 1330px) 17vw, 212px">
-            <source type="image/webp" srcset="assets/progressi-270.webp 270w, assets/progressi-486.webp 486w" sizes="(max-width: 720px) 29vw, (max-width: 1330px) 17vw, 212px">
+            <source type="image/avif" srcset="assets/progressi-270.avif 270w, assets/progressi-486.avif 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
+            <source type="image/webp" srcset="assets/progressi-270.webp 270w, assets/progressi-486.webp 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
             <img src="assets/progressi.jpg" width="486" height="1080" alt="Pagina Progressi con riepilogo delle sedute, volume e record per esercizio." loading="lazy" decoding="async">
           </picture>
         </div>
+        <p class="set-row last-row"><span>Panca piana, serie 1</span><b>102,5 kg × 6</b></p>
         <img class="ghisa" src="assets/ghisa.svg" alt="Ghisa, la mascotte di PumpLog con le cuffie arancioni." width="282" height="270" decoding="async">
         <button type="button" class="zoom" id="ingrandisci" aria-haspopup="dialog" aria-label="Ingrandisci la schermata dell’app" title="Ingrandisci la schermata" hidden></button>
       </div>
-      <fieldset class="screen-switch"><legend class="sr-only">Schermata dell’app da vedere</legend>
+      <div class="switcher"><p class="switch-label" aria-hidden="true">Dentro l’app</p>
+      <fieldset class="screen-switch"><legend class="sr-only">Dentro l’app: schermata da vedere</legend>
         <label><input type="radio" name="schermata" id="vista-serie" checked><span>Serie</span></label>
         <label><input type="radio" name="schermata" id="vista-scheda"><span>Schede</span></label>
         <label><input type="radio" name="schermata" id="vista-progressi"><span>Progressi</span></label>
       </fieldset></div>
-    </section>
+      <p class="screen-note note-serie">Segni peso e ripetizioni con i valori precedenti sotto gli occhi.</p>
+      <p class="screen-note note-scheda">Le tue schede, divise per giorni e pronte da aprire.</p>
+      <p class="screen-note note-progressi">Sedute, volume e record di ogni esercizio.</p>
+      </div>
+    </div></section>
+    <ul class="strap" aria-label="PumpLog in breve"><li>Gratis</li><li>Senza pubblicità</li><li>Anche offline</li><li>Senza account</li></ul>
     <dialog class="screen-dialog" aria-labelledby="titolo-schermata">
       <div class="dialog-head"><h2 id="titolo-schermata">Schermata dell’app</h2><form method="dialog"><button autofocus>Chiudi</button></form></div>
       <div id="schermata-intera"></div>
@@ -139,38 +147,42 @@
         </ol>
       </div>
       <figure class="app-preview">
-        <video id="anteprima-video" muted width="390" height="844" poster="media/posters/preview-pumplog.avif" aria-labelledby="titolo-preview-pumplog" controls playsinline preload="none">
+        <video id="anteprima-video" muted width="390" height="844" poster="media/posters/preview-pumplog.avif" aria-labelledby="titolo-preview-pumplog" controls playsinline preload="none" loading="lazy">
           <source src="media/previews/preview-pumplog.mp4" type="video/mp4">
         </video>
         <figcaption><h3 id="titolo-preview-pumplog">PumpLog in uso: registrazione di un allenamento</h3><time datetime="PT10S">0:10</time></figcaption>
       </figure>
     </section>
-    <section class="wrap section video-section" aria-labelledby="titolo-video">
-      <h2 id="titolo-video">PumpLog e le storie di Ghisa</h2>
+    <section class="ghisa-room" id="ghisa" aria-labelledby="titolo-video"><div class="wrap section room-grid">
+      <div class="room-host">
+        <div class="host-figure"><img class="ghisa-host" src="assets/ghisa.svg" alt="" width="282" height="270" loading="lazy" decoding="async"><p class="bubble">Ciao, sono Ghisa.</p></div>
+        <h2 id="titolo-video">PumpLog e le storie di Ghisa</h2>
+        <p>Ghisa è la kettlebell con le cuffie che trovi in PumpLog. Nei suoi video racconta la palestra, una domanda alla volta.</p>
       <nav class="social-links" aria-label="Profili ufficiali di PumpLog">
         <a href="https://www.instagram.com/pumplog.app/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25"/></svg>Instagram</a>
         <a href="https://www.facebook.com/pumplogapp/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.6 1.7-1.6h2V2.6a25 25 0 0 0-2.9-.2c-2.9 0-4.8 1.7-4.8 4.9v2.2H7V13h3v9z"/></svg>Facebook</a>
         <a href="https://www.youtube.com/@pumplogapp" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 4h10c4 0 6 1 6 5v6c0 4-2 5-6 5H7c-4 0-6-1-6-5V9c0-4 2-5 6-5zm3 4v8l6-4z"/></svg>YouTube</a>
         <a href="https://www.tiktok.com/@pumplog.app" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2h3c.4 2.4 1.7 3.9 4 4.5V10a8 8 0 0 1-4-1.5V16a6 6 0 1 1-6-6h1v3.5h-1a2.5 2.5 0 1 0 2.5 2.5V2z"/></svg>TikTok</a>
       </nav>
+      </div>
       <div class="video-list" role="group" aria-labelledby="titolo-video" tabindex="0">
         <figure class="video-card">
-          <video width="720" height="1280" poster="media/posters/launch-pumplog-vertical.avif" aria-labelledby="titolo-launch-pumplog-vertical" controls playsinline preload="none">
+          <video width="720" height="1280" poster="media/posters/launch-pumplog-vertical.avif" aria-labelledby="titolo-launch-pumplog-vertical" controls playsinline preload="none" loading="lazy">
             <source src="media/promo/launch-pumplog-vertical.mp4" type="video/mp4">
             <track src="media/captions/launch-pumplog-vertical.it.vtt" kind="captions" srclang="it" label="Italiano">
           </video>
           <figcaption><h3 id="titolo-launch-pumplog-vertical">PumpLog: una vera sessione di palestra, dall'inizio alla festa</h3><time datetime="PT46S">0:46</time></figcaption>
         </figure>
         <figure class="video-card">
-          <video width="720" height="1280" poster="media/posters/pumplog-2026-W48-1.avif" aria-labelledby="titolo-pumplog-2026-W48-1" controls playsinline preload="none">
+          <video width="720" height="1280" poster="media/posters/pumplog-2026-W48-1.avif" aria-labelledby="titolo-pumplog-2026-W48-1" controls playsinline preload="none" loading="lazy">
             <source src="media/promo/pumplog-2026-W48-1.mp4" type="video/mp4">
             <track src="media/captions/pumplog-2026-W48-1.it.vtt" kind="captions" srclang="it" label="Italiano">
           </video>
           <figcaption><h3 id="titolo-pumplog-2026-W48-1">Il bicipite si ricorda dei pesi?</h3><time datetime="PT53.38S">0:53</time></figcaption>
         </figure>
       </div>
-      <a class="badge-link video-cta" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dvideo%26utm_campaign%3Dpumplog"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play"></a>
-    </section>
+      <a class="badge-link video-cta" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dvideo%26utm_campaign%3Dvideo"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play" loading="lazy"></a>
+    </div></section>
     <section class="tool-band" id="strumenti"><div class="wrap section">
       <div class="section-head"><h2>Strumenti da palestra.</h2><p>Gratuiti, da riaprire anche offline dopo la prima visita.</p></div>
       <div class="tool-links">
@@ -178,13 +190,13 @@
         <a class="tool-link timer-link" href="strumenti/timer-recupero/"><div class="tool-art clock-art" aria-hidden="true"><i></i><b>1:30</b></div><div><h3>Timer recupero</h3><p>Fai partire la pausa tra due serie.</p></div><span class="round-arrow" aria-hidden="true">↗</span></a>
       </div>
     </div></section>
-    <section class="wrap section library" id="guide"><div class="library-intro"><h2>Guide al diario.</h2><p>Esempi di sedute, schede e grafici da leggere con il tuo diario aperto.</p></div>
+    <section class="wrap section library" id="guide"><div class="library-intro"><h2>Guide al diario.</h2><p>Esempi di sedute, schede e grafici da leggere con il tuo diario aperto. Ogni guida rimanda allo strumento che le serve.</p></div>
       <div class="guide-list">
-        <a href="guide/diario-palestra/"><div><h3>Cosa scrivere nel diario palestra</h3><p>Una riga per ritrovare peso, ripetizioni e recupero alla seduta successiva.</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/creare-scheda-palestra/"><div><h3>Come creare una scheda palestra</h3><p>Dalla lista degli esercizi al giorno da aprire in palestra.</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/scheda-palestra-3-giorni/"><div><h3>Una scheda su tre giorni</h3><p>Un calendario di esempio e una scheda in PDF da stampare e compilare.</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/sovraccarico-progressivo/"><div><h3>Sovraccarico progressivo nel diario</h3><p>Tre sedute per distinguere una ripetizione in più da un aumento del carico.</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/progressi-palestra/"><div><h3>Come leggere i progressi</h3><p>Confronta due sedute senza confondere carico, volume e massimale.</p></div><span aria-hidden="true">↗</span></a>
+        <a href="guide/diario-palestra/"><div><h3>Cosa scrivere nel diario palestra</h3><p>Una riga per ritrovare peso, ripetizioni e recupero alla seduta successiva.</p><p class="pair">Con il timer recupero</p></div><span aria-hidden="true">↗</span></a>
+        <a href="guide/creare-scheda-palestra/"><div><h3>Come creare una scheda palestra</h3><p>Dalla lista degli esercizi al giorno da aprire in palestra.</p><p class="pair">Con il timer recupero</p></div><span aria-hidden="true">↗</span></a>
+        <a href="guide/scheda-palestra-3-giorni/"><div><h3>Una scheda su tre giorni</h3><p>Un calendario di esempio e una scheda in PDF da stampare e compilare.</p><p class="pair">Con il calcolo massimale</p></div><span aria-hidden="true">↗</span></a>
+        <a href="guide/sovraccarico-progressivo/"><div><h3>Sovraccarico progressivo nel diario</h3><p>Tre sedute per distinguere una ripetizione in più da un aumento del carico.</p><p class="pair">Con il calcolo massimale</p></div><span aria-hidden="true">↗</span></a>
+        <a href="guide/progressi-palestra/"><div><h3>Come leggere i progressi</h3><p>Confronta due sedute senza confondere carico, volume e massimale.</p><p class="pair">Con il calcolo massimale</p></div><span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section class="questions"><div class="wrap section library"><h2>Domande frequenti.</h2><div class="faq">
@@ -193,9 +205,21 @@
       <details><summary>Come ritrovo i pesi dell’ultima seduta?</summary><p>Quando registri una serie puoi consultare i valori precedenti. Nello storico ritrovi le sedute e puoi correggere una registrazione. I grafici per esercizio mostrano come cambiano carichi, volume e massimale stimato.</p></details>
       <details><summary>Posso portare in PumpLog un diario che ho già?</summary><p>Puoi importare allenamenti da CSV compatibili, compresi quelli esportati da Hevy e Strong. Per spostare un diario PumpLog su un altro telefono puoi esportare un backup JSON e ripristinarlo dall’app.</p></details>
       <details><summary>Dove vengono conservati gli allenamenti?</summary><p>Il diario principale risiede sul telefono. Il backup di sistema Android può copiarlo nel tuo account Google. Le segnalazioni tecniche dei crash sono attive per impostazione iniziale e puoi disattivarle. La condivisione con amici o coach è facoltativa.</p></details>
-      <div class="faq-actions"><a class="button" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dpumplog">Installa PumpLog da Google Play</a><a class="text-link" href="privacy.html">Leggi l’informativa sulla privacy</a></div>
+      <div class="faq-actions"><a class="text-link" href="privacy.html">Leggi l’informativa sulla privacy</a></div>
     </div></div></section>
+    <section class="closing" id="chiusura" aria-labelledby="titolo-chiusura"><div class="wrap closing-inner">
+      <div>
+        <h2 id="titolo-chiusura">La riga di oggi è ancora vuota.</h2>
+        <p>Scrivila in PumpLog. Alla prossima seduta la ritrovi lì, con il peso da cui ripartire.</p>
+        <div class="closing-actions app-link"><a class="badge-link" data-play-position="chiusura" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dchiusura"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play" loading="lazy"></a><p class="install-facts">Gratis per Android, senza pubblicità.</p></div>
+      </div>
+      <p class="set-row today-row" aria-hidden="true"><span>Oggi, serie 1</span><b><i></i> kg × <i></i></b></p>
+    </div></section>
   </main>
+  <aside class="install-bar" id="barra" aria-label="Installa PumpLog">
+    <img src="./assets/icon-96.png" alt="" width="40" height="40"><p><b>PumpLog</b> Gratis, senza pubblicità</p>
+    <a class="button" data-play-position="barra" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dbarra">Installa</a>
+  </aside>
   <footer class="footer"><div class="wrap footer-inner">
     <div><a class="wordmark" href="./"><img src="./assets/icon.png" srcset="./assets/icon-96.png 96w, ./assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" width="40" height="40">PumpLog</a><p>Un’app di Giuseppe Chirico.</p></div>
     <nav aria-label="Informazioni e assistenza"><a href="./privacy.html">Privacy</a><a href="./community-terms.html">Termini community</a><a href="./community-rules.html">Regole community</a><a href="./delete-account.html">Eliminazione account</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Assistenza">Assistenza</a></nav>
@@ -242,6 +266,31 @@
       if (!movimentoVideoRidotto.matches) anteprimaVideo.preload = 'metadata'
       observer.disconnect()
     }, { rootMargin: '120px 0px' }).observe(anteprimaVideo)
+  </script>
+  <script>
+    {
+      // La barra di installazione compare quando il badge in alto esce dallo schermo e si ritira alla chiusura.
+      const barra = document.getElementById('barra')
+      const stato = { hero: false, fine: false }
+      const vedi = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting, boundingClientRect } of entries) {
+          if (target.id === 'chiusura') stato.fine = isIntersecting || boundingClientRect.top < 0
+          else stato.hero = !isIntersecting && boundingClientRect.bottom < 0
+        }
+        barra.classList.toggle('on', stato.hero && !stato.fine)
+      })
+      vedi.observe(document.querySelector('.hero-actions'))
+      vedi.observe(document.getElementById('chiusura'))
+
+      // Ghisa saluta di nuovo: il suo SVG riparte da capo, il disegno non viene toccato.
+      const saluta = ghisa => { ghisa.src = 'assets/ghisa.svg#' + Date.now() }
+      for (const ghisa of document.querySelectorAll('.ghisa, .ghisa-host')) ghisa.addEventListener('click', () => saluta(ghisa))
+      new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return
+        saluta(entry.target)
+        observer.disconnect()
+      }, { threshold: .6 }).observe(document.querySelector('.ghisa-host'))
+    }
   </script>
 </body>
 </html>
