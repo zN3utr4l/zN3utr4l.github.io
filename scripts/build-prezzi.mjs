@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Genera `Carburo/prezzi/index.html` dalle medie regionali ufficiali del MIMIT.
+ * Genera le pagine in `Carburo/prezzi/` dalle medie regionali ufficiali del MIMIT.
  *
  * Perché HTML generato e non fetch dal browser:
  *  - i numeri finiscono DENTRO la pagina, quindi Google li indicizza senza
@@ -14,12 +14,14 @@
  * scrivere: meglio lasciare online la pagina di ieri, che porta la sua data in
  * chiaro, che pubblicarne una vuota.
  */
-import { writeFile, mkdir } from 'node:fs/promises'
-import { dirname } from 'node:path'
+import { writeFile, mkdir, rename, rm } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const CSV_URL = 'https://www.mimit.gov.it/images/stories/carburanti/MediaRegionaleStradale.csv'
-const OUT = 'Carburo/prezzi/index.html'
+const OUT = 'Carburo/prezzi'
+const BASE = 'https://zn3utr4l.github.io/Carburo/'
+const FONTE = 'https://www.mimit.gov.it/it/prezzo-medio-carburanti'
 const PLAY = 'https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo'
 // Due giorni tollerano il normale intervallo fra le pubblicazioni giornaliere.
 const SOGLIA_DATI_OBSOLETI_MS = 2 * 24 * 60 * 60 * 1000
@@ -64,8 +66,9 @@ export function parseMediaRegionale(csv) {
   const prezzi = new Map()
   for (const riga of righe.slice(intestazione + 1)) {
     const [regione, tipo, erogazione, prezzo] = riga.split(';').map((c) => (c ?? '').trim())
-    const valore = Number.parseFloat(prezzo)
-    if (!regione || !tipo || !Number.isFinite(valore) || valore <= 0) continue
+    const valore = Number(prezzo)
+    if (!regione || !COLONNE.some(c => c.tipo === tipo && c.erogazione === erogazione)
+      || !Number.isFinite(valore) || valore <= 0) continue
     prezzi.set(`${regione}|${tipo}|${erogazione}`, valore)
   }
   if (prezzi.size === 0) throw new Error('CSV senza nessun prezzo valido')
@@ -96,124 +99,150 @@ function media(dataset, tipo, erogazione) {
   return valori.reduce((a, b) => a + b, 0) / valori.length
 }
 
-export function renderPagina(dataset) {
+function slug(regione) {
+  const id = regione.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  if (!id) throw new Error('Nome regione senza percorso valido')
+  return id
+}
+
+export function renderPagina(dataset, regione) {
   const giorno = dataLunga(dataset.data)
   const iso = dataset.data.toISOString().slice(0, 10)
-  const avviso = Date.now() - dataset.data.getTime() > SOGLIA_DATI_OBSOLETI_MS
-    ? 'Dati non aggiornati. ' : ''
-  const titolo = `Prezzi benzina e gasolio — ${avviso}Medie del ${giorno}`
-  const benzina = media(dataset, 'Benzina', 'SELF')
-  const gasolio = media(dataset, 'Gasolio', 'SELF')
-
-  const colonne = COLONNE.filter((c) =>
-    dataset.regioni.some((r) => dataset.prezzo(r, c.tipo, c.erogazione) != null)
-  )
-
-  const righe = dataset.regioni.map((regione) => {
-    const celle = colonne
-      .map((c) => `<td>${fmt(dataset.prezzo(regione, c.tipo, c.erogazione))}</td>`)
-      .join('')
-    return `      <tr><th scope="row">${escape(regione)}</th>${celle}</tr>`
-  }).join('\n')
-
-  const descrizione = benzina && gasolio
-    ? `${avviso}Medie regionali ufficiali MIMIT del ${giorno}: benzina self ${fmt(benzina)} €/l, `
-      + `gasolio self ${fmt(gasolio)} €/l. Tutte le regioni italiane.`
-    : `${avviso}Medie regionali ufficiali MIMIT del ${giorno} per tutte le regioni italiane.`
-
+  const obsoleto = Date.now() - dataset.data.getTime() > SOGLIA_DATI_OBSOLETI_MS
+  const avviso = obsoleto ? 'Dati non aggiornati. ' : ''
+  const area = regione || 'Italia'
+  const id = regione ? slug(regione) : 'italia'
+  const titolo = regione ? 'Prezzi carburanti · ' + regione : 'Prezzi benzina e gasolio'
+  const titoloSeo = regione ? titolo : (obsoleto ? avviso + 'Carburanti' : titolo) + ' · ' + giorno
+  const descrizione = avviso + 'Medie MIMIT del ' + giorno + ' per ' + area
+    + '. Confronta i carburanti sulla rete stradale e controlla quanto costa un pieno.'
+  const url = BASE + 'prezzi/' + (regione ? id + '/' : '')
+  const immagine = BASE + 'assets/social/prezzi-' + id + '.jpg'
+  const colonne = COLONNE.filter(c => (regione ? [regione] : dataset.regioni)
+    .some(r => dataset.prezzo(r, c.tipo, c.erogazione) != null))
+  const righe = dataset.regioni.map(r => {
+    const celle = colonne.map(c => '<td>' + fmt(dataset.prezzo(r, c.tipo, c.erogazione)) + '</td>').join('')
+    return '<tr><th scope="row"><a href="' + slug(r) + '/">' + escape(r) + '</a></th>' + celle + '</tr>'
+  })
+  const unita = c => c.tipo === 'Metano' ? '€/kg' : '€/L'
+  const nome = c => c.label + (['Metano','GPL'].includes(c.tipo) ? ' servito' : '')
+  const carburante = colonne.find(c => c.tipo !== 'Metano') || colonne[0]
+  const valore = regione ? dataset.prezzo(regione, carburante.tipo, carburante.erogazione) : null
+  const confronto = media(dataset, carburante.tipo, carburante.erogazione)
+  const quantita = carburante.tipo === 'Metano' ? 'kg' : 'L'
+  const euro = v => v.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' })
+  const self = colonne.filter(c => c.erogazione === 'SELF')
+  const corpo = regione ? `
+    <dl class="quotazioni">${colonne.map(c =>
+      '<div><dt>' + nome(c) + '</dt><dd>' + fmt(dataset.prezzo(regione, c.tipo, c.erogazione))
+        + ' <small>' + unita(c) + '</small></dd></div>').join('')}</dl>
+    <h2>Quanto costano 40 ${quantita}?</h2>
+    <p>Al prezzo medio di ${nome(carburante).toLowerCase()} rilevato per ${escape(area)}, 40 ${quantita} costano
+      <strong>${euro(40 * valore)}</strong>. Per la stessa quantità, la media semplice dei prezzi delle aree disponibili
+      (${fmt(confronto)} ${unita(carburante)}) dà ${euro(40 * confronto)}. Il totale alla pompa dipende dal prezzo esposto.</p>
+    <p><a class="action" href="/Carburo/strumenti/costo-carburante-viaggio/?regione=${encodeURIComponent(regione)}">Calcola il costo del viaggio</a></p>` : `
+${self.length ? `    <section class="media-aree"><h2>Media semplice delle aree disponibili</h2>
+      <dl class="quotazioni">${self.map(c => '<div><dt>' + nome(c) + '</dt><dd>' +
+        fmt(media(dataset, c.tipo, c.erogazione)) + ' <small>€/L</small></dd></div>').join('')}</dl>
+      <p class="fine">Ogni regione o provincia autonoma con un prezzo disponibile ha lo stesso peso.</p></section>` : ''}
+    <div class="prices-scroll" tabindex="0" role="region" aria-label="Tabella scorrevole dei prezzi">
+      <table class="prices"><caption>Prezzi medi sulla rete stradale per regione e provincia autonoma</caption>
+        <thead><tr><th scope="col">Territorio</th>${colonne.map(c => '<th scope="col">' + nome(c) + '<br>' + unita(c) + '</th>').join('')}</tr></thead>
+        <tbody>${righe.join('\n')}</tbody>
+      </table>
+    </div>
+    <p>Apri un territorio per vedere il costo di un rifornimento e confrontarlo con la media delle aree rilevate. Un trattino indica un dato assente.</p>`
+  const percorso = [['Carburo', BASE], ['Prezzi', BASE + 'prezzi/']]
+  if (regione) percorso.push([regione, url])
+  const dati = {
+    '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Dataset', name: titolo, description: descrizione, temporalCoverage: iso,
+        dateModified: iso, isBasedOn: CSV_URL, spatialCoverage: area,
+        creator: { '@type': 'GovernmentOrganization', name: 'MIMIT' } },
+      { '@type': 'BreadcrumbList', itemListElement: percorso.map(([name, item], i) =>
+        ({ '@type': 'ListItem', position: i + 1, name, item })) }
+    ]
+  }
   return `<!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(titoloSeo)}</title>
   <meta name="description" content="${escape(descrizione)}">
-  <meta name="theme-color" content="#063f3a">
-  <link rel="canonical" href="https://zn3utr4l.github.io/Carburo/prezzi/">
-  <title>${escape(titolo)} — MIMIT</title>
-  <link rel="stylesheet" href="../style.css">
-  <script type="application/ld+json">
-${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Dataset',
-    name: 'Prezzi medi regionali dei carburanti in Italia',
-    description: descrizione,
-    temporalCoverage: iso,
-    dateModified: iso,
-    isBasedOn: CSV_URL,
-    creator: { '@type': 'GovernmentOrganization', name: 'MIMIT — Osservaprezzi Carburanti' },
-    license: 'https://www.mimit.gov.it/'
-  }, null, 2)}
-  </script>
+  <meta name="theme-color" content="#00443f">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${escape(titoloSeo)}">
+  <meta property="og:description" content="${escape(descrizione)}">
+  <meta property="og:image" content="${immagine}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${immagine}">
+  <link rel="icon" href="/Carburo/assets/carburo.png">
+  <link rel="stylesheet" href="/Carburo/style.css">
+  <script type="application/ld+json">${JSON.stringify(dati).replaceAll('<', '\\u003c')}</script>
 </head>
 <body>
-  <header class="nav wrap">
-    <a class="brand" href="../" aria-label="Carburo home"><span class="drop">C</span> Carburo</a>
-    <nav><a href="../">L&rsquo;app</a><a href="../privacy.html">Privacy</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D%20Prezzi">Supporto</a></nav>
-  </header>
-
-  <main class="legal">
-    <p class="eyebrow">DATI UFFICIALI MIMIT</p>
-    <h1>${escape(titolo)}</h1>
-    <p class="updated">Medie regionali del ${escape(giorno)} &middot; fonte: Osservaprezzi Carburanti del MIMIT</p>
-
-    <article>
-      <p class="callout">
-        ${benzina && gasolio
-    ? `${avviso ? `Dati non aggiornati: il ${escape(giorno)} la media italiana era` : 'La media italiana &egrave;'} `
-        + `<strong>${fmt(benzina)} &euro;/l</strong> per la benzina self e `
-        + `<strong>${fmt(gasolio)} &euro;/l</strong> per il gasolio self. Sotto trovi la tua regione.`
-    : `${avviso ? `Dati non aggiornati: sotto trovi le medie regionali del ${escape(giorno)}.` : 'Sotto trovi le medie regionali pubblicate dal MIMIT.'}`}
-      </p>
-
-      <h2>Medie per regione (&euro;/litro)</h2>
-      <div class="prices-scroll">
-        <table class="prices">
-          <thead>
-            <tr><th scope="col">Regione</th>${colonne.map((c) => `<th scope="col">${escape(c.label)}</th>`).join('')}</tr>
-          </thead>
-          <tbody>
-${righe}
-          </tbody>
-        </table>
-      </div>
-      <p class="micro">GPL e metano sono in &euro;/kg o &euro;/litro secondo la rilevazione del MIMIT. Un trattino significa che per quella regione il dato non &egrave; disponibile nella rilevazione del ${escape(giorno)}.</p>
-
-      <h2>Che cosa sono queste medie</h2>
-      <p>Il MIMIT raccoglie i prezzi che ogni gestore &egrave; obbligato a comunicare e ne pubblica ogni giorno la media per regione, distinguendo self e servito. Sono quindi <strong>prezzi ufficiali</strong>, non stime: la stessa fonte che usa l&rsquo;app.</p>
-      <p>Una media regionale serve a capire se stai pagando sopra o sotto il mercato, non a scegliere dove fermarti: fra due distributori della stessa citt&agrave; la differenza arriva facilmente a dieci centesimi al litro.</p>
-
-      <h2>Il prezzo del singolo distributore</h2>
-      <p>Per consultare i prezzi del distributore sotto casa e confrontarli con la media della tua zona, serve il dato per impianto. Carburo lo mostra su una mappa con gli stessi dati ufficiali, calcola il tuo consumo reale pieno a pieno e tiene il conto di quanto ti costa davvero l&rsquo;auto.</p>
-      <p><a class="button primary" href="${PLAY}">Scarica Carburo su Google Play</a></p>
-      <p class="micro">Gratis &middot; nessun account &middot; i dati restano sul telefono</p>
-    </article>
-  </main>
-
-  <footer class="wrap">
-    <span>&copy; ${dataset.data.getUTCFullYear()} Giuseppe Chirico</span>
-    <span><a href="../">Carburo</a> &middot; <a href="../privacy.html">Privacy</a></span>
-  </footer>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="wrap nav">
+  <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="">Carburo</a>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+</header>
+<main id="contenuto" class="wrap bollettino">
+  <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span>${regione ? '<a href="../">Prezzi</a><span>/</span>' + escape(area) : 'Prezzi'}</nav>
+  <div class="price-head"><p class="kicker"><i></i> MIMIT · Rete stradale</p>
+  <h1>${regione ? 'Prezzi carburanti <span class="territorio">' + escape(area) + '</span>' : titolo}<span class="data-rilievo">${avviso}Rilevazione del <time datetime="${iso}">${giorno}</time></span></h1></div>
+  <article class="price-body">
+${obsoleto ? '    <p class="callout">Dati non aggiornati. L’ultima rilevazione disponibile è del ' + giorno + '.</p>' : ''}
+${corpo}
+    <h2>Come leggere i prezzi</h2>
+    <p>Confronta lo stesso carburante e lo stesso servizio. Benzina, gasolio e GPL sono espressi in euro al litro, il metano in euro al chilogrammo. Il Ministero distingue la rete stradale dalla rete autostradale e pubblica separatamente Trento e Bolzano.</p>
+    <p>Per scegliere una sosta controlla anche la data del singolo impianto e la distanza da percorrere. <a href="/Carburo/guide/prezzi-benzina-vicino/">Come confrontare due distributori</a>.</p>
+    <p class="source">Fonte: <a href="${FONTE}">metodologia MIMIT</a> · <a href="${CSV_URL}">CSV ufficiale</a>.</p>
+    <a class="app-link" href="${PLAY}&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dprezzi-${id}">Trova i distributori con Carburo per Android</a>
+  </article>
+</main>
+<footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="">Carburo</a>
+  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
 </body>
 </html>
 `
 }
 
-async function main() {
-  const risposta = await fetch(CSV_URL, { redirect: 'follow' })
-  if (!risposta.ok) throw new Error(`MIMIT ha risposto ${risposta.status}`)
-  const dataset = parseMediaRegionale(await risposta.text())
-  const html = renderPagina(dataset)
-  await mkdir(dirname(OUT), { recursive: true })
-  await writeFile(OUT, html, 'utf8')
-  console.log(
-    `scritto ${OUT}: ${dataset.regioni.length} regioni, aggiornamento ${dataLunga(dataset.data)}`
-  )
+export async function scriviPrezzi(csv, dir = OUT) {
+  const dataset = parseMediaRegionale(csv)
+  const pagine = new Map()
+  const regioni = Object.create(null)
+  for (const regione of dataset.regioni) {
+    const file = join(slug(regione), 'index.html')
+    if (pagine.has(file)) throw new Error('Percorso regione duplicato')
+    pagine.set(file, renderPagina(dataset, regione))
+    regioni[regione] = Object.fromEntries(['Benzina', 'Gasolio'].map(tipo => [tipo, dataset.prezzo(regione, tipo, 'SELF')]))
+  }
+  pagine.set('medie.json', JSON.stringify({ data: dataset.data.toISOString().slice(0, 10), regioni }) + '\n')
+  pagine.set('index.html', renderPagina(dataset))
+  // Completa la validazione prima della prima scrittura; pubblica l'indice per ultimo.
+  for (const [nome, contenuto] of pagine) {
+    const percorso = join(dir, nome)
+    await mkdir(dirname(percorso), { recursive: true })
+    const temporaneo = percorso + '.' + crypto.randomUUID() + '.tmp'
+    try {
+      await writeFile(temporaneo, contenuto, 'utf8')
+      await rename(temporaneo, percorso)
+    } finally {
+      await rm(temporaneo, { force: true })
+    }
+  }
+  return dataset
 }
 
-// ⚠️ `pathToFileURL`, non un `file://` costruito a mano: su Windows l'URL ha
-// tre slash e il confronto fatto a mano non combaciava, quindi lo script non
-// generava niente e non lo diceva. La guardia serve perche' i test importano
-// questo modulo, e senza di lei l'import faceva una fetch di rete.
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const risposta = await fetch(CSV_URL, { redirect: 'follow' })
+  if (!risposta.ok) throw new Error(`MIMIT ha risposto ${risposta.status}`)
+  const dataset = await scriviPrezzi(await risposta.text())
+  console.log(`Scritte ${dataset.regioni.length} schede e indice del ${dataLunga(dataset.data)}`)
 }

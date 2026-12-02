@@ -8,7 +8,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { parseMediaRegionale, renderPagina } from './build-prezzi.mjs'
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { parseMediaRegionale, renderPagina, scriviPrezzi } from './build-prezzi.mjs'
 
 const CSV = [
   'Aggiornamento 28-08-2026',
@@ -20,6 +23,25 @@ const CSV = [
   'Lombardia;Gasolio;SELF;2.128',
   ''
 ].join('\r\n')
+
+test('genera uno snapshot e conserva i file quando il CSV è invalido', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'carburo-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  await scriviPrezzi(CSV, dir)
+  const regione = await readFile(join(dir, 'lombardia/index.html'), 'utf8')
+  assert.match(regione, /2,009/)
+  assert.match(regione, /28 agosto 2026/)
+  const dati = JSON.parse(await readFile(join(dir, 'medie.json'), 'utf8'))
+  assert.equal(dati.data, '2026-08-28')
+  assert.equal(dati.regioni.Lombardia.Benzina, 2.009)
+  const indice = await readFile(join(dir, 'index.html'), 'utf8')
+  for (const csv of ['non CSV', CSV.replaceAll(/;(?:2|0)\.\d+/g, ';-'), CSV.replaceAll(/Benzina|Gasolio|GPL/g, 'Altro')]) {
+    await assert.rejects(scriviPrezzi(csv, dir))
+    assert.equal(await readFile(join(dir, 'index.html'), 'utf8'), indice)
+    assert.equal(await readFile(join(dir, 'lombardia/index.html'), 'utf8'), regione)
+  }
+  assert.deepEqual((await readdir(dir)).sort(), ['abruzzo', 'index.html', 'lombardia', 'medie.json'])
+})
 
 test('legge data, regioni e prezzi', () => {
   const d = parseMediaRegionale(CSV)
@@ -61,7 +83,14 @@ test('la pagina porta i numeri nel corpo, non in uno script', () => {
 
   assert.match(html, /2,016/)
   assert.match(html, /28 agosto 2026/)
-  assert.match(html, /<th scope="row">Lombardia<\/th>/)
+  assert.match(html, /<th scope="row"><a href="lombardia\/">Lombardia<\/a><\/th>/)
+})
+
+test('mantiene il sommario nazionale come media semplice delle aree disponibili', () => {
+  const pagina = renderPagina(parseMediaRegionale(CSV.replace('2.009', '2.010')))
+  assert.match(pagina, /Media semplice delle aree disponibili/)
+  assert.match(pagina, /Benzina self<\/dt><dd>2,013/)
+  assert.match(pagina, /Gasolio self<\/dt><dd>2,131/)
 })
 
 test('una colonna senza nessun dato non compare in tabella', () => {
