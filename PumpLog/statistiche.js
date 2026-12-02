@@ -5,7 +5,7 @@
   const collector = 'https://siti-statistiche.cattedra-raccolta.workers.dev/'
   const url = new URL(location.href)
   const page = url.pathname.replace(/\/index\.html$/, '/')
-  const site = page.startsWith('/PumpLog/') ? 'pumplog' : 'carburo'
+  const site = page.split('/')[1].toLowerCase()
   const utm = {}
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
     if (!url.searchParams.has(key)) continue
@@ -45,8 +45,12 @@
     }
   }
 
-  function clicPlay(event) {
+  function clicApp(event) {
     const link = event.target.closest?.('a[href]')
+    if (site === 'cattedra') {
+      if (link?.origin === 'https://cattedra.pages.dev') registra('clic-app', new URL(link.href).searchParams.get('utm_medium'))
+      return
+    }
     if (!link || link.hostname !== 'play.google.com' || link.pathname !== '/store/apps/details' ||
       new URL(link.href).searchParams.get('id') !== 'io.github.zn3utr4l.' + site) return
     const position = link.closest('header') ? 'testata' : link.closest('footer') ? 'piede'
@@ -57,8 +61,8 @@
 
   const navigation = performance.getEntriesByType('navigation')[0]?.type
   if (navigation !== 'reload' && navigation !== 'back_forward') registra('visita')
-  document.addEventListener('click', clicPlay)
-  document.addEventListener('auxclick', event => { if (event.button === 1) clicPlay(event) })
+  document.addEventListener('click', clicApp)
+  document.addEventListener('auxclick', event => { if (event.button === 1) clicApp(event) })
 
   for (const video of document.querySelectorAll('video[controls][aria-labelledby]')) {
     const id = video.getAttribute('aria-labelledby').replace(/^titolo-/, '').toLowerCase()
