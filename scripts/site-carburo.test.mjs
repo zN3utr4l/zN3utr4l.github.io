@@ -10,6 +10,16 @@ const base = new URL('https://zn3utr4l.github.io/')
 const files = (await readdir(join(root, 'Carburo'), { recursive: true }))
   .filter(name => name.endsWith('.html')).sort()
 
+test('la guida ai consumi riusa il convertitore con i dati dell’esempio', async () => {
+  const html = await readFile(join(root, 'Carburo/guide/consumo-auto/index.html'), 'utf8')
+  assert.match(html, /<script defer src="\/Carburo\/strumenti\/calcoli\.js"><\/script>/)
+  assert.match(html, /<form id="calcolatore" aria-labelledby="titolo-calcolo">/)
+  assert.match(html, /<input name="litri" inputmode="decimal" value="42"/)
+  assert.match(html, /<input name="distanza" inputmode="decimal" value="630"/)
+  assert.match(html, /<output id="km-l"[^>]*><\/output>/)
+  assert.match(html, /<output id="risultato"[^>]*><\/output>/)
+})
+
 test('le sitemap elencano tutte le pagine pubblicate con la data di modifica', async () => {
   const sitemap = await readFile(join(root, 'Carburo/sitemap.xml'), 'utf8')
   assert.match(sitemap, /<sitemapindex\b/)
@@ -37,10 +47,12 @@ for (const name of files) {
     const file = join(root, 'Carburo', name)
     const html = await readFile(file, 'utf8')
     const url = new URL(relative(root, file).split(sep).join('/').replace(/index\.html$/, ''), base)
+    const documentBase = new URL(html.match(/<base href="([^"]+)"/)?.[1] ?? url, url)
     assert.match(html, /<title>[^<]{1,60}<\/title>/)
     assert.match(html, /<meta name="description" content="[^"]{1,155}"/)
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1)
-    assert.match(html, /class="skip" href="#contenuto"/)
+    const skip = html.match(/class="skip" href="([^"]+)"/)?.[1]
+    assert.ok(skip && new URL(skip, documentBase).href === url.href + '#contenuto')
     assert.ok(html.includes('<link rel="canonical" href="' + url + '"'))
     for (const prop of ['title', 'description', 'url', 'type', 'image']) {
       assert.match(html, new RegExp('<meta property="og:' + prop + '" content="[^"]+"'))
@@ -55,7 +67,7 @@ for (const name of files) {
     }
     for (const [, image] of html.matchAll(/<meta name="twitter:image" content="([^"]+)"/g)) refs.push(image)
     for (const ref of new Set(refs)) {
-      const target = new URL(ref.replaceAll('&amp;', '&'), url)
+      const target = new URL(ref.replaceAll('&amp;', '&'), documentBase)
       if (target.origin !== base.origin) continue
       const path = join(root, decodeURIComponent(target.pathname), target.pathname.endsWith('/') ? 'index.html' : '')
       assert.ok((await stat(path)).isFile(), name + ' → ' + ref)

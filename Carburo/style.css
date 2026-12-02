@@ -269,6 +269,9 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
 .estimate h2 { font-size: 1.35rem; letter-spacing: -.01em; color: var(--paper); margin-bottom: .8rem }
 .estimate output { display: block; overflow-wrap: anywhere; font: 520 clamp(2.35rem, 4.7vw, 4.6rem)/1.08 var(--display); color: var(--peach); font-variant-numeric: tabular-nums }
 .estimate p { margin-top: .75rem }
+.consumo-ticket h2 { margin: 0 }
+.consumo-ticket .estimate { gap: .75rem }
+.consumo-ticket .estimate output { font-size: clamp(1.6rem, 3.2vw, 2.45rem) }
 .tool-note { max-width: 70ch }
 .price-head { border-radius: 22px; padding: clamp(24px, 4vw, 58px); margin-top: 1rem }
 .price-head h1 { color: var(--paper); max-width: 23ch }

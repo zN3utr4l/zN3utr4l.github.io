@@ -105,6 +105,24 @@ test('sitemap, indice e guide sono raggiungibili dal sito principale', () => {
   assert.match(read('index.html'), /href="\/?Cattedra\/"/)
 })
 
+test('interpelli e GPS aprono con l’esempio, la fonte ufficiale e lo strumento tracciato', () => {
+  for (const [slug, source] of [
+    ['interpelli-scuola', 'https://www.mim.gov.it/documents/20182/10323380/'],
+    ['punteggio-gps', 'https://www.istruzioneliguria.gov.it/pagine/gps-2026-2027'],
+  ]) {
+    const html = read(`Cattedra/guide/${slug}/index.html`)
+    const example = html.match(/<section class="tool guide-example"[^>]*>[\s\S]*?<\/section>/)
+    assert.ok(example && example.index < html.indexOf('<div class="wrap reading">'), slug)
+    const links = [...example[0].matchAll(/<a\b[^>]*>/g)].map(([tag]) => new URL(attrs(tag).href))
+    assert.ok(links.some(link => link.href.startsWith(source)), slug)
+    const tool = links.find(link => link.origin === app)
+    assert.equal(tool?.pathname, routes.get(slug), slug)
+    assert.deepEqual(Object.fromEntries(tool.searchParams), {
+      utm_source: 'sito', utm_medium: 'invito', utm_campaign: slug,
+    })
+  }
+})
+
 test('la landing mostra la schermata e collega gli strumenti alle rispettive viste', () => {
   const html = read('Cattedra/index.html')
   const shot = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => attrs(tag))
