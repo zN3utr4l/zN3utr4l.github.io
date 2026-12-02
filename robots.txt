@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zn3utr4l.github.io/PumpLog/sitemap.xml
+Sitemap: https://zn3utr4l.github.io/Carburo/sitemap.xml
+Sitemap: https://zn3utr4l.github.io/portfolio/sitemap.xml
