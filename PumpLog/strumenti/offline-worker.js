@@ -2,7 +2,8 @@
 const cacheName = 'pumplog-strumenti-v1'
 const files = [
   'calcolo-massimale/', 'timer-recupero/', 'offline.js', '../style.css',
-  '../assets/barlow-condensed-800.woff2', '../assets/inter.woff2', '../assets/icon.png'
+  '../assets/barlow-condensed-800.woff2', '../assets/inter.woff2', '../assets/icon.png', '../assets/icon-96.png',
+  '../assets/favicon-16.png', '../assets/favicon-32.png', '../assets/apple-touch-icon.png'
 ].map(path => new URL(path, self.registration.scope).href)
 
 self.addEventListener('install', event => {

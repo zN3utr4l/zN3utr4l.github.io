@@ -125,6 +125,11 @@ footer .brand { font-size: 1.45rem }
 .action, .app-link { display: inline-flex; align-items: center; font-weight: 680; color: var(--deep) }
 .action { background: var(--orange); color: var(--ink); border-radius: 100px; padding: .72em 1.1em; text-decoration: none }
 .action:hover { text-decoration: underline }
+.install-note { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-block: 1.1rem; padding: 1rem 1.2rem; background: #e6ecdc; border-left: 4px solid var(--teal); border-radius: .5rem }
+.install-note > div { flex: 1 1 23rem }
+.install-note strong { color: var(--deep) }
+.install-note p { margin: .22em 0 0 }
+.install-note .app-link { min-height: 44px }
 .tool-page, .bollettino { padding-bottom: clamp(52px, 6vw, 100px) }
 .tool-page h1, .bollettino h1 { margin-block: .22em }
 .tool-page .lead { max-width: 64ch }

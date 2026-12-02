@@ -1,40 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zn3utr4l.github.io/Carburo/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/guide/consumo-auto/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/guide/costo-auto-km/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/guide/spese-auto/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/guide/prezzi-benzina-vicino/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/strumenti/costo-carburante-viaggio/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/strumenti/convertitore-consumi/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/abruzzo/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/basilicata/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/bolzano/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/calabria/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/campania/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/emilia-romagna/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/friuli-venezia-giulia/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/lazio/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/liguria/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/lombardia/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/marche/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/molise/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/piemonte/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/puglia/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/sardegna/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/sicilia/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/toscana/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/trento/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/umbria/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/valle-d-aosta/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/prezzi/veneto/</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/privacy.html</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/privacy-en.html</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/privacy-de.html</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/privacy-es.html</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/privacy-fr.html</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/privacy-nl.html</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/privacy-pt.html</loc></url>
-  <url><loc>https://zn3utr4l.github.io/Carburo/delete-account.html</loc></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://zn3utr4l.github.io/Carburo/sitemap-pagine.xml</loc></sitemap>
+  <sitemap><loc>https://zn3utr4l.github.io/Carburo/prezzi/sitemap.xml</loc></sitemap>
+</sitemapindex>

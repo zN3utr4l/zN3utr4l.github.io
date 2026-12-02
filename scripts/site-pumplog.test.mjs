@@ -30,6 +30,7 @@ test('Ogni pagina ha metadati coerenti e una propria anteprima 1200 × 630', () 
     const description = meta('description')
     assert.ok(description && description.length <= 155, path + ' descrizione')
     const redirect = tags.find(tag => tag['http-equiv'] === 'refresh')
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, path + ' titolo principale')
     const expected = redirect ? new URL(redirect.content.split('url=')[1], site + route(path)).href : site + route(path)
     assert.equal(tags.find(tag => tag.rel === 'canonical')?.href, expected, path)
     assert.equal(meta('og:url'), expected, path)
@@ -49,6 +50,9 @@ test('Ogni pagina ha metadati coerenti e una propria anteprima 1200 × 630', () 
 })
 
 test('Link, risorse locali e destinazioni dei frammenti esistono', () => {
+  for (const [, url] of read('PumpLog/style.css').matchAll(/url\("([^"]+)"\)/g)) {
+    assert.ok(statSync(new URL('PumpLog/' + url, root)).isFile(), url)
+  }
   for (const path of pages) {
     const html = read(path)
     for (const [tag] of html.matchAll(/<(?:a|link|img|script|source)\b[^>]*>/gi)) {
@@ -69,12 +73,56 @@ test('Link, risorse locali e destinazioni dei frammenti esistono', () => {
   }
 })
 
-test('La sitemap elenca tutte le pagine e il sito offre gli strumenti e le guide', () => {
-  const paths = pages.map(route)
-  const entries = [...read('PumpLog/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)
+test('La sitemap data tutte le pagine canoniche e il sito offre strumenti e guide', () => {
+  const paths = pages.filter(path => !read(path).includes('http-equiv="refresh"')).map(route)
+  const entries = [...read('PumpLog/sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => {
+    const url = entry.match(/<loc>(.*?)<\/loc>/)?.[1]
+    const date = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1]
+    assert.ok(date && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date), url + ' lastmod')
+    return url
+  })
   assert.deepEqual(entries.sort(), paths.map(path => site + path).sort())
   assert.ok(paths.filter(path => path.startsWith('/PumpLog/strumenti/')).length >= 2)
   assert.ok(paths.filter(path => path.startsWith('/PumpLog/guide/')).length >= 4)
+})
+
+test('Icona Play nelle testate e nei piè di pagina, favicon e icona Apple locali', () => {
+  for (const path of pages) {
+    const html = read(path)
+    if (!html.includes('http-equiv="refresh"')) {
+      for (const region of ['header', 'footer']) {
+        const section = html.match(new RegExp('<' + region + '\\b[^>]*>([\\s\\S]*?)</' + region + '>'))?.[1]
+        const image = section?.match(/<a class="wordmark"[^>]*>\s*(<img\b[^>]*>)/)?.[1]
+        assert.ok(image, path + ' ' + region)
+        const { src, alt, width, height } = attributes(image)
+        assert.equal(new URL(src, site + route(path)).pathname, '/PumpLog/assets/icon.png')
+        assert.ok(alt === '' && Number(width) > 0 && width === height)
+      }
+    }
+    const links = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) => attributes(tag))
+    for (const [size, rel] of [[16, 'icon'], [32, 'icon'], [180, 'apple-touch-icon']]) {
+      const link = links.find(tag => tag.rel === rel && tag.sizes === size + 'x' + size)
+      assert.ok(link, path + ' icona ' + size)
+      const png = readFileSync(new URL(new URL(link.href, site + route(path)).pathname.slice(1), root))
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size])
+    }
+  }
+})
+
+test('Tutti i link Play attribuiscono il canale e la singola pagina', () => {
+  for (const path of pages) {
+    const medium = path.includes('/guide/') ? 'guida' : path.includes('/strumenti/') ? 'strumento' : 'landing'
+    const slug = route(path).split('/').filter(Boolean).at(-1).replace(/\.html$/, '').toLowerCase()
+    const html = read(path)
+    const links = [...html.matchAll(/https:\/\/play\.google\.com\/[^"\s<]+/g)]
+    if (!html.includes('http-equiv="refresh"')) assert.ok(links.length, path)
+    for (const [link] of links) {
+      const url = new URL(link.replaceAll('&amp;', '&'))
+      assert.equal(url.pathname, '/store/apps/details', path)
+      assert.equal(url.searchParams.get('id'), 'io.github.zn3utr4l.pumplog', path)
+      assert.equal(url.searchParams.get('referrer'), 'utm_source=sito&utm_medium=' + medium + '&utm_campaign=' + slug, path)
+    }
+  }
 })
 
 test('Inviti e ritorno Google mantengono avviso, precedenza, codice e intent Android', () => {

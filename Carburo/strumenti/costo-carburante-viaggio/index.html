@@ -41,16 +41,20 @@
       </div>
       <div class="fields"><label>Regione o provincia autonoma<select name="regione"><option value="">Prezzo manuale</option></select></label>
       <label>Carburante self<select name="carburante"><option>Benzina</option><option>Gasolio</option></select></label></div>
-      <label>Prezzo al litro (€)<input name="prezzo" inputmode="decimal" placeholder="Es. 1,80" aria-describedby="fonte-prezzo" autocomplete="off"></label>
+      <label>Prezzo al litro (€)<input name="prezzo" inputmode="decimal" aria-describedby="fonte-prezzo" autocomplete="off"></label>
       <p class="fine" id="fonte-prezzo">Inserisci il prezzo esposto alla pompa.</p>
       <label class="check"><input type="checkbox" name="ritorno"> Includi il ritorno sulla stessa distanza</label>
     </form>
     <div class="estimate"><h2>Stima per il carburante</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p></div></div>
   </div>
   <noscript><p>Attiva JavaScript per aggiornare il risultato. La formula qui sotto permette anche il calcolo a mano.</p></noscript>
+  <aside class="install-note" aria-label="Carburo per Android">
+    <div><strong>Quanto hai speso davvero per il viaggio?</strong><p>In Carburo puoi annotare litri, importo e contachilometri a ogni sosta. Al pieno successivo confronta la stima con il consumo misurato tra due pieni completi.</p></div>
+    <a class="app-link" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dstrumento%26utm_campaign%3Dcosto-carburante-viaggio">Registra i rifornimenti con Carburo per Android</a>
+  </aside>
   <section class="prose tool-note"><h2>Come si calcola la spesa</h2>
   <p>Moltiplica i chilometri per il consumo in L/100 km e dividi per 100. Se conosci invece i km/L, dividi la distanza per quel valore. In entrambi i casi moltiplica i litri ottenuti per il prezzo al litro.</p>
-  <p>Ad esempio, 300 km a 6 L/100 km richiedono 18 litri. Con un prezzo ipotetico di 1,80 €/L la stima è 32,40 €. Per andata e ritorno sulla stessa strada, distanza e spesa raddoppiano. Pedaggi, parcheggi e manutenzione restano voci separate.</p>
+  <p>Per esempio, 300 km a 6 L/100 km richiedono 18 litri. Moltiplica 18 per il prezzo esposto alla pompa per stimare la spesa in euro. Per andata e ritorno sulla stessa strada, distanza e spesa raddoppiano. Pedaggi, parcheggi e manutenzione restano voci separate.</p>
   <p>Il prezzo proposto viene dalle <a href="/Carburo/prezzi/">medie stradali MIMIT</a>. La selezione iniziale è Lombardia, modificabile senza condividere la posizione. Se manca un dato per la data corrente in Italia, inserisci il prezzo manualmente.</p>
   <p><a href="/Carburo/guide/consumo-auto/">Misura il consumo della tua auto tra due pieni</a>.</p>
   </section>
