@@ -193,6 +193,7 @@ ${self.length ? `    <section class="media-aree"><h2>Media semplice delle aree d
   <link rel="icon" href="/Carburo/assets/carburo.png">
   <link rel="stylesheet" href="/Carburo/style.css">
   <script type="application/ld+json">${JSON.stringify(dati).replaceAll('<', '\\u003c')}</script>
+  <script defer src="/PumpLog/statistiche.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
