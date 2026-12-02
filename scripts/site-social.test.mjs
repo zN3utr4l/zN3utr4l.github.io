@@ -7,9 +7,9 @@ const origin = 'https://zn3utr4l.github.io'
 const labels = ['Instagram', 'Facebook', 'YouTube', 'TikTok']
 
 for (const [site, instagram, facebook, youtube, tiktok] of [
-  ['PumpLog', 'pumplog.app', '1410802532111816', 'pumplogapp', 'pumplog.app'],
-  ['Carburo', 'carburo.app', '1417791524754482', 'carburoapp', 'carburo.app'],
-  ['Cattedra', 'cattedra.app', 'cattedra.app1/', 'cattedra.app1', 'cattedra.app'],
+  ['PumpLog', 'pumplog.app', 'pumplogapp/', 'pumplogapp', 'pumplog.app'],
+  ['Carburo', 'carburo.app', 'carburoapp/', 'carburoapp', 'carburo.app'],
+  ['Cattedra', 'cattedra.app', 'cattedraapp/', 'cattedra.app1', 'cattedra.app'],
 ]) {
   test(site + ' collega i quattro profili ufficiali', () => {
     const html = readFileSync(new URL(site + '/index.html', root), 'utf8')
