@@ -105,6 +105,30 @@ test('La scheda su tre giorni collega il PDF di esempio e il programma completo'
   assert.ok(program.days.every(day => day.groups.length >= 4))
 })
 
+test('Le schermate delle guide sono WebP locali, descritte e sotto 64 KiB', () => {
+  for (const [page, count] of [
+    ['guide/creare-scheda-palestra', 7],
+    ['guide/progressi-palestra', 1],
+    ['strumenti/calcolo-massimale', 1]
+  ]) {
+    const path = 'PumpLog/' + page + '/index.html'
+    const figures = [...read(path).matchAll(/<figure class="guide-shot">([\s\S]*?)<\/figure>/g)]
+    assert.equal(figures.length, count, path)
+    for (const [, figure] of figures) {
+      const { src, alt, width, height, loading } = attributes(figure.match(/<img\b[^>]*>/)[0])
+      assert.ok(alt?.trim() && Number(width) > 0 && Number(height) > 0, src)
+      assert.equal(loading, 'lazy', src)
+      assert.match(figure, /<figcaption>\S/, src)
+      const url = new URL(src, site + route(path))
+      assert.equal(url.origin, site, src)
+      assert.match(url.pathname, /\.webp$/, src)
+      const image = readFileSync(new URL(url.pathname.slice(1), root))
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP', src)
+      assert.ok(image.length < 64 * 1024, src + ' supera 64 KiB')
+    }
+  }
+})
+
 test('La sitemap data tutte le pagine canoniche e il sito offre strumenti e guide', () => {
   const paths = pages.filter(path => !read(path).includes('http-equiv="refresh"')).map(route)
   const entries = [...read('PumpLog/sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => {
