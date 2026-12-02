@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcolo massimale 1RM con Epley | PumpLog</title>
+  <meta name="description" content="Stima il massimale da peso e ripetizioni con la formula di Epley. Prova il calcolatore gratuito anche offline e scopri come interpretare il risultato.">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="canonical" href="https://zn3utr4l.github.io/PumpLog/strumenti/calcolo-massimale/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="PumpLog">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calcolo massimale 1RM con Epley | PumpLog">
+  <meta property="og:description" content="Stima il massimale da peso e ripetizioni con la formula di Epley. Prova il calcolatore gratuito anche offline e scopri come interpretare il risultato.">
+  <meta property="og:url" content="https://zn3utr4l.github.io/PumpLog/strumenti/calcolo-massimale/">
+  <meta property="og:image" content="https://zn3utr4l.github.io/PumpLog/assets/condividi/calcolo-massimale.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Calcolo massimale · PumpLog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calcolo massimale 1RM con Epley | PumpLog">
+  <meta name="twitter:description" content="Stima il massimale da peso e ripetizioni con la formula di Epley. Prova il calcolatore gratuito anche offline e scopri come interpretare il risultato.">
+  <meta name="twitter:image" content="https://zn3utr4l.github.io/PumpLog/assets/condividi/calcolo-massimale.png">
+  <meta name="twitter:image:alt" content="Calcolo massimale">
+  <link rel="icon" type="image/png" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PumpLog",
+          "item": "https://zn3utr4l.github.io/PumpLog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Strumenti",
+          "item": "https://zn3utr4l.github.io/PumpLog/#strumenti"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calcolo massimale",
+          "item": "https://zn3utr4l.github.io/PumpLog/strumenti/calcolo-massimale/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="wordmark" href="../../" aria-label="PumpLog, pagina iniziale"><i class="brand-mark" aria-hidden="true"></i>PumpLog</a>
+    <nav aria-label="Principale"><a href="../../#app">L’app</a><a href="../../#strumenti">Strumenti</a><a href="../../#guide">Guide</a></nav>
+    <a class="store-nav" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dcalcolo-massimale">Google Play <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap" id="contenuto">
+    <nav class="crumb" aria-label="Percorso"><a href="../../">PumpLog</a><i aria-hidden="true">/</i><a href="../../#strumenti">Strumenti</a><i aria-hidden="true">/</i><span aria-current="page">Calcolo massimale</span></nav>
+    <h1 class="page-title">Calcolo del massimale 1RM.</h1>
+    <p class="intro">Inserisci peso e ripetizioni di una serie per stimare il carico equivalente a una sola ripetizione.</p>
+    <div class="tool-box">
+      <section class="tool-controls" aria-labelledby="serie"><h2 id="serie">La tua serie</h2>
+        <div class="fields">
+          <label for="peso">Peso sollevato (kg)<input id="peso" type="number" inputmode="decimal" min="0" step="any" value="60" required></label>
+          <label for="ripetizioni">Ripetizioni<input id="ripetizioni" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required aria-describedby="range"></label>
+        </div>
+        <p class="help" id="range">Da 1 a 10 ripetizioni complete. Usa il carico totale dell’esercizio.</p>
+      </section>
+      <div class="tool-result"><strong>Massimale stimato</strong><output class="readout" for="peso ripetizioni" aria-label="Massimale stimato"><span id="stima">70</span><small>kg</small></output><p id="serie-letta" aria-live="polite">60 kg × 5 ripetizioni</p></div>
+    </div>
+    <noscript><p class="note">Per usare lo strumento attiva JavaScript nel browser.</p></noscript>
+    <p class="offline-state" id="offline-state"></p>
+    <div class="reading">
+      <article class="prose"><section><h2>Come viene calcolato</h2>
+        <p>Il calcolatore usa Epley, la formula predefinita di PumpLog. Moltiplica il peso per <strong>1 + ripetizioni / 30</strong>. Con 60 kg e 5 ripetizioni il conto è 60 × (1 + 5/30) = 70 kg. Con una sola ripetizione mostra il carico effettivamente sollevato.</p>
+        <p>Per un bilanciere includi la barra. Per un esercizio con manubri mantieni la stessa convenzione a ogni seduta, per esempio il peso del singolo manubrio. Il risultato usa la stessa convenzione del dato inserito.</p></section>
+        <section><h2>Che cosa racconta la stima</h2><p>Un valore di 70 kg stimato da cinque ripetizioni è diverso da una singola a 70 kg registrata nel diario. Conserva sempre la serie di partenza. Se cambi macchina, movimento o numero di ripetizioni lasciate in riserva, cambia anche il significato del confronto.</p>
+        <p>Gli studi confrontano il massimale misurato con previsioni ricavate da serie svolte fino al limite delle ripetizioni. Se ne avevi ancora molte a disposizione, il risultato può sottostimare il tuo massimale. Anche il movimento e il numero di ripetizioni incidono sulla precisione. Usa il valore per rileggere il diario. <a href="https://pubmed.ncbi.nlm.nih.gov/16937972/">Studio di Reynolds e colleghi</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39495260/">Confronto sperimentale di Roberts e colleghi</a>.</p></section></article>
+      <aside class="rail"><h2>Continua con il diario</h2><a href="../../guide/progressi-palestra/">Come leggere i progressi</a><a href="../../guide/diario-palestra/">Cosa scrivere dopo ogni serie</a></aside>
+    </div>
+    <aside class="app-cta"><div><h2>Porta il diario in palestra.</h2><p>Nell’app ritrovi le serie salvate e segui il massimale stimato nel grafico di ogni esercizio.</p></div><a class="button" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dcalcolo-massimale">PumpLog su Google Play <span aria-hidden="true">↗</span></a></aside>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner">
+    <div><a class="wordmark" href="../../"><i class="brand-mark" aria-hidden="true"></i>PumpLog</a><p>Un’app di Giuseppe Chirico.</p></div>
+    <nav aria-label="Informazioni e assistenza"><a href="../../privacy.html">Privacy</a><a href="../../community-terms.html">Termini community</a><a href="../../community-rules.html">Regole community</a><a href="../../delete-account.html">Eliminazione account</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Assistenza">Assistenza</a></nav>
+    <p class="credit">Google Play è un marchio di Google LLC.</p>
+  </div></footer>
+  <script>
+    const peso = document.getElementById('peso')
+    const ripetizioni = document.getElementById('ripetizioni')
+    const cifra = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 })
+    function aggiornaStima() {
+      const kg = peso.valueAsNumber
+      const reps = ripetizioni.valueAsNumber
+      const pesoValido = Number.isFinite(kg) && kg > 0
+      const repsValide = Number.isInteger(reps) && reps >= 1 && reps <= 10
+      const stima = reps === 1 ? kg : kg * (1 + reps / 30)
+      const valido = pesoValido && repsValide && Number.isFinite(stima)
+      peso.setAttribute('aria-invalid', String(!pesoValido))
+      ripetizioni.setAttribute('aria-invalid', String(!repsValide))
+      document.getElementById('stima').textContent = valido ? cifra.format(stima) : '—'
+      let messaggio = 'Inserisci un peso positivo e da 1 a 10 ripetizioni intere.'
+      if (valido) messaggio = cifra.format(kg) + ' kg × ' + reps + (reps === 1 ? ' ripetizione' : ' ripetizioni')
+      document.getElementById('serie-letta').textContent = messaggio
+    }
+    peso.addEventListener('input', aggiornaStima)
+    ripetizioni.addEventListener('input', aggiornaStima)
+    window.addEventListener('pageshow', aggiornaStima)
+  </script>
+  <script defer src="../offline.js"></script>
+</body>
+</html>

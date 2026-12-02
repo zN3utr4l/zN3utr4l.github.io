@@ -1,0 +1,102 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { runInNewContext } from 'node:vm'
+
+const root = new URL('../', import.meta.url)
+const site = 'https://zn3utr4l.github.io'
+const read = path => readFileSync(new URL(path, root), 'utf8')
+const pages = readdirSync(new URL('PumpLog/', root), { recursive: true })
+  .filter(path => path.endsWith('.html'))
+  .map(path => 'PumpLog/' + path.replaceAll('\\', '/'))
+const route = path => '/' + path.replace(/index\.html$/, '')
+const landing = read('PumpLog/index.html')
+
+function attributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)]
+    .map(([, key, value]) => [key, value.replaceAll('&amp;', '&')]))
+}
+
+test('Ogni pagina ha metadati coerenti e una propria anteprima 1200 × 630', () => {
+  const images = new Set()
+  for (const path of pages) {
+    const html = read(path)
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
+    assert.ok(title && title.length <= 60, path + ' titolo')
+    const tags = [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map(([tag]) => attributes(tag))
+    const meta = key => tags.find(tag => tag.name === key || tag.property === key)?.content
+    const description = meta('description')
+    assert.ok(description && description.length <= 155, path + ' descrizione')
+    const redirect = tags.find(tag => tag['http-equiv'] === 'refresh')
+    const expected = redirect ? new URL(redirect.content.split('url=')[1], site + route(path)).href : site + route(path)
+    assert.equal(tags.find(tag => tag.rel === 'canonical')?.href, expected, path)
+    assert.equal(meta('og:url'), expected, path)
+    for (const key of ['og:title', 'og:description', 'og:type', 'og:image:alt', 'twitter:title', 'twitter:description']) {
+      assert.ok(meta(key), path + ' ' + key)
+    }
+    assert.equal(meta('twitter:card'), 'summary_large_image', path)
+    const image = new URL(meta('og:image'))
+    assert.equal(image.origin, site, path)
+    assert.equal(meta('twitter:image'), image.href, path)
+    assert.ok(!images.has(image.href), path + ' immagine dedicata')
+    images.add(image.href)
+    const png = readFileSync(new URL(image.pathname.slice(1), root))
+    assert.equal(png.toString('ascii', 1, 4), 'PNG', path)
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], path)
+  }
+})
+
+test('Link, risorse locali e destinazioni dei frammenti esistono', () => {
+  for (const path of pages) {
+    const html = read(path)
+    for (const [tag] of html.matchAll(/<(?:a|link|img|script|source)\b[^>]*>/gi)) {
+      const { href, src, srcset } = attributes(tag)
+      const urls = [href, src, ...(srcset || '').split(',').map(part => part.trim().split(/\s+/)[0])].filter(Boolean)
+      for (const value of urls) {
+        const url = new URL(value, site + route(path))
+        if (url.origin !== site) {
+          assert.ok(!src && !srcset, path + ' risorsa remota ' + value)
+          continue
+        }
+        let target = url.pathname.slice(1)
+        if (!target || target.endsWith('/')) target += 'index.html'
+        assert.ok(statSync(fileURLToPath(new URL(target, root))).isFile(), path + ' → ' + value)
+        if (url.hash) assert.ok(read(target).includes('id="' + decodeURIComponent(url.hash.slice(1)) + '"'), path + ' → ' + value)
+      }
+    }
+  }
+})
+
+test('La sitemap elenca tutte le pagine e il sito offre gli strumenti e le guide', () => {
+  const paths = pages.map(route)
+  const entries = [...read('PumpLog/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)
+  assert.deepEqual(entries.sort(), paths.map(path => site + path).sort())
+  assert.ok(paths.filter(path => path.startsWith('/PumpLog/strumenti/')).length >= 2)
+  assert.ok(paths.filter(path => path.startsWith('/PumpLog/guide/')).length >= 4)
+})
+
+test('Inviti e ritorno Google mantengono avviso, precedenza, codice e intent Android', () => {
+  const script = landing.match(/<script id="app-links">([\s\S]*?)<\/script>/)?.[1]
+  assert.ok(script, 'gestore App Links')
+  for (const [search, kind, value] of [
+    ['', null], ['?auth=other', null], ['?join=', null], ['?join=ab12', 'join', 'AB12'],
+    ['?partner=xy98', 'partner', 'XY98'], ['?auth=google&code=a%2Bb', 'auth'],
+    ['?join=abc&partner=def&auth=google', 'join', 'ABC'], ['?partner=abc&auth=google', 'partner', 'ABC']
+  ]) {
+    const nodes = new Map([...landing.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)]
+      .map(([tag, id]) => [id, { hidden: /\bhidden\b/.test(tag), textContent: '' }]))
+    runInNewContext(script, { URLSearchParams, location: { search }, document: { getElementById: id => nodes.get(id) } })
+    for (const notice of ['join', 'partner', 'auth']) assert.equal(nodes.get(notice + '-notice').hidden, notice !== kind, search)
+    if (value) assert.equal(nodes.get(kind + '-code').textContent, value, search)
+    const link = nodes.get('open-app')
+    assert.equal(link.hidden, !kind, search)
+    if (kind) assert.equal(link.href, 'intent://zn3utr4l.github.io/PumpLog/' + search + '#Intent;scheme=https;package=io.github.zn3utr4l.pumplog;end')
+  }
+})
+
+test('Il kill-switch PWA coincide con la versione pubblicata', () => {
+  const normalized = read('PumpLog/sw.js').replaceAll('\r\n', '\n')
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a503af451a6c93382eb560d218afb9f7059a4da3c5ff513dafc9441786ef7db4')
+})
