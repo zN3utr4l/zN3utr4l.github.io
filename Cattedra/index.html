@@ -162,12 +162,13 @@
     <nav aria-label="Principale"><a href="/Cattedra/#strumenti">Strumenti</a><a href="/Cattedra/#guide">Guide</a><a href="/Cattedra/#faq">FAQ</a><a class="open-app" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=testata&amp;utm_campaign=cattedra">Apri l’app</a></nav>
   </div></header>
   <main id="contenuto">
-    <section class="hero wrap" aria-labelledby="titolo">
+    <section class="hero wrap" aria-labelledby="titolo"><div class="board">
       <div class="hero-copy">
         <h1 id="titolo">Chi cerca supplenti nella mia provincia?</h1>
+        <svg class="chalk-line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9c40-6 78 4 120-1s96-6 174 1"/></svg>
         <p class="lead">Cattedra raccoglie gli interpelli delle scuole, calcola il tuo punteggio GPS e ti ricorda le scadenze. È gratuita e si apre dal browser.</p>
         <div class="hero-actions">
-          <a class="button" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra">Apri Cattedra</a>
+          <a class="button gold" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra">Apri Cattedra</a>
           <div class="picker">
             <label for="provincia" hidden>Oppure parti dalla tua provincia</label>
             <div class="picker-row">
@@ -177,32 +178,29 @@
           </div>
         </div>
       </div>
-      <figure class="classroom">
-        <div class="scene">
+      <figure class="scene">
           <p class="chalk" id="lavagna" aria-live="polite"><strong>Oggi</strong> <span>Scegli la provincia e vedi gli interpelli aperti.</span></p>
-          <div class="phone"><img id="schermata" src="/Cattedra/assets/app/oggi.webp" width="720" height="1558" decoding="async" alt="Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli»."></div>
+          <svg class="chalk-arrow" viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M4 14c38-14 82-4 104 38"/><path pathLength="1" d="M90 44l19 9 4-21"/></svg>
+          <div class="phone"><img id="schermata" src="/Cattedra/assets/app/oggi.webp" width="720" height="1558" fetchpriority="high" decoding="async" alt="Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli»."></div>
           <button id="saluta" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia"><video muted playsinline autoplay width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="/Cattedra/assets/saluto.webm" type="video/webm"></video></button>
-        </div>
-        <figcaption class="screen-picker"><span id="dentro">Dentro l’app</span><div role="group" aria-labelledby="dentro">
-          <button type="button" data-screen="oggi" aria-pressed="true">Oggi</button><button type="button" data-screen="interpelli" aria-pressed="false">Interpelli</button><button type="button" data-screen="graduatorie" aria-pressed="false">Graduatorie</button><button type="button" data-screen="punteggio" aria-pressed="false">Punteggio</button><button type="button" data-screen="scadenze" aria-pressed="false">Scadenze</button></div></figcaption>
       </figure>
-    </section>
+      <div class="screen-picker"><span id="dentro">Dentro l’app</span><div role="group" aria-labelledby="dentro">
+          <button type="button" data-screen="oggi" aria-pressed="true">Oggi</button><button type="button" data-screen="interpelli" aria-pressed="false">Interpelli</button><button type="button" data-screen="graduatorie" aria-pressed="false">Graduatorie</button><button type="button" data-screen="punteggio" aria-pressed="false">Punteggio</button><button type="button" data-screen="scadenze" aria-pressed="false">Scadenze</button></div></div>
+    </div></section>
     <ul class="strap" aria-label="Cosa puoi dare per certo">
       <li>Gratis, senza pubblicità</li>
       <li>Nessun account</li>
       <li>Il profilo resta sul tuo dispositivo</li>
       <li>Ogni dato rimanda all’atto ufficiale</li>
     </ul>
-    <section class="wrap proof" aria-labelledby="titolo-passi">
-      <div class="proof-copy">
+    <section class="wrap albo" aria-labelledby="titolo-passi">
         <h2 id="titolo-passi">Dall’avviso all’atto della scuola, in tre passi.</h2>
         <ol class="steps">
           <li><h3>Scegli la provincia</h3><p>Vedi gli interpelli aperti delle scuole, senza registrarti.</p></li>
           <li><h3>Apri l’avviso</h3><p>Trovi scuola, classe di concorso e scadenza, con il collegamento all’atto pubblicato.</p></li>
           <li><h3>Imposta il profilo quando ti serve</h3><p>Per calcolare il punteggio GPS inserisci titoli e servizi: restano sul tuo dispositivo.</p></li>
         </ol>
-        <a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a>
-      </div>
+        <p class="albo-cta"><a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a></p>
       <figure class="app-preview">
         <video id="anteprima-video" muted loop playsinline controls preload="none" width="390" height="844" poster="/Cattedra/media/posters/preview-cattedra.avif" aria-label="Cattedra in uso: consultazione di interpelli e nomine">
           <source src="/Cattedra/media/previews/preview-cattedra.mp4" type="video/mp4">
@@ -226,7 +224,7 @@
         </ul>
       </section>
     </div>
-    <section class="board-band" aria-labelledby="titolo-video"><div class="wrap video-section">
+    <section class="desk-band" aria-labelledby="titolo-video"><div class="wrap video-section">
       <figure class="video-card">
         <video width="720" height="1280" poster="/Cattedra/media/posters/launch-cattedra-vertical.avif" aria-labelledby="titolo-launch-cattedra-vertical" controls playsinline preload="none">
           <source src="/Cattedra/media/promo/launch-cattedra-vertical.mp4" type="video/mp4">
@@ -237,7 +235,7 @@
       <div class="video-copy">
         <h2 id="titolo-video">Fibbia prepara la domanda GPS.</h2>
         <p>Un minuto e mezzo di sola musica: Fibbia riempie il fascicolo dei timbri. Nell’app ogni timbro corrisponde a un passo vero della tua preparazione.</p>
-        <a class="button gold video-cta" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=video&amp;utm_campaign=cattedra">Apri Cattedra</a>
+        <a class="button video-cta" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=video&amp;utm_campaign=cattedra">Apri Cattedra</a>
         <nav class="social-links" aria-label="Profili ufficiali di Cattedra">
           <a href="https://www.instagram.com/cattedra.app/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25"/></svg>Instagram</a>
           <a href="https://www.facebook.com/cattedraapp/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.6 1.7-1.6h2V2.6a25 25 0 0 0-2.9-.2c-2.9 0-4.8 1.7-4.8 4.9v2.2H7V13h3v9z"/></svg>Facebook</a>
@@ -320,13 +318,25 @@
     const lavagna = document.getElementById('lavagna')
     const pulsanti = document.querySelectorAll('[data-screen]')
     for (const pulsante of pulsanti) {
-      pulsante.addEventListener('click', () => {
+      pulsante.addEventListener('click', async () => {
         const [titolo, riga, alt] = schermate[pulsante.dataset.screen]
-        schermata.src = '/Cattedra/assets/app/' + pulsante.dataset.screen + '.webp'
-        schermata.alt = alt
-        lavagna.firstElementChild.textContent = titolo
-        lavagna.lastElementChild.textContent = riga
-        for (const altro of pulsanti) altro.setAttribute('aria-pressed', String(altro === pulsante))
+        const src = '/Cattedra/assets/app/' + pulsante.dataset.screen + '.webp'
+        function cambia() {
+          schermata.src = src
+          schermata.alt = alt
+          lavagna.firstElementChild.textContent = titolo
+          lavagna.lastElementChild.textContent = riga
+          for (const altro of pulsanti) altro.setAttribute('aria-pressed', String(altro === pulsante))
+        }
+        if (ridotto.matches || !document.startViewTransition) return cambia()
+        // La schermata si carica prima della transizione, così non entra vuota.
+        const pronta = new Image()
+        pronta.src = src
+        await pronta.decode().catch(() => {})
+        const radice = document.documentElement
+        radice.classList.add('cambio')
+        document.startViewTransition(() => { cambia(); return schermata.decode().catch(() => {}) })
+          .finished.finally(() => radice.classList.remove('cambio'))
       })
     }
 
