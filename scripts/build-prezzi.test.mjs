@@ -55,6 +55,8 @@ test('collega le medie alla mappa e al diario, con una campagna per pagina', () 
   const dataset = parseMediaRegionale(CSV)
   for (const [regione, campagna] of [[undefined, 'prezzi'], ['Lombardia', 'lombardia']]) {
     const pagina = renderPagina(dataset, regione)
+    assert.deepEqual([...pagina.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => src),
+      ['/PumpLog/statistiche.js'])
     assert.match(pagina, new RegExp('utm_medium%3Dprezzi%26utm_campaign%3D' + campagna + '"'))
     assert.match(pagina, /registra il (?:pieno|rifornimento)/i)
     assert.ok(pagina.indexOf('class="app-link"') < pagina.indexOf(regione ? 'Quanto costano 40' : 'class="prices-scroll"'))

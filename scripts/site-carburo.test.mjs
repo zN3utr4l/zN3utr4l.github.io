@@ -90,6 +90,22 @@ test('le risorse locali del foglio di stile esistono', async () => {
   }
 })
 
+test('le pagine statiche caricano statistiche locali e le due informative le descrivono', async () => {
+  for (const name of files) {
+    const page = await readFile(join(root, 'Carburo', name), 'utf8')
+    const scripts = [...page.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map(([, src]) => src)
+    // Le pagine dei prezzi sono un'istantanea: il test del generatore copre la prossima pubblicazione.
+    if (!name.startsWith('prezzi' + sep)) {
+      assert.equal(scripts.filter(src => src === '/PumpLog/statistiche.js').length, 1, name)
+    }
+    for (const src of scripts) assert.equal(new URL(src, base).origin, base.origin, name)
+  }
+  for (const [file, title] of [['privacy.html', 'Statistiche del sito'], ['privacy-en.html', 'Website statistics']]) {
+    const policy = await readFile(join(root, 'Carburo', file), 'utf8')
+    assert.match(policy, new RegExp(title + '[\\s\\S]*Cloudflare Workers Analytics Engine'))
+  }
+})
+
 test('i sei video pubblicano file locali e metadati coerenti con i player', async () => {
   const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json" id="dati-video">([\s\S]*?)<\/script>/)[1])['@graph']

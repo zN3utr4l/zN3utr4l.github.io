@@ -73,6 +73,15 @@ test('Link, risorse locali e destinazioni dei frammenti esistono', () => {
   }
 })
 
+test('Tutte le pagine caricano le statistiche locali e l’informativa le descrive', () => {
+  for (const path of pages) {
+    const scripts = [...read(path).matchAll(/<script\b[^>]*>/gi)].map(([tag]) => attributes(tag).src).filter(Boolean)
+    assert.equal(scripts.filter(src => src === '/PumpLog/statistiche.js').length, 1, path)
+    for (const src of scripts) assert.equal(new URL(src, site + route(path)).origin, site, path)
+  }
+  assert.match(read('PumpLog/privacy.html'), /Statistiche del sito[\s\S]*Cloudflare Workers Analytics Engine/)
+})
+
 test('La sitemap data tutte le pagine canoniche e il sito offre strumenti e guide', () => {
   const paths = pages.filter(path => !read(path).includes('http-equiv="refresh"')).map(route)
   const entries = [...read('PumpLog/sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => {
