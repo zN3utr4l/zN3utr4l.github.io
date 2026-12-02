@@ -23,6 +23,65 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Carburo: app per consumi e spese auto","url":"https://zn3utr4l.github.io/Carburo/","inLanguage":"it","author":{"@type":"Person","name":"Giuseppe Chirico"}}</script>
   <script defer src="invito.js"></script>
   <script defer src="garage.js"></script>
+  <script type="application/ld+json" id="dati-video">{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoObject",
+        "name": "Carburo in uso: un rifornimento salvato, i prezzi dei distributori vicini, le scadenze e i costi",
+        "description": "Una registrazione dello schermo mostra un rifornimento nel diario, i prezzi sulla mappa, le scadenze e i costi del veicolo.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/Carburo/media/posters/preview-carburo-home.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT7.9S",
+        "contentUrl": "https://zn3utr4l.github.io/Carburo/media/previews/preview-carburo.mp4"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Carburo: una settimana al volante, e sai quanto ti costa davvero",
+        "description": "Una settimana al volante con Goccio, tra rifornimenti, consumi e spese del veicolo registrati in Carburo.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/Carburo/media/posters/launch-carburo-vertical.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT52S",
+        "contentUrl": "https://zn3utr4l.github.io/Carburo/media/promo/launch-carburo-vertical.mp4"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Gli ottanta del tachimetro",
+        "description": "Goccio spiega perché la velocità indicata dal tachimetro può differire dalla velocità reale.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W48-1.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT40.62S",
+        "contentUrl": "https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W48-1.mp4"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "La freccia accanto alla pompa",
+        "description": "Goccio mostra come trovare il lato dello sportello del carburante leggendo il simbolo sul cruscotto.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W48-2.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT47.4S",
+        "contentUrl": "https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W48-2.mp4"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Il numero sul fianco",
+        "description": "Goccio spiega la differenza tra la pressione massima scritta sullo pneumatico e quella raccomandata per l’auto.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W49-1.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT52.1S",
+        "contentUrl": "https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W49-1.mp4"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "La mia cinghia gira nell’olio?",
+        "description": "Goccio spiega come usare la carta di circolazione e il manuale per capire se il motore ha una cinghia di distribuzione in bagno d’olio.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W49-2.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT1M8.42S",
+        "contentUrl": "https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W49-2.mp4"
+      }
+    ]
+  }</script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -51,10 +110,58 @@
     </figure>
   </section>
   <div class="roadbar"><div class="wrap"><span class="road-sign" aria-hidden="true">€/L</span><div><strong>Prezzi alla pompa</strong><span>Medie regionali ufficiali MIMIT</span></div><a href="prezzi/">Scegli la tua regione <b aria-hidden="true">↗</b></a></div></div>
-  <section class="wrap how" id="come-funziona"><div class="how-title"><p class="kicker"><i></i> Come funziona</p><h2>Il diario comincia al distributore.</h2><p>Ti bastano lo scontrino e il contachilometri. Al pieno successivo puoi già confrontare i primi risultati.</p></div>
+  <section class="wrap how" id="come-funziona"><div class="how-title"><p class="kicker"><i></i> Come funziona</p><h2>Il diario comincia al distributore.</h2><p>Ti bastano lo scontrino e il contachilometri. Al pieno successivo puoi già confrontare i primi risultati.</p>
+    <figure class="app-preview">
+      <video id="anteprima-video" muted width="390" height="702" poster="media/posters/preview-carburo-home.avif" aria-labelledby="titolo-preview-carburo" controls playsinline preload="none">
+        <source src="media/previews/preview-carburo.mp4" type="video/mp4">
+      </video>
+      <figcaption><h3 id="titolo-preview-carburo">Carburo in uso: un rifornimento salvato, i prezzi dei distributori vicini, le scadenze e i costi</h3><time datetime="PT7.9S">0:08</time></figcaption>
+    </figure>
+  </div>
     <ol class="steps"><li><h3>Segna il pieno</h3><p>Scegli il veicolo e registra litri, importo e chilometri. Per un’elettrica puoi annotare i kWh della ricarica.</p></li>
     <li><h3>Leggi il consumo reale</h3><p>Tra due pieni completi, Carburo calcola quanti litri usi ogni 100 km. Nello storico ritrovi i rifornimenti usati nel calcolo.</p></li>
     <li><h3>Aggiungi il resto del viaggio</h3><p>Tagliandi, gomme e parcheggi completano il conto. Imposta i promemoria per data o chilometraggio.</p></li></ol></section>
+  <section class="wrap video-section" aria-labelledby="titolo-video">
+    <h2 id="titolo-video">Carburo e le storie di Goccio</h2>
+    <div class="video-list" role="group" aria-labelledby="titolo-video" tabindex="0">
+      <figure class="video-card">
+        <video width="720" height="1280" poster="media/posters/launch-carburo-vertical.avif" aria-labelledby="titolo-launch-carburo-vertical" controls playsinline preload="none">
+            <source src="media/promo/launch-carburo-vertical.mp4" type="video/mp4">
+            <track src="media/captions/launch-carburo-vertical.it.vtt" kind="captions" srclang="it" label="Italiano">
+          </video>
+          <figcaption><h3 id="titolo-launch-carburo-vertical">Carburo: una settimana al volante, e sai quanto ti costa davvero</h3><time datetime="PT52S">0:52</time></figcaption>
+        </figure>
+      <figure class="video-card">
+        <video width="720" height="1280" poster="media/posters/carburo-2026-W48-1.avif" aria-labelledby="titolo-carburo-2026-W48-1" controls playsinline preload="none">
+            <source src="media/promo/carburo-2026-W48-1.mp4" type="video/mp4">
+            <track src="media/captions/carburo-2026-W48-1.it.vtt" kind="captions" srclang="it" label="Italiano">
+          </video>
+          <figcaption><h3 id="titolo-carburo-2026-W48-1">Gli ottanta del tachimetro</h3><time datetime="PT40.62S">0:41</time></figcaption>
+        </figure>
+      <figure class="video-card">
+        <video width="720" height="1280" poster="media/posters/carburo-2026-W48-2.avif" aria-labelledby="titolo-carburo-2026-W48-2" controls playsinline preload="none">
+            <source src="media/promo/carburo-2026-W48-2.mp4" type="video/mp4">
+            <track src="media/captions/carburo-2026-W48-2.it.vtt" kind="captions" srclang="it" label="Italiano">
+          </video>
+          <figcaption><h3 id="titolo-carburo-2026-W48-2">La freccia accanto alla pompa</h3><time datetime="PT47.4S">0:47</time></figcaption>
+        </figure>
+      <figure class="video-card">
+        <video width="720" height="1280" poster="media/posters/carburo-2026-W49-1.avif" aria-labelledby="titolo-carburo-2026-W49-1" controls playsinline preload="none">
+            <source src="media/promo/carburo-2026-W49-1.mp4" type="video/mp4">
+            <track src="media/captions/carburo-2026-W49-1.it.vtt" kind="captions" srclang="it" label="Italiano">
+          </video>
+          <figcaption><h3 id="titolo-carburo-2026-W49-1">Il numero sul fianco</h3><time datetime="PT52.1S">0:52</time></figcaption>
+        </figure>
+      <figure class="video-card">
+        <video width="720" height="1280" poster="media/posters/carburo-2026-W49-2.avif" aria-labelledby="titolo-carburo-2026-W49-2" controls playsinline preload="none">
+            <source src="media/promo/carburo-2026-W49-2.mp4" type="video/mp4">
+            <track src="media/captions/carburo-2026-W49-2.it.vtt" kind="captions" srclang="it" label="Italiano">
+          </video>
+          <figcaption><h3 id="titolo-carburo-2026-W49-2">La mia cinghia gira nell’olio?</h3><time datetime="PT1M8.42S">1:08</time></figcaption>
+        </figure>
+    </div>
+    <a class="badge video-cta" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dvideo%26utm_campaign%3Dcarburo"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Installa Carburo da Google Play"></a>
+  </section>
   <section class="tool-section" id="strumenti"><div class="wrap">
     <p class="kicker"><i></i> Strumenti gratuiti</p><h2>Fai due conti prima di partire.</h2>
     <div class="tool-links"><a href="strumenti/costo-carburante-viaggio/"><span class="unit">€/viaggio</span><h3>Costo del viaggio</h3><p>Da distanza e consumo alla spesa per il carburante.</p><span class="link-mark">Calcola la spesa <b aria-hidden="true">↗</b></span></a>
@@ -70,9 +177,23 @@
 <details><summary>Posso tenere più veicoli nello stesso diario?</summary><p>Sì. Nel garage puoi aggiungere auto, moto e veicoli elettrici e registrare i movimenti per il veicolo che hai selezionato.</p></details>
 <details><summary>Come porto via i miei dati?</summary><p>Puoi esportare rifornimenti e spese in CSV oppure salvare un backup JSON del diario. Le foto di veicoli, ricevute e documenti richiedono una copia separata.</p></details>
   <p><a href="privacy.html">Leggi l’informativa privacy</a></p></div></section>
-</main>
 <p class="wrap fine trademark">Google Play e il logo di Google Play sono marchi di Google LLC.</p>
+</main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="">Carburo</a>
   <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+  <script>
+    const anteprimaVideo = document.getElementById('anteprima-video')
+    const movimentoVideoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
+    movimentoVideoRidotto.addEventListener('change', ({ matches }) => {
+      if (!matches) return
+      anteprimaVideo.preload = 'none'
+      anteprimaVideo.load()
+    })
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return
+      if (!movimentoVideoRidotto.matches) anteprimaVideo.preload = 'metadata'
+      observer.disconnect()
+    }, { rootMargin: '120px 0px' }).observe(anteprimaVideo)
+  </script>
 </body>
 </html>

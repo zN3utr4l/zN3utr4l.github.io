@@ -67,7 +67,7 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 540 }
 .phone picture { display: block; overflow: hidden; border-radius: 10% / 5.7% }
 #saluta { position: absolute; width: 34%; left: 18%; bottom: 4%; padding: 0; border: 0; background: transparent; cursor: pointer; aspect-ratio: 4 / 5 }
 #saluta:disabled { cursor: default }
-#saluta svg, #saluta video { display: block; width: 100%; height: auto }
+#saluta svg, #saluta img { display: block; width: 100%; height: auto }
 .trademark { padding-bottom: 1.2rem }
 .phone:focus-visible, #saluta:focus-visible, .screen-picker button:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 6px var(--deep) }
 .screen-picker { padding: .52rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: .3rem; font-size: .83rem }
@@ -83,12 +83,27 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 540 }
 .roadbar b, .link-mark b { color: inherit; margin-left: .45rem }
 .how, .guide-list, .faq { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 9vw, 140px); padding-block: clamp(52px, 7vw, 108px) }
 .how h2, .tool-section h2, .guide-list h2 { margin: .35em 0 }
-.how-title > p:last-child { color: var(--muted); max-width: 46ch }
+.how-title > p:last-of-type { color: var(--muted); max-width: 46ch }
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0 }
 .steps li { position: relative; padding: 0 0 1.35rem 3.4rem; counter-increment: step }
 .steps li:not(:last-child)::after { content: ''; position: absolute; top: 2.35rem; bottom: .28rem; left: 1.08rem; border-left: 2px dashed #9aa99a }
 .steps li::before { content: counter(step); position: absolute; top: 0; left: 0; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; background: var(--deep); border-radius: 50%; color: var(--paper); font: 500 1.15rem var(--display) }
 .steps p, .tool-links p { margin-top: .45rem; color: var(--muted) }
+.app-preview { width: min(100%, 15rem); margin-top: 1.25rem }
+.app-preview video, .video-card video { display: block; width: 100%; height: auto; border-radius: .65rem; background: var(--deep) }
+.app-preview video { aspect-ratio: 390 / 702 }
+.video-card video { aspect-ratio: 9 / 16 }
+.app-preview figcaption, .video-card figcaption { display: flex; align-items: baseline; gap: .75rem; padding: .8rem .25rem .25rem }
+.app-preview h3, .video-card h3 { flex: 1; font-size: 1.15rem }
+.app-preview time, .video-card time { flex: none; color: var(--muted); font-size: .85rem }
+.video-section { border-top: 1px solid var(--line); padding-block: clamp(40px, 5vw, 72px) }
+.video-list {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(84%, 16rem); gap: 1rem;
+  margin-top: 1.25rem; overflow-x: auto; padding: .25rem .25rem .75rem;
+  scroll-snap-type: x proximity; scroll-padding-inline: .25rem
+}
+.video-card { scroll-snap-align: start; padding: .5rem; border: 1px solid var(--line); border-radius: 1.15rem; background: var(--white) }
+.video-cta { margin-top: 1rem }
 .tool-section { background: #e6ecdc; padding-block: clamp(48px, 6vw, 88px); border-block: 1px solid var(--line) }
 .tool-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem }
 .tool-links > a { display: block; position: relative; padding: clamp(24px, 3vw, 42px); background: var(--white); color: var(--ink); text-decoration: none; border: 1px solid #aeb8a6; border-radius: 20px 20px 20px 4px }

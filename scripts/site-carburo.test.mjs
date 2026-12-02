@@ -68,14 +68,17 @@ for (const name of files) {
       assert.doesNotThrow(() => JSON.parse(match[1]))
     }
     const links = [...html.matchAll(/https:\/\/play\.google\.com\/store\/apps\/details[^"\s<]*/g)]
+    const videoCta = html.match(/<a class="badge video-cta" href="([^"]+)"/)?.[1]
+    if (name === 'index.html') assert.ok(videoCta)
     const [, , section, slug] = url.pathname.split('/')
     const medium = { strumenti: 'strumento', guide: 'guida', prezzi: 'prezzi', '': 'landing' }[section]
     if (medium) assert.match(html, /<a\b[^>]*href="https:\/\/play\.google\.com\/store\/apps\/details/)
     for (const [link] of links) {
       const play = new URL(link.replaceAll('&amp;', '&'))
       assert.equal(play.searchParams.get('id'), 'io.github.zn3utr4l.carburo')
+      const channel = link === videoCta ? 'video' : medium
       assert.equal(play.searchParams.get('referrer'),
-        'utm_source=sito&utm_medium=' + medium + '&utm_campaign=' + (slug || section || 'carburo'))
+        'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + (slug || section || 'carburo'))
     }
   })
 }
@@ -84,6 +87,33 @@ test('le risorse locali del foglio di stile esistono', async () => {
   const css = await readFile(join(root, 'Carburo/style.css'), 'utf8')
   for (const [, asset] of css.matchAll(/url\(["']?([^)'"]+)["']?\)/g)) {
     assert.ok((await stat(join(root, 'Carburo', asset))).isFile(), asset)
+  }
+})
+
+test('i sei video pubblicano file locali e metadati coerenti con i player', async () => {
+  const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json" id="dati-video">([\s\S]*?)<\/script>/)[1])['@graph']
+  // Il saluto decorativo di Goccio (aria-hidden) parte da solo ed è muto: non è un video da guardare.
+  const videos = [...html.matchAll(/(<video\b[^>]*>)([\s\S]*?)<\/video>/g)].filter(([, tag]) => !/aria-hidden="true"/.test(tag))
+  assert.equal(videos.length, 6)
+  assert.equal(graph.length, videos.length)
+  for (const [index, [, tag, children]] of videos.entries()) {
+    assert.ok(!/\sautoplay\b/.test(tag) || /\smuted\b/.test(tag))
+    assert.match(tag, /\scontrols\b/)
+    assert.match(tag, /\spreload="none"/)
+    assert.match(tag, /\swidth="[1-9]\d*"/)
+    assert.match(tag, /\sheight="[1-9]\d*"/)
+    const poster = tag.match(/\sposter="([^"]+)"/)[1]
+    const src = children.match(/<source\b[^>]*src="([^"]+)"[^>]*type="video\/mp4"/)[1]
+    const item = graph[index]
+    assert.equal(item['@type'], 'VideoObject')
+    assert.ok(item.name && item.description && Number.isFinite(Date.parse(item.uploadDate)))
+    assert.match(item.duration, /^PT(?:\d+M)?\d+(?:\.\d+)?S$/)
+    for (const [url, file] of [[item.thumbnailUrl, poster], [item.contentUrl, src]]) {
+      assert.equal(url, new URL('Carburo/' + file, base).href)
+      assert.ok((await stat(join(root, new URL(url).pathname))).isFile(), url)
+    }
+    if (!src.includes('/previews/')) assert.match(children, /<track\b[^>]*kind="captions"[^>]*srclang="it"/)
   }
 })
 

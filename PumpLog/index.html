@@ -43,6 +43,38 @@
   },
   "significantLink": "https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dpumplog"
 }</script>
+  <script type="application/ld+json" id="dati-video">{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoObject",
+        "name": "PumpLog in uso: registrazione di un allenamento",
+        "description": "Una registrazione dello schermo mostra come segnare una serie nel diario di allenamento PumpLog.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/PumpLog/media/posters/preview-pumplog.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT10S",
+        "contentUrl": "https://zn3utr4l.github.io/PumpLog/media/previews/preview-pumplog.mp4"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "PumpLog: una vera sessione di palestra, dall'inizio alla festa",
+        "description": "Una seduta di palestra con Ghisa, dalla scheda alla registrazione delle serie e al riepilogo finale.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/PumpLog/media/posters/launch-pumplog-vertical.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT46S",
+        "contentUrl": "https://zn3utr4l.github.io/PumpLog/media/promo/launch-pumplog-vertical.mp4"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Il bicipite si ricorda dei pesi?",
+        "description": "Ghisa spiega la memoria muscolare e cosa succede quando torni ad allenarti dopo una pausa.",
+        "thumbnailUrl": "https://zn3utr4l.github.io/PumpLog/media/posters/pumplog-2026-W48-1.avif",
+        "uploadDate": "2026-11-27T04:45:14Z",
+        "duration": "PT53.38S",
+        "contentUrl": "https://zn3utr4l.github.io/PumpLog/media/promo/pumplog-2026-W48-1.mp4"
+      }
+    ]
+  }</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -97,12 +129,40 @@
       <div id="schermata-intera"></div>
     </dialog>
     <section class="wrap section walkthrough" id="app">
-      <h2>Dalla scheda allo storico.</h2>
-      <ol class="steps">
-        <li><h3>Prepara la scheda</h3><p>Scegli gli esercizi dalla libreria offline, dividi la scheda per giorni e assegna le sedute al calendario.</p></li>
-        <li><h3>Segna l’ultima serie</h3><p>Inserisci peso e ripetizioni. Il timer segue il recupero, mentre i valori precedenti restano a portata di mano.</p></li>
-        <li><h3>Rileggi i progressi</h3><p>Apri il grafico di un esercizio, ritrova i record e confronta le sedute. Puoi correggere i pesi nello storico.</p></li>
-      </ol>
+      <div>
+        <h2>Dalla scheda allo storico.</h2>
+        <ol class="steps">
+          <li><h3>Prepara la scheda</h3><p>Scegli gli esercizi dalla libreria offline, dividi la scheda per giorni e assegna le sedute al calendario.</p></li>
+          <li><h3>Segna l’ultima serie</h3><p>Inserisci peso e ripetizioni. Il timer segue il recupero, mentre i valori precedenti restano a portata di mano.</p></li>
+          <li><h3>Rileggi i progressi</h3><p>Apri il grafico di un esercizio, ritrova i record e confronta le sedute. Puoi correggere i pesi nello storico.</p></li>
+        </ol>
+      </div>
+      <figure class="app-preview">
+        <video id="anteprima-video" muted width="390" height="844" poster="media/posters/preview-pumplog.avif" aria-labelledby="titolo-preview-pumplog" controls playsinline preload="none">
+          <source src="media/previews/preview-pumplog.mp4" type="video/mp4">
+        </video>
+        <figcaption><h3 id="titolo-preview-pumplog">PumpLog in uso: registrazione di un allenamento</h3><time datetime="PT10S">0:10</time></figcaption>
+      </figure>
+    </section>
+    <section class="wrap section video-section" aria-labelledby="titolo-video">
+      <h2 id="titolo-video">PumpLog e le storie di Ghisa</h2>
+      <div class="video-list" role="group" aria-labelledby="titolo-video" tabindex="0">
+        <figure class="video-card">
+          <video width="720" height="1280" poster="media/posters/launch-pumplog-vertical.avif" aria-labelledby="titolo-launch-pumplog-vertical" controls playsinline preload="none">
+            <source src="media/promo/launch-pumplog-vertical.mp4" type="video/mp4">
+            <track src="media/captions/launch-pumplog-vertical.it.vtt" kind="captions" srclang="it" label="Italiano">
+          </video>
+          <figcaption><h3 id="titolo-launch-pumplog-vertical">PumpLog: una vera sessione di palestra, dall'inizio alla festa</h3><time datetime="PT46S">0:46</time></figcaption>
+        </figure>
+        <figure class="video-card">
+          <video width="720" height="1280" poster="media/posters/pumplog-2026-W48-1.avif" aria-labelledby="titolo-pumplog-2026-W48-1" controls playsinline preload="none">
+            <source src="media/promo/pumplog-2026-W48-1.mp4" type="video/mp4">
+            <track src="media/captions/pumplog-2026-W48-1.it.vtt" kind="captions" srclang="it" label="Italiano">
+          </video>
+          <figcaption><h3 id="titolo-pumplog-2026-W48-1">Il bicipite si ricorda dei pesi?</h3><time datetime="PT53.38S">0:53</time></figcaption>
+        </figure>
+      </div>
+      <a class="badge-link video-cta" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dvideo%26utm_campaign%3Dpumplog"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play"></a>
     </section>
     <section class="tool-band" id="strumenti"><div class="wrap section">
       <div class="section-head"><h2>Strumenti da palestra.</h2><p>Gratuiti, da riaprire anche offline dopo la prima visita.</p></div>
@@ -161,6 +221,20 @@
         dialogo.showModal()
       })
     }
+  </script>
+  <script>
+    const anteprimaVideo = document.getElementById('anteprima-video')
+    const movimentoVideoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
+    movimentoVideoRidotto.addEventListener('change', ({ matches }) => {
+      if (!matches) return
+      anteprimaVideo.preload = 'none'
+      anteprimaVideo.load()
+    })
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return
+      if (!movimentoVideoRidotto.matches) anteprimaVideo.preload = 'metadata'
+      observer.disconnect()
+    }, { rootMargin: '120px 0px' }).observe(anteprimaVideo)
   </script>
 </body>
 </html>

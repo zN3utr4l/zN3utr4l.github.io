@@ -1,6 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zn3utr4l.github.io/Carburo/</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://zn3utr4l.github.io/Carburo/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Carburo/media/posters/preview-carburo-home.avif</video:thumbnail_loc>
+      <video:title>Carburo in uso: un rifornimento salvato, i prezzi dei distributori vicini, le scadenze e i costi</video:title>
+      <video:description>Una registrazione dello schermo mostra un rifornimento nel diario, i prezzi sulla mappa, le scadenze e i costi del veicolo.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Carburo/media/previews/preview-carburo.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Carburo/media/posters/launch-carburo-vertical.avif</video:thumbnail_loc>
+      <video:title>Carburo: una settimana al volante, e sai quanto ti costa davvero</video:title>
+      <video:description>Una settimana al volante con Goccio, tra rifornimenti, consumi e spese del veicolo registrati in Carburo.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Carburo/media/promo/launch-carburo-vertical.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W48-1.avif</video:thumbnail_loc>
+      <video:title>Gli ottanta del tachimetro</video:title>
+      <video:description>Goccio spiega perché la velocità indicata dal tachimetro può differire dalla velocità reale.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W48-1.mp4</video:content_loc>
+      <video:duration>41</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W48-2.avif</video:thumbnail_loc>
+      <video:title>La freccia accanto alla pompa</video:title>
+      <video:description>Goccio mostra come trovare il lato dello sportello del carburante leggendo il simbolo sul cruscotto.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W48-2.mp4</video:content_loc>
+      <video:duration>47</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W49-1.avif</video:thumbnail_loc>
+      <video:title>Il numero sul fianco</video:title>
+      <video:description>Goccio spiega la differenza tra la pressione massima scritta sullo pneumatico e quella raccomandata per l’auto.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W49-1.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zn3utr4l.github.io/Carburo/media/posters/carburo-2026-W49-2.avif</video:thumbnail_loc>
+      <video:title>La mia cinghia gira nell’olio?</video:title>
+      <video:description>Goccio spiega come usare la carta di circolazione e il manuale per capire se il motore ha una cinghia di distribuzione in bagno d’olio.</video:description>
+      <video:content_loc>https://zn3utr4l.github.io/Carburo/media/promo/carburo-2026-W49-2.mp4</video:content_loc>
+      <video:duration>68</video:duration>
+      <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://zn3utr4l.github.io/Carburo/guide/consumo-auto/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://zn3utr4l.github.io/Carburo/guide/costo-auto-km/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://zn3utr4l.github.io/Carburo/guide/spese-auto/</loc><lastmod>2026-12-02</lastmod></url>
