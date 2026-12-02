@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#00443f">
   <title>Carburo: app per consumi e spese auto</title>
-  <meta name="description" content="Registra rifornimenti e spese, misura i consumi reali e imposta i promemoria dell’auto con Carburo per Android.">
+  <meta name="description" content="Registra rifornimenti e spese auto, misura i consumi tra due pieni e confronta i prezzi della benzina in zona con Carburo per Android.">
   <link rel="canonical" href="https://zn3utr4l.github.io/Carburo/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zn3utr4l.github.io/Carburo/">
   <meta property="og:title" content="Carburo: app per consumi e spese auto">
-  <meta property="og:description" content="Registra rifornimenti e spese, misura i consumi reali e imposta i promemoria dell’auto con Carburo per Android.">
+  <meta property="og:description" content="Registra rifornimenti e spese auto, misura i consumi tra due pieni e confronta i prezzi della benzina in zona con Carburo per Android.">
   <meta property="og:image" content="https://zn3utr4l.github.io/Carburo/assets/social/home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://zn3utr4l.github.io/Carburo/assets/social/home.jpg">
   <link rel="icon" href="/Carburo/assets/carburo.png">
+  <link rel="preload" href="/Carburo/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Carburo/assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/Carburo/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","name":"Carburo","operatingSystem":"Android","applicationCategory":"TravelApplication","url":"https://zn3utr4l.github.io/Carburo/","downloadUrl":"https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dhome","author":{"@type":"Person","name":"Giuseppe Chirico"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Serve un account per usare Carburo?","acceptedAnswer":{"@type":"Answer","text":"Puoi registrare rifornimenti, ricariche e spese senza creare un account. Il diario è salvato sul telefono. Le classifiche e le altre funzioni online sono descritte nell’informativa privacy."}},{"@type":"Question","name":"Quando compare il consumo reale?","acceptedAnswer":{"@type":"Answer","text":"Per un veicolo a carburante, annota due pieni completi con il contachilometri e registra anche i rifornimenti intermedi. Carburo usa i litri e la distanza del periodo per calcolare il consumo."}},{"@type":"Question","name":"Posso tenere più veicoli nello stesso diario?","acceptedAnswer":{"@type":"Answer","text":"Sì. Nel garage puoi aggiungere auto, moto e veicoli elettrici e registrare i movimenti per il veicolo che hai selezionato."}},{"@type":"Question","name":"Come porto via i miei dati?","acceptedAnswer":{"@type":"Answer","text":"Puoi esportare rifornimenti e spese in CSV oppure salvare un backup JSON del diario. Le foto di veicoli, ricevute e documenti richiedono una copia separata."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Carburo: app per consumi e spese auto","url":"https://zn3utr4l.github.io/Carburo/","inLanguage":"it","author":{"@type":"Person","name":"Giuseppe Chirico"}}</script>
   <script defer src="invito.js"></script>
   <script defer src="garage.js"></script>
 </head>
@@ -33,10 +35,10 @@
     <div class="hero-copy">
       <p class="kicker"><i></i> Il diario di bordo per Android</p>
       <h1 id="titolo">Quanto ti costa guidare?</h1>
-      <p class="lead">Dal primo pieno all’ultimo tagliando, tieni insieme consumi reali, spese e scadenze della tua auto.</p>
+      <p class="lead">Registra rifornimenti e spese auto, misura i consumi tra due pieni e confronta i prezzi della benzina in zona.</p>
       <div id="friend-notice" hidden>Codice amico <strong id="friend-code"></strong> pronto. Apri Carburo per aggiungerlo alle classifiche.</div>
-      <div class="hero-actions"><a class="badge" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dweb%26utm_campaign%3Dhome"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Disponibile su Google Play"></a><span hidden><a id="open-app" class="action">Apri nell’app</a></span><a class="text-link" href="#come-funziona">Come funziona <span aria-hidden="true">↓</span></a></div>
-      <p class="byline">Carburo per Android, di zN3utr4l<br>Gratis, senza account e senza pubblicità.</p>
+      <div class="hero-actions"><a class="badge" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dcarburo"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Disponibile su Google Play"></a><span hidden><a id="open-app" class="action">Apri nell’app</a></span><a class="text-link" href="#come-funziona">Come funziona <span aria-hidden="true">↓</span></a></div>
+      <p class="byline">Gratis e senza pubblicità. Il diario funziona offline, senza account.<br>Carburo per Android, di zN3utr4l · <a href="privacy.html">Privacy</a></p>
     </div>
     <figure class="poster">
       <div class="scene">
@@ -60,7 +62,9 @@
   <section class="wrap guide-list" id="guide"><div><p class="kicker"><i></i> Guide pratiche</p><h2>Il taccuino dell’automobilista.</h2></div><ul><li><a href="guide/consumo-auto/">Consumo pieno a pieno <b aria-hidden="true">↗</b></a></li>
 <li><a href="guide/costo-auto-km/">Il costo di ogni chilometro <b aria-hidden="true">↗</b></a></li>
 <li><a href="guide/spese-auto/">Il diario delle spese auto <b aria-hidden="true">↗</b></a></li>
-<li><a href="guide/prezzi-benzina-vicino/">Scegliere il distributore <b aria-hidden="true">↗</b></a></li></ul></section>
+<li><a href="guide/prezzi-benzina-vicino/">Scegliere il distributore <b aria-hidden="true">↗</b></a></li>
+<li><a href="guide/scadenze-auto/">Revisione, bollo e tagliandi <b aria-hidden="true">↗</b></a></li>
+<li><a href="guide/consumi-auto-elettrica/">Consumi e costi di ricarica <b aria-hidden="true">↗</b></a></li></ul></section>
   <section class="faq wrap"><h2>Domande frequenti</h2><div><details><summary>Serve un account per usare Carburo?</summary><p>Puoi registrare rifornimenti, ricariche e spese senza creare un account. Il diario è salvato sul telefono. Le classifiche e le altre funzioni online sono descritte nell’informativa privacy.</p></details>
 <details><summary>Quando compare il consumo reale?</summary><p>Per un veicolo a carburante, annota due pieni completi con il contachilometri e registra anche i rifornimenti intermedi. Carburo usa i litri e la distanza del periodo per calcolare il consumo.</p></details>
 <details><summary>Posso tenere più veicoli nello stesso diario?</summary><p>Sì. Nel garage puoi aggiungere auto, moto e veicoli elettrici e registrare i movimenti per il veicolo che hai selezionato.</p></details>
