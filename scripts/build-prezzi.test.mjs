@@ -35,12 +35,33 @@ test('genera uno snapshot e conserva i file quando il CSV è invalido', async (t
   assert.equal(dati.data, '2026-08-28')
   assert.equal(dati.regioni.Lombardia.Benzina, 2.009)
   const indice = await readFile(join(dir, 'index.html'), 'utf8')
+  const mappa = await readFile(join(dir, 'sitemap.xml'), 'utf8')
+  assert.equal((mappa.match(/<lastmod>2026-08-28<\/lastmod>/g) ?? []).length, 3)
+  assert.match(mappa, /<loc>https:\/\/zn3utr4l\.github\.io\/Carburo\/prezzi\/lombardia\/<\/loc>/)
   for (const csv of ['non CSV', CSV.replaceAll(/;(?:2|0)\.\d+/g, ';-'), CSV.replaceAll(/Benzina|Gasolio|GPL/g, 'Altro')]) {
     await assert.rejects(scriviPrezzi(csv, dir))
     assert.equal(await readFile(join(dir, 'index.html'), 'utf8'), indice)
     assert.equal(await readFile(join(dir, 'lombardia/index.html'), 'utf8'), regione)
+    assert.equal(await readFile(join(dir, 'sitemap.xml'), 'utf8'), mappa)
   }
-  assert.deepEqual((await readdir(dir)).sort(), ['abruzzo', 'index.html', 'lombardia', 'medie.json'])
+  assert.deepEqual((await readdir(dir)).sort(), ['abruzzo', 'index.html', 'lombardia', 'medie.json', 'sitemap.xml'])
+  await scriviPrezzi(CSV.replace('28-08', '29-08').replace(/^Lombardia;.*$/gm, ''), dir)
+  const successiva = await readFile(join(dir, 'sitemap.xml'), 'utf8')
+  assert.equal((successiva.match(/<lastmod>2026-08-29<\/lastmod>/g) ?? []).length, 2)
+  assert.match(successiva, /lombardia\/<\/loc><lastmod>2026-08-28<\/lastmod>/)
+})
+
+test('collega le medie alla mappa e al diario, con una campagna per pagina', () => {
+  const dataset = parseMediaRegionale(CSV)
+  for (const [regione, campagna] of [[undefined, 'prezzi'], ['Lombardia', 'lombardia']]) {
+    const pagina = renderPagina(dataset, regione)
+    assert.match(pagina, new RegExp('utm_medium%3Dprezzi%26utm_campaign%3D' + campagna + '"'))
+    assert.match(pagina, /registra il (?:pieno|rifornimento)/i)
+    assert.ok(pagina.indexOf('class="app-link"') < pagina.indexOf(regione ? 'Quanto costano 40' : 'class="prices-scroll"'))
+  }
+  assert.match(renderPagina(dataset, 'Lombardia'), /<title>Prezzi benzina e gasolio · Lombardia<\/title>/)
+  const soloGpl = parseMediaRegionale(CSV.split('\r\n').filter(r => !/;SELF;/.test(r)).join('\r\n'))
+  assert.doesNotMatch(renderPagina(soloGpl, 'Abruzzo'), /<title>[^<]*(?:benzina|gasolio)/i)
 })
 
 test('legge data, regioni e prezzi', () => {
