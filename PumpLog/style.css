@@ -388,7 +388,8 @@ button:disabled { cursor: default; opacity: .65; }
 }
 @media (max-width: 720px) {
   :root { scroll-padding-top: 1rem; }
-  .mast { position: static; }
+  :root:has(.install-bar) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .mast { position: static; background: var(--bg); backdrop-filter: none; }
   .mast-inner { min-height: 62px; gap: .5rem; }
   .mast .wordmark { font-size: 1.68rem; }
   .mast .wordmark img { width: 34px; height: 34px; }

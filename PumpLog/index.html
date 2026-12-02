@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="./assets/apple-touch-icon.png">
   <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/pedana.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 720px)">
   <link rel="stylesheet" href="./style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -41,7 +42,7 @@
     "width": 1200,
     "height": 630
   },
-  "significantLink": "https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dpumplog"
+  "significantLink": "https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dhero"
 }</script>
   <script type="application/ld+json" id="dati-video">{
     "@context": "https://schema.org",
@@ -101,18 +102,18 @@
       <div class="exhibit"><div class="stage">
         <div class="phone">
           <picture class="screen screen-serie">
-            <source type="image/avif" srcset="assets/serie-270.avif 270w, assets/serie-486.avif 486w" sizes="(max-width: 720px) 38vw, (max-width: 1330px) 18vw, 232px">
-            <source type="image/webp" srcset="assets/serie-270.webp 270w, assets/serie-486.webp 486w" sizes="(max-width: 720px) 38vw, (max-width: 1330px) 18vw, 232px">
+            <source type="image/avif" srcset="assets/serie-270.avif 270w, assets/serie-486.avif 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
+            <source type="image/webp" srcset="assets/serie-270.webp 270w, assets/serie-486.webp 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
             <img src="assets/serie.jpg" width="486" height="1080" alt="Registrazione di una serie di panca piana con peso, ripetizioni, valori precedenti e timer." fetchpriority="high" decoding="async">
           </picture>
           <picture class="screen screen-scheda">
-            <source type="image/avif" srcset="assets/scheda-270.avif 270w, assets/scheda-486.avif 486w" sizes="(max-width: 720px) 38vw, (max-width: 1330px) 18vw, 232px">
-            <source type="image/webp" srcset="assets/scheda-270.webp 270w, assets/scheda-486.webp 486w" sizes="(max-width: 720px) 38vw, (max-width: 1330px) 18vw, 232px">
+            <source type="image/avif" srcset="assets/scheda-270.avif 270w, assets/scheda-486.avif 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
+            <source type="image/webp" srcset="assets/scheda-270.webp 270w, assets/scheda-486.webp 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
             <img src="assets/scheda.jpg" width="486" height="1080" alt="Elenco delle schede di allenamento nell’app PumpLog." loading="lazy" decoding="async">
           </picture>
           <picture class="screen screen-progressi">
-            <source type="image/avif" srcset="assets/progressi-270.avif 270w, assets/progressi-486.avif 486w" sizes="(max-width: 720px) 38vw, (max-width: 1330px) 18vw, 232px">
-            <source type="image/webp" srcset="assets/progressi-270.webp 270w, assets/progressi-486.webp 486w" sizes="(max-width: 720px) 38vw, (max-width: 1330px) 18vw, 232px">
+            <source type="image/avif" srcset="assets/progressi-270.avif 270w, assets/progressi-486.avif 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
+            <source type="image/webp" srcset="assets/progressi-270.webp 270w, assets/progressi-486.webp 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
             <img src="assets/progressi.jpg" width="486" height="1080" alt="Pagina Progressi con riepilogo delle sedute, volume e record per esercizio." loading="lazy" decoding="async">
           </picture>
         </div>
@@ -146,7 +147,7 @@
         </ol>
       </div>
       <figure class="app-preview">
-        <video id="anteprima-video" muted width="390" height="844" poster="media/posters/preview-pumplog.avif" aria-labelledby="titolo-preview-pumplog" controls playsinline preload="none">
+        <video id="anteprima-video" muted width="390" height="844" poster="media/posters/preview-pumplog.avif" aria-labelledby="titolo-preview-pumplog" controls playsinline preload="none" loading="lazy">
           <source src="media/previews/preview-pumplog.mp4" type="video/mp4">
         </video>
         <figcaption><h3 id="titolo-preview-pumplog">PumpLog in uso: registrazione di un allenamento</h3><time datetime="PT10S">0:10</time></figcaption>
@@ -166,14 +167,14 @@
       </div>
       <div class="video-list" role="group" aria-labelledby="titolo-video" tabindex="0">
         <figure class="video-card">
-          <video width="720" height="1280" poster="media/posters/launch-pumplog-vertical.avif" aria-labelledby="titolo-launch-pumplog-vertical" controls playsinline preload="none">
+          <video width="720" height="1280" poster="media/posters/launch-pumplog-vertical.avif" aria-labelledby="titolo-launch-pumplog-vertical" controls playsinline preload="none" loading="lazy">
             <source src="media/promo/launch-pumplog-vertical.mp4" type="video/mp4">
             <track src="media/captions/launch-pumplog-vertical.it.vtt" kind="captions" srclang="it" label="Italiano">
           </video>
           <figcaption><h3 id="titolo-launch-pumplog-vertical">PumpLog: una vera sessione di palestra, dall'inizio alla festa</h3><time datetime="PT46S">0:46</time></figcaption>
         </figure>
         <figure class="video-card">
-          <video width="720" height="1280" poster="media/posters/pumplog-2026-W48-1.avif" aria-labelledby="titolo-pumplog-2026-W48-1" controls playsinline preload="none">
+          <video width="720" height="1280" poster="media/posters/pumplog-2026-W48-1.avif" aria-labelledby="titolo-pumplog-2026-W48-1" controls playsinline preload="none" loading="lazy">
             <source src="media/promo/pumplog-2026-W48-1.mp4" type="video/mp4">
             <track src="media/captions/pumplog-2026-W48-1.it.vtt" kind="captions" srclang="it" label="Italiano">
           </video>
@@ -210,14 +211,14 @@
       <div>
         <h2 id="titolo-chiusura">La riga di oggi è ancora vuota.</h2>
         <p>Scrivila in PumpLog. Alla prossima seduta la ritrovi lì, con il peso da cui ripartire.</p>
-        <div class="closing-actions app-link"><a class="badge-link" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dchiusura"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play" loading="lazy"></a><p class="install-facts">Gratis per Android, senza pubblicità.</p></div>
+        <div class="closing-actions app-link"><a class="badge-link" data-play-position="chiusura" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dchiusura"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play" loading="lazy"></a><p class="install-facts">Gratis per Android, senza pubblicità.</p></div>
       </div>
       <p class="set-row today-row" aria-hidden="true"><span>Oggi, serie 1</span><b><i></i> kg × <i></i></b></p>
     </div></section>
   </main>
   <aside class="install-bar" id="barra" aria-label="Installa PumpLog">
     <img src="./assets/icon-96.png" alt="" width="40" height="40"><p><b>PumpLog</b> Gratis, senza pubblicità</p>
-    <a class="button" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dbarra">Installa</a>
+    <a class="button" data-play-position="barra" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dbarra">Installa</a>
   </aside>
   <footer class="footer"><div class="wrap footer-inner">
     <div><a class="wordmark" href="./"><img src="./assets/icon.png" srcset="./assets/icon-96.png 96w, ./assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" width="40" height="40">PumpLog</a><p>Un’app di Giuseppe Chirico.</p></div>

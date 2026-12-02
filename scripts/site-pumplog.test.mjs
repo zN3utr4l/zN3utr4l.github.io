@@ -118,22 +118,26 @@ test('Icona Play nelle testate e nei piè di pagina, favicon e icona Apple local
   }
 })
 
-test('Tutti i link Play attribuiscono il canale e la singola pagina', () => {
+test('Tutti i link Play attribuiscono il canale, la pagina o la posizione', () => {
   for (const path of pages) {
     const medium = path.includes('/guide/') ? 'guida' : path.includes('/strumenti/') ? 'strumento' : 'landing'
     const slug = route(path).split('/').filter(Boolean).at(-1).replace(/\.html$/, '').toLowerCase()
     const html = read(path)
-    const videoCta = html.match(/<a class="badge-link video-cta" href="([^"]+)"/)?.[1]
-    if (path === 'PumpLog/index.html') assert.ok(videoCta)
     const links = [...html.matchAll(/https:\/\/play\.google\.com\/[^"\s<]+/g)]
+    const positions = path === 'PumpLog/index.html'
+      ? ['hero', 'testata', 'hero', 'video', 'chiusura', 'barra']
+      : links.map(() => slug)
+    assert.equal(links.length, positions.length, path)
     if (!html.includes('http-equiv="refresh"')) assert.ok(links.length, path)
-    for (const [link] of links) {
+    for (const [index, [link]] of links.entries()) {
       const url = new URL(link.replaceAll('&amp;', '&'))
       assert.equal(url.pathname, '/store/apps/details', path)
       assert.equal(url.searchParams.get('id'), 'io.github.zn3utr4l.pumplog', path)
-      const channel = link === videoCta ? 'video' : medium
-      assert.equal(url.searchParams.get('referrer'), 'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + slug, path)
+      const position = positions[index]
+      const channel = position === 'video' ? 'video' : medium
+      assert.equal(url.searchParams.get('referrer'), 'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + position, path)
     }
+    if (path === 'PumpLog/index.html') assert.equal(links[0][0], links[2][0].replaceAll('&amp;', '&'))
   }
 })
 

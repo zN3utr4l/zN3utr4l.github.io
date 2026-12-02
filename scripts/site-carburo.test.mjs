@@ -68,17 +68,18 @@ for (const name of files) {
       assert.doesNotThrow(() => JSON.parse(match[1]))
     }
     const links = [...html.matchAll(/https:\/\/play\.google\.com\/store\/apps\/details[^"\s<]*/g)]
-    const videoCta = html.match(/<a class="badge video-cta" href="([^"]+)"/)?.[1]
-    if (name === 'index.html') assert.ok(videoCta)
     const [, , section, slug] = url.pathname.split('/')
     const medium = { strumenti: 'strumento', guide: 'guida', prezzi: 'prezzi', '': 'landing' }[section]
+    const campaigns = name === 'index.html' ? ['hero', 'storie', 'arrivo'] : links.map(() => slug || section)
+    assert.equal(links.length, campaigns.length, name)
     if (medium) assert.match(html, /<a\b[^>]*href="https:\/\/play\.google\.com\/store\/apps\/details/)
-    for (const [link] of links) {
+    for (const [index, [link]] of links.entries()) {
       const play = new URL(link.replaceAll('&amp;', '&'))
       assert.equal(play.searchParams.get('id'), 'io.github.zn3utr4l.carburo')
-      const channel = link === videoCta ? 'video' : medium
+      const campaign = campaigns[index]
+      const channel = campaign === 'storie' ? 'video' : medium
       assert.equal(play.searchParams.get('referrer'),
-        'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + (slug || section || 'carburo'))
+        'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + campaign)
     }
   })
 }
