@@ -82,6 +82,29 @@ test('Tutte le pagine caricano le statistiche locali e l’informativa le descri
   assert.match(read('PumpLog/privacy.html'), /Statistiche del sito[\s\S]*Cloudflare Workers Analytics Engine/)
 })
 
+test('Il diario collega il foglio CSV vuoto e l’esempio con le colonne della scheda', () => {
+  const dir = 'PumpLog/guide/diario-palestra/'
+  const html = read(dir + 'index.html')
+  const header = 'esercizio,serie,ripetizioni,recupero,carico_kg,ripetizioni_effettive,note'
+  for (const [file, filled] of [['diario-palestra-vuoto.csv', false], ['diario-palestra-esempio.csv', true]]) {
+    assert.ok(html.includes(`href="${file}" download`), file)
+    const [first, ...rows] = read(dir + file).trim().split(/\r?\n/)
+    assert.equal(first, header, file)
+    assert.equal(rows.some(row => row.split(',')[0].trim()), filled, file)
+  }
+})
+
+test('La scheda su tre giorni collega il PDF di esempio e il programma completo', () => {
+  const dir = 'PumpLog/guide/scheda-palestra-3-giorni/'
+  const html = read(dir + 'index.html')
+  const name = 'scheda-palestra-3-giorni-esempio'
+  for (const ext of ['pdf', 'json']) assert.ok(html.includes(`href="${name}.${ext}" download`))
+  assert.ok(read(dir + name + '.pdf').startsWith('%PDF-'))
+  const program = JSON.parse(read(dir + name + '.json'))
+  assert.deepEqual(program.days.map(day => day.label), ['A', 'B', 'C'])
+  assert.ok(program.days.every(day => day.groups.length >= 4))
+})
+
 test('La sitemap data tutte le pagine canoniche e il sito offre strumenti e guide', () => {
   const paths = pages.filter(path => !read(path).includes('http-equiv="refresh"')).map(route)
   const entries = [...read('PumpLog/sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => {

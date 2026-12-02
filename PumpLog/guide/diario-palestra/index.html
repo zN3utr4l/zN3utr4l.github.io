@@ -25,6 +25,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
   <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -66,7 +68,7 @@
   <main class="wrap" id="contenuto">
     <nav class="crumb" aria-label="Percorso"><a href="../../">PumpLog</a><i aria-hidden="true">/</i><a href="../../#guide">Guide</a><i aria-hidden="true">/</i><span aria-current="page">Diario palestra</span></nav>
     <header class="article-head guide-head">
-      <div><h1 class="page-title">Cosa scrivere nel diario palestra.</h1><p class="intro">Alla seduta successiva dovresti poter rispondere a una domanda precisa. Su quale attrezzo, con che peso e per quante ripetizioni hai lavorato l’ultima volta?</p></div>
+      <div><h1 class="page-title">Cosa scrivere nel diario palestra.</h1><p class="intro">Alla seduta successiva dovresti poter rispondere a una domanda precisa. Su quale attrezzo, con che peso e per quante ripetizioni hai lavorato l’ultima volta? <a href="#fogli">Scarica i fogli CSV</a> per iniziare.</p></div>
       <figure class="sample-sheet"><figcaption>Rematore al cavo · Serie 2</figcaption><strong>42,5 kg × 8</strong><p>Pausa effettiva 1 min 30 s</p></figure>
     </header>
     <div class="reading">
@@ -80,6 +82,14 @@
           <table><caption>Rematore al cavo, impugnatura stretta</caption><thead><tr><th scope="col">Serie</th><th scope="col">Carico</th><th scope="col">Ripetizioni</th><th scope="col">Recupero</th></tr></thead><tbody><tr><th scope="row">1</th><td>42,5 kg</td><td>9</td><td>1:30</td></tr><tr><th scope="row">2</th><td>42,5 kg</td><td>8</td><td>1:30</td></tr><tr><th scope="row">3</th><td>42,5 kg</td><td>7</td><td>Fine esercizio</td></tr></tbody></table>
           <p>Scrivere soltanto «3 × 9» cancellerebbe due informazioni. Le ripetizioni totali sono 24 e l’ultima serie si è fermata a 7. Una nota come «sedile alla tacca 4» ti aiuta a ricreare la stessa configurazione. Se hai fatto un riscaldamento, registralo a parte per poterlo riconoscere nello storico.</p>
         </section>
+        <section id="fogli"><h2>Scarica il diario in CSV</h2>
+          <ul>
+            <li><a href="diario-palestra-vuoto.csv" download>Scarica il foglio vuoto (CSV)</a></li>
+            <li><a href="diario-palestra-esempio.csv" download>Scarica l’esempio compilato (CSV)</a></li>
+          </ul>
+          <p>Apri il foglio con la virgola come separatore e compila una riga per esercizio. Nel rematore, per esempio, il piano è di 3 serie da 9 con 90 secondi di recupero. Il carico usato è 42,5 kg, le ripetizioni effettive sono 9, 8 e 7 e la nota indica la tacca del sedile.</p>
+          <p class="note"><strong>Importazione in PumpLog.</strong> In Schede → Importa scheda → Scegli file, seleziona il CSV compilato. Per creare la scheda di una seduta, PumpLog legge <code>esercizio</code>, <code>serie</code>, <code>ripetizioni</code> (per serie) e <code>recupero</code> (in secondi). Il foglio vuoto richiede almeno un esercizio. Conserva carico, ripetizioni effettive e note nel foglio oppure registrali durante la seduta nell’app. Lo storico raccoglie gli allenamenti eseguiti con le loro date, mentre la scheda contiene gli obiettivi per le prossime sedute.</p>
+        </section>
         <section id="rilettura"><h2>Cosa guardare la volta dopo</h2>
           <p>Apri l’ultima seduta dello stesso esercizio e controlla prima variante e unità. Leggi poi tutte le serie, nell’ordine. Se ottieni 9, 8 e 8 con lo stesso carico e nelle stesse condizioni, puoi annotare una ripetizione in più nell’ultima serie.</p>
           <p>In PumpLog puoi consultare i valori precedenti, distinguere il riscaldamento e correggere una serie inserita male. Per ripetere una pausa usa il <a href="../../strumenti/timer-recupero/">timer recupero</a>. <a href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dguida%26utm_campaign%3Ddiario-palestra">Funzioni del diario nella scheda ufficiale di PumpLog</a>.</p>
@@ -88,6 +98,7 @@
       <aside class="rail"><nav aria-label="Indice dell’articolo"><h2>In questa guida</h2>
         <a href="#riga">Una riga per ogni serie</a>
         <a href="#esempio">Una seduta già compilata</a>
+        <a href="#fogli">Scarica il diario in CSV</a>
         <a href="#rilettura">Cosa guardare la volta dopo</a>
       </nav><nav aria-label="Letture e strumenti collegati"><h2>Continua con il diario</h2>
         <a href="../progressi-palestra/">Confrontare due sedute</a>

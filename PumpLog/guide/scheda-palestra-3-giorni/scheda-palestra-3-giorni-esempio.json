@@ -1,0 +1,74 @@
+{
+  "name": "Tre sedute a corpo intero",
+  "weightUnit": "kg",
+  "notes": "Per chi conosce i movimenti di base e si allena tre giorni non consecutivi. Parti con un carico che ti lasci circa due ripetizioni di margine. Quando raggiungi il limite alto in tutte le serie per due sedute dello stesso giorno, usa il più piccolo incremento disponibile e riparti dal limite basso.",
+  "header": { "author": "PumpLog", "startDate": "", "frequency": "3 sedute a settimana", "updateAfter": "" },
+  "weekdays": [
+    { "kind": "day", "dayLabel": "A" },
+    { "kind": "rest" },
+    { "kind": "day", "dayLabel": "B" },
+    { "kind": "rest" },
+    { "kind": "day", "dayLabel": "C" },
+    { "kind": "rest" },
+    { "kind": "rest" }
+  ],
+  "days": [
+    {
+      "label": "A",
+      "name": "Lunedì",
+      "notes": "",
+      "groups": [
+        { "type": "single", "rounds": 1, "restSec": 120, "note": "", "items": [
+          { "exerciseName": "Goblet squat", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: pressa orizzontale." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 120, "note": "", "items": [
+          { "exerciseName": "Panca piana con manubri", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: chest press." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 90, "note": "", "items": [
+          { "exerciseName": "Rematore al cavo da seduto (pulley)", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: rematore alla macchina." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 60, "note": "", "items": [
+          { "exerciseName": "Pallof Press", "targetSets": 2, "targetRepsMin": 10, "targetRepsMax": 12, "rm": false, "unilateral": true, "weightSteps": [], "tempo": "", "techniqueNote": "Per lato. Alternativa: Pallof press con elastico." }
+        ] }
+      ]
+    },
+    {
+      "label": "B",
+      "name": "Mercoledì",
+      "notes": "",
+      "groups": [
+        { "type": "single", "rounds": 1, "restSec": 150, "note": "", "items": [
+          { "exerciseName": "Stacco rumeno con bilanciere", "targetSets": 3, "targetRepsMin": 6, "targetRepsMax": 10, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: stacco rumeno con manubri." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 120, "note": "", "items": [
+          { "exerciseName": "Lento avanti con manubri da seduto", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: shoulder press." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 90, "note": "", "items": [
+          { "exerciseName": "Lat machine presa supina", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: lat machine a presa neutra." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 75, "note": "", "items": [
+          { "exerciseName": "Leg curl da seduto", "targetSets": 2, "targetRepsMin": 10, "targetRepsMax": 15, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: leg curl da sdraiato." }
+        ] }
+      ]
+    },
+    {
+      "label": "C",
+      "name": "Venerdì",
+      "notes": "",
+      "groups": [
+        { "type": "single", "rounds": 1, "restSec": 120, "note": "", "items": [
+          { "exerciseName": "Pressa a 45°", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: goblet squat." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 120, "note": "", "items": [
+          { "exerciseName": "Panca inclinata con manubri", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: chest press inclinata." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 90, "note": "", "items": [
+          { "exerciseName": "Rematore con manubri a un braccio", "targetSets": 3, "targetRepsMin": 8, "targetRepsMax": 12, "rm": false, "unilateral": true, "weightSteps": [], "tempo": "", "techniqueNote": "Per lato. Alternativa: rematore al cavo a un braccio." }
+        ] },
+        { "type": "single", "rounds": 1, "restSec": 60, "note": "", "items": [
+          { "exerciseName": "Calf da seduto", "targetSets": 2, "targetRepsMin": 12, "targetRepsMax": 15, "rm": false, "weightSteps": [], "tempo": "", "techniqueNote": "Alternativa: calf in piedi." }
+        ] }
+      ]
+    }
+  ]
+}

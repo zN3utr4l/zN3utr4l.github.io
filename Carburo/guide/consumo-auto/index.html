@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Il convertitore condiviso registra ../sw.js rispetto alla pagina. -->
+  <base href="/Carburo/strumenti/convertitore-consumi/">
   <meta name="theme-color" content="#00443f">
   <title>Come calcolare il consumo auto in km/L e L/100 km</title>
   <meta name="description" content="Misura i consumi tra due pieni, includi i rabbocchi e converti da km/L a L/100 km. Un esempio con 42 litri e 630 chilometri.">
@@ -20,10 +22,12 @@
   <link rel="stylesheet" href="/Carburo/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Carburo","item":"https://zn3utr4l.github.io/Carburo/"},{"@type":"ListItem","position":2,"name":"Consumo pieno a pieno","item":"https://zn3utr4l.github.io/Carburo/guide/consumo-auto/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Misurare il consumo tra due pieni","step":[{"@type":"HowToStep","name":"Apri l’intervallo","text":"Fai un pieno e annota il contachilometri."},{"@type":"HowToStep","name":"Segna ogni sosta","text":"Conserva i litri dei rifornimenti intermedi."},{"@type":"HowToStep","name":"Chiudi al pieno successivo","text":"Calcola la distanza e somma i litri successivi al primo pieno, incluso il pieno finale."}]}</script>
+  <script defer src="/Carburo/strumenti/calcoli.js"></script>
+  <script defer src="/Carburo/guide/consumo-auto/consumo.js"></script>
   <script defer src="/PumpLog/statistiche.js"></script>
 </head>
 <body>
-<a class="skip" href="#contenuto">Vai al contenuto</a>
+<a class="skip" href="/Carburo/guide/consumo-auto/#contenuto">Vai al contenuto</a>
 <header class="wrap nav">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="">Carburo</a>
   <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
@@ -41,6 +45,24 @@
 <div class="example"><h2>Un esempio con 630 km</h2>
 <p>Parti a 24.000 km con il serbatoio pieno. Lungo il percorso aggiungi 12 L. A 24.630 km fai nuovamente il pieno con altri 30 L. Hai percorso 630 km e utilizzato 42 L.</p>
 <p><strong>630 ÷ 42 = 15 km/L.</strong> Con un litro percorri in media 15 km. Per ottenere i litri ogni 100 km, calcola 42 ÷ 630 × 100: il risultato è circa <strong>6,67 L/100 km</strong>.</p></div>
+<section class="ticket consumo-ticket" aria-labelledby="titolo-calcolo">
+  <form id="calcolatore" aria-labelledby="titolo-calcolo">
+    <h2 id="titolo-calcolo">Calcola il consumo</h2>
+    <div class="fields">
+      <label>Litri totali<input name="litri" inputmode="decimal" value="42" autocomplete="off"></label>
+      <label>Chilometri percorsi<input name="distanza" inputmode="decimal" value="630" autocomplete="off"></label>
+    </div>
+    <input type="hidden" name="consumo">
+    <input type="hidden" name="unita" value="kml">
+  </form>
+  <div class="estimate"><h2>Consumo medio</h2>
+    <div aria-live="polite" aria-atomic="true">
+      <output id="km-l" aria-label="Chilometri al litro"></output>
+      <output id="risultato" aria-label="Litri per 100 chilometri"></output>
+    </div>
+    <span id="dettaglio" hidden></span>
+  </div>
+</section>
 <h2>Quando manca uno scontrino</h2>
 <p>Se salti una sosta, il totale dei litri risulta incompleto e il consumo sembra migliore di quello reale. Riparti dal prossimo pieno documentato. Un singolo rifornimento parziale, preso da solo, non dice quanto carburante avevi nel serbatoio prima e dopo.</p>
 <p>Per una media su più intervalli, somma tutti i chilometri e tutti i litri, poi dividi una sola volta. In questo modo un tratto di 80 km pesa meno di uno di 600 km. Per cambiare unità usa il <a href="/Carburo/strumenti/convertitore-consumi/">convertitore km/L e L/100 km</a>.</p>
