@@ -96,6 +96,14 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 540 }
 .app-preview figcaption, .video-card figcaption { display: flex; align-items: baseline; gap: .75rem; padding: .8rem .25rem .25rem }
 .app-preview h3, .video-card h3 { flex: 1; font-size: 1.15rem }
 .app-preview time, .video-card time { flex: none; color: var(--muted); font-size: .85rem }
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, max-content));
+  gap: .25rem 1rem;
+  margin-block: 1rem 1.25rem;
+
+  & a { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+}
 .video-section { border-top: 1px solid var(--line); padding-block: clamp(40px, 5vw, 72px) }
 .video-list {
   display: grid; grid-auto-flow: column; grid-auto-columns: min(84%, 16rem); gap: 1rem;

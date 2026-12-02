@@ -87,6 +87,14 @@ a:hover { color: #003e8e; text-decoration-thickness: .13em; }
 details { border-bottom: 1px solid var(--rule); }
 summary { padding: 13px 0; cursor: pointer; color: var(--ink); font-weight: 650; }
 details p { padding-bottom: 15px; max-width: 64ch; }
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, max-content));
+  gap: .25rem 1rem;
+  margin-block: 1rem 1.25rem;
+
+  & a { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+}
 footer { border-top: 1px solid var(--rule); }
 .footer-inner { padding-block: 30px; }
 footer .wordmark { font-size: 1.4rem; }
