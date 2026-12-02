@@ -18,7 +18,8 @@ that owns it — the generator, the workflow, or the legal page itself.
 | [`index.html`](index.html) | Personal landing, one self-contained file with inline CSS. |
 | `Carburo/` | [app and App Link landing](Carburo/index.html), offline calculators in `strumenti/`, guides in `guide/`, privacy pages, `assets/`, `style.css`, `sitemap.xml`, and the generated `prezzi/` (national index, one page per region, `medie.json`). |
 | `PumpLog/` | [app landing](PumpLog/index.html), offline tools in `strumenti/`, guides in `guide/`, [`privacy.html`](PumpLog/privacy.html), [`community-terms.html`](PumpLog/community-terms.html), [`community-rules.html`](PumpLog/community-rules.html), [`delete-account.html`](PumpLog/delete-account.html), `assets/`, `style.css`, `sitemap.xml`, [`sw.js`](PumpLog/sw.js). |
-| [`robots.txt`](robots.txt) | Points crawlers at the PumpLog, Carburo and portfolio sitemaps. |
+| `Cattedra/` | [Teacher app landing](Cattedra/index.html), sourced Italian guides in `guide/`, [site privacy](Cattedra/privacy.html), local artwork, `style.css`, and `sitemap.xml`. |
+| [`robots.txt`](robots.txt) | Points crawlers at the PumpLog, Carburo, Cattedra and portfolio sitemaps. |
 | `scripts/site-*.test.mjs` | Per-app page checks: metadata, internal links, sitemap coverage, App Link notices. |
 | [`.well-known/assetlinks.json`](.well-known/assetlinks.json) | Android App Links trust contract for `io.github.zn3utr4l.carburo` and `io.github.zn3utr4l.pumplog`. |
 | [`scripts/build-prezzi.mjs`](scripts/build-prezzi.mjs) | Sole owner of `Carburo/prezzi/**`, tested by [`build-prezzi.test.mjs`](scripts/build-prezzi.test.mjs). |
