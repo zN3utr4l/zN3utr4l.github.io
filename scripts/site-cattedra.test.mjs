@@ -147,6 +147,25 @@ test('la landing mostra la schermata e collega gli strumenti alle rispettive vis
     '/strumenti/stipendio', '/strumenti/cedolino', '/strumenti/carta-docente'].sort())
 })
 
+test('l’albo mostra tre catture con dimensioni, descrizioni e caricamento differito', () => {
+  const html = read('Cattedra/index.html')
+  const albo = html.match(/<section class="wrap albo"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+  assert.ok(albo)
+  const photos = [...albo.matchAll(/<img\b[^>]*>/g)].map(([tag]) => attrs(tag))
+  assert.deepEqual(photos.map(img => [img.src, img.width, img.height]), [
+    ['/Cattedra/assets/esito/provincia-aperti.webp', '412', '915'],
+    ['/Cattedra/assets/esito/voce-punteggio.webp', '412', '595'],
+    ['/Cattedra/assets/esito/avvisi-email-attivazione.webp', '412', '287'],
+  ])
+  for (const { src, alt, loading, decoding } of photos) {
+    assert.ok(alt?.trim(), src)
+    assert.equal(loading, 'lazy', src)
+    assert.equal(decoding, 'async', src)
+    const webp = readFileSync(new URL(src.slice(1), root))
+    assert.equal(webp.toString('ascii', 8, 12), 'WEBP', src)
+  }
+})
+
 test('il selettore conserva il ripiego su Interpelli e apre le province scelte', () => {
   const html = read('Cattedra/index.html')
   const picker = html.match(/<select id="provincia" hidden>([\s\S]*?)<\/select>/)[1]
