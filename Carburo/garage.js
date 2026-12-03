@@ -1,9 +1,9 @@
 const preview = document.querySelector('#anteprima picture')
 const descriptions = {
-  garage: 'Garage di Carburo con consumi, spesa e prossime scadenze',
-  consumo: 'Statistiche del consumo misurato tra pieni completi',
-  spese: 'Storico dei rifornimenti e delle spese in Carburo',
-  mappa: 'Mappa dei distributori con i prezzi MIMIT e i filtri'
+  garage: 'Pagina Carburo con consumo medio, costo al chilometro e ultimi movimenti',
+  consumo: 'Statistiche con periodo personalizzato e consumo misurato tra pieni completi',
+  spese: 'Elenco dei movimenti con rifornimenti e spese raggruppati per mese',
+  mappa: 'Prezzi vicini a te: elenco dei distributori con prezzo, distanza e ora di aggiornamento'
 }
 for (const button of document.querySelectorAll('[data-screen]')) {
   button.addEventListener('click', () => {
