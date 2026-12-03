@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 
 const root = new URL('../', import.meta.url)
 const origin = 'https://zn3utr4l.github.io'
@@ -68,4 +68,40 @@ test('La radice dichiara icone, URL canonico e anteprima social 1200 × 630', ()
   const png = readFileSync(new URL(image.pathname.slice(1), root))
   assert.equal(png.toString('ascii', 1, 4), 'PNG')
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
+})
+
+
+const htmlPages = ['PumpLog', 'Carburo', 'Cattedra'].flatMap(dir => readdirSync(new URL(dir + '/', root), { recursive: true })
+  .filter(path => path.endsWith('.html')).map(path => dir + '/' + path.replaceAll('\\', '/')))
+
+test('Le immagini decorative sono nascoste ai lettori di schermo e quelle del piede sono lazy', () => {
+  assert.ok(htmlPages.length > 60)
+  for (const path of htmlPages) {
+    const html = readFileSync(new URL(path, root), 'utf8')
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      if (/\balt=""/.test(tag)) assert.match(tag, /aria-hidden="true"/, path + ' ' + tag)
+    }
+    const footer = html.slice(html.indexOf('<footer'))
+    for (const [tag] of footer.matchAll(/<img\b[^>]*>/g)) assert.match(tag, /loading="lazy"/, path + ' ' + tag)
+  }
+})
+
+test('Il favicon di Carburo è l’icona 512 × 512 di Play, non una copia ridotta', () => {
+  const png = readFileSync(new URL('Carburo/assets/carburo.png', root))
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [512, 512])
+})
+
+test('La radice ha una sitemap dichiarata in robots.txt e un WebPage JSON-LD', () => {
+  assert.match(readFileSync(new URL('sitemap.xml', root), 'utf8'), /<loc>https:\/\/zn3utr4l\.github\.io\/<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/)
+  assert.match(readFileSync(new URL('robots.txt', root), 'utf8'), /^Sitemap: https:\/\/zn3utr4l\.github\.io\/sitemap\.xml$/m)
+  assert.match(readFileSync(new URL('index.html', root), 'utf8'), /"@type":"WebPage"[^<]*"inLanguage":"it"/)
+})
+
+test('Le guide Cattedra dichiarano datePublished e il saluto ha un poster', () => {
+  for (const guide of readdirSync(new URL('Cattedra/guide/', root))) {
+    assert.match(readFileSync(new URL(`Cattedra/guide/${guide}/index.html`, root), 'utf8'), /"datePublished": "\d{4}-\d\d-\d\d"/, guide)
+  }
+  const landing = readFileSync(new URL('Cattedra/index.html', root), 'utf8')
+  assert.match(landing, /<video[^>]*poster="\/Cattedra\/assets\/fibbia-440\.webp"[^>]*>\s*<source media="\(prefers-reduced-motion: no-preference\)"/)
+  assert.ok(statSync(new URL('Cattedra/assets/fibbia-440.webp', root)).isFile())
 })

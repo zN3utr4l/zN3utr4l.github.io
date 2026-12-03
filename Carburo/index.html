@@ -88,7 +88,7 @@
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav">
-  <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="">Carburo</a>
+  <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
   <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
 </header>
 <main id="contenuto">
@@ -101,12 +101,12 @@
     </div>
     <figure class="poster">
       <div class="scene">
-        <picture class="landscape"><source media="(max-width: 500px)" type="image/avif" srcset="assets/strada-600.avif"><source type="image/avif" srcset="assets/strada-600.avif 600w, assets/strada-1100.avif 1100w" sizes="(max-width: 760px) 100vw, 52vw"><source type="image/webp" srcset="assets/strada-600.webp 600w, assets/strada-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 52vw"><img src="assets/strada.jpg" width="900" height="600" alt="" fetchpriority="high"></picture>
-        <a class="phone" href="assets/garage.png" title="Ingrandisci la schermata" id="anteprima"><picture><source type="image/webp" srcset="/Carburo/assets/garage-270.webp 270w, /Carburo/assets/garage-540.webp 540w" sizes="(max-width: 760px) 35vw, 200px"><img src="/Carburo/assets/garage.png" width="540" height="960" alt="Garage di Carburo con consumi, spesa e prossime scadenze" decoding="async"></picture></a>
+        <picture class="landscape"><source media="(max-width: 500px)" type="image/avif" srcset="assets/strada-600.avif"><source type="image/avif" srcset="assets/strada-600.avif 600w, assets/strada-1100.avif 1100w" sizes="(max-width: 760px) 100vw, 52vw"><source type="image/webp" srcset="assets/strada-600.webp 600w, assets/strada-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 52vw"><img src="assets/strada.jpg" width="900" height="600" alt="" aria-hidden="true" fetchpriority="high"></picture>
+        <a class="phone" href="assets/garage.png" title="Ingrandisci la schermata" id="anteprima"><picture><source type="image/webp" srcset="/Carburo/assets/garage-270.webp 270w, /Carburo/assets/garage-540.webp 540w" sizes="(max-width: 760px) 35vw, 200px"><img src="/Carburo/assets/garage.png" width="540" height="960" alt="Pagina Carburo con consumo medio, costo al chilometro e ultimi movimenti" decoding="async"></picture></a>
         <button id="saluta" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio"><video muted playsinline autoplay poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button>
       </div>
       <figcaption class="screen-picker"><span>Dentro l’app</span><div aria-label="Schermata da mostrare" role="group">
-      <button type="button" data-screen="garage" aria-pressed="true">Garage</button><button type="button" data-screen="consumo" aria-pressed="false">Consumi</button><button type="button" data-screen="spese" aria-pressed="false">Spese</button><button type="button" data-screen="mappa" aria-pressed="false">Mappa</button></div></figcaption>
+      <button type="button" data-screen="garage" aria-pressed="true">Garage</button><button type="button" data-screen="consumo" aria-pressed="false">Consumi</button><button type="button" data-screen="spese" aria-pressed="false">Spese</button><button type="button" data-screen="mappa" aria-pressed="false">Prezzi vicino a te</button></div></figcaption>
     </figure>
     <ul class="proof" aria-label="In breve"><li>Gratis</li><li>Senza pubblicità</li><li>Diario offline</li><li>Senza account</li></ul>
   </section>
@@ -207,11 +207,11 @@
     <div><h2 id="titolo-arrivo">La risposta arriva al secondo pieno.</h2>
       <p>Installa Carburo, segna il pieno di oggi e quello dopo. Il consumo reale e il costo al chilometro li calcola lui.</p>
       <p class="app-cta"><a class="badge" data-play-position="arrivo" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Darrivo"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Disponibile su Google Play" loading="lazy"></a></p></div>
-    <img class="arrivo-goccio" src="assets/goccio.png" width="288" height="360" alt="" loading="lazy">
+    <img class="arrivo-goccio" src="assets/goccio.png" width="288" height="360" alt="" aria-hidden="true" loading="lazy">
   </section>
 <p class="wrap fine trademark">Google Play e il logo di Google Play sono marchi di Google LLC.</p>
 </main>
-<footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="">Carburo</a>
+<footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
   <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
   <script>
     const anteprimaVideo = document.getElementById('anteprima-video')

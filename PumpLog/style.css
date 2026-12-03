@@ -6,6 +6,14 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.6%;
+  ascent-override: 89.8%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+@font-face {
   font-family: Inter;
   src: url("assets/inter.woff2") format("woff2");
   font-style: normal;
@@ -30,7 +38,7 @@
   --plum-2: #362b3e;
   --plum-line: #5c516c;
   --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-  --body: Inter, system-ui, sans-serif;
+  --body: Inter, "Inter Fallback", system-ui, sans-serif;
   --ease: cubic-bezier(.2, 0, 0, 1);
   --lift: 0 1px 0 #ffffff0d inset, 0 1px 2px #0006, 0 14px 28px -14px #000c;
   font: 100%/1.6 var(--body);

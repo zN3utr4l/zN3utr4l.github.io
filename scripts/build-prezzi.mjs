@@ -198,7 +198,7 @@ ${self.length ? `    <section class="media-aree"><h2>Media semplice delle aree d
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav">
-  <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="">Carburo</a>
+  <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
   <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
 </header>
 <main id="contenuto" class="wrap bollettino">
@@ -214,7 +214,7 @@ ${corpo}
     <p class="source">Fonte: <a href="${FONTE}">metodologia MIMIT</a> · <a href="${CSV_URL}">CSV ufficiale</a>.</p>
   </article>
 </main>
-<footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="">Carburo</a>
+<footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
   <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
 </body>
 </html>
