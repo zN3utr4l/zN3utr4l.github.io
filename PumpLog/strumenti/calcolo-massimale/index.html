@@ -66,14 +66,14 @@
   <main class="wrap" id="contenuto">
     <nav class="crumb" aria-label="Percorso"><a href="../../">PumpLog</a><i aria-hidden="true">/</i><a href="../../#strumenti">Strumenti</a><i aria-hidden="true">/</i><span aria-current="page">Calcolo massimale</span></nav>
     <h1 class="page-title">Calcolo del massimale 1RM.</h1>
-    <p class="intro">Inserisci peso e ripetizioni di una serie per stimare il carico equivalente a una sola ripetizione.</p>
+    <p class="intro">Stima il peso di una singola ripetizione partendo da una serie.</p>
     <div class="tool-box">
       <section class="tool-controls" aria-labelledby="serie"><h2 id="serie">La tua serie</h2>
         <div class="fields">
-          <label for="peso">Peso sollevato (kg)<input id="peso" type="number" inputmode="decimal" min="0" step="any" value="60" required></label>
+          <label for="peso">Peso (kg)<input id="peso" type="number" inputmode="decimal" min="0" step="any" value="60" required></label>
           <label for="ripetizioni">Ripetizioni<input id="ripetizioni" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required aria-describedby="range"></label>
         </div>
-        <p class="help" id="range">Da 1 a 10 ripetizioni complete. Usa il carico totale dell’esercizio.</p>
+        <p class="help" id="range">Usa il carico totale e da 1 a 10 ripetizioni complete.</p>
       </section>
       <div class="tool-result"><strong>Massimale stimato</strong><output class="readout" for="peso ripetizioni" aria-label="Massimale stimato"><span id="stima">70</span><small>kg</small></output><p id="serie-letta" aria-live="polite">60 kg × 5 ripetizioni</p></div>
     </div>

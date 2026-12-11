@@ -80,8 +80,8 @@ footer .brand { font-size: 1.45rem }
 .badge { display: inline-block; flex: none; line-height: 0; border-radius: 10px }
 .badge img { width: 194px; max-width: 100% }
 .calc-link, .action { display: inline-flex; align-items: center; min-height: 48px; padding: .6em 1.25em; border-radius: 100px; font-weight: 700; font-size: .95rem; text-decoration: none }
-.calc-link { color: var(--deep); box-shadow: inset 0 0 0 2px var(--deep) }
-.calc-link:hover { background: var(--deep); color: var(--paper) }
+.calc-link { padding-inline: 0 2.5em; color: var(--deep); text-decoration: underline; text-decoration-color: var(--teal) }
+.calc-link:hover { color: var(--teal); text-decoration-thickness: .14em }
 .action { background: var(--orange); color: var(--ink) }
 .action:hover { background: #ff8d58 }
 .app-link { display: inline-flex; align-items: center; font-weight: 680; color: var(--deep) }
@@ -129,10 +129,11 @@ footer .brand { font-size: 1.45rem }
 .roadbar a:hover { background: var(--white) }
 
 /* La strada con le tre soste */
-.how { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(30px, 6vw, 96px); padding-block: clamp(56px, 8vw, 120px) }
+.how { display: grid; grid-template-areas: "intro route" "preview route"; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-rows: auto 1fr; gap: 24px clamp(32px, 6vw, 96px); padding-block: clamp(48px, 7vw, 104px) }
 .how h2 { margin-bottom: .4em }
+.how-title { grid-area: intro }
 .how-title > p { color: var(--muted); max-width: 46ch }
-.route { position: relative; padding-left: clamp(64px, 13vw, 190px) }
+.route { grid-area: route; position: relative; padding-left: clamp(64px, 13vw, 190px) }
 .road { position: absolute; left: 0; top: 0; width: clamp(48px, 10vw, 150px); height: 100%; overflow: visible; fill: none }
 .road path { vector-effect: non-scaling-stroke; stroke: var(--sand); stroke-width: clamp(22px, 3.6vw, 46px) }
 .road-line path { stroke: var(--orange); stroke-width: clamp(5px, .7vw, 8px) }
@@ -144,7 +145,7 @@ footer .brand { font-size: 1.45rem }
 .odo { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-bottom: .75rem; color: var(--muted); font-size: .88rem; font-weight: 600 }
 /* Sei tamburi: una cifra tabellare (1ch) più la spaziatura, con un filo tra un tamburo e l'altro. */
 .odo b { padding: .5em 0 .5em .28em; border-radius: 7px; color: var(--paper); font: 600 1.12rem/1 Inter, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .56em; background: var(--deep) repeating-linear-gradient(90deg, #0000 0 calc(1ch + .56em - 1px), #fff6e64d 0 calc(1ch + .56em)); box-shadow: inset 0 2px 3px #0006 }
-.app-preview { width: min(100%, 15rem); margin-top: 1.75rem }
+.app-preview { grid-area: preview; width: min(100%, 15rem) }
 .app-preview video, .video-card video { display: block; width: 100%; height: auto; border-radius: .7rem; background: var(--deep) }
 .app-preview video { aspect-ratio: 390 / 702; box-shadow: var(--lift) }
 .video-card video { aspect-ratio: 9 / 16 }
@@ -153,18 +154,41 @@ footer .brand { font-size: 1.45rem }
 .app-preview time, .video-card time { flex: none; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums }
 
 /* Lo scontrino */
-.receipt-section { --hill: clamp(30px, 6vw, 84px); position: relative; overflow: hidden; background: var(--sage); padding-block: clamp(52px, 7vw, 104px) calc(clamp(52px, 7vw, 104px) + var(--hill)) }
-.receipt-section::after { content: ''; position: absolute; right: clamp(-40px, 6vw, 120px); bottom: calc(var(--hill) * -.3); width: clamp(150px, 24vw, 330px); aspect-ratio: 1; border-radius: 50%; background: var(--orange) }
-.receipt-section > .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); align-items: center; gap: clamp(30px, 7vw, 110px) }
+.receipt-section { --hill: clamp(30px, 6vw, 84px); --sun: clamp(150px, 24vw, 330px); position: relative; overflow: hidden; background: var(--sage); padding-block: clamp(52px, 7vw, 104px) calc(clamp(52px, 7vw, 104px) + var(--hill)) }
+.receipt-section::after { content: ''; position: absolute; right: clamp(-40px, 6vw, 120px); bottom: calc(var(--hill) + 32px - var(--sun)); width: var(--sun); aspect-ratio: 1; border-radius: 50%; background: var(--orange) }
+.receipt-section > .wrap { position: relative; z-index: 1; display: grid; grid-template-areas: "intro receipt" "links receipt"; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 24px clamp(32px, 7vw, 112px) }
+.receipt-copy { grid-area: intro; align-self: end }
 .receipt-copy p { margin-top: 1rem; max-width: 46ch; color: #334d45 }
-.receipt-links { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 30rem }
+.receipt-links { grid-area: links; list-style: none; margin: 0; padding: 0; max-width: 30rem }
 .receipt-links a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-top: 1px solid #b9c6b0; color: var(--deep); font-weight: 660; text-decoration: none }
 .receipt-links li:last-child a { border-bottom: 1px solid #b9c6b0 }
-.scontrino-wrap { rotate: 1.4deg; filter: drop-shadow(0 2px 2px #00443f1f) drop-shadow(0 16px 22px #00443f38) }
+.scontrino-wrap { grid-area: receipt; align-self: center; rotate: 1.4deg; filter: drop-shadow(0 2px 2px #00443f1f) drop-shadow(0 16px 22px #00443f38) }
 .scontrino { --dente: 11px; display: grid; gap: .85rem; padding: clamp(20px, 3vw, 34px) clamp(18px, 3vw, 32px) calc(clamp(20px, 3vw, 34px) + var(--dente)); background: var(--white); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--dente) * 2) 100% }
 .scontrino-head { padding-bottom: .8rem; border-bottom: 2px dashed var(--line); color: var(--deep); font: 560 1.35rem var(--display); text-align: center }
-.scontrino label { grid-template-columns: 1fr 7.2rem; align-items: center; gap: .8rem }
+.scontrino label { grid-template-columns: minmax(0, 1fr) min(45%, 7.2rem); align-items: center; gap: .8rem }
 .scontrino input { text-align: right; font-variant-numeric: tabular-nums }
+.scontrino input[aria-invalid="true"] { border-color: #a23c21 }
+.contachilometri {
+  container-type: inline-size; display: grid; gap: .3rem; padding: .5rem .65rem .65rem;
+  border: 1px solid #3c635a; border-radius: .4rem; background: var(--night); color: var(--paper);
+  box-shadow: inset 0 1px 0 #ffffff35, 0 3px 4px #00443f32
+}
+.contachilometri-titolo {
+  display: flex; align-items: center; gap: .65rem; font-size: .75rem; font-weight: 720; letter-spacing: .04em
+}
+.contachilometri-titolo::after {
+  content: ''; flex: 1; height: 7px; color: #ffb987;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 6px) left bottom / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 30px)
+}
+.contachilometri-rullo {
+  display: flex; align-items: center; justify-content: flex-end; gap: .5rem; min-height: 2.45em;
+  overflow: clip; padding: .15rem .5rem; border-radius: .2rem; background: #101f1c;
+  box-shadow: inset 0 2px 6px #000b; font-variant-numeric: tabular-nums
+}
+#esempio-km { font: 650 min(1.7rem, 11cqw)/1 ui-monospace, monospace; white-space: nowrap }
+#esempio-km.cifre-lunghe { font-size: min(1.1rem, 5cqw) }
+.contachilometri-rullo small { color: var(--peach); font-size: .8em; font-weight: 650 }
 .scontrino dl { margin: .3rem 0 0; border-top: 2px dashed var(--line) }
 .scontrino dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .6rem; border-bottom: 1px solid #e4e1d2 }
 .scontrino dt { color: var(--muted); font-size: .95rem; font-weight: 600 }
@@ -214,7 +238,7 @@ details p { padding: 0 .2rem 1.1rem; max-width: 62ch }
 .faq div > p { margin-top: 1.1rem }
 
 /* Arrivo */
-.arrivo { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: 1.5rem; margin-bottom: clamp(28px, 4vw, 56px); padding: clamp(28px, 5vw, 72px) clamp(22px, 5vw, 72px) 0; background: var(--deep); border-radius: clamp(22px, 3vw, 36px); color: var(--paper) }
+.arrivo { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: 1.5rem; margin-bottom: clamp(28px, 4vw, 56px); padding: clamp(28px, 5vw, 72px) clamp(22px, 5vw, 72px) 0; background: var(--deep); border-radius: clamp(22px, 3vw, 36px); color: var(--paper) }
 .arrivo::before { content: ''; position: absolute; z-index: -1; right: clamp(-30px, 3vw, 60px); bottom: -34%; width: clamp(240px, 34vw, 440px); aspect-ratio: 1; border-radius: 50%; background: var(--orange) }
 .arrivo > div { padding-bottom: clamp(28px, 5vw, 72px) }
 .arrivo h2 { color: var(--paper); max-width: 13ch }
@@ -226,8 +250,10 @@ details p { padding: 0 .2rem 1.1rem; max-width: 62ch }
 .crumb { display: flex; flex-wrap: wrap; gap: .5rem; color: var(--muted); font-size: .85rem; margin: 1.5rem 0 }
 .crumb a { color: var(--teal) }
 .reading, .legal { width: min(790px, calc(100% - 40px)); margin: 0 auto clamp(55px, 8vw, 110px); overflow-wrap: break-word }
-.legal { padding-top: 3rem }
+.legal { padding-top: clamp(24px, 3.4vw, 48px) }
 .legal h1 { font-size: clamp(2.28rem, 5vw, 4.65rem); hyphens: auto }
+.legal nav { margin-top: 12px; font-size: .95rem }
+.legal nav [aria-current="page"] { color: var(--deep); font-weight: 700 }
 .reading h1, .legal h1 { margin: .25em 0 }
 .reading .lead { max-width: 65ch }
 .prose, .legal article, .price-body { margin-top: 2rem }
@@ -257,7 +283,8 @@ details p { padding: 0 .2rem 1.1rem; max-width: 62ch }
 .ticket { display: grid; grid-template-columns: 1.18fr .82fr; padding: 0; margin-block: 2rem; overflow: hidden; border: 0; box-shadow: var(--lift) }
 .ticket form, .estimate { padding: clamp(22px, 3.5vw, 44px) }
 .ticket form { display: grid; gap: 1rem; align-content: start }
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 1rem }
+#fonte-prezzo { margin-top: .5rem }
 label { display: grid; align-content: start; gap: .35rem; font-size: .93rem; font-weight: 630; color: var(--deep); min-width: 0 }
 input, select { font: inherit; font-size: 1rem; min-height: 46px; background: #fff; padding: .52rem .7rem; border: 1px solid #788d82; border-radius: .55rem; color: var(--ink); width: 100%; min-width: 0 }
 input:hover, select:hover { border-color: var(--teal) }
@@ -269,25 +296,29 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
 .estimate h2 { font-size: 1.35rem; letter-spacing: -.01em; color: var(--paper); margin-bottom: .8rem }
 .estimate output { display: block; overflow-wrap: anywhere; font: 520 clamp(2.35rem, 4.7vw, 4.6rem)/1.08 var(--display); color: var(--peach); font-variant-numeric: tabular-nums }
 .estimate p { margin-top: .75rem }
+.consumo-ticket form { align-content: center }
 .consumo-ticket h2 { margin: 0 }
 .consumo-ticket .estimate { gap: .75rem }
 .consumo-ticket .estimate output { font-size: clamp(1.6rem, 3.2vw, 2.45rem) }
 .tool-note { max-width: 70ch }
-.price-head { border-radius: 22px; padding: clamp(24px, 4vw, 58px); margin-top: 1rem }
-.price-head h1 { color: var(--paper); max-width: 23ch }
+.price-head { border-radius: 22px; padding: clamp(16px, 3vw, 40px); margin-top: 1rem }
+.price-head h1 { color: var(--paper); max-width: 32ch; font-size: clamp(2rem, 4.2vw, 3.8rem) }
 .territorio { display: block }
-.data-rilievo { display: block; margin-top: .9rem; font: 500 1rem/1.5 Inter, sans-serif; letter-spacing: normal }
+.data-rilievo { display: block; margin-top: .5rem; font: 500 1rem/1.5 Inter, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: normal }
 .price-body .media-aree h2 { margin-top: 0 }
 .media-aree .quotazioni { max-width: 720px }
 .price-head .kicker { color: var(--peach) }
 .price-body { margin-top: 1.1rem }
 .price-body p { max-width: 78ch }
-.prices-scroll { overflow-x: auto }
+.price-body .install-note { column-gap: 1rem; row-gap: 0; margin-block: 1rem; padding: .5rem 0; border-block: 1px solid var(--line); border-radius: 0; background: transparent; font-size: .875rem }
+.price-body .install-note p { line-height: 1.5 }
+.prices-scroll { overflow-x: auto; padding-inline: 4px }
+.prices-scroll a:focus-visible { outline-offset: 1px }
 .prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
 .prices caption { text-align: left; font-weight: 680; padding: .8rem 0 }
 .prices th, .prices td { text-align: right; padding: .72rem; border-bottom: 1px solid var(--line) }
 .prices th:first-child { text-align: left }
-.prices thead th { color: var(--deep); font-size: .85rem; vertical-align: bottom }
+.prices thead th { background: var(--sage); color: var(--deep); font-size: .85rem; vertical-align: bottom }
 .prices tbody tr:hover { background: #f6efdc }
 .quotazioni { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: .75rem }
 .quotazioni > div { background: var(--sage); border-radius: .8rem; padding: 1rem }
@@ -306,7 +337,9 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
   .hero .lead { max-width: 50ch }
   .poster { margin-top: clamp(40px, 9vw, 60px) }
   .how, .guide-list, .faq, .ticket, .receipt-section > .wrap, .tool-links { grid-template-columns: 1fr }
-  .how, .guide-list, .faq { gap: 1.6rem }
+  .how { grid-template-areas: "intro" "route" "preview"; grid-template-rows: auto }
+  .receipt-section > .wrap { grid-template-areas: "intro" "receipt" "links" }
+  .guide-list, .faq { gap: 1.5rem }
   .scontrino-wrap { width: min(100%, 27rem); justify-self: center }
   .estimate { border-left: 0; border-top: 3px dashed var(--white) }
   .roadbar .wrap > div span { display: block }
@@ -318,6 +351,9 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
   .nav .brand img { width: 30px }
   .nav nav { gap: .8rem }
   .nav nav a { font-size: .82rem }
+  .guide-list { grid-template-columns: minmax(0, 1fr) }
+  .tool-links > a { grid-template-columns: clamp(92px, 27%, 168px) minmax(0, 1fr) }
+  .guide-list h2, .tool-links > a > div { hyphens: auto; overflow-wrap: anywhere }
   .badge img { width: 172px }
   .screen-picker { flex-direction: column; align-items: stretch; gap: .5rem; font-size: .84rem }
   .screen-picker div { max-width: none }
@@ -331,12 +367,15 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
   .next-stop { grid-template-columns: 1fr }
   footer { gap: .55rem }
   footer nav { width: 100% }
-  .fields { grid-template-columns: 1fr }
-  .ticket form, .estimate { padding: 1.1rem }
+  .fields { gap: .75rem }
+  .ticket { margin-block: 1.5rem }
+  .ticket form, .estimate { padding: 1rem }
   .quotazioni { grid-template-columns: repeat(2,1fr) }
   .quotazioni > div { padding: .7rem }
-  .prices th, .prices td { padding: .55rem .4rem; font-size: .88rem }
-  .prices th:first-child { min-width: 84px }
+  .price-body { padding-inline: .75rem }
+  .prices th, .prices td { padding: .55rem .125rem; font-size: .88rem }
+  .prices th:first-child { min-width: 76px }
+  .prices thead th { font-size: .8rem }
   .legal article { padding: 1rem }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -345,29 +384,22 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
   .nav .brand { view-transition-name: marca }
   #anteprima picture { view-transition-name: schermata }
   ::view-transition-old(schermata), ::view-transition-new(schermata) { animation-duration: .32s; animation-timing-function: var(--ease) }
-  .badge, .calc-link, .action, .roadbar a, .social-links a, .tool-links > a, .next-stop > a { transition: translate .2s var(--ease), scale .15s var(--ease), background-color .2s, color .2s, box-shadow .2s }
+  .badge, .calc-link, .action, .roadbar a, .tool-links > a, .next-stop > a { transition: translate .2s var(--ease), scale .15s var(--ease) }
   .badge:hover, .tool-links > a:hover, .next-stop > a:hover { translate: 0 -3px }
   .badge:active, .calc-link:active, .action:active, .roadbar a:active, .tool-links > a:active, .next-stop > a:active { scale: .96 }
-  .nav nav a, footer nav a { transition: background-size .25s var(--ease) }
   .go { transition: translate .2s var(--ease) }
   a:hover > .go:not(.down), a:hover .link-mark .go { translate: .25em -.08em }
   a:hover > .go.down { translate: 0 0 }
   .phone { transition: rotate .5s var(--ease), translate .5s var(--ease) }
   .phone:hover { rotate: 2deg; translate: 0 -4px }
-  .screen-picker div::before { transition: translate .38s var(--ease) }
-  .screen-picker button { transition: color .2s }
-  summary::after { transition: rotate .3s var(--ease) }
-  :root { interpolate-size: allow-keywords }
-  details::details-content { block-size: 0; overflow: clip; transition: block-size .32s var(--ease), content-visibility .32s allow-discrete }
-  details[open]::details-content { block-size: auto }
+  .screen-picker div::before { transition: translate .26s var(--ease) }
+  summary::after { transition: rotate .2s var(--ease) }
   @supports (animation-timeline: view()) {
-    /* La mezzeria si dipinge mentre la sezione attraversa lo schermo. */
-    .road-line { animation: mezzeria linear both; animation-timeline: view(); animation-range: cover 38vh cover calc(100% - 62vh) }
-    .receipt-section::after { animation: tramonto linear both; animation-timeline: view(); animation-range: cover 30% cover 90% }
+    /* La mezzeria prende colore all'arrivo della prima sosta. */
+    .road-line { animation: mezzeria linear both; animation-timeline: view(); animation-range: entry 0% entry 75% }
   }
 }
-@keyframes mezzeria { from { clip-path: inset(0 -50px 100% -50px) } to { clip-path: inset(0 -50px 0 -50px) } }
-@keyframes tramonto { from { translate: 0 -34% } to { translate: 0 34% } }
+@keyframes mezzeria { from { opacity: .24 } to { opacity: 1 } }
 @media print {
   .nav, footer, .skip, .badge, .hero-actions, .screen-picker, .video-section, .road { display: none }
   body { background: white }

@@ -95,11 +95,40 @@
     <section class="hero" aria-labelledby="titolo"><div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="titolo">Con che peso riparti oggi?<span class="product-line">PumpLog, diario di allenamento per Android</span></h1>
-        <p class="lede">Apri la scheda e ritrovi i pesi dell’ultima seduta. Segni serie e ripetizioni anche offline, senza creare un account.</p>
-        <div class="hero-actions"><a class="badge-link" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dhero"><img width="646" height="250" src="assets/google-play-it.png" alt="Disponibile su Google Play"></a><a class="secondary" href="#ghisa">Incontra Ghisa <span aria-hidden="true">↓</span></a></div>
-        <p class="install-facts">Gratis per Android, senza pubblicità.</p>
+        <p class="lede">Ritrova i pesi dell’ultima seduta e registra serie e ripetizioni, anche offline e senza account.</p>
+        <div class="hero-actions"><a class="badge-link" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dhero"><img width="646" height="250" src="assets/google-play-it.png" alt="Disponibile su Google Play"></a><a class="secondary" href="#schermate">Guarda l’app <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></div>
+        <p class="install-facts">Gratis, senza pubblicità.</p>
       </div>
-      <div class="exhibit"><div class="stage">
+      <div class="exhibit" id="schermate"><div class="stage">
+        <svg class="stage-prop prop-serie" viewBox="0 0 120 114" role="img" aria-label="Panca piana, serie 1: 102,5 kg × 6" width="120" height="114">
+          <path d="M5 22h107v72l-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-9-4Z" fill="#eed8b7"/>
+          <path d="M6 22h105v6H6Z" fill="#ff7a3d"/>
+          <path d="M13 57h91" stroke="#885438" stroke-dasharray="2 3"/>
+          <text x="13" y="46" font-size="15" font-weight="800" fill="#3c291f">Panca piana</text>
+          <text x="13" y="79" font-size="20" font-weight="800" fill="#3c291f">102,5 kg × 6</text>
+        </svg>
+        <svg class="stage-prop prop-scheda" viewBox="0 0 120 114" aria-hidden="true" width="120" height="114">
+          <path d="m23 24 74-11 11 80-74 11Z" fill="#a66648"/>
+          <path d="m10 22 78-6 7 79-78 7Z" fill="#cfaa83"/>
+          <path d="M13 20h70l18 17v58H13Z" fill="#f3deb9"/>
+          <path d="M83 20v17h18" fill="#be8c5f"/>
+          <path d="M21 45h69m-69 17h69M21 79h69" stroke="#b48b6d"/>
+          <path d="M22 33h14" stroke="#b34b27" stroke-width="4"/>
+          <text x="24" y="57" font-size="12" font-weight="800" fill="#3c291f">Push</text>
+          <text x="24" y="74" font-size="12" font-weight="800" fill="#3c291f">Pull</text>
+          <text x="24" y="91" font-size="12" font-weight="800" fill="#3c291f">Gambe</text>
+        </svg>
+        <svg class="stage-prop prop-progressi" viewBox="0 0 120 114" aria-hidden="true" width="120" height="114">
+          <path d="M9 22h98v72H9Z" fill="#f3deb9"/>
+          <path d="M9 22h98v7H9Z" fill="#ba6b42"/>
+          <path d="M32 36v40m13-40v40m13-40v40m13-40v40m13-40v40M19 48h79M19 61h79" fill="none" stroke="#b48b6d"/>
+          <path d="M19 36v40h79m-6-4 6 4-6 4" fill="none" stroke="#633b28" stroke-width="1.5"/>
+          <text x="66" y="88" font-size="9" font-weight="800" fill="#3c291f">Tempo</text>
+          <path d="m49 90 6-9 49-46 6 6-49 46Z" fill="#331c12" opacity=".22"/>
+          <path d="m47 86 5-10 49-46 7 7-50 46Z" fill="#d2a37d"/>
+          <path d="m52 76 49-46 7 7-50 46Zm-5 10 2-4 2 3Z" fill="#ad4324"/>
+          <path d="m55 77 48-45" stroke="#ff9b59" stroke-width="1.8"/>
+        </svg>
         <div class="phone">
           <picture class="screen screen-serie">
             <source type="image/avif" srcset="assets/serie-270.avif 270w, assets/serie-486.avif 486w" sizes="(max-width: 720px) calc(42vw - 29px), (max-width: 1330px) 18vw, 232px">
@@ -117,8 +146,7 @@
             <img src="assets/progressi.jpg" width="486" height="990" alt="Pagina Progressi con il grafico dell’andamento di un esercizio nel tempo." loading="lazy" decoding="async">
           </picture>
         </div>
-        <p class="set-row last-row"><span>Panca piana, serie 1</span><b>102,5 kg × 6</b></p>
-        <img class="ghisa" src="assets/ghisa.svg" alt="Ghisa, la mascotte di PumpLog con le cuffie arancioni." width="282" height="270" decoding="async">
+        <button class="ghisa" type="button" aria-label="Fai salutare Ghisa, la mascotte di PumpLog" disabled><img src="assets/ghisa.svg" alt="" aria-hidden="true" width="282" height="270" decoding="async"></button>
         <button type="button" class="zoom" id="ingrandisci" aria-haspopup="dialog" aria-label="Ingrandisci la schermata dell’app" title="Ingrandisci la schermata" hidden></button>
       </div>
       <div class="switcher"><p class="switch-label" aria-hidden="true">Dentro l’app</p>
@@ -155,7 +183,7 @@
     </section>
     <section class="ghisa-room" id="ghisa" aria-labelledby="titolo-video"><div class="wrap section room-grid">
       <div class="room-host">
-        <div class="host-figure"><img class="ghisa-host" src="assets/ghisa.svg" alt="" aria-hidden="true" width="282" height="270" loading="lazy" decoding="async"><p class="bubble">Ciao, sono Ghisa.</p></div>
+        <div class="host-figure"><button class="ghisa-host" type="button" aria-label="Fai salutare Ghisa" disabled><img src="assets/ghisa.svg" alt="" aria-hidden="true" width="282" height="270" loading="lazy" decoding="async"></button><p class="bubble">Ciao, sono Ghisa.</p></div>
         <h2 id="titolo-video">PumpLog e le storie di Ghisa</h2>
         <p>Ghisa è la kettlebell con le cuffie che trovi in PumpLog. Nei suoi video racconta la palestra, una domanda alla volta.</p>
       <nav class="social-links" aria-label="Profili ufficiali di PumpLog">
@@ -255,15 +283,15 @@
   </script>
   <script>
     const anteprimaVideo = document.getElementById('anteprima-video')
-    const movimentoVideoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
-    movimentoVideoRidotto.addEventListener('change', ({ matches }) => {
+    const movimentoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
+    movimentoRidotto.addEventListener('change', ({ matches }) => {
       if (!matches) return
       anteprimaVideo.preload = 'none'
       anteprimaVideo.load()
     })
     new IntersectionObserver(([entry], observer) => {
       if (!entry.isIntersecting) return
-      if (!movimentoVideoRidotto.matches) anteprimaVideo.preload = 'metadata'
+      if (!movimentoRidotto.matches) anteprimaVideo.preload = 'metadata'
       observer.disconnect()
     }, { rootMargin: '120px 0px' }).observe(anteprimaVideo)
   </script>
@@ -282,14 +310,13 @@
       vedi.observe(document.querySelector('.hero-actions'))
       vedi.observe(document.getElementById('chiusura'))
 
-      // Ghisa saluta di nuovo: il suo SVG riparte da capo, il disegno non viene toccato.
-      const saluta = ghisa => { ghisa.src = 'assets/ghisa.svg#' + Date.now() }
-      for (const ghisa of document.querySelectorAll('.ghisa, .ghisa-host')) ghisa.addEventListener('click', () => saluta(ghisa))
-      new IntersectionObserver(([entry], observer) => {
-        if (!entry.isIntersecting) return
-        saluta(entry.target)
-        observer.disconnect()
-      }, { threshold: .6 }).observe(document.querySelector('.ghisa-host'))
+      // Cambiare il frammento riavvia il saluto dall’SVG già in cache.
+      for (const pulsante of document.querySelectorAll('.ghisa, .ghisa-host')) {
+        const immagine = pulsante.querySelector('img')
+        pulsante.disabled = movimentoRidotto.matches
+        movimentoRidotto.addEventListener('change', ({ matches }) => { pulsante.disabled = matches })
+        pulsante.addEventListener('click', () => { immagine.src = 'assets/ghisa.svg#' + Date.now() })
+      }
     }
   </script>
 </body>

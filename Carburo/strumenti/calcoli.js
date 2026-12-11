@@ -13,11 +13,12 @@ function positivo(input) {
 function aggiorna() {
   const consumo = positivo(campi.consumo)
   const perCento = campi.unita.value === 'l100'
-  let totale, testo, spiegazione
+  let totale, testo, spiegazione, km, prezzo
   if (campi.km) {
-    const km = positivo(campi.km) * (campi.ritorno.checked ? 2 : 1)
+    km = positivo(campi.km) * (campi.ritorno.checked ? 2 : 1)
+    prezzo = positivo(campi.prezzo)
     const litri = perCento ? km * consumo / 100 : km / consumo
-    totale = litri * positivo(campi.prezzo)
+    totale = litri * prezzo
     testo = euro.format(totale)
     spiegazione = decimali.format(litri) + ' L per ' + decimali.format(km) + ' km' + (campi.ritorno.checked ? ', andata e ritorno.' : ', sola andata.')
   } else {
@@ -27,7 +28,13 @@ function aggiorna() {
   }
   const valido = Number.isFinite(totale) && totale > 0
   risultato.textContent = valido ? testo : '—'
-  dettaglio.textContent = valido ? spiegazione : 'Inserisci un numero maggiore di zero in ogni campo numerico.'
+  if (!valido) {
+    if (!Number.isFinite(consumo)) spiegazione = 'Inserisci un consumo maggiore di zero.'
+    else if (campi.km && !Number.isFinite(km)) spiegazione = 'Inserisci una distanza maggiore di zero.'
+    else if (campi.prezzo && !Number.isFinite(prezzo)) spiegazione = 'Inserisci il prezzo al litro per vedere la stima.'
+    else spiegazione = 'Controlla i valori inseriti.'
+  }
+  dettaglio.textContent = spiegazione
 }
 
 form.addEventListener('submit', event => event.preventDefault())

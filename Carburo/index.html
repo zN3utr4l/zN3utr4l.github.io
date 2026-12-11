@@ -112,12 +112,6 @@
   </section>
   <div class="roadbar"><div class="wrap"><span class="road-sign" aria-hidden="true">€/L</span><div><strong>Prezzi alla pompa</strong><span>Medie regionali ufficiali MIMIT</span></div><a href="prezzi/">Scegli la tua regione <i class="go" aria-hidden="true"></i></a></div></div>
   <section class="wrap how" id="come-funziona"><div class="how-title"><h2>Il diario comincia al distributore.</h2><p>Ti bastano lo scontrino e il contachilometri. Al pieno successivo puoi già confrontare i primi risultati.</p>
-    <figure class="app-preview">
-      <video id="anteprima-video" muted width="390" height="702" poster="media/posters/preview-carburo-home.avif" aria-labelledby="titolo-preview-carburo" controls playsinline preload="none" loading="lazy">
-        <source src="media/previews/preview-carburo.mp4" type="video/mp4">
-      </video>
-      <figcaption><h3 id="titolo-preview-carburo">Carburo in uso: un rifornimento salvato, i prezzi dei distributori vicini, le scadenze e i costi</h3><time datetime="PT7.9S">0:08</time></figcaption>
-    </figure>
   </div>
     <div class="route">
       <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M50 0C50 10 18 12 18 24S82 38 82 52 20 66 24 80 50 92 50 100"/></svg>
@@ -125,20 +119,31 @@
       <ol class="steps"><li><p class="odo"><b>024000</b> km, primo pieno</p><h3>Segna il pieno</h3><p>Scegli il veicolo e registra litri, importo e chilometri. Per un’elettrica puoi annotare i kWh della ricarica.</p></li>
       <li><p class="odo"><b>024630</b> km, secondo pieno</p><h3>Leggi il consumo reale</h3><p>Tra due pieni completi, Carburo calcola quanti litri usi ogni 100 km. Nello storico ritrovi i rifornimenti usati nel calcolo.</p></li>
       <li><p class="odo"><b>030000</b> km, tagliando</p><h3>Aggiungi il resto del viaggio</h3><p>Tagliandi, gomme e parcheggi completano il conto. Imposta i promemoria per data o chilometraggio.</p></li></ol>
-    </div></section>
+    </div>
+    <figure class="app-preview">
+      <video id="anteprima-video" muted width="390" height="702" poster="media/posters/preview-carburo-home.avif" aria-labelledby="titolo-preview-carburo" controls playsinline preload="none" loading="lazy">
+        <source src="media/previews/preview-carburo.mp4" type="video/mp4">
+      </video>
+      <figcaption><h3 id="titolo-preview-carburo">Carburo in uso: rifornimenti, prezzi vicini, scadenze e costi</h3><time datetime="PT7.9S">0:08</time></figcaption>
+    </figure>
+  </section>
   <section class="receipt-section" id="calcola" aria-labelledby="titolo-calcola"><div class="wrap">
     <div class="receipt-copy"><h2 id="titolo-calcola">Fai la prova con l’ultimo scontrino.</h2>
-      <p>Sono i 630 km tra i due pieni qui sopra: 42 litri, 80,22 euro. Cambia i numeri con i tuoi e leggi quanto ti costa ogni chilometro.</p>
-      <p>Carburo fa questo conto a ogni pieno e conserva lo storico.</p>
-      <ul class="receipt-links"><li><a href="strumenti/convertitore-consumi/">Converti km/L e L/100 km <i class="go" aria-hidden="true"></i></a></li><li><a href="strumenti/costo-carburante-viaggio/">Calcola il costo di un viaggio <i class="go" aria-hidden="true"></i></a></li><li><a href="guide/consumo-auto/">Come si misura tra due pieni <i class="go" aria-hidden="true"></i></a></li></ul></div>
+      <p>L’esempio riprende i 630 km tra i due pieni. Inserisci i tuoi dati. Carburo fa il conto a ogni pieno e conserva lo storico.</p>
+    </div>
     <div class="scontrino-wrap"><form class="scontrino" id="scontrino" aria-label="Esempio: dal pieno al costo al chilometro">
       <p class="scontrino-head">Dal pieno al chilometro</p>
-      <label>Litri riforniti<input name="litri" inputmode="decimal" value="42" autocomplete="off"></label>
-      <label>Importo pagato (€)<input name="euro" inputmode="decimal" value="80,22" autocomplete="off"></label>
-      <label>Chilometri percorsi<input name="km" inputmode="decimal" value="630" autocomplete="off"></label>
+      <label>Litri riforniti<input name="litri" inputmode="decimal" value="42" autocomplete="off" readonly></label>
+      <label>Importo pagato (€)<input name="euro" inputmode="decimal" value="80,22" autocomplete="off" readonly></label>
+      <label>Chilometri percorsi<input name="km" inputmode="decimal" value="630" autocomplete="off" readonly></label>
+      <p class="contachilometri" aria-hidden="true">
+        <span class="contachilometri-titolo">Parziale</span>
+        <span class="contachilometri-rullo"><span id="esempio-km">630</span><small>km</small></span>
+      </p>
       <dl aria-live="polite" aria-atomic="true"><div><dt>Consumo</dt><dd><output id="esempio-kml">15 km/L</output></dd></div><div><dt>Ogni 100 km</dt><dd><output id="esempio-l100">6,67 L</output></dd></div><div class="totale"><dt>Costo al chilometro</dt><dd><output id="esempio-eurkm">0,13 €</output></dd></div></dl>
       <p class="fine">Solo carburante: pedaggi, manutenzione e costi fissi sono voci a parte.</p>
     </form></div>
+    <ul class="receipt-links"><li><a href="strumenti/convertitore-consumi/">Converti km/L e L/100 km <i class="go" aria-hidden="true"></i></a></li><li><a href="strumenti/costo-carburante-viaggio/">Calcola il costo di un viaggio <i class="go" aria-hidden="true"></i></a></li><li><a href="guide/consumo-auto/">Come si misura tra due pieni <i class="go" aria-hidden="true"></i></a></li></ul>
   </div></section>
   <section class="video-section" aria-labelledby="titolo-video"><div class="wrap">
     <h2 id="titolo-video">Carburo e le storie di Goccio</h2>

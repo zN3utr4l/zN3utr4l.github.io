@@ -31,20 +31,21 @@
 </header>
 <main class="tool-page wrap" id="contenuto">
   <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/#strumenti">Strumenti</a><span>/</span><span aria-current="page">Costo carburante viaggio</span></nav>
-  <p class="kicker"><i></i> Strumento gratuito</p>
   <h1>Quanto costa il tuo viaggio?</h1>
-  <p class="lead">Calcola i litri e la spesa per il tragitto. Puoi usare la media regionale della benzina o del gasolio self, oppure il prezzo del tuo distributore.</p>
+  <p class="lead">Calcola gratis i litri e la spesa per il tragitto. Usa la media regionale della benzina o del gasolio self, oppure il prezzo del tuo distributore.</p>
   <div class="ticket">
     <form id="calcolatore" aria-label="Costo carburante viaggio">
       <label>Distanza di sola andata (km)<input name="km" inputmode="decimal" value="300" autocomplete="off"></label>
       <div class="fields">
         <label>Consumo<input name="consumo" inputmode="decimal" value="6" autocomplete="off"></label>
-        <label>Unità del consumo<select name="unita"><option value="l100">L/100 km</option><option value="kml">km/L</option></select></label>
+        <label>Unità<select name="unita"><option value="l100">L/100 km</option><option value="kml">km/L</option></select></label>
       </div>
-      <div class="fields"><label>Regione o provincia autonoma<select name="regione"><option value="">Prezzo manuale</option></select></label>
+      <div class="fields"><label>Regione / provincia<select name="regione"><option value="">Prezzo manuale</option></select></label>
       <label>Carburante self<select name="carburante"><option>Benzina</option><option>Gasolio</option></select></label></div>
-      <label>Prezzo al litro (€)<input name="prezzo" inputmode="decimal" aria-describedby="fonte-prezzo" autocomplete="off"></label>
-      <p class="fine" id="fonte-prezzo">Inserisci il prezzo esposto alla pompa.</p>
+      <div>
+        <label>Prezzo al litro (€)<input name="prezzo" inputmode="decimal" aria-describedby="fonte-prezzo" autocomplete="off"></label>
+        <p class="fine" id="fonte-prezzo">Inserisci il prezzo esposto alla pompa.</p>
+      </div>
       <label class="check"><input type="checkbox" name="ritorno"> Includi il ritorno sulla stessa distanza</label>
     </form>
     <div class="estimate"><h2>Stima per il carburante</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p></div></div>
