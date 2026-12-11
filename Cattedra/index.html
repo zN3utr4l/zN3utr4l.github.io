@@ -166,13 +166,18 @@
       <div class="hero-copy">
         <h1 id="titolo">Chi cerca supplenti nella mia provincia?</h1>
         <svg class="chalk-line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9c40-6 78 4 120-1s96-6 174 1"/></svg>
-        <p class="lead">Cattedra raccoglie gli interpelli delle scuole, calcola il tuo punteggio GPS e ti ricorda le scadenze. È gratuita e si apre dal browser.</p>
+        <p class="lead">L’app web gratuita per docenti precari. Cerca gli interpelli delle scuole, calcola il punteggio GPS e ricevi promemoria per le scadenze.</p>
         <div class="hero-actions">
           <a class="button gold" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra">Apri Cattedra</a>
           <div class="picker">
-            <label for="provincia" hidden>Oppure parti dalla tua provincia</label>
+            <label for="provincia" hidden>Interpelli per provincia
+              <svg id="sigla-provincia" viewBox="0 0 58 34" width="58" height="34" aria-hidden="true">
+                <path pathLength="1" d="M37 5C24 0 9 5 5 14c-6 13 13 20 32 15 13-3 19-9 16-15-2-5-7-8-14-10"/>
+                <text x="29" y="23"></text>
+              </svg>
+            </label>
             <div class="picker-row">
-              <select id="provincia" hidden><option value="">Scegli la provincia</option><option value="AG">Agrigento (AG)</option><option value="AL">Alessandria (AL)</option><option value="AN">Ancona (AN)</option><option value="AR">Arezzo (AR)</option><option value="AP">Ascoli Piceno (AP)</option><option value="AT">Asti (AT)</option><option value="AV">Avellino (AV)</option><option value="BA">Bari (BA)</option><option value="BT">Barletta-Andria-Trani (BT)</option><option value="BL">Belluno (BL)</option><option value="BN">Benevento (BN)</option><option value="BG">Bergamo (BG)</option><option value="BI">Biella (BI)</option><option value="BO">Bologna (BO)</option><option value="BZ">Bolzano/Bozen (BZ)</option><option value="BS">Brescia (BS)</option><option value="BR">Brindisi (BR)</option><option value="CA">Cagliari (CA)</option><option value="CL">Caltanissetta (CL)</option><option value="CB">Campobasso (CB)</option><option value="CE">Caserta (CE)</option><option value="CT">Catania (CT)</option><option value="CZ">Catanzaro (CZ)</option><option value="CH">Chieti (CH)</option><option value="CO">Como (CO)</option><option value="CS">Cosenza (CS)</option><option value="CR">Cremona (CR)</option><option value="KR">Crotone (KR)</option><option value="CN">Cuneo (CN)</option><option value="EN">Enna (EN)</option><option value="FM">Fermo (FM)</option><option value="FE">Ferrara (FE)</option><option value="FI">Firenze (FI)</option><option value="FG">Foggia (FG)</option><option value="FC">Forlì-Cesena (FC)</option><option value="FR">Frosinone (FR)</option><option value="GE">Genova (GE)</option><option value="GO">Gorizia (GO)</option><option value="GR">Grosseto (GR)</option><option value="IM">Imperia (IM)</option><option value="IS">Isernia (IS)</option><option value="AQ">L'Aquila (AQ)</option><option value="SP">La Spezia (SP)</option><option value="LT">Latina (LT)</option><option value="LE">Lecce (LE)</option><option value="LC">Lecco (LC)</option><option value="LI">Livorno (LI)</option><option value="LO">Lodi (LO)</option><option value="LU">Lucca (LU)</option><option value="MC">Macerata (MC)</option><option value="MN">Mantova (MN)</option><option value="MS">Massa-Carrara (MS)</option><option value="MT">Matera (MT)</option><option value="ME">Messina (ME)</option><option value="MI">Milano (MI)</option><option value="MO">Modena (MO)</option><option value="MB">Monza e della Brianza (MB)</option><option value="NA">Napoli (NA)</option><option value="NO">Novara (NO)</option><option value="NU">Nuoro (NU)</option><option value="OR">Oristano (OR)</option><option value="PD">Padova (PD)</option><option value="PA">Palermo (PA)</option><option value="PR">Parma (PR)</option><option value="PV">Pavia (PV)</option><option value="PG">Perugia (PG)</option><option value="PU">Pesaro e Urbino (PU)</option><option value="PE">Pescara (PE)</option><option value="PC">Piacenza (PC)</option><option value="PI">Pisa (PI)</option><option value="PT">Pistoia (PT)</option><option value="PN">Pordenone (PN)</option><option value="PZ">Potenza (PZ)</option><option value="PO">Prato (PO)</option><option value="RG">Ragusa (RG)</option><option value="RA">Ravenna (RA)</option><option value="RC">Reggio Calabria (RC)</option><option value="RE">Reggio nell'Emilia (RE)</option><option value="RI">Rieti (RI)</option><option value="RN">Rimini (RN)</option><option value="RM">Roma (RM)</option><option value="RO">Rovigo (RO)</option><option value="SA">Salerno (SA)</option><option value="SS">Sassari (SS)</option><option value="SV">Savona (SV)</option><option value="SI">Siena (SI)</option><option value="SR">Siracusa (SR)</option><option value="SO">Sondrio (SO)</option><option value="SU">Sud Sardegna (SU)</option><option value="TA">Taranto (TA)</option><option value="TE">Teramo (TE)</option><option value="TR">Terni (TR)</option><option value="TO">Torino (TO)</option><option value="TP">Trapani (TP)</option><option value="TN">Trento (TN)</option><option value="TV">Treviso (TV)</option><option value="TS">Trieste (TS)</option><option value="UD">Udine (UD)</option><option value="AO">Valle d'Aosta/Vallée d'Aoste (AO)</option><option value="VA">Varese (VA)</option><option value="VE">Venezia (VE)</option><option value="VB">Verbano-Cusio-Ossola (VB)</option><option value="VC">Vercelli (VC)</option><option value="VR">Verona (VR)</option><option value="VV">Vibo Valentia (VV)</option><option value="VI">Vicenza (VI)</option><option value="VT">Viterbo (VT)</option></select>
+              <select id="provincia" hidden><option value="">Scegli provincia</option><option value="AG">Agrigento (AG)</option><option value="AL">Alessandria (AL)</option><option value="AN">Ancona (AN)</option><option value="AR">Arezzo (AR)</option><option value="AP">Ascoli Piceno (AP)</option><option value="AT">Asti (AT)</option><option value="AV">Avellino (AV)</option><option value="BA">Bari (BA)</option><option value="BT">Barletta-Andria-Trani (BT)</option><option value="BL">Belluno (BL)</option><option value="BN">Benevento (BN)</option><option value="BG">Bergamo (BG)</option><option value="BI">Biella (BI)</option><option value="BO">Bologna (BO)</option><option value="BZ">Bolzano/Bozen (BZ)</option><option value="BS">Brescia (BS)</option><option value="BR">Brindisi (BR)</option><option value="CA">Cagliari (CA)</option><option value="CL">Caltanissetta (CL)</option><option value="CB">Campobasso (CB)</option><option value="CE">Caserta (CE)</option><option value="CT">Catania (CT)</option><option value="CZ">Catanzaro (CZ)</option><option value="CH">Chieti (CH)</option><option value="CO">Como (CO)</option><option value="CS">Cosenza (CS)</option><option value="CR">Cremona (CR)</option><option value="KR">Crotone (KR)</option><option value="CN">Cuneo (CN)</option><option value="EN">Enna (EN)</option><option value="FM">Fermo (FM)</option><option value="FE">Ferrara (FE)</option><option value="FI">Firenze (FI)</option><option value="FG">Foggia (FG)</option><option value="FC">Forlì-Cesena (FC)</option><option value="FR">Frosinone (FR)</option><option value="GE">Genova (GE)</option><option value="GO">Gorizia (GO)</option><option value="GR">Grosseto (GR)</option><option value="IM">Imperia (IM)</option><option value="IS">Isernia (IS)</option><option value="AQ">L'Aquila (AQ)</option><option value="SP">La Spezia (SP)</option><option value="LT">Latina (LT)</option><option value="LE">Lecce (LE)</option><option value="LC">Lecco (LC)</option><option value="LI">Livorno (LI)</option><option value="LO">Lodi (LO)</option><option value="LU">Lucca (LU)</option><option value="MC">Macerata (MC)</option><option value="MN">Mantova (MN)</option><option value="MS">Massa-Carrara (MS)</option><option value="MT">Matera (MT)</option><option value="ME">Messina (ME)</option><option value="MI">Milano (MI)</option><option value="MO">Modena (MO)</option><option value="MB">Monza e della Brianza (MB)</option><option value="NA">Napoli (NA)</option><option value="NO">Novara (NO)</option><option value="NU">Nuoro (NU)</option><option value="OR">Oristano (OR)</option><option value="PD">Padova (PD)</option><option value="PA">Palermo (PA)</option><option value="PR">Parma (PR)</option><option value="PV">Pavia (PV)</option><option value="PG">Perugia (PG)</option><option value="PU">Pesaro e Urbino (PU)</option><option value="PE">Pescara (PE)</option><option value="PC">Piacenza (PC)</option><option value="PI">Pisa (PI)</option><option value="PT">Pistoia (PT)</option><option value="PN">Pordenone (PN)</option><option value="PZ">Potenza (PZ)</option><option value="PO">Prato (PO)</option><option value="RG">Ragusa (RG)</option><option value="RA">Ravenna (RA)</option><option value="RC">Reggio Calabria (RC)</option><option value="RE">Reggio nell'Emilia (RE)</option><option value="RI">Rieti (RI)</option><option value="RN">Rimini (RN)</option><option value="RM">Roma (RM)</option><option value="RO">Rovigo (RO)</option><option value="SA">Salerno (SA)</option><option value="SS">Sassari (SS)</option><option value="SV">Savona (SV)</option><option value="SI">Siena (SI)</option><option value="SR">Siracusa (SR)</option><option value="SO">Sondrio (SO)</option><option value="SU">Sud Sardegna (SU)</option><option value="TA">Taranto (TA)</option><option value="TE">Teramo (TE)</option><option value="TR">Terni (TR)</option><option value="TO">Torino (TO)</option><option value="TP">Trapani (TP)</option><option value="TN">Trento (TN)</option><option value="TV">Treviso (TV)</option><option value="TS">Trieste (TS)</option><option value="UD">Udine (UD)</option><option value="AO">Valle d'Aosta/Vallée d'Aoste (AO)</option><option value="VA">Varese (VA)</option><option value="VE">Venezia (VE)</option><option value="VB">Verbano-Cusio-Ossola (VB)</option><option value="VC">Vercelli (VC)</option><option value="VR">Verona (VR)</option><option value="VV">Vibo Valentia (VV)</option><option value="VI">Vicenza (VI)</option><option value="VT">Viterbo (VT)</option></select>
               <a class="button ghost" id="vai-provincia" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=provincia&amp;utm_campaign=cattedra">Cerca nella tua provincia</a>
             </div>
           </div>
@@ -181,7 +186,7 @@
       <figure class="scene">
           <p class="chalk" id="lavagna" aria-live="polite"><strong>Oggi</strong> <span>Scegli la provincia e vedi gli interpelli aperti.</span></p>
           <svg class="chalk-arrow" viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M4 14c38-14 82-4 104 38"/><path pathLength="1" d="M90 44l19 9 4-21"/></svg>
-          <div class="phone"><img id="schermata" src="/Cattedra/assets/app/oggi.webp" width="720" height="1558" fetchpriority="high" decoding="async" alt="Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli»."></div>
+          <div class="phone"><img id="schermata" src="/Cattedra/assets/app/oggi.webp" srcset="/Cattedra/assets/app/oggi-360.webp 360w, /Cattedra/assets/app/oggi.webp 720w" sizes="(max-width: 520px) 36vw, (max-width: 900px) 180px, 210px" width="720" height="1558" fetchpriority="high" decoding="async" alt="Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli»."></div>
           <button id="saluta" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia"><video muted playsinline autoplay width="288" height="360" poster="/Cattedra/assets/fibbia-440.webp" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="/Cattedra/assets/saluto.webm" type="video/webm"></video></button>
       </figure>
       <div class="screen-picker"><span id="dentro">Dentro l’app</span><div role="group" aria-labelledby="dentro">
@@ -194,20 +199,22 @@
       <li>Ogni dato rimanda all’atto ufficiale</li>
     </ul>
     <section class="wrap albo" aria-labelledby="titolo-passi">
-        <h2 id="titolo-passi">Dall’avviso all’atto della scuola, in tre passi.</h2>
+        <h2 id="titolo-passi">Interpelli e punteggio GPS, in pratica</h2>
         <ol class="steps">
           <li>
             <h3>Scegli la provincia</h3><p>Vedi gli interpelli aperti delle scuole, senza registrarti.</p>
             <img class="albo-photo albo-photo-provincia" src="/Cattedra/assets/esito/provincia-aperti.webp" width="412" height="915" loading="lazy" decoding="async" alt="Interpelli aperti a Torino con un esempio di sostegno alla primaria, quattro giorni per candidarsi e link all’atto della scuola.">
             <small class="albo-caption">Esempio con dati dimostrativi</small>
           </li>
-          <li><h3>Apri l’avviso</h3><p>Trovi scuola, classe di concorso e scadenza, con il collegamento all’atto pubblicato.</p></li>
+          <li>
+            <h3>Apri l’avviso</h3><p>Trovi scuola, classe di concorso e scadenza, con il collegamento all’atto pubblicato.</p>
+            <a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a>
+          </li>
           <li>
             <h3>Imposta il profilo quando ti serve</h3><p>Per calcolare il punteggio GPS inserisci titoli e servizi: restano sul tuo dispositivo.</p>
             <img class="albo-photo" src="/Cattedra/assets/esito/voce-punteggio.webp" width="412" height="595" loading="lazy" decoding="async" alt="Voce A.1 del diploma tecnico con 15,50 punti, voto 83/110, sette scatti e fonte nell’Allegato A6, pagina 1.">
           </li>
         </ol>
-        <p class="albo-cta"><a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a></p>
         <aside class="albo-note" aria-labelledby="titolo-avvisi-email">
           <div>
             <h3 id="titolo-avvisi-email">Fatti avvisare</h3>
@@ -217,7 +224,7 @@
           <img class="albo-photo" src="/Cattedra/assets/esito/avvisi-email-attivazione.webp" width="412" height="287" loading="lazy" decoding="async" alt="Richiesta di avvisi email ADEE a Torino, con link di conferma valido 48 ore e possibilità di riprovare dopo un’ora.">
         </aside>
       <figure class="app-preview">
-        <video id="anteprima-video" muted loop playsinline controls preload="none" loading="lazy" width="390" height="844" poster="/Cattedra/media/posters/preview-cattedra.avif" aria-label="Cattedra in uso: consultazione di interpelli e nomine">
+        <video id="anteprima-video" muted playsinline controls preload="none" loading="lazy" width="390" height="844" poster="/Cattedra/media/posters/preview-cattedra.avif" aria-label="Cattedra in uso: consultazione di interpelli e nomine">
           <source src="/Cattedra/media/previews/preview-cattedra.mp4" type="video/mp4">
         </video>
         <figcaption><h3>Cattedra in uso: consultazione di interpelli e nomine</h3><time datetime="PT10.5S">0:11</time></figcaption>
@@ -226,7 +233,7 @@
     <div class="register-band">
       <section class="wrap" id="strumenti" aria-labelledby="titolo-strumenti">
         <h2 id="titolo-strumenti">Gli strumenti di Cattedra</h2>
-        <p class="section-intro">Se cerchi un incarico, puoi partire dagli avvisi pubblici. Se stai preparando il prossimo aggiornamento delle graduatorie, tieni a portata di mano le date dei contratti e i titoli conseguiti per ricostruire il punteggio.</p>
+        <p class="section-intro">Per ricostruire il punteggio in vista del prossimo aggiornamento delle graduatorie, tieni a portata di mano le date dei contratti e i titoli conseguiti.</p>
         <ul class="register">
           <li><a href="https://cattedra.pages.dev/punteggio?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Punteggio GPS</a><p>Controlla quanti punti derivano dal titolo di accesso, dagli altri titoli e dai servizi che hai inserito nel profilo.</p></li>
           <li><a href="https://cattedra.pages.dev/simulatore?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Simulatore</a><p>Aggiungi al piano un titolo o un periodo di supplenza per vedere come cambierebbe il tuo punteggio.</p></li>
@@ -308,19 +315,26 @@
     // Provincia: il collegamento resta valido senza JavaScript; con la scelta punta alla pagina della provincia.
     const provincia = document.getElementById('provincia')
     const vai = document.getElementById('vai-provincia')
+    const sigla = document.getElementById('sigla-provincia')?.querySelector('text')
+    const cerchio = sigla?.previousElementSibling
+    const interpelli = vai.href
     provincia.hidden = false
     provincia.labels[0].hidden = false
-    vai.textContent = 'Vedi la provincia'
+    vai.textContent = 'Vedi avvisi'
     function puntaProvincia() {
-      if (provincia.value) vai.href = 'https://cattedra.pages.dev/provincia/' + provincia.value + '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
+      vai.href = provincia.value
+        ? 'https://cattedra.pages.dev/provincia/' + provincia.value + '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
+        : interpelli
+      if (!sigla || sigla.textContent === provincia.value) return
+      sigla.textContent = provincia.value
+      cerchio.getAnimations?.().forEach(tratto => tratto.cancel())
+      if (provincia.value && !ridotto.matches) {
+        cerchio.animate?.([{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }],
+          { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' })
+      }
     }
     provincia.addEventListener('change', puntaProvincia)
     puntaProvincia()
-    vai.addEventListener('click', event => {
-      if (provincia.value) return
-      event.preventDefault()
-      provincia.focus()
-    })
 
     const schermate = {
       oggi: ['Oggi', 'Scegli la provincia e vedi gli interpelli aperti.', 'Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli».'],
@@ -330,13 +344,16 @@
       scadenze: ['Scadenze', 'Date certe e date attese, con l’atto di riferimento.', 'Schermata Scadenze: la prossima tappa con l’atto di riferimento e la mobilità segnata come «Data attesa».']
     }
     const schermata = document.getElementById('schermata')
+    const formatiOggi = schermata.srcset
     const lavagna = document.getElementById('lavagna')
     const pulsanti = document.querySelectorAll('[data-screen]')
     for (const pulsante of pulsanti) {
       pulsante.addEventListener('click', async () => {
         const [titolo, riga, alt] = schermate[pulsante.dataset.screen]
         const src = '/Cattedra/assets/app/' + pulsante.dataset.screen + '.webp'
+        const srcset = pulsante.dataset.screen === 'oggi' ? formatiOggi : ''
         function cambia() {
+          schermata.srcset = srcset
           schermata.src = src
           schermata.alt = alt
           lavagna.firstElementChild.textContent = titolo
@@ -346,6 +363,8 @@
         if (ridotto.matches || !document.startViewTransition) return cambia()
         // La schermata si carica prima della transizione, così non entra vuota.
         const pronta = new Image()
+        pronta.sizes = schermata.sizes
+        pronta.srcset = srcset
         pronta.src = src
         await pronta.decode().catch(() => {})
         const radice = document.documentElement
@@ -400,13 +419,6 @@
       frame = requestAnimationFrame(tick)
     })
 
-    // L'anteprima gira solo mentre è visibile e solo senza movimento ridotto.
-    const anteprima = document.getElementById('anteprima-video')
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !ridotto.matches) anteprima.play().catch(() => {})
-      else anteprima.pause()
-    }, { threshold: 0.5 }).observe(anteprima)
-    ridotto.addEventListener('change', () => { if (ridotto.matches) anteprima.pause() })
   </script>
 </body>
 </html>

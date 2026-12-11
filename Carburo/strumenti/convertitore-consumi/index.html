@@ -30,14 +30,13 @@
 </header>
 <main class="tool-page wrap" id="contenuto">
   <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/#strumenti">Strumenti</a><span>/</span><span aria-current="page">Convertitore consumi</span></nav>
-  <p class="kicker"><i></i> Strumento gratuito</p>
   <h1>Converti il consumo della tua auto.</h1>
-  <p class="lead">Inserisci il valore che leggi sul cruscotto e scegli la sua unità. Il risultato si aggiorna mentre scrivi.</p>
-  <div class="ticket">
+  <p class="lead">Passa gratis da km/L a L/100 km e viceversa. Inserisci il valore che leggi sul cruscotto e scegli la sua unità.</p>
+  <div class="ticket consumo-ticket">
     <form id="calcolatore" aria-label="Convertitore consumi">
       <div class="fields">
         <label>Consumo<input name="consumo" inputmode="decimal" value="15" autocomplete="off"></label>
-        <label>Unità del consumo<select name="unita"><option value="kml">km/L</option><option value="l100">L/100 km</option></select></label>
+        <label>Unità<select name="unita"><option value="kml">km/L</option><option value="l100">L/100 km</option></select></label>
       </div>
     </form>
     <div class="estimate"><h2>Consumo equivalente</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p></div></div>

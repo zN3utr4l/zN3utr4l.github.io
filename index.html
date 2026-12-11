@@ -19,6 +19,152 @@
 <meta name="twitter:image:alt" content="App utili. Dati tuoi. Le icone di PumpLog, Carburo e Cattedra.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"App utili. Dati tuoi.","url":"https://zn3utr4l.github.io/","inLanguage":"it"}</script>
 <style>
-:root{--bg:#111513;--ink:#f5efe4;--muted:#9ead9f;--line:#39433d;--green:#41c4a5;--orange:#ff6d2d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}.wrap{width:min(1040px,calc(100% - 36px));margin:auto}header{padding:70px 0 45px;border-bottom:1px solid var(--line)}.tag{font:12px ui-monospace,monospace;color:var(--muted);letter-spacing:.15em}h1{font-size:clamp(48px,8vw,84px);line-height:.98;letter-spacing:-.06em;margin:14px 0}header p{font-size:19px;color:var(--muted);max-width:650px;line-height:1.6}.apps{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:45px 0 90px}.app{min-height:390px;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;text-decoration:none;color:inherit}.app small{font:11px ui-monospace,monospace;color:var(--muted)}.app h2{font-size:50px;letter-spacing:-.05em;margin:auto 0 8px}.app p{color:var(--muted);line-height:1.6}.app b{margin-top:20px}.carburo:hover{border-color:var(--green)}.carburo h2,.carburo b{color:var(--green)}.pump:hover{border-color:var(--orange)}.pump h2,.pump b{color:var(--orange)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font:12px ui-monospace,monospace}footer a{color:var(--ink)}@media(max-width:700px){.apps{grid-template-columns:1fr}.app{min-height:300px}}
-.cattedra:hover{border-color:#8fbdff}.cattedra h2,.cattedra b{color:#8fbdff}@media(min-width:950px){.apps{grid-template-columns:repeat(3,1fr)}}
-</style></head><body><header class="wrap"><p class="tag">GIUSEPPE CHIRICO · zN3utr4l</p><h1>App utili.<br>Dati tuoi.</h1><p>Progetto strumenti semplici, local-first e trasparenti: meno account obbligatori, più valore già dal primo utilizzo.</p></header><main class="apps wrap"><a class="app carburo" href="Carburo/"><small>AUTO · COSTI · CONSUMI</small><h2>Carburo</h2><p>Scopri quanto costa davvero guidare, dal pieno alle scadenze.</p><b>Visita Carburo →</b></a><a class="app pump" href="PumpLog/"><small>PALESTRA · SCHEDE · PROGRESSI</small><h2>PumpLog</h2><p>Segna ogni serie, misura i progressi e sfida il tuo gruppo.</p><b>Visita PumpLog →</b></a><a class="app cattedra" href="Cattedra/"><small>SCUOLA · GPS · SUPPLENZE</small><h2>Cattedra</h2><p>Controlla il punteggio GPS e cerca interpelli nella tua provincia.</p><b>Visita Cattedra →</b></a></main><footer class="wrap">Giuseppe Chirico · <a href="mailto:giuseppe.chirico.gc1@gmail.com">Contatti</a> · <a href="https://github.com/zN3utr4l">GitHub</a></footer></body></html>
+@font-face {
+  font-family: Bricolage;
+  src: url("Cattedra/assets/fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("Carburo/assets/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #f4ecda;
+  --ink: #24231b;
+  --muted: #51493c;
+  --line: #a39984;
+  --gutter: max(clamp(1rem, 5vw, 4rem), (100% - 74rem) / 2);
+  --display: Bricolage, Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.45 Inter, system-ui, sans-serif; }
+::selection { background: #e8ad67; color: var(--ink); }
+header, footer, .project { padding-inline: var(--gutter); }
+header {
+  display: grid; align-items: end; gap: .75rem 3rem;
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(1.75rem, 4vw, 3.5rem);
+  background: #111513; color: var(--paper);
+}
+h1, h2, p { margin: 0; }
+h1 { font: 800 clamp(2.85rem, 8vw, 6rem)/.93 var(--display); letter-spacing: -.04em; overflow-wrap: anywhere; }
+header p { max-width: 34ch; color: #e0d4bc; font-size: clamp(1rem, 2vw, 1.2rem); }
+.project {
+  display: grid; grid-template-columns: minmax(0, 1fr) min(29vw, 14rem) auto;
+  grid-template-areas: "title art arrow" "copy art arrow";
+  align-items: center; gap: .2rem clamp(.55rem, 2vw, 2rem); padding-block: clamp(1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--line); color: var(--accent); text-decoration: none;
+}
+.project h2 { grid-area: title; align-self: end; font: 750 clamp(1.75rem, 5vw, 4.5rem)/1 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.project p { grid-area: copy; align-self: start; max-width: 42ch; color: var(--muted); }
+.project .art { grid-area: art; display: block; width: 100%; height: auto; overflow: visible; }
+.project::after {
+  content: ""; grid-area: arrow; width: .56rem; height: .56rem; margin-inline-end: .15rem;
+  border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg;
+}
+.project:is(:hover, :focus-visible, :active) h2 { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .11em; }
+.carburo { --accent: #00443f; }
+.pump { --accent: #8a381d; }
+.cattedra { --accent: #223f73; }
+.portfolio { --accent: #52374b; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.project:focus-visible { outline-offset: -5px; }
+footer { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: .75rem 1.25rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-underline-offset: .2em; }
+@media (min-width: 48rem) {
+  header { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  .project { grid-template-columns: minmax(0, 1fr) minmax(13rem, 30%) 2rem; }
+  .project:nth-child(even) :is(h2, p) { margin-inline-start: clamp(1rem, 7vw, 6.5rem); }
+  .project .art { width: min(100%, 16rem); }
+  .project:nth-child(odd) .art { justify-self: end; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art g { transform-box: fill-box; transform-origin: center; transition: transform .38s cubic-bezier(.16, 1, .3, 1); }
+  .carburo:is(:hover, :focus-visible, :active) .art g { transform: translate(4px, -2px); }
+  .pump:is(:hover, :focus-visible, :active) .art g { transform: rotate(5deg); }
+  .cattedra:is(:hover, :focus-visible, :active) .art g { transform: translateY(-5px) rotate(-3deg); }
+  .portfolio:is(:hover, :focus-visible, :active) .art g { transform: translateY(-5px); }
+}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Giuseppe<br>Chirico</h1>
+    <p>Sviluppo app per Android e per il web, dedicate all’auto, alla palestra e alla scuola.</p>
+  </header>
+  <main>
+      <a class="project carburo" href="Carburo/">
+        <h2>Carburo</h2>
+        <p>Controlla i consumi, le spese e le scadenze dell’auto.</p>
+        <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
+          <circle cx="181" cy="27" r="20" fill="#db643b"/>
+          <path d="M5 69 44 31q9-8 22-3l47 28 37-19q10-5 24 2l60 34v13H5Z" fill="#9db49a"/>
+          <path d="M5 74q50-21 88-10t59-7q33-12 82 14v20H5Z" fill="#467e6d"/>
+          <g>
+            <path d="M130 53c16 7-35 11-27 21 5 6 35 9 23 16-6 4-24 8-53 13h109c14-7 11-13-5-19-9-4-29-8-30-13s21-11-8-18Z" fill="#24453d"/>
+            <path d="M129 50c15 7-37 12-29 22 5 6 35 9 23 16-6 4-24 9-53 14h109c14-7 11-14-5-20-9-4-29-8-30-13s22-12-7-19Z" fill="#172f2b" stroke="#f6dfb3" stroke-width="1.5"/>
+            <path d="M133 51c18 8-20 13-9 22 6 6 42 13 32 19q-5 4-21 9" fill="none" stroke="#f6dfb3" stroke-width="2" stroke-dasharray="7 5"/>
+          </g>
+        </svg>
+      </a>
+      <a class="project pump" href="PumpLog/">
+        <h2>PumpLog</h2>
+        <p>Registra le serie in palestra, segui i progressi e sfida il tuo gruppo.</p>
+        <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
+          <ellipse cx="120" cy="88" rx="98" ry="9" fill="#675141" opacity=".19"/>
+          <g>
+            <path d="M11 53h218v12H11a6 6 0 0 1 0-12Z" fill="#39352e"/>
+            <path d="M12 54h217v4H12Z" fill="#a99a88"/>
+            <path d="m87 54 7 11m2-11 7 11m2-11 7 11m2-11 7 11m2-11 7 11m2-11 7 11m2-11 7 11m-54-11-7 11m16-11-7 11m16-11-7 11m16-11-7 11m16-11-7 11m16-11-7 11m16-11-7 11" stroke="#272420" opacity=".8"/>
+            <path d="M26 30l11-8h14l13 11v48L52 90H37l-11-9Zm139 0 11-8h14l13 11v48l-12 9h-15l-11-9Z" fill="#673c2b"/>
+            <path d="m37 22 14-7h14l14 12v54L66 91H50L37 81Zm139 0 14-7h14l14 12v54l-13 10h-16l-13-10Z" fill="#ba4b2a" stroke="#432a20" stroke-width="2"/>
+            <path d="m43 27 11-6h9l10 9m109-3 11-6h9l10 9" fill="none" stroke="#f89551" stroke-width="3"/>
+            <path d="m60 43 7 4v17l-7 4-7-4V47Zm139 0 7 4v17l-7 4-7-4V47Z" fill="#643627"/>
+            <path d="M52 82h15m124 0h15" stroke="#e8824f" stroke-width="2"/>
+          </g>
+        </svg>
+      </a>
+      <a class="project cattedra" href="Cattedra/">
+        <h2>Cattedra</h2>
+        <p>Calcola il punteggio GPS e cerca gli interpelli per le supplenze.</p>
+        <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
+          <path d="M29 91q84-5 182 0l-14 3-158 2Z" fill="#9e8d70" opacity=".4"/>
+          <path d="m156 91 56-13 3 6-57 14-6-2Z" fill="#fffdf3" stroke="#9c896a" stroke-width="1.5"/>
+          <path d="m157 98 58-14-2 2-54 15Z" fill="#c6b89d"/>
+          <g>
+            <path d="M99 24v-9q0-9 13-9h15q13 0 13 9v9" fill="none" stroke="#263b62" stroke-width="6"/>
+            <path d="M60 26h99l13 9 5 45-12 12H67q-9-1-11-12V38q0-10 4-12Z" fill="#20375d"/>
+            <path d="M64 28h91l8 13-2 41q-2 7-10 7H65q-8 0-8-9V38q0-10 7-10Z" fill="#3b6297"/>
+            <path d="M59 27q2-5 12-5h79q10 0 11 8l-1 19q-24 14-53 14T56 50l-1-13q0-7 4-10Z" fill="#628aba" stroke="#253e64" stroke-width="2"/>
+            <path d="M62 35q4-6 12-6h73q5 0 8 4M64 48q43 19 88-1M67 82h83" fill="none" stroke="#a8bfda" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <path d="M101 25h16v48l-8 7-8-7Z" fill="#263e66"/>
+            <rect x="98" y="49" width="22" height="17" rx="3" fill="none" stroke="#f0be65" stroke-width="4"/>
+            <path d="M108 59v9" stroke="#f0be65" stroke-width="2"/>
+          </g>
+        </svg>
+      </a>
+      <a class="project portfolio" href="/portfolio/">
+        <h2>Portfolio</h2>
+        <p>Il mio percorso da sviluppatore e i progetti a cui ho lavorato.</p>
+        <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
+          <circle cx="173" cy="30" r="23" fill="#d2a574"/>
+          <path d="M12 83h216v12H12Z" fill="#a89386"/>
+          <path d="M12 96h216m-191 5h64m27 0h78" stroke="#6e5961" stroke-width="2"/>
+          <g>
+            <path d="M24 49h32v39H24Zm35-18h40v57H59Zm43-14h44v71h-44Zm47 37h30v34h-30Zm33-15h31v49h-31Z" fill="#322735"/>
+            <path d="m56 49 9 7v32h-9Zm43-18 10 8v49H99Zm47-14 12 12v59h-12Zm33 37 10 7v27h-10Zm34-15 9 9v40h-9Z" fill="#6e4954"/>
+            <path d="M110 12h28v5h-28Zm13-8h2v8h-2ZM69 25h21v6H69Zm118 8h20v6h-20Z" fill="#322735"/>
+            <path d="M32 59h6m7 0h5M32 71h6m31-30h6m8 0h6M69 54h6m8 13h6m23-40h6m9 0h8m-23 13h6m-6 13h6m9 0h8m-8 14h8m22-4h5m5 10h5m18-23h5m7 12h5m-17 12h5" stroke="#f3bd72" stroke-width="4"/>
+          </g>
+        </svg>
+      </a>
+  </main>
+  <footer>
+    <a href="mailto:giuseppe.chirico.gc1@gmail.com">Contatti</a>
+    <a href="https://github.com/zN3utr4l">GitHub</a>
+  </footer>
+</body>
+</html>
