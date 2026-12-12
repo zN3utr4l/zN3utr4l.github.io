@@ -73,9 +73,11 @@
       const testo = 'main :is(h2,h3,p,figcaption,dt,dd), footer p'
       const ostacoli = document.querySelectorAll(testo + ', main a[href], main button, input, select, summary, video[controls], footer a')
       // Misura le singole righe solo quando il paragrafo entra nell'angolo.
+      const compatta = 48
+      const bordoChiudi = a => a.left - (a.width > compatta ? 10 : 0)
       function spazio(a) {
         let y = a.top
-        const interseca = r => r.right > a.left - 10 && r.left < a.right && r.bottom > y - 25 && r.top < y + a.height && r.height
+        const interseca = r => r.right > bordoChiudi(a) && r.left < a.right && r.bottom > y - 25 && r.top < y + a.height && r.height
         for (let i = ostacoli.length - 1; i >= 0; i--) {
           const el = ostacoli[i], r = el.getBoundingClientRect()
           if (!interseca(r)) continue
@@ -94,21 +96,28 @@
       }
       function aggiorna() {
         frame = 0
-        const r = slot.getBoundingClientRect(), a = ancora.getBoundingClientRect()
+        const r = slot.getBoundingClientRect()
+        let a = ancora.getBoundingClientRect()
         if (!r.width) { host.hidden = chiudi.hidden = true; return }
         const fermo = Math.min(innerHeight * .74, innerHeight - r.height)
         const partenza = Math.max(0, scrollY + r.top - fermo)
         let p = Math.min(1, Math.max(0, (scrollY - partenza) / Math.max(1, .9 * (scrollY + r.bottom) - partenza)))
         p = ridotto.matches ? +(p > .25) : p * p * (3 - 2 * p)
-        const y = p >= .98 ? spazio(a) : a.top
-        const occupato = a.top - y > Math.min(155, innerHeight * .24)
+        let y = p >= .98 ? spazio(a) : a.top
+        const margine = Math.min(155, innerHeight * .24)
+        if (a.top - y > margine && a.width > compatta) {
+          const height = compatta * a.height / a.width
+          a = { width: compatta, height, left: a.right - compatta, right: a.right, top: a.bottom - height }
+          y = spazio(a)
+        }
+        const occupato = a.top - y > margine
         host.hidden = occupato
         host.style.pointerEvents = p > 0 && p < .98 ? 'none' : ''
         host.style.width = r.width + 'px'
         host.style.height = r.height + 'px'
         host.style.transform = `translate(${lerp(r.left, a.left, p)}px,${lerp(r.top, y, p)}px) scale(${lerp(1, a.width / r.width, p)})`
         chiudi.hidden = occupato || p < .98
-        chiudi.style.transform = `translate(${a.left - 10}px,${y - 25}px)`
+        chiudi.style.transform = `translate(${bordoChiudi(a)}px,${y - 25}px)`
       }
       const pianifica = () => { frame ||= requestAnimationFrame(aggiorna) }
       addEventListener('scroll', pianifica, { passive: true, signal })

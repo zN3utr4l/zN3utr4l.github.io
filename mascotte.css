@@ -7,7 +7,7 @@
 .mascotte.vola { position: fixed; left: 0; top: 0; z-index: 40; transform-origin: 0 0; will-change: transform }
 .mascotte-ancora {
   position: fixed; z-index: -1; visibility: hidden; pointer-events: none; width: clamp(72px, 20vw, 104px);
-  right: max(12px, env(safe-area-inset-right));
+  right: max(clamp(3px, 3vw - 12px, 12px), env(safe-area-inset-right));
   bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--mascotte-sopra, 0px));
 }
 .mascotte-chiudi {
