@@ -28,6 +28,7 @@
   <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/pedana.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 720px)">
+  <link rel="stylesheet" href="/mascotte.css">
   <link rel="stylesheet" href="./style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -147,7 +148,7 @@
             <img src="assets/progressi.jpg" width="486" height="990" alt="Pagina Progressi con il grafico dell’andamento di un esercizio nel tempo." loading="lazy" decoding="async">
           </picture>
         </div>
-        <button class="ghisa" type="button" aria-label="Fai salutare Ghisa, la mascotte di PumpLog" disabled><img src="assets/ghisa.svg" alt="" aria-hidden="true" width="282" height="270" decoding="async"></button>
+        <div class="mascotte-slot ghisa-slot"><button class="ghisa mascotte" type="button" aria-label="Fai salutare Ghisa, la mascotte di PumpLog" disabled><img src="assets/ghisa.svg" alt="" aria-hidden="true" width="282" height="270" decoding="async"></button></div>
         <button type="button" class="zoom" id="ingrandisci" aria-haspopup="dialog" aria-label="Ingrandisci la schermata dell’app" title="Ingrandisci la schermata" hidden></button>
       </div>
       <div class="switcher"><p class="switch-label" aria-hidden="true">Dentro l’app</p>
@@ -267,6 +268,7 @@
       link.hidden = false
     }
   </script>
+  <script src="/mascotte.js"></script>
   <script>
     const ingrandisci = document.getElementById('ingrandisci')
     const dialogo = document.querySelector('.screen-dialog')
@@ -312,11 +314,20 @@
       vedi.observe(document.getElementById('chiusura'))
 
       // Cambiare il frammento riavvia il saluto dall’SVG già in cache.
-      for (const pulsante of document.querySelectorAll('.ghisa, .ghisa-host')) {
+      for (const pulsante of document.querySelectorAll('.ghisa-host')) {
         const immagine = pulsante.querySelector('img')
         pulsante.disabled = movimentoRidotto.matches
         movimentoRidotto.addEventListener('change', ({ matches }) => { pulsante.disabled = matches })
         pulsante.addEventListener('click', () => { immagine.src = 'assets/ghisa.svg#' + Date.now() })
+      }
+      const ghisa = document.querySelector('.ghisa')
+      if (typeof Mascotte !== 'undefined') {
+        Mascotte.dock(ghisa, 'Ghisa')
+        Mascotte.anima(ghisa, '/PumpLog/assets/ghisa-live.js', svg => {
+          const rig = GhisaLive.buildGhisa(svg)
+          GhisaLive.equipGhisa(rig, 'headphones')
+          return rig
+        }, ['wave', 'curl', 'flex', 'drink', 'cheer'])
       }
     }
   </script>

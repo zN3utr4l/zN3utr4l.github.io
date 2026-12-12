@@ -267,9 +267,8 @@ test('video, sitemap, sottotitoli e saluto fanno riferimento ai file locali', ()
   const captions = '/Cattedra/media/captions/launch-cattedra-vertical.it.vtt'
   assert.ok(html.includes('<track src="' + captions + '" kind="captions" srclang="it"'))
   assert.match(read(captions.slice(1)), /^WEBVTT/)
-  assert.match(html, /id="saluta"[^>]*><video\b[^>]*><source[^>]*src="\/Cattedra\/assets\/saluto\.webm"/)
-  assert.match(html, /script\.src = '\/Cattedra\/assets\/fibbia-live\.js'/)
-  assert.match(read('Cattedra/style.css'), /background: url\("\/Cattedra\/assets\/fibbia-440\.webp"\)/)
+  assert.match(html, /\/Cattedra\/assets\/fibbia-live\.js/)
+  assert.match(html, /\/Cattedra\/assets\/fibbia\.svg/)
   for (const file of ['saluto.webm', 'fibbia-live.js', 'fibbia-440.webp']) {
     assert.ok(statSync(new URL('Cattedra/assets/' + file, root)).size > 0)
   }

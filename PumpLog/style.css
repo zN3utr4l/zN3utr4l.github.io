@@ -173,7 +173,7 @@ p { max-width: 68ch; text-wrap: pretty; }
 .exhibit:has(#vista-scheda:checked) .screen-serie, .exhibit:has(#vista-progressi:checked) .screen-serie { display: none; }
 .exhibit:has(#vista-scheda:checked) .screen-scheda, .exhibit:has(#vista-progressi:checked) .screen-progressi { display: block; }
 .ghisa, .ghisa-host { display: block; padding: 0; border: 0; border-radius: 1rem; background: none; transition: scale .15s var(--ease); }
-.ghisa { position: absolute; width: 41%; left: -8%; bottom: -7%; rotate: -4deg; }
+.ghisa-slot { position: absolute; width: 40%; left: -6%; bottom: -1%; aspect-ratio: 4 / 5; }
 .ghisa img, .ghisa-host img { width: 100%; height: auto; }
 .ghisa:disabled, .ghisa-host:disabled { cursor: default; }
 .ghisa:active:not(:disabled), .ghisa-host:active:not(:disabled) { scale: .98; }

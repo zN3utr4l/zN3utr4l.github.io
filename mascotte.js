@@ -1,0 +1,163 @@
+/* Mascotte della landing: resta nello slot del hero, scende nell’angolo in basso a destra con lo scorrimento
+   e ogni tanto fa un gesto da sola. Lo slot non si muove mai, quindi il ritorno in cima è identico. */
+(() => {
+  const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
+  const lerp = (a, b, t) => a + (b - a) * t
+  window.Mascotte = {
+    anima(host, src, crea, gesti) {
+      let rig, turno = 0, frame
+      function ferma() {
+        cancelAnimationFrame(frame)
+        host.disabled = ridotto.matches || !rig
+        if (!rig) return
+        if (rig.kind === 'fibbia') rig.render(rig.sample('idle', 0))
+        else {
+          rig.play('idle', { mix: 0 })
+          rig.update(0)
+        }
+      }
+      host.addEventListener('click', () => {
+        if (!rig || ridotto.matches) return
+        cancelAnimationFrame(frame)
+        const gesto = gesti[turno++ % gesti.length]
+        const inizio = performance.now()
+        let ultimo = inizio
+        if (rig.kind !== 'fibbia') rig.play(gesto, { mix: .1 })
+        function mostra(ora) {
+          if (rig.kind === 'fibbia') {
+            const t = Math.max(0, (ora - inizio) / 1000)
+            if (t >= rig.anims[gesto].dur) return ferma()
+            rig.render(rig.sample(gesto, t))
+          } else {
+            rig.update(Math.max(0, Math.min(.1, (ora - ultimo) / 1000)))
+            ultimo = ora
+            if (rig.curName === 'idle') return ferma()
+          }
+          frame = requestAnimationFrame(mostra)
+        }
+        frame = requestAnimationFrame(mostra)
+      })
+      const script = document.createElement('script')
+      script.src = src
+      script.onload = () => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        svg.setAttribute('aria-hidden', 'true')
+        rig = crea(svg)
+        ferma()
+        host.replaceChildren(svg)
+        ridotto.addEventListener('change', ferma)
+        document.addEventListener('visibilitychange', () => { if (document.hidden) ferma() })
+      }
+      document.head.append(script)
+    },
+    dock(host, nome) {
+      const slot = host.parentElement
+      try { if (sessionStorage.getItem('mascotte-chiusa-' + nome)) return } catch {}
+      const ancora = document.createElement('div')
+      ancora.className = 'mascotte-ancora'
+      ancora.setAttribute('aria-hidden', 'true')
+      ancora.style.aspectRatio = getComputedStyle(slot).aspectRatio
+      const chiudi = document.createElement('button')
+      chiudi.type = 'button'
+      chiudi.className = 'mascotte-chiudi'
+      chiudi.hidden = true
+      chiudi.setAttribute('aria-label', 'Nascondi ' + nome)
+      chiudi.innerHTML = '<span>×</span>'
+      document.body.append(ancora, host, chiudi)
+      host.classList.add('vola')
+
+      const fine = new AbortController()
+      const { signal } = fine
+      let frame = 0, timer
+      const barra = document.querySelector('.install-bar')
+      const testo = 'main :is(h2,h3,p,figcaption,dt,dd), footer p'
+      const ostacoli = document.querySelectorAll(testo + ', main a[href], main button, input, select, summary, video[controls], footer a')
+      // Misura le singole righe solo quando il paragrafo entra nell'angolo.
+      function spazio(a) {
+        let y = a.top
+        const interseca = r => r.right > a.left - 10 && r.left < a.right && r.bottom > y - 25 && r.top < y + a.height && r.height
+        for (let i = ostacoli.length - 1; i >= 0; i--) {
+          const el = ostacoli[i], r = el.getBoundingClientRect()
+          if (!interseca(r)) continue
+          if (!el.matches(testo)) {
+            y = r.top - a.height - 6
+            continue
+          }
+          const righe = document.createRange()
+          righe.selectNodeContents(el)
+          const zone = righe.getClientRects()
+          for (let j = zone.length - 1; j >= 0; j--) {
+            if (interseca(zone[j])) y = zone[j].top - a.height - 6
+          }
+        }
+        return y
+      }
+      function aggiorna() {
+        frame = 0
+        const r = slot.getBoundingClientRect(), a = ancora.getBoundingClientRect()
+        if (!r.width) { host.hidden = chiudi.hidden = true; return }
+        const fermo = Math.min(innerHeight * .74, innerHeight - r.height)
+        const partenza = Math.max(0, scrollY + r.top - fermo)
+        let p = Math.min(1, Math.max(0, (scrollY - partenza) / Math.max(1, .9 * (scrollY + r.bottom) - partenza)))
+        p = ridotto.matches ? +(p > .25) : p * p * (3 - 2 * p)
+        const y = p >= .98 ? spazio(a) : a.top
+        const occupato = a.top - y > Math.min(155, innerHeight * .24)
+        host.hidden = occupato
+        host.style.pointerEvents = p > 0 && p < .98 ? 'none' : ''
+        host.style.width = r.width + 'px'
+        host.style.height = r.height + 'px'
+        host.style.transform = `translate(${lerp(r.left, a.left, p)}px,${lerp(r.top, y, p)}px) scale(${lerp(1, a.width / r.width, p)})`
+        chiudi.hidden = occupato || p < .98
+        chiudi.style.transform = `translate(${a.left - 10}px,${y - 25}px)`
+      }
+      const pianifica = () => { frame ||= requestAnimationFrame(aggiorna) }
+      addEventListener('scroll', pianifica, { passive: true, signal })
+      addEventListener('resize', pianifica, { signal })
+      const osserva = new ResizeObserver(pianifica)
+      osserva.observe(document.documentElement)
+      osserva.observe(slot)
+      if (barra) {
+        const riservaSpazio = () => {
+          const altezza = barra.classList.contains('on') ? barra.offsetHeight : 0
+          ancora.style.setProperty('--mascotte-sopra', altezza ? (altezza + 10) + 'px' : '0px')
+          pianifica()
+        }
+        const dimensioni = new ResizeObserver(riservaSpazio)
+        dimensioni.observe(barra)
+        signal.addEventListener('abort', () => dimensioni.disconnect())
+        const cambio = new MutationObserver(riservaSpazio)
+        cambio.observe(barra, { attributes: true, attributeFilter: ['class'] })
+        signal.addEventListener('abort', () => cambio.disconnect())
+      }
+
+      // Gesto irregolare e raro, solo se la mascotte si vede e la pagina è in primo piano.
+      function prossimo() {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          const r = host.getBoundingClientRect()
+          if (!document.hidden && !ridotto.matches && !host.disabled && !host.hidden && r.bottom > 0 && r.top < innerHeight &&
+              !document.querySelector('dialog[open]')) host.click()
+          prossimo()
+        }, 12000 + Math.random() * 18000)
+      }
+      document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : prossimo(), { signal })
+
+      chiudi.addEventListener('click', () => {
+        try { sessionStorage.setItem('mascotte-chiusa-' + nome, '1') } catch {}
+        fine.abort()
+        cancelAnimationFrame(frame)
+        osserva.disconnect()
+        clearTimeout(timer)
+        host.classList.remove('vola')
+        host.removeAttribute('style')
+        host.hidden = false
+        slot.append(host)
+        ancora.remove()
+        chiudi.remove()
+        host.focus({ preventScroll: true })
+      })
+      aggiorna()
+      prossimo()
+    }
+  }
+})()

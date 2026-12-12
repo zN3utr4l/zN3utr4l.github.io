@@ -20,9 +20,11 @@
   <link rel="preload" href="/Carburo/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Carburo/assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Carburo/assets/carta-stradale.svg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="/mascotte.css">
   <link rel="stylesheet" href="/Carburo/style.css">
   <style>@view-transition { navigation: none }</style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Carburo: app per consumi e spese auto","url":"https://zn3utr4l.github.io/Carburo/","inLanguage":"it","author":{"@type":"Person","name":"Giuseppe Chirico"}}</script>
+  <script defer src="/mascotte.js"></script>
   <script defer src="invito.js"></script>
   <script defer src="garage.js"></script>
   <script defer src="assets/pagina.js"></script>
@@ -107,7 +109,7 @@
       <div class="scene">
         <picture class="landscape"><source media="(max-width: 500px)" type="image/avif" srcset="assets/strada-600.avif"><source type="image/avif" srcset="assets/strada-600.avif 600w, assets/strada-1100.avif 1100w" sizes="(max-width: 760px) 100vw, 52vw"><source type="image/webp" srcset="assets/strada-600.webp 600w, assets/strada-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 52vw"><img src="assets/strada.jpg" width="900" height="600" alt="" aria-hidden="true" fetchpriority="high"></picture>
         <a class="phone" href="assets/garage.png" title="Ingrandisci la schermata" id="anteprima"><picture><source type="image/webp" srcset="/Carburo/assets/garage-270.webp 270w, /Carburo/assets/garage-540.webp 540w" sizes="(max-width: 760px) 35vw, 200px"><img src="/Carburo/assets/garage.png" width="540" height="960" alt="Pagina Carburo con consumo medio, costo al chilometro e ultimi movimenti" decoding="async"></picture></a>
-        <button id="saluta" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio" disabled><video muted playsinline preload="none" poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button>
+        <div class="mascotte-slot saluta-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio" disabled><video muted playsinline preload="none" poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button></div>
       </div>
       <figcaption class="screen-picker"><span>Dentro l’app</span><div aria-label="Schermata da mostrare" role="group" hidden>
       <button type="button" data-screen="garage" aria-pressed="true">Garage</button><button type="button" data-screen="consumo" aria-pressed="false">Consumi</button><button type="button" data-screen="spese" aria-pressed="false">Spese</button><button type="button" data-screen="mappa" aria-pressed="false">Prezzi vicino a te</button></div></figcaption>

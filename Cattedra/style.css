@@ -154,16 +154,8 @@ footer nav a:hover, .wordmark:hover { text-decoration: underline; }
 .chalk-arrow { position: absolute; left: 36cqw; top: 3cqw; width: 19cqw; stroke: var(--chalk); stroke-width: 3; opacity: .85; }
 .phone { position: absolute; z-index: 1; right: 6cqw; bottom: -.4cqw; width: 39cqw; padding: 1cqw; border-radius: 4.8cqw; background: #0f1830; box-shadow: 1.6cqw 2.6cqw 4cqw #0b1f1799, inset 0 0 0 2px #46527a; transform: rotate(3deg); transform-origin: bottom right; }
 .phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: left top; border-radius: 3.9cqw; background: #f2f2f7; }
-#saluta { --foto-label: max(1.15rem, 4.7cqw); position: absolute; z-index: 2; left: 6cqw; bottom: 5cqw; width: 37cqw; aspect-ratio: 740 / 727; padding: 0; border: 1cqw solid var(--paper); border-bottom-width: var(--foto-label); border-radius: 1.4cqw; background: url("/Cattedra/assets/fibbia-440.webp") center / cover; box-shadow: 1cqw 2cqw 3cqw #0b1f1780; rotate: -3deg; cursor: pointer; transform-origin: 42% 100%; }
-#saluta:disabled { border-bottom-width: 1cqw; cursor: default; }
-.saluta-etichetta { position: absolute; inset: auto 0 calc(-1 * var(--foto-label)); color: var(--blue-deep); font: 720 clamp(.7rem, 2.55cqw, .88rem)/var(--foto-label) var(--display); }
-#saluta:is(:disabled, .in-saluto) .saluta-etichetta { visibility: hidden; }
-/* Il bordo basso del filmato rimane dietro la mensola. */
-#saluta:not(:disabled):is(.in-saluto, :has(svg)) { left: -5cqw; bottom: -1cqw; overflow: clip; width: 64cqw; aspect-ratio: 288 / 252; border: 0; background: transparent; box-shadow: none; rotate: none; }
-#saluta video, #saluta svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% * 360 / 252); }
-#saluta:not(.in-saluto) video, #saluta:disabled :is(video, svg) { visibility: hidden; }
+.fibbia-slot { position: absolute; z-index: 2; left: 0; bottom: -5cqw; width: 43cqw; aspect-ratio: 288 / 360; }
 #saluta:focus-visible { outline-offset: 4px; }
-#saluta:not(:disabled):is(.in-saluto, :has(svg)):focus-visible { outline-offset: -6px; border-radius: 20px; }
 .board:has(.screen-picker[hidden]) .scene { margin-bottom: 8px; }
 .screen-picker { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding: .7rem clamp(.5rem, 2vw, 1.4rem) .6rem; border-radius: 0 0 2px 2px; border-top: 2px solid var(--wood-edge); background: var(--wood-dark); color: var(--chalk); font-size: .875rem; box-shadow: 0 -7px 0 var(--wood-light), 0 -10px 18px #0b1f1766; }
 .screen-picker > span { font-weight: 650; }
@@ -359,7 +351,6 @@ article .sources { margin-top: 32px; padding-top: 22px; border-top: 1px solid va
   .hero-copy { padding-right: clamp(22px, 4.2vw, 56px); padding-bottom: 0; }
   .hero-actions { grid-template-columns: minmax(0, 1fr); }
   .scene { width: min(100%, 30rem); margin-inline: auto; aspect-ratio: 1 / .92; }
-  #saluta:not(:disabled):is(.in-saluto, :has(svg)) { left: -2cqw; width: 58cqw; }
   .screen-picker { justify-content: center; padding: .7rem .4rem .5rem; }
   .screen-picker > span { width: 100%; text-align: center; }
   .screen-picker div { flex-wrap: wrap; justify-content: center; }
@@ -443,8 +434,6 @@ article .sources { margin-top: 32px; padding-top: 22px; border-top: 1px solid va
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .shelf a:hover { translate: 0 -4px; rotate: -1deg; }
-  #saluta:not(:disabled, .in-saluto, :has(svg)) { transition: translate .2s var(--ease), rotate .2s var(--ease); }
-  #saluta:not(:disabled, .in-saluto, :has(svg)):hover { translate: 0 -1.2cqw; rotate: -1deg; }
 }
 @keyframes sparisce { to { opacity: 0; } }
 @keyframes entra { from { opacity: 0; translate: 0 3%; } }
