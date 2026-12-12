@@ -52,7 +52,6 @@
     },
     dock(host, nome) {
       const slot = host.parentElement
-      try { if (sessionStorage.getItem('mascotte-chiusa-' + nome)) return } catch {}
       const ancora = document.createElement('div')
       ancora.className = 'mascotte-ancora'
       ancora.setAttribute('aria-hidden', 'true')
@@ -152,7 +151,6 @@
       document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : prossimo(), { signal })
 
       chiudi.addEventListener('click', () => {
-        try { sessionStorage.setItem('mascotte-chiusa-' + nome, '1') } catch {}
         fine.abort()
         cancelAnimationFrame(frame)
         osserva.disconnect()

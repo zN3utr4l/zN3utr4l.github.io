@@ -42,7 +42,7 @@ test('il CSS condiviso ancora la mascotte nell’angolo con safe area e rispetta
   assert.match(css, /@media print/)
 })
 
-function ambiente({ ridotto = false, scrollY = 0 } = {}) {
+function ambiente({ ridotto = false, scrollY = 0, storage = { getItem: () => null, setItem() {} } } = {}) {
   const timer = [], ascolti = {}
   const elemento = () => ({
     style: {}, hidden: false, disabled: false, parentElement: null, clicks: 0, listeners: {},
@@ -67,7 +67,7 @@ function ambiente({ ridotto = false, scrollY = 0 } = {}) {
     window: {}, document: doc, innerHeight: 800, scrollY,
     matchMedia: () => ({ matches: ridotto }),
     getComputedStyle: () => ({ aspectRatio: '4 / 5' }),
-    sessionStorage: { getItem: () => null, setItem() {} },
+    sessionStorage: storage,
     ResizeObserver: class { observe() {} disconnect() {} },
     requestAnimationFrame: fn => fn(), cancelAnimationFrame() {},
     setTimeout: (fn, ms) => timer.push({ fn, ms }), clearTimeout() {},
@@ -129,6 +129,18 @@ test('nascondere la mascotte mantiene il punto di lettura', () => {
   ctx.Mascotte.dock(host, 'Ghisa')
   chiudi.listeners.click()
   assert.equal(host.focusOpts?.preventScroll, true)
+})
+
+test('× nasconde la mascotte solo fino al reload: nessun flag scritto, flag vecchio ignorato', () => {
+  const scritti = []
+  const storage = { getItem: () => '1', setItem: (k, v) => scritti.push([k, v]) }
+  const { ctx, host, chiudi, doc } = ambiente({ storage })
+  let aggiunti = 0
+  doc.body.append = () => { aggiunti++ }
+  ctx.Mascotte.dock(host, 'Ghisa')
+  assert.equal(aggiunti, 1)
+  chiudi.listeners.click()
+  assert.deepEqual(scritti, [])
 })
 
 test('i gesti sono irregolari, si fermano a pagina nascosta e non partono con movimento ridotto', () => {
