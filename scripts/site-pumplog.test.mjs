@@ -235,3 +235,49 @@ test('Il kill-switch PWA coincide con la versione pubblicata', () => {
   const normalized = read('PumpLog/sw.js').replaceAll('\r\n', '\n')
   assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a503af451a6c93382eb560d218afb9f7059a4da3c5ff513dafc9441786ef7db4')
 })
+
+test('Il bilanciere segue la lettura anche senza la timeline CSS', () => {
+  const script = read('PumpLog/lettura.js')
+  const listeners = new Map()
+  const frames = []
+  const values = []
+  const root = {
+    scrollHeight: 1400,
+    clientHeight: 400,
+    style: { setProperty: (name, value) => values.push([name, value]) }
+  }
+  const window = {
+    scrollY: 0,
+    addEventListener: (name, handler, options) => listeners.set(name, { handler, options })
+  }
+  const context = {
+    window,
+    document: { documentElement: root, body: {} },
+    CSS: { supports: () => true },
+    ResizeObserver: class { observe() {} },
+    requestAnimationFrame: callback => frames.push(callback)
+  }
+  runInNewContext(script, context)
+  assert.equal(listeners.size, 0)
+  assert.equal(frames.length, 0)
+
+  context.CSS.supports = () => false
+  runInNewContext(script, context)
+  const scroll = listeners.get('scroll')
+  assert.equal(scroll.options.passive, true)
+  frames.shift()()
+  window.scrollY = 250
+  scroll.handler()
+  scroll.handler()
+  assert.equal(frames.length, 1)
+  frames.shift()()
+  window.scrollY = 1010
+  scroll.handler()
+  frames.shift()()
+  root.scrollHeight = root.clientHeight
+  listeners.get('resize').handler()
+  frames.shift()()
+  assert.deepEqual(values, [
+    ['--lettura', '0%'], ['--lettura', '25%'], ['--lettura', '100%'], ['--lettura', '0%']
+  ])
+})

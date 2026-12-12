@@ -103,6 +103,33 @@ test('le risorse locali del foglio di stile esistono', async () => {
   }
 })
 
+test('la mappa prezzi è raggiungibile e offre entrambe le immagini originali anche senza JavaScript', async () => {
+  const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
+  assert.match(html, /<nav aria-label="Principale">[^\n]*href="#mappa-prezzi"/)
+  const spread = html.match(/<section\b[^>]*id="mappa-prezzi"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+  assert.ok(spread)
+  for (const [file, width, height] of [['prezzi-mappa', 1080, 2214], ['prezzi-android-auto', 800, 480]]) {
+    const url = `assets/${file}.webp`
+    assert.ok(spread.includes(`href="${url}"`))
+    assert.ok(spread.includes(`src="${url}" width="${width}" height="${height}"`))
+  }
+  assert.match(spread, /prezzi dimostrativi/i)
+  assert.match(spread, /esempi indipendenti/i)
+  assert.ok(spread.includes('href="assets/mappa.png"'))
+  assert.ok(html.includes('href="prezzi/"'))
+  assert.match(html, /<dialog\b[^>]*aria-labelledby="[^\"]+"/)
+})
+
+test('la barra del viaggio segue lo scorrimento e il saluto di Goccio parte su richiesta', async () => {
+  const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
+  const css = await readFile(join(root, 'Carburo/style.css'), 'utf8')
+  assert.match(html, /class="journey-meter" aria-hidden="true"/)
+  assert.match(css, /animation-timeline:\s*scroll\(root block\)/)
+  const greeting = html.match(/<button id="saluta"[\s\S]*?<\/button>/)?.[0]
+  assert.ok(greeting)
+  assert.doesNotMatch(greeting, /\sautoplay\b/)
+})
+
 test('le pagine statiche caricano statistiche locali e le due informative le descrivono', async () => {
   for (const name of files) {
     const page = await readFile(join(root, 'Carburo', name), 'utf8')
@@ -122,7 +149,7 @@ test('le pagine statiche caricano statistiche locali e le due informative le des
 test('i sei video pubblicano file locali e metadati coerenti con i player', async () => {
   const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json" id="dati-video">([\s\S]*?)<\/script>/)[1])['@graph']
-  // Il saluto decorativo di Goccio (aria-hidden) parte da solo ed è muto: non è un video da guardare.
+  // Il saluto decorativo di Goccio (aria-hidden) è separato dai video con player.
   const videos = [...html.matchAll(/(<video\b[^>]*>)([\s\S]*?)<\/video>/g)].filter(([, tag]) => !/aria-hidden="true"/.test(tag))
   assert.equal(videos.length, 6)
   assert.equal(graph.length, videos.length)

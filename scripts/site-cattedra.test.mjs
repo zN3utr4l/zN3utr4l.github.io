@@ -105,6 +105,57 @@ test('sitemap, indice e guide sono raggiungibili dal sito principale', () => {
   assert.match(read('index.html'), /href="\/?Cattedra\/"/)
 })
 
+test('il gesso avanza con lo scorrimento e si riallinea se cambia l’altezza', () => {
+  for (const file of files().filter(file => !file.endsWith('/privacy.html'))) {
+    const html = read(file)
+    assert.match(html, /class="chalk-progress" aria-hidden="true"/, file)
+    assert.match(html, /<script defer src="\/Cattedra\/assets\/gesso\.js"><\/script>/, file)
+  }
+  const callbacks = new Map()
+  const frames = []
+  const updates = []
+  const track = { style: { setProperty: (_, value) => updates.push(Number(value)) } }
+  const scroller = { scrollHeight: 1400, clientHeight: 400, scrollTop: 250 }
+  const script = read('Cattedra/assets/gesso.js')
+  const window = {
+    addEventListener: (type, cb) => callbacks.set(type, cb),
+    requestAnimationFrame: cb => frames.push(cb),
+  }
+  const context = {
+    document: { querySelector: () => track, scrollingElement: scroller, body: {} },
+    window,
+    ResizeObserver: class { constructor(cb) { callbacks.set('resize', cb) } observe() {} },
+  }
+  runInNewContext(script, { ...context, CSS: { supports: () => true } })
+  assert.equal(callbacks.size, 0)
+  runInNewContext(script, { ...context, CSS: { supports: () => false } })
+  frames.shift()()
+  assert.deepEqual(updates, [.25])
+  scroller.scrollTop = 500
+  for (let i = 0; i < 3; i++) callbacks.get('scroll')()
+  assert.equal(frames.length, 1)
+  frames.shift()()
+  scroller.scrollTop = 100
+  callbacks.get('scroll')()
+  frames.shift()()
+  scroller.scrollHeight = 600
+  callbacks.get('resize')()
+  frames.shift()()
+  scroller.scrollHeight = scroller.clientHeight
+  callbacks.get('resize')()
+  frames.shift()()
+  assert.deepEqual(updates, [.25, .5, .1, .5, 0])
+})
+
+test('il saluto è volontario e il rimando finale torna alla testata', () => {
+  const html = read('Cattedra/index.html')
+  assert.match(html, /<header class="mast" id="inizio"/)
+  assert.match(html, /<a class="back-top" href="#inizio">Torna in alto/)
+  assert.match(html, /<button id="saluta"[^>]*\bdisabled\b/)
+  assert.match(html, /<div class="screen-picker" hidden>/)
+  assert.doesNotMatch(html, /<video\b[^>]*\bautoplay\b/)
+})
+
 test('interpelli e GPS aprono con l’esempio, la fonte ufficiale e lo strumento tracciato', () => {
   for (const [slug, source] of [
     ['interpelli-scuola', 'https://www.mim.gov.it/documents/20182/10323380/'],

@@ -77,15 +77,16 @@
     ]
   }</script>
   <script defer src="/PumpLog/statistiche.js"></script>
+  <script defer src="lettura.js"></script>
 </head>
-<body>
+<body class="diario landing" id="inizio" tabindex="-1">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="mast"><div class="wrap mast-inner">
     <a class="wordmark" href="./" aria-label="PumpLog, pagina iniziale"><img src="./assets/icon.png" srcset="./assets/icon-96.png 96w, ./assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" aria-hidden="true" width="40" height="40">PumpLog</a>
     <nav aria-label="Principale"><a href="./#app">L’app</a><a href="./#ghisa">Ghisa</a><a href="./#strumenti">Strumenti</a><a href="./#guide">Guide</a></nav>
     <a class="store-nav" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dtestata">Installa da Google Play</a>
   </div></header>
-  <main id="contenuto">
+  <main id="contenuto" tabindex="-1">
     <div class="wrap invitations">
       <p class="notice" id="join-notice" hidden><strong>Invito a una sfida.</strong> Codice <b id="join-code"></b>. Apri PumpLog per entrare.</p>
       <p class="notice" id="partner-notice" hidden><strong>Allenamento condiviso.</strong> Codice <b id="partner-code"></b>. Apri PumpLog per partecipare.</p>
@@ -165,10 +166,10 @@
       <div class="dialog-head"><h2 id="titolo-schermata">Schermata dell’app</h2><form method="dialog"><button autofocus>Chiudi</button></form></div>
       <div id="schermata-intera"></div>
     </dialog>
-    <section class="wrap section walkthrough" id="app">
-      <div>
-        <h2>Dalla scheda allo storico.</h2>
-        <ol class="steps">
+    <section class="wrap section walkthrough" id="app" aria-labelledby="titolo-app">
+      <div class="session-sheet">
+        <h2 id="titolo-app">Dalla scheda allo storico.</h2>
+        <ol class="steps" role="list">
           <li><h3>Prepara la scheda</h3><p>Scegli gli esercizi dalla libreria offline, dividi la scheda per giorni e assegna le sedute al calendario.</p></li>
           <li><h3>Segna l’ultima serie</h3><p>Inserisci peso e ripetizioni. Il timer segue il recupero, mentre i valori precedenti restano a portata di mano.</p></li>
           <li><h3>Rileggi i progressi</h3><p>Apri il grafico di un esercizio, ritrova i record e confronta le sedute. Puoi correggere i pesi nello storico.</p></li>
@@ -211,23 +212,23 @@
       </div>
       <a class="badge-link video-cta" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dvideo%26utm_campaign%3Dvideo"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play" loading="lazy"></a>
     </div></section>
-    <section class="tool-band" id="strumenti"><div class="wrap section">
-      <div class="section-head"><h2>Strumenti da palestra.</h2><p>Gratuiti, da riaprire anche offline dopo la prima visita.</p></div>
+    <section class="tool-band" id="strumenti" aria-labelledby="titolo-strumenti"><div class="wrap section">
+      <div class="section-head"><h2 id="titolo-strumenti">Strumenti da palestra.</h2><p>Gratuiti, da riaprire anche offline dopo la prima visita.</p></div>
       <div class="tool-links">
-        <a class="tool-link estimate-link" href="strumenti/calcolo-massimale/"><div class="tool-art weight-art" aria-hidden="true"><i></i><b>1RM</b></div><div><h3>Calcolo massimale</h3><p>Stima il tuo 1RM da una serie.</p></div><span class="round-arrow" aria-hidden="true">↗</span></a>
-        <a class="tool-link timer-link" href="strumenti/timer-recupero/"><div class="tool-art clock-art" aria-hidden="true"><i></i><b>1:30</b></div><div><h3>Timer recupero</h3><p>Fai partire la pausa tra due serie.</p></div><span class="round-arrow" aria-hidden="true">↗</span></a>
+        <a class="tool-link" href="strumenti/calcolo-massimale/"><img src="assets/disco-1rm.svg" alt="" aria-hidden="true" width="164" height="164" loading="lazy" decoding="async"><div><h3>Calcolo massimale</h3><p>Stima il tuo 1RM da una serie.</p></div><svg class="tool-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></a>
+        <a class="tool-link" href="strumenti/timer-recupero/"><img src="assets/cronometro-recupero.svg" alt="" aria-hidden="true" width="164" height="164" loading="lazy" decoding="async"><div><h3>Timer recupero</h3><p>Fai partire la pausa tra due serie.</p></div><svg class="tool-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></a>
       </div>
     </div></section>
-    <section class="wrap section library" id="guide"><div class="library-intro"><h2>Guide al diario.</h2><p>Esempi di sedute, schede e grafici da leggere con il tuo diario aperto. Ogni guida rimanda allo strumento che le serve.</p></div>
+    <section class="wrap section library" id="guide" aria-labelledby="titolo-guide"><div class="library-intro"><h2 id="titolo-guide">Guide al diario.</h2><p>Esempi di sedute, schede e grafici da leggere con il tuo diario aperto. Ogni guida rimanda allo strumento che le serve.</p><img src="assets/quaderno-guide.svg" alt="" aria-hidden="true" width="300" height="225" loading="lazy" decoding="async"></div>
       <div class="guide-list">
-        <a href="guide/diario-palestra/"><div><h3>Cosa scrivere nel diario palestra</h3><p>Una riga per ritrovare peso, ripetizioni e recupero alla seduta successiva.</p><p class="pair">Con il timer recupero</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/creare-scheda-palestra/"><div><h3>Come creare una scheda palestra</h3><p>Dalla lista degli esercizi al giorno da aprire in palestra.</p><p class="pair">Con il timer recupero</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/scheda-palestra-3-giorni/"><div><h3>Una scheda su tre giorni</h3><p>Un calendario di esempio e una scheda in PDF da stampare e compilare.</p><p class="pair">Con il calcolo massimale</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/sovraccarico-progressivo/"><div><h3>Sovraccarico progressivo nel diario</h3><p>Tre sedute per distinguere una ripetizione in più da un aumento del carico.</p><p class="pair">Con il calcolo massimale</p></div><span aria-hidden="true">↗</span></a>
-        <a href="guide/progressi-palestra/"><div><h3>Come leggere i progressi</h3><p>Confronta due sedute senza confondere carico, volume e massimale.</p><p class="pair">Con il calcolo massimale</p></div><span aria-hidden="true">↗</span></a>
+        <a href="guide/diario-palestra/"><div><h3>Cosa scrivere nel diario palestra</h3><p>Una riga per ritrovare peso, ripetizioni e recupero alla seduta successiva.</p><p class="pair">Con il timer recupero</p></div></a>
+        <a href="guide/creare-scheda-palestra/"><div><h3>Come creare una scheda palestra</h3><p>Dalla lista degli esercizi al giorno da aprire in palestra.</p><p class="pair">Con il timer recupero</p></div></a>
+        <a href="guide/scheda-palestra-3-giorni/"><div><h3>Una scheda su tre giorni</h3><p>Un calendario di esempio e una scheda in PDF da stampare e compilare.</p><p class="pair">Con il calcolo massimale</p></div></a>
+        <a href="guide/sovraccarico-progressivo/"><div><h3>Sovraccarico progressivo nel diario</h3><p>Tre sedute per distinguere una ripetizione in più da un aumento del carico.</p><p class="pair">Con il calcolo massimale</p></div></a>
+        <a href="guide/progressi-palestra/"><div><h3>Come leggere i progressi</h3><p>Confronta due sedute senza confondere carico, volume e massimale.</p><p class="pair">Con il calcolo massimale</p></div></a>
       </div>
     </section>
-    <section class="questions"><div class="wrap section library"><h2>Domande frequenti.</h2><div class="faq">
+    <section class="questions" aria-labelledby="titolo-domande"><div class="wrap section library"><h2 id="titolo-domande">Domande frequenti.</h2><div class="faq">
       <details><summary>Quanto costa PumpLog? Ci sono annunci?</summary><p>Puoi scaricare PumpLog gratis da Google Play. Il diario, le schede e i grafici sono gratuiti e l’app non mostra annunci pubblicitari.</p></details>
       <details><summary>Posso usare il diario senza un account?</summary><p>Sì. Puoi creare schede, registrare gli allenamenti e consultare lo storico sul telefono anche offline. Per sfide, sessioni condivise e funzioni con un personal trainer serve una connessione.</p></details>
       <details><summary>Come ritrovo i pesi dell’ultima seduta?</summary><p>Quando registri una serie puoi consultare i valori precedenti. Nello storico ritrovi le sedute e puoi correggere una registrazione. I grafici per esercizio mostrano come cambiano carichi, volume e massimale stimato.</p></details>
@@ -241,7 +242,7 @@
         <p>Scrivila in PumpLog. Alla prossima seduta la ritrovi lì, con il peso da cui ripartire.</p>
         <div class="closing-actions app-link"><a class="badge-link" data-play-position="chiusura" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dchiusura"><img width="646" height="250" src="assets/google-play-it.png" alt="Installa PumpLog da Google Play" loading="lazy"></a><p class="install-facts">Gratis per Android, senza pubblicità.</p></div>
       </div>
-      <p class="set-row today-row" aria-hidden="true"><span>Oggi, serie 1</span><b><i></i> kg × <i></i></b></p>
+      <p class="today-row" aria-hidden="true"><span>Oggi, serie 1</span><b><i></i> kg × <i></i></b></p>
     </div></section>
   </main>
   <aside class="install-bar" id="barra" aria-label="Installa PumpLog">
@@ -251,7 +252,7 @@
   <footer class="footer"><div class="wrap footer-inner">
     <div><a class="wordmark" href="./"><img src="./assets/icon.png" srcset="./assets/icon-96.png 96w, ./assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" aria-hidden="true" width="40" height="40" loading="lazy">PumpLog</a><p>Un’app di Giuseppe Chirico.</p></div>
     <nav aria-label="Informazioni e assistenza"><a href="./privacy.html">Privacy</a><a href="./community-terms.html">Termini community</a><a href="./community-rules.html">Regole community</a><a href="./delete-account.html">Eliminazione account</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Assistenza">Assistenza</a></nav>
-    <p class="credit">Google Play e il logo di Google Play sono marchi di Google LLC. · <a href="social-privacy.html">Privacy Promo Studio</a> · <a href="social-terms.html">Termini Promo Studio</a></p>
+    <div class="footer-end"><p class="credit">Google Play e il logo di Google Play sono marchi di Google LLC. · <a href="social-privacy.html">Privacy Promo Studio</a> · <a href="social-terms.html">Termini Promo Studio</a></p><a class="back-top" href="#inizio">Torna in alto <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13V3m-4 4 4-4 4 4"/></svg></a></div>
   </div></footer>
   <script id="app-links">
     const query = new URLSearchParams(location.search)

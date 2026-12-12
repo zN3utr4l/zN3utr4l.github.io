@@ -19,7 +19,9 @@
   <link rel="icon" href="/Carburo/assets/carburo.png">
   <link rel="preload" href="/Carburo/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Carburo/assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Carburo/assets/carta-stradale.svg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/Carburo/style.css">
+  <style>@view-transition { navigation: none }</style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Carburo: app per consumi e spese auto","url":"https://zn3utr4l.github.io/Carburo/","inLanguage":"it","author":{"@type":"Person","name":"Giuseppe Chirico"}}</script>
   <script defer src="invito.js"></script>
   <script defer src="garage.js"></script>
@@ -85,13 +87,15 @@
   }</script>
   <script defer src="/PumpLog/statistiche.js"></script>
 </head>
-<body>
+<body class="itinerario itinerario-home">
+<div class="journey-meter" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
-<header class="wrap nav">
+<header class="wrap nav" id="inizio">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
-  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+  <nav aria-label="Principale"><a href="#mappa-prezzi">Mappa prezzi</a><a href="/Carburo/prezzi/">Medie regionali</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
 </header>
 <main id="contenuto">
+  <div class="partenza">
   <section class="hero wrap" aria-labelledby="titolo">
     <div class="hero-copy">
       <h1 id="titolo">Quanto ti costa guidare?</h1>
@@ -103,13 +107,41 @@
       <div class="scene">
         <picture class="landscape"><source media="(max-width: 500px)" type="image/avif" srcset="assets/strada-600.avif"><source type="image/avif" srcset="assets/strada-600.avif 600w, assets/strada-1100.avif 1100w" sizes="(max-width: 760px) 100vw, 52vw"><source type="image/webp" srcset="assets/strada-600.webp 600w, assets/strada-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 52vw"><img src="assets/strada.jpg" width="900" height="600" alt="" aria-hidden="true" fetchpriority="high"></picture>
         <a class="phone" href="assets/garage.png" title="Ingrandisci la schermata" id="anteprima"><picture><source type="image/webp" srcset="/Carburo/assets/garage-270.webp 270w, /Carburo/assets/garage-540.webp 540w" sizes="(max-width: 760px) 35vw, 200px"><img src="/Carburo/assets/garage.png" width="540" height="960" alt="Pagina Carburo con consumo medio, costo al chilometro e ultimi movimenti" decoding="async"></picture></a>
-        <button id="saluta" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio"><video muted playsinline autoplay poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button>
+        <button id="saluta" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio" disabled><video muted playsinline preload="none" poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button>
       </div>
-      <figcaption class="screen-picker"><span>Dentro l’app</span><div aria-label="Schermata da mostrare" role="group">
+      <figcaption class="screen-picker"><span>Dentro l’app</span><div aria-label="Schermata da mostrare" role="group" hidden>
       <button type="button" data-screen="garage" aria-pressed="true">Garage</button><button type="button" data-screen="consumo" aria-pressed="false">Consumi</button><button type="button" data-screen="spese" aria-pressed="false">Spese</button><button type="button" data-screen="mappa" aria-pressed="false">Prezzi vicino a te</button></div></figcaption>
     </figure>
     <ul class="proof" role="list" aria-label="In breve"><li>Gratis</li><li>Senza pubblicità</li><li>Diario offline</li><li>Senza account</li></ul>
   </section>
+  </div>
+  <section class="map-spread" id="mappa-prezzi" aria-labelledby="titolo-mappa"><div class="wrap">
+    <div class="map-intro">
+      <h2 id="titolo-mappa">La prossima sosta, sulla mappa</h2>
+      <div><p>Confronta i prezzi dei distributori vicini in Carburo. Puoi passare dalla mappa all’elenco.</p>
+      <p class="map-note">Milano e Bologna sono due esempi indipendenti con prezzi dimostrativi.</p></div>
+    </div>
+    <div class="atlas">
+      <figure class="atlas-phone">
+        <figcaption><h3>Nell’app sul telefono</h3><p>Milano, con i prezzi al litro e la media di zona.</p></figcaption>
+        <a class="map-shot" href="assets/prezzi-mappa.webp"><img src="assets/prezzi-mappa.webp" width="1080" height="2214" alt="Mappa di Milano in Carburo, con sette distributori e una media dimostrativa di 1,782 euro al litro" loading="lazy" decoding="async"><span>Ingrandisci la mappa del telefono <i class="zoom-mark" aria-hidden="true"></i></span></a>
+      </figure>
+      <figure class="atlas-auto">
+        <figcaption><h3>Su Android Auto</h3><p>Sui display compatibili con Android Auto, la mappa dei distributori è affiancata alla lista con prezzi e distanze. Qui, Bologna nell’emulatore.</p></figcaption>
+        <a class="map-shot" href="assets/prezzi-android-auto.webp"><img src="assets/prezzi-android-auto.webp" width="800" height="480" alt="Schermata dell’emulatore Android Auto con tre prezzi dimostrativi in elenco e i distributori sulla mappa di Bologna" loading="lazy" decoding="async"><span>Ingrandisci la schermata Android Auto <i class="zoom-mark" aria-hidden="true"></i></span></a>
+      </figure>
+    </div>
+    <div class="map-links">
+      <a href="assets/mappa.png">Apri la schermata dell’elenco <i class="go" aria-hidden="true"></i></a>
+      <a href="guide/prezzi-benzina-vicino/">Come confrontare i prezzi <i class="go" aria-hidden="true"></i></a>
+    </div>
+    <dialog class="capture-viewer" aria-labelledby="titolo-cattura">
+      <div class="capture-head"><h3 id="titolo-cattura">Schermata Carburo</h3><form method="dialog"><button type="submit" autofocus>Chiudi</button></form></div>
+      <label class="check capture-zoom"><input type="checkbox" aria-controls="immagine-ingrandita">Dimensione originale</label>
+      <p class="capture-hint" id="guida-ingrandimento">Scorri l’immagine per vedere il resto</p>
+      <div class="capture-image" id="immagine-ingrandita" tabindex="0" role="region" aria-labelledby="titolo-cattura" aria-describedby="guida-ingrandimento"><img src="assets/prezzi-mappa.webp" width="1080" height="2214" alt="Mappa di Milano in Carburo, con sette distributori e una media dimostrativa di 1,782 euro al litro" loading="lazy"></div>
+    </dialog>
+  </div></section>
   <div class="roadbar"><div class="wrap"><span class="road-sign" aria-hidden="true">€/L</span><div><strong>Prezzi alla pompa</strong><span>Medie regionali ufficiali MIMIT</span></div><a href="prezzi/">Scegli la tua regione <i class="go" aria-hidden="true"></i></a></div></div>
   <section class="wrap how" id="come-funziona"><div class="how-title"><h2>Il diario comincia al distributore.</h2><p>Ti bastano lo scontrino e il contachilometri. Al pieno successivo puoi già confrontare i primi risultati.</p>
   </div>
@@ -197,7 +229,7 @@
     <h2>Fai due conti prima di partire.</h2>
     <div class="tool-links"><a href="strumenti/costo-carburante-viaggio/"><span class="unit">€/viaggio</span><div><h3>Costo del viaggio</h3><p>Da distanza e consumo alla spesa per il carburante.</p><span class="link-mark">Calcola la spesa <i class="go" aria-hidden="true"></i></span></div></a>
     <a href="strumenti/convertitore-consumi/"><span class="unit">km/L</span><div><h3>Convertitore consumi</h3><p>Passa da km per litro a litri per 100 km e viceversa.</p><span class="link-mark">Converti il consumo <i class="go" aria-hidden="true"></i></span></div></a></div></section>
-  <section class="wrap guide-list" id="guide"><h2>Il taccuino dell’automobilista.</h2><ul><li><a href="guide/consumo-auto/">Consumo pieno a pieno <i class="go" aria-hidden="true"></i></a></li>
+  <section class="wrap guide-list" id="guide"><div class="guide-cover"><h2>Il taccuino dell’automobilista.</h2></div><ul><li><a href="guide/consumo-auto/">Consumo pieno a pieno <i class="go" aria-hidden="true"></i></a></li>
 <li><a href="guide/costo-auto-km/">Il costo di ogni chilometro <i class="go" aria-hidden="true"></i></a></li>
 <li><a href="guide/spese-auto/">Il diario delle spese auto <i class="go" aria-hidden="true"></i></a></li>
 <li><a href="guide/prezzi-benzina-vicino/">Scegliere il distributore <i class="go" aria-hidden="true"></i></a></li>
@@ -217,7 +249,8 @@
 <p class="wrap fine trademark">Google Play e il logo di Google Play sono marchi di Google LLC.</p>
 </main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
-  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav>
+  <a class="back-to-start" href="#inizio">Torna all’inizio <i class="go" aria-hidden="true"></i></a></footer>
   <script>
     const anteprimaVideo = document.getElementById('anteprima-video')
     const movimentoVideoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
