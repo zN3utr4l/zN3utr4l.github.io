@@ -104,6 +104,26 @@ test('nell’angolo lascia leggibile anche l’ultima riga del paragrafo', () =>
   assert.equal(host.style.transform, 'translate(280px,564px) scale(0.4)')
 })
 
+test('in uno spazio stretto si riduce e lascia liberi i comandi, anche quando torna grande', () => {
+  const { ctx, host, slot, doc, chiudi } = ambiente({ scrollY: 1900 })
+  slot.rect.top -= 1900
+  slot.rect.bottom -= 1900
+  const area = { left: 18, right: 310, top: 360, bottom: 720, height: 360 }
+  doc.querySelectorAll = () => [{ matches: () => false, getBoundingClientRect: () => area }]
+  ctx.Mascotte.dock(host, 'Ghisa')
+  assert.equal(host.hidden, false)
+  assert.equal(host.style.transform, 'translate(312px,640px) scale(0.24)')
+  assert.equal(chiudi.style.transform, 'translate(312px,615px)')
+  area.right = 359
+  ctx.ascolti.scroll()
+  assert.equal(host.hidden, true)
+  assert.equal(chiudi.hidden, true)
+  area.right = 200
+  ctx.ascolti.scroll()
+  assert.equal(host.hidden, false)
+  assert.equal(host.style.transform, 'translate(280px,600px) scale(0.4)')
+})
+
 test('nascondere la mascotte mantiene il punto di lettura', () => {
   const { ctx, host, chiudi } = ambiente({ scrollY: 1900 })
   ctx.Mascotte.dock(host, 'Ghisa')
