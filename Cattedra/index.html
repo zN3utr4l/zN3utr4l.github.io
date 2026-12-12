@@ -27,6 +27,7 @@
   <link rel="preload" href="/Cattedra/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Cattedra/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Cattedra/assets/mappa-gesso.svg" as="image" fetchpriority="high" media="screen">
+  <link rel="stylesheet" href="/mascotte.css">
   <link rel="stylesheet" href="/Cattedra/style.css">
   <script type="application/ld+json">
   {
@@ -190,7 +191,7 @@
           <p class="chalk" id="lavagna" aria-live="polite"><strong>Oggi</strong> <span>Scegli la provincia e vedi gli interpelli aperti.</span></p>
           <svg class="chalk-arrow" viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M4 14c38-14 82-4 104 38"/><path pathLength="1" d="M90 44l19 9 4-21"/></svg>
           <div class="phone"><img id="schermata" src="/Cattedra/assets/app/oggi.webp" srcset="/Cattedra/assets/app/oggi-360.webp 360w, /Cattedra/assets/app/oggi.webp 720w" sizes="(max-width: 520px) 36vw, (max-width: 900px) 180px, 210px" width="720" height="1558" fetchpriority="high" decoding="async" alt="Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli»."></div>
-          <button id="saluta" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia" disabled><video muted playsinline preload="none" width="288" height="360" poster="/Cattedra/assets/fibbia-440.webp" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="/Cattedra/assets/saluto.webm" type="video/webm"></video><span class="saluta-etichetta" aria-hidden="true">Saluta Fibbia</span></button>
+          <div class="mascotte-slot fibbia-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia" disabled><img src="/Cattedra/assets/fibbia.svg" width="288" height="360" alt="" aria-hidden="true"></button></div>
       </figure>
       <div class="screen-picker" hidden><span id="dentro">Dentro l’app</span><div role="group" aria-labelledby="dentro">
           <button type="button" data-screen="oggi" aria-pressed="true">Oggi</button><button type="button" data-screen="interpelli" aria-pressed="false">Interpelli</button><button type="button" data-screen="graduatorie" aria-pressed="false">Graduatorie</button><button type="button" data-screen="punteggio" aria-pressed="false">Punteggio</button><button type="button" data-screen="scadenze" aria-pressed="false">Scadenze</button></div></div>
@@ -321,6 +322,7 @@
       <a class="back-top" href="#inizio">Torna in alto <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>
     </nav>
   </div></footer>
+  <script src="/mascotte.js"></script>
   <script>
     const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -387,65 +389,14 @@
       })
     }
 
-    // Il primo tocco avvia il saluto. I tocchi successivi fanno entrare in scena il rig.
     const saluto = document.getElementById('saluta')
-    const filmSaluto = saluto.querySelector('video')
-    const azioni = ['wave', 'bravo', 'stamp', 'cheer']
-    let rig, caricamento, frame, turno = 0
-    filmSaluto?.addEventListener('ended', () => saluto.classList.remove('in-saluto'))
-    function ferma() {
-      cancelAnimationFrame(frame)
-      saluto.disabled = ridotto.matches
-      if (filmSaluto && ridotto.matches) {
-        filmSaluto.pause()
-        saluto.classList.remove('in-saluto')
-      }
-      if (rig) rig.render(rig.sample('idle', 0))
-    }
-    ferma()
-    ridotto.addEventListener('change', ferma)
-    saluto.addEventListener('click', async () => {
-      if (!rig && filmSaluto && !filmSaluto.ended && filmSaluto.error == null
-          && filmSaluto.canPlayType('video/webm')) {
-        saluto.classList.add('in-saluto')
-        try {
-          await filmSaluto.play()
-          return
-        } catch {
-          saluto.classList.remove('in-saluto')
-          if (ridotto.matches) return
-        }
-      }
-      if (!caricamento) {
-        caricamento = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-          script.src = '/Cattedra/assets/fibbia-live.js'
-          script.onload = resolve
-          script.onerror = reject
-          document.head.append(script)
-        })
-      }
-      try { await caricamento } catch { caricamento = null; return }
-      if (ridotto.matches) return
-      if (!rig) {
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-        svg.setAttribute('aria-hidden', 'true')
-        // Stessa inquadratura dei fotogrammi di saluto.webm.
+    if (typeof Mascotte !== 'undefined') {
+      Mascotte.dock(saluto, 'Fibbia')
+      Mascotte.anima(saluto, '/Cattedra/assets/fibbia-live.js', svg => {
         svg.setAttribute('viewBox', '0 24 288 360')
-        saluto.replaceChildren(svg)
-        rig = FibbiaLive.buildFibbia(svg)
-      }
-      cancelAnimationFrame(frame)
-      const azione = azioni[turno++ % azioni.length]
-      const inizio = performance.now()
-      function tick(now) {
-        const t = (now - inizio) / 1000
-        if (t >= rig.anims[azione].dur) return ferma()
-        rig.render(rig.sample(azione, t))
-        frame = requestAnimationFrame(tick)
-      }
-      frame = requestAnimationFrame(tick)
-    })
+        return FibbiaLive.buildFibbia(svg)
+      }, ['wave', 'bravo', 'stamp', 'cheer'])
+    }
 
   </script>
 </body>

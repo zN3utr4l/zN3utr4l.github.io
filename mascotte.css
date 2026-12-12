@@ -1,0 +1,23 @@
+/* Mascotte condivisa delle landing: vedi /mascotte.js. */
+.mascotte-slot { position: relative }
+.mascotte-slot[hidden], .mascotte[hidden], .mascotte-chiudi[hidden] { display: none }
+.mascotte { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer }
+.mascotte:disabled { cursor: default }
+.mascotte :is(svg, img, video) { display: block; width: 100%; height: 100%; object-fit: contain }
+.mascotte.vola { position: fixed; left: 0; top: 0; z-index: 40; transform-origin: 0 0; will-change: transform }
+.mascotte-ancora {
+  position: fixed; z-index: -1; visibility: hidden; pointer-events: none; width: clamp(72px, 20vw, 104px);
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--mascotte-sopra, 0px));
+}
+.mascotte-chiudi {
+  position: fixed; left: 0; top: 0; z-index: 41; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: white; font: 600 1rem/24px system-ui, sans-serif; cursor: pointer;
+  display: grid; place-content: center;
+}
+.mascotte-chiudi span { display:block; width:24px; height:24px; background:#161925cf; border-radius:50%; box-shadow:0 1px 5px #0003 }
+.mascotte svg { overflow: visible }
+.mascotte-chiudi:focus-visible, .mascotte:focus-visible {
+  outline: 3px solid #fff; box-shadow: 0 0 0 5px #141731; border-radius: 12px;
+}
+@media print { .mascotte.vola, .mascotte-ancora, .mascotte-chiudi { display: none } }

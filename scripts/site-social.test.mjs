@@ -97,11 +97,11 @@ test('La radice ha una sitemap dichiarata in robots.txt e un WebPage JSON-LD', (
   assert.match(readFileSync(new URL('index.html', root), 'utf8'), /"@type":"WebPage"[^<]*"inLanguage":"it"/)
 })
 
-test('Le guide Cattedra dichiarano datePublished e il saluto ha un poster', () => {
+test('Le guide Cattedra dichiarano datePublished e Fibbia ha una posa statica locale', () => {
   for (const guide of readdirSync(new URL('Cattedra/guide/', root))) {
     assert.match(readFileSync(new URL(`Cattedra/guide/${guide}/index.html`, root), 'utf8'), /"datePublished": "\d{4}-\d\d-\d\d"/, guide)
   }
   const landing = readFileSync(new URL('Cattedra/index.html', root), 'utf8')
-  assert.match(landing, /<video[^>]*poster="\/Cattedra\/assets\/fibbia-440\.webp"[^>]*>\s*<source media="\(prefers-reduced-motion: no-preference\)"/)
-  assert.ok(statSync(new URL('Cattedra/assets/fibbia-440.webp', root)).isFile())
+  assert.match(landing, /src="\/Cattedra\/assets\/fibbia\.svg"/)
+  assert.match(readFileSync(new URL('Cattedra/assets/fibbia.svg', root), 'utf8'), /<svg [^>]+viewBox=/)
 })
