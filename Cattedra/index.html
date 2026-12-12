@@ -26,6 +26,7 @@
   <meta name="twitter:image" content="https://zn3utr4l.github.io/Cattedra/assets/cattedra.jpg">
   <link rel="preload" href="/Cattedra/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Cattedra/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Cattedra/assets/mappa-gesso.svg" as="image" fetchpriority="high" media="screen">
   <link rel="stylesheet" href="/Cattedra/style.css">
   <script type="application/ld+json">
   {
@@ -154,14 +155,16 @@
   }
   </script>
   <script defer src="/PumpLog/statistiche.js"></script>
+  <script defer src="/Cattedra/assets/gesso.js"></script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
-  <header class="mast"><div class="wrap mast-inner">
+  <div class="chalk-progress" aria-hidden="true"></div>
+  <header class="mast" id="inizio" tabindex="-1"><div class="wrap mast-inner">
     <a class="wordmark" href="/Cattedra/"><img src="/Cattedra/assets/favicon.svg" width="36" height="36" alt="" aria-hidden="true">Cattedra</a>
     <nav aria-label="Principale"><a href="/Cattedra/#strumenti">Strumenti</a><a href="/Cattedra/#guide">Guide</a><a href="/Cattedra/#faq">FAQ</a><a class="open-app" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=testata&amp;utm_campaign=cattedra">Apri l’app</a></nav>
   </div></header>
-  <main id="contenuto">
+  <main id="contenuto" tabindex="-1">
     <section class="hero wrap" aria-labelledby="titolo"><div class="board">
       <div class="hero-copy">
         <h1 id="titolo">Chi cerca supplenti nella mia provincia?</h1>
@@ -187,9 +190,9 @@
           <p class="chalk" id="lavagna" aria-live="polite"><strong>Oggi</strong> <span>Scegli la provincia e vedi gli interpelli aperti.</span></p>
           <svg class="chalk-arrow" viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M4 14c38-14 82-4 104 38"/><path pathLength="1" d="M90 44l19 9 4-21"/></svg>
           <div class="phone"><img id="schermata" src="/Cattedra/assets/app/oggi.webp" srcset="/Cattedra/assets/app/oggi-360.webp 360w, /Cattedra/assets/app/oggi.webp 720w" sizes="(max-width: 520px) 36vw, (max-width: 900px) 180px, 210px" width="720" height="1558" fetchpriority="high" decoding="async" alt="Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli»."></div>
-          <button id="saluta" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia"><video muted playsinline autoplay width="288" height="360" poster="/Cattedra/assets/fibbia-440.webp" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="/Cattedra/assets/saluto.webm" type="video/webm"></video></button>
+          <button id="saluta" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia" disabled><video muted playsinline preload="none" width="288" height="360" poster="/Cattedra/assets/fibbia-440.webp" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="/Cattedra/assets/saluto.webm" type="video/webm"></video><span class="saluta-etichetta" aria-hidden="true">Saluta Fibbia</span></button>
       </figure>
-      <div class="screen-picker"><span id="dentro">Dentro l’app</span><div role="group" aria-labelledby="dentro">
+      <div class="screen-picker" hidden><span id="dentro">Dentro l’app</span><div role="group" aria-labelledby="dentro">
           <button type="button" data-screen="oggi" aria-pressed="true">Oggi</button><button type="button" data-screen="interpelli" aria-pressed="false">Interpelli</button><button type="button" data-screen="graduatorie" aria-pressed="false">Graduatorie</button><button type="button" data-screen="punteggio" aria-pressed="false">Punteggio</button><button type="button" data-screen="scadenze" aria-pressed="false">Scadenze</button></div></div>
     </div></section>
     <ul class="strap" aria-label="Cosa puoi dare per certo">
@@ -200,19 +203,25 @@
     </ul>
     <section class="wrap albo" aria-labelledby="titolo-passi">
         <h2 id="titolo-passi">Interpelli e punteggio GPS, in pratica</h2>
-        <ol class="steps">
+        <ol class="steps" role="list">
           <li>
-            <h3>Scegli la provincia</h3><p>Vedi gli interpelli aperti delle scuole, senza registrarti.</p>
-            <img class="albo-photo albo-photo-provincia" src="/Cattedra/assets/esito/provincia-aperti.webp" width="412" height="915" loading="lazy" decoding="async" alt="Interpelli aperti a Torino con un esempio di sostegno alla primaria, quattro giorni per candidarsi e link all’atto della scuola.">
-            <small class="albo-caption">Esempio con dati dimostrativi</small>
+            <div class="step-copy"><h3>Scegli la provincia</h3><p>Vedi gli interpelli aperti delle scuole, senza registrarti.</p></div>
+            <figure class="step-evidence">
+              <img class="albo-photo albo-photo-provincia" src="/Cattedra/assets/esito/provincia-aperti.webp" width="412" height="915" loading="lazy" decoding="async" alt="Interpelli aperti a Torino con un esempio di sostegno alla primaria, quattro giorni per candidarsi e link all’atto della scuola.">
+              <figcaption class="albo-caption">Esempio con dati dimostrativi</figcaption>
+            </figure>
           </li>
           <li>
-            <h3>Apri l’avviso</h3><p>Trovi scuola, classe di concorso e scadenza, con il collegamento all’atto pubblicato.</p>
-            <a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a>
+            <div class="step-copy">
+              <h3>Apri l’avviso</h3><p>Trovi scuola, classe di concorso e scadenza, con il collegamento all’atto pubblicato.</p>
+              <a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a>
+            </div>
           </li>
           <li>
-            <h3>Imposta il profilo quando ti serve</h3><p>Per calcolare il punteggio GPS inserisci titoli e servizi: restano sul tuo dispositivo.</p>
-            <img class="albo-photo" src="/Cattedra/assets/esito/voce-punteggio.webp" width="412" height="595" loading="lazy" decoding="async" alt="Voce A.1 del diploma tecnico con 15,50 punti, voto 83/110, sette scatti e fonte nell’Allegato A6, pagina 1.">
+            <div class="step-copy"><h3>Imposta il profilo quando ti serve</h3><p>Per calcolare il punteggio GPS inserisci titoli e servizi: restano sul tuo dispositivo.</p></div>
+            <figure class="step-evidence">
+              <img class="albo-photo" src="/Cattedra/assets/esito/voce-punteggio.webp" width="412" height="595" loading="lazy" decoding="async" alt="Voce A.1 del diploma tecnico con 15,50 punti, voto 83/110, sette scatti e fonte nell’Allegato A6, pagina 1.">
+            </figure>
           </li>
         </ol>
         <aside class="albo-note" aria-labelledby="titolo-avvisi-email">
@@ -247,13 +256,6 @@
       </section>
     </div>
     <section class="desk-band" aria-labelledby="titolo-video"><div class="wrap video-section">
-      <figure class="video-card">
-        <video width="720" height="1280" poster="/Cattedra/media/posters/launch-cattedra-vertical.avif" aria-labelledby="titolo-launch-cattedra-vertical" controls playsinline preload="none" loading="lazy">
-          <source src="/Cattedra/media/promo/launch-cattedra-vertical.mp4" type="video/mp4">
-          <track src="/Cattedra/media/captions/launch-cattedra-vertical.it.vtt" kind="captions" srclang="it" label="Italiano">
-        </video>
-        <figcaption><h3 id="titolo-launch-cattedra-vertical">Cattedra: la tua domanda GPS, un timbro alla volta con Fibbia</h3><time datetime="PT1M30.5S">1:31</time></figcaption>
-      </figure>
       <div class="video-copy">
         <h2 id="titolo-video">Fibbia prepara la domanda GPS.</h2>
         <p>Un minuto e mezzo di sola musica: Fibbia riempie il fascicolo dei timbri. Nell’app ogni timbro corrisponde a un passo vero della tua preparazione.</p>
@@ -265,6 +267,13 @@
           <a href="https://www.tiktok.com/@cattedra.app" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2h3c.4 2.4 1.7 3.9 4 4.5V10a8 8 0 0 1-4-1.5V16a6 6 0 1 1-6-6h1v3.5h-1a2.5 2.5 0 1 0 2.5 2.5V2z"/></svg>TikTok</a>
         </nav>
       </div>
+      <figure class="video-card">
+        <video width="720" height="1280" poster="/Cattedra/media/posters/launch-cattedra-vertical.avif" aria-labelledby="titolo-launch-cattedra-vertical" controls playsinline preload="none" loading="lazy">
+          <source src="/Cattedra/media/promo/launch-cattedra-vertical.mp4" type="video/mp4">
+          <track src="/Cattedra/media/captions/launch-cattedra-vertical.it.vtt" kind="captions" srclang="it" label="Italiano">
+        </video>
+        <figcaption><h3 id="titolo-launch-cattedra-vertical">Cattedra: la tua domanda GPS, un timbro alla volta con Fibbia</h3><time datetime="PT1M30.5S">1:31</time></figcaption>
+      </figure>
     </div></section>
     <section class="wrap library" id="guide" aria-labelledby="titolo-guide">
       <h2 id="titolo-guide">Guide per la scuola</h2>
@@ -307,7 +316,10 @@
   </main>
   <footer><div class="wrap footer-inner">
     <div><a class="wordmark" href="/Cattedra/"><img src="/Cattedra/assets/favicon.svg" width="36" height="36" alt="" aria-hidden="true" loading="lazy">Cattedra</a><p>Un progetto di Giuseppe Chirico.</p><p class="notice">Progetto indipendente, non affiliato al Ministero dell’Istruzione e del Merito (MIM) né agli Uffici scolastici: in caso di divergenza fa fede l’atto ufficiale.</p></div>
-    <nav aria-label="Informazioni e assistenza"><a href="/Cattedra/#guide">Tutte le guide</a><a href="/Cattedra/privacy.html">Privacy del sito</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=Cattedra">Contatti</a></nav>
+    <nav aria-label="Informazioni e assistenza">
+      <a href="/Cattedra/#guide">Tutte le guide</a><a href="/Cattedra/privacy.html">Privacy del sito</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=Cattedra">Contatti</a>
+      <a class="back-top" href="#inizio">Torna in alto <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>
+    </nav>
   </div></footer>
   <script>
     const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
@@ -347,6 +359,7 @@
     const formatiOggi = schermata.srcset
     const lavagna = document.getElementById('lavagna')
     const pulsanti = document.querySelectorAll('[data-screen]')
+    pulsanti[0]?.closest('.screen-picker').removeAttribute('hidden')
     for (const pulsante of pulsanti) {
       pulsante.addEventListener('click', async () => {
         const [titolo, riga, alt] = schermate[pulsante.dataset.screen]
@@ -374,20 +387,35 @@
       })
     }
 
-    // Il saluto iniziale è un'esportazione del rig. La versione interattiva entra in scena al tocco.
+    // Il primo tocco avvia il saluto. I tocchi successivi fanno entrare in scena il rig.
     const saluto = document.getElementById('saluta')
+    const filmSaluto = saluto.querySelector('video')
     const azioni = ['wave', 'bravo', 'stamp', 'cheer']
     let rig, caricamento, frame, turno = 0
+    filmSaluto?.addEventListener('ended', () => saluto.classList.remove('in-saluto'))
     function ferma() {
       cancelAnimationFrame(frame)
       saluto.disabled = ridotto.matches
-      const film = saluto.querySelector('video')
-      if (film && ridotto.matches) film.pause()
+      if (filmSaluto && ridotto.matches) {
+        filmSaluto.pause()
+        saluto.classList.remove('in-saluto')
+      }
       if (rig) rig.render(rig.sample('idle', 0))
     }
     ferma()
     ridotto.addEventListener('change', ferma)
     saluto.addEventListener('click', async () => {
+      if (!rig && filmSaluto && !filmSaluto.ended && filmSaluto.error == null
+          && filmSaluto.canPlayType('video/webm')) {
+        saluto.classList.add('in-saluto')
+        try {
+          await filmSaluto.play()
+          return
+        } catch {
+          saluto.classList.remove('in-saluto')
+          if (ridotto.matches) return
+        }
+      }
       if (!caricamento) {
         caricamento = new Promise((resolve, reject) => {
           const script = document.createElement('script')

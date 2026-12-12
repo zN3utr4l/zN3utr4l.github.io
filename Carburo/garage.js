@@ -18,8 +18,9 @@ for (const button of document.querySelectorAll('[data-screen]')) {
     }
   })
 }
+document.querySelector('.screen-picker [role="group"]').hidden = false
 
-// Il saluto iniziale è un'esportazione del rig. La versione interattiva entra in scena al tocco.
+// La versione interattiva entra in scena al tocco, dopo il caricamento del rig.
 const saluto = document.getElementById('saluta')
 const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
 let rig, caricamento, frame
@@ -45,7 +46,11 @@ saluto.addEventListener('click', async () => {
       document.head.append(script)
     })
   }
-  try { await caricamento } catch { caricamento = null; return }
+  try { await caricamento } catch {
+    caricamento = null
+    if (!ridotto.matches) saluto.querySelector('video')?.play().catch(() => {})
+    return
+  }
   if (ridotto.matches) return
   if (!rig) {
     window.__plRandom = Math.random

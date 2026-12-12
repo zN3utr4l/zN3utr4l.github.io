@@ -3,7 +3,7 @@ const selettore = document.querySelector('.screen-picker')
 const schermata = document.querySelector('#anteprima img')
 const movimentoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
 let ripetuto = false
-selettore.addEventListener('click', event => {
+selettore?.addEventListener('click', event => {
   const button = event.target.closest('[data-screen]')
   if (!button || ripetuto || movimentoRidotto.matches || !document.startViewTransition) return
   event.stopPropagation()
@@ -14,6 +14,50 @@ selettore.addEventListener('click', event => {
     try { await schermata.decode() } catch { /* l'immagine compare appena pronta */ }
   })
 }, true)
+
+const visualizzatore = document.querySelector('.capture-viewer')
+if (typeof visualizzatore?.showModal === 'function') {
+  const cornice = visualizzatore.querySelector('.capture-image')
+  const foto = cornice.querySelector('img')
+  const originale = visualizzatore.querySelector('input')
+  let apertura
+  document.querySelector('.atlas').addEventListener('click', event => {
+    const link = event.target.closest('.map-shot')
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const cattura = link.querySelector('img')
+    foto.width = cattura.getAttribute('width')
+    foto.height = cattura.getAttribute('height')
+    foto.alt = cattura.alt
+    foto.src = link.href
+    originale.checked = false
+    visualizzatore.querySelector('h3').textContent = link.closest('figure').querySelector('h3').textContent
+    apertura = link
+    visualizzatore.showModal()
+    cornice.scrollTop = 0
+    cornice.scrollLeft = 0
+    event.preventDefault()
+  })
+  visualizzatore.addEventListener('close', () => apertura.focus({ preventScroll: true }))
+}
+
+if (!CSS.supports('animation-timeline: scroll(root block)')) {
+  const barra = document.body
+  const pagina = document.scrollingElement
+  let fotogramma
+  function aggiornaStrada() {
+    if (fotogramma) return
+    fotogramma = requestAnimationFrame(() => {
+      fotogramma = 0
+      const percorso = pagina.scrollHeight - pagina.clientHeight
+      const avanzamento = percorso > 0 ? Math.min(1, Math.max(0, pagina.scrollTop / percorso)) : 0
+      barra.style.setProperty('--avanzamento', avanzamento)
+    })
+  }
+  addEventListener('scroll', aggiornaStrada, { passive: true })
+  addEventListener('resize', aggiornaStrada)
+  if ('ResizeObserver' in window) new ResizeObserver(aggiornaStrada).observe(document.body)
+  aggiornaStrada()
+}
 
 // Scontrino: da litri, importo e chilometri a km/L, L/100 km e costo al chilometro.
 const scontrino = document.getElementById('scontrino')
@@ -47,7 +91,9 @@ function aggiornaScontrino() {
   scrivi('esempio-l100', litri && km ? litri / km * 100 : null, 'L', 0)
   scrivi('esempio-eurkm', euro && km ? euro / km : null, '€', 2)
 }
-scontrino.addEventListener('input', aggiornaScontrino)
-scontrino.addEventListener('submit', event => event.preventDefault())
-for (const campo of scontrino.querySelectorAll('input')) campo.readOnly = false
-aggiornaScontrino()
+if (scontrino) {
+  scontrino.addEventListener('input', aggiornaScontrino)
+  scontrino.addEventListener('submit', event => event.preventDefault())
+  for (const campo of scontrino.querySelectorAll('input')) campo.readOnly = false
+  aggiornaScontrino()
+}

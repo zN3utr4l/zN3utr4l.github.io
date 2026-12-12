@@ -71,6 +71,36 @@ footer nav, footer > span:last-child { margin-left: auto }
 footer .brand { font-size: 1.45rem }
 .trademark { padding-bottom: 1.2rem }
 
+.itinerario .nav { border-bottom-color: #9eb4a3 }
+.itinerario footer {
+  border-top: 0;
+  background: repeating-linear-gradient(90deg, var(--teal) 0 12px, transparent 12px 20px) top / 100% 2px no-repeat;
+}
+.back-to-start { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 650 }
+.back-to-start .go { rotate: -45deg; translate: 0 .1em }
+
+/* Una corsia graduata, fuori dal flusso e senza intercettare il tocco. */
+.itinerario { padding-top: 8px }
+.itinerario .skip { top: 1rem; z-index: 7 }
+.journey-meter, .itinerario:not(.itinerario-home)::before {
+  content: ''; position: fixed; z-index: 5; inset: 0 0 auto; height: 8px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #fff6e6b3 0 1px, transparent 1px 5%) left bottom / 100% 3px no-repeat, var(--night);
+}
+.journey-meter span, .itinerario:not(.itinerario-home)::after {
+  content: ''; position: fixed; z-index: 6; inset: 0 0 auto; height: 5px; pointer-events: none;
+  background: #ff955d; transform: scaleX(var(--avanzamento, 0)); transform-origin: left;
+}
+@supports (animation-timeline: scroll(root block)) {
+  .journey-meter span, .itinerario:not(.itinerario-home)::after, body:has(> .legal, > .bollettino)::after {
+    animation: avanzamento-strada auto linear both; animation-timeline: scroll(root block);
+  }
+  body:has(> .legal, > .bollettino)::after {
+    content: ''; position: fixed; z-index: 3; inset: 0 0 auto; height: 3px; pointer-events: none;
+    background: var(--teal); transform: scaleX(0); transform-origin: left;
+  }
+}
+@keyframes avanzamento-strada { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
 /* Il segno delle pagine interne: la doppia riga di mezzeria della strada */
 .kicker, .eyebrow { color: var(--teal); font-size: .8rem; font-weight: 740; letter-spacing: .03em }
 .kicker { display: flex; align-items: center; gap: .65rem }
@@ -88,15 +118,17 @@ footer .brand { font-size: 1.45rem }
 .text-link, .link-mark { color: var(--deep); font-weight: 700; font-size: .92rem }
 
 /* Partenza */
-.hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; column-gap: clamp(24px, 5vw, 88px); padding-block: clamp(36px, 5vw, 80px) clamp(30px, 4vw, 56px) }
+.partenza { position: relative; isolation: isolate; overflow: clip; background: #fff3dc }
+.partenza::before { content: ''; position: absolute; z-index: -1; inset: 0; opacity: .48; background: url("assets/carta-stradale.svg") right -9rem top -12rem / min(1100px, 100vw) auto no-repeat; mask-image: radial-gradient(ellipse 75% 75% at 92% 10%, #000 28%, transparent 94%) }
+.hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; column-gap: clamp(24px, 5vw, 88px); padding-block: clamp(32px, 4.6vw, 74px) clamp(30px, 4vw, 48px) }
 .hero h1 { font-size: clamp(3.2rem, 6.6vw, 6rem); line-height: .94; margin-bottom: .32em; max-width: 9.5ch }
 .lead { font-size: clamp(1.1rem, 1.45vw, 1.32rem); line-height: 1.55; max-width: 44ch; color: #334d45 }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.1rem; margin-top: 1.5rem }
 #friend-notice { margin-top: 1.1rem; padding: .8rem 1rem; max-width: 44ch; background: var(--sage); border-radius: 14px; color: var(--deep) }
 #friend-code { font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
-.poster { margin-top: clamp(22px, 3.2vw, 44px) }
-.scene { aspect-ratio: 1.38; position: relative; isolation: isolate }
-.scene::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--deep); border-radius: 28px; rotate: -2.4deg; translate: -1.2% 1.6% }
+.poster { margin-top: clamp(16px, 2vw, 28px) }
+.scene { aspect-ratio: 1.55; position: relative; isolation: isolate }
+.scene::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--deep) repeating-linear-gradient(90deg, transparent 0 9px, #b0ceb127 9px 10px) left bottom / 100% 15% no-repeat; border-radius: 28px; rotate: -2.4deg; translate: -1.2% 1.6% }
 .landscape { display: block; position: absolute; inset: 0; overflow: hidden; border-radius: 28px; box-shadow: var(--lift); outline: 1px solid #0000001a; outline-offset: -1px }
 .landscape img { width: 100%; height: 100%; object-fit: cover }
 .phone { position: absolute; width: 33%; max-width: 230px; left: 47%; top: -7%; rotate: 5deg; background: #192b28; border-radius: 12% / 6.5%; padding: 1%; box-shadow: 8px 16px 26px #12231f66, inset 0 0 0 2px #52615b }
@@ -115,18 +147,81 @@ footer .brand { font-size: 1.45rem }
 .screen-picker button { position: relative; min-height: 44px; padding: 0 .3rem; background: none; border: 0; border-radius: 100px; color: var(--paper); font: inherit; font-weight: 600; cursor: pointer }
 .screen-picker button[aria-pressed="true"] { color: var(--deep); font-weight: 720 }
 .screen-picker button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px }
-.proof { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem clamp(1.2rem, 3.4vw, 3.2rem); list-style: none; margin: clamp(30px, 4vw, 56px) 0 0; padding: 1.1rem 0 0; border-top: 2px dashed var(--line); color: var(--deep); font: 520 clamp(1.05rem, 1.6vw, 1.3rem) var(--display) }
-.proof li { display: flex; align-items: center; gap: .6rem }
-.proof li::before { content: ''; width: .42em; height: .78em; border: solid var(--orange); border-width: 0 3px 3px 0; rotate: 40deg; translate: 0 -.12em }
 
+/* Smalto e metallo della pompa del distributore. */
+.proof {
+  --vano: clamp(92px, 12vw, 160px);
+  grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center;
+  list-style: none; margin: clamp(30px, 4vw, 56px) 0 0; min-height: 98px;
+  padding: .8rem 0 .8rem var(--vano); border: 1px solid #aebeb0; border-radius: .75rem;
+  background: var(--sage); color: var(--deep); font: 540 1.375rem/1.2 var(--display);
+  box-shadow: inset 0 1px var(--white), 0 3px 6px #00443f12;
+}
+.proof::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: var(--vano);
+  border-inline-end: 1px solid #aebeb0; border-radius: .65rem 0 0 .65rem;
+  background: url("assets/pompa-fascia.svg") center / min(91%, 112px) auto no-repeat, linear-gradient(90deg, #eaf0e4, #d6e1d3);
+}
+.proof li { padding: .35em clamp(.85rem, 2.6vw, 2.4rem); overflow-wrap: anywhere }
+.proof li + li { border-inline-start: 1px solid #aebeb0 }
+@media (max-width: 800px) {
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 1.2rem }
+  .proof li:nth-child(odd) { border-inline-start: 0 }
+}
 /* Tabellone dei prezzi */
-.roadbar { background: var(--deep); color: var(--paper) }
-.roadbar .wrap { display: flex; align-items: center; gap: 1.1rem; padding-block: 1.5rem }
-.road-sign { border: 2px solid var(--orange); color: var(--peach); border-radius: .4rem; padding: .02rem .45rem; font: 520 1.55rem var(--display); transform: rotate(-4deg) }
-.roadbar strong { font: 550 1.5rem var(--display); margin-right: 1rem }
+.roadbar { background: var(--deep); color: var(--paper); border-block: 1px solid #34776b }
+.roadbar .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.1rem; padding-block: 1.4rem }
+.road-sign { border: 2px solid var(--orange); color: var(--peach); border-radius: .4rem; padding: .08rem .5rem; font: 520 1.55rem var(--display); transform: rotate(-4deg) }
+.roadbar strong { display: block; font: 550 1.5rem var(--display) }
 .roadbar .wrap > div span { font-size: .9rem; color: #d7e6d9 }
-.roadbar a { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 1.1rem; border-radius: 100px; background: var(--paper); color: var(--deep); font-size: .92rem; font-weight: 700; text-decoration: none }
+.roadbar a { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1rem; border-radius: .5rem; background: var(--paper); color: var(--deep); font-size: .92rem; font-weight: 700; text-decoration: none; line-height: 1.3 }
 .roadbar a:hover { background: var(--white) }
+
+/* Le due catture sulla stessa carta, in scala con il loro supporto. */
+.map-spread { background: #e0ead9; padding-block: clamp(3rem, 6vw, 5.5rem) clamp(1.7rem, 3.5vw, 3rem) }
+.map-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); align-items: end; gap: 1rem clamp(1.5rem, 5vw, 5rem); margin-bottom: clamp(1.5rem, 3vw, 2.8rem) }
+.map-intro h2 { max-width: 16ch }
+.map-intro p { max-width: 46ch; color: #314c42 }
+.map-intro .map-note { display: flex; align-items: baseline; gap: .65rem; margin-top: .75rem; font-size: .9rem; font-weight: 600 }
+.map-note::before { content: ''; flex: none; width: .47em; height: .47em; border: 1px solid #8e3f17; background: var(--orange); rotate: 45deg }
+.atlas {
+  display: grid; grid-template-columns: minmax(292px, .87fr) minmax(0, 1.7fr); align-items: start;
+  gap: clamp(1.25rem, 4.5vw, 4.5rem); padding: clamp(1rem, 3.5vw, 3.4rem);
+  background: #083d35 url("assets/carta-stradale.svg") center / cover no-repeat; color: var(--paper);
+  border: 1px solid #28695e; border-radius: .85rem;
+}
+.atlas figure { min-width: 0 }
+.atlas-phone { max-width: 372px }
+.atlas-auto { width: min(100%, 800px); margin-top: clamp(2.25rem, 6vw, 6rem) }
+.atlas h3 { color: var(--paper); font-size: clamp(1.52rem, 2.4vw, 2.15rem) }
+.atlas figcaption { margin-bottom: 1rem }
+.atlas figcaption p { margin-top: .35rem; max-width: 48ch; color: #e2eddf; font-size: .9rem }
+.map-shot { display: block; color: var(--paper); text-decoration: none }
+.map-shot img { width: 100%; box-shadow: 0 10px 24px #012823a8; outline: 1px solid #cfe4c984 }
+.map-shot span { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 48px; padding-top: .35rem; color: var(--paper); font-size: .88rem; font-weight: 650 }
+.map-shot:is(:hover, :focus-visible) span { color: var(--peach); text-decoration: underline }
+.atlas :focus-visible { outline-color: var(--peach); outline-offset: 5px }
+.zoom-mark { flex: none; position: relative; width: .82rem; height: .82rem; margin-right: .25rem; border: 1.5px solid currentColor; border-radius: 50%; color: var(--peach) }
+.zoom-mark::after { content: ''; position: absolute; inset: auto -.24rem -.12rem auto; width: .35rem; border-bottom: 1.5px solid currentColor; rotate: 45deg }
+.map-links { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.5rem, 4vw, 3.6rem); margin-top: .8rem }
+.map-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 650; font-size: .92rem }
+
+.capture-viewer {
+  max-width: min(calc(100% - 24px), 56rem); max-height: calc(100dvh - 24px); padding: clamp(.75rem, 2vw, 1.5rem);
+  border: 1px solid #8da78f; border-radius: .8rem; background: var(--paper); color: var(--ink); overscroll-behavior: contain;
+}
+.capture-viewer::backdrop { background: #042723e0 }
+html:has(.itinerario-home) { scrollbar-gutter: stable }
+html:has(.capture-viewer[open]) { overflow: hidden }
+.capture-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .6rem }
+.capture-head button { font: inherit; font-size: .92rem; font-weight: 650; padding: .45rem 1rem; min-height: 44px; border: 1px solid var(--deep); border-radius: .45rem; color: var(--paper); background: var(--deep); cursor: pointer }
+.capture-head button:hover { background: var(--teal) }
+.capture-zoom { width: fit-content; margin-bottom: .35rem; cursor: pointer }
+.capture-hint { display: none; margin-bottom: .55rem; color: var(--muted); font-size: .85rem }
+.capture-image { overflow: auto; max-height: 65dvh; overscroll-behavior: contain; background: var(--night) }
+.capture-image img { margin-inline: auto }
+.capture-zoom:has(:checked) ~ .capture-hint { display: block }
+.capture-zoom:has(:checked) ~ .capture-image img { max-width: none }
 
 /* La strada con le tre soste */
 .how { display: grid; grid-template-areas: "intro route" "preview route"; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-rows: auto 1fr; gap: 24px clamp(32px, 6vw, 96px); padding-block: clamp(48px, 7vw, 104px) }
@@ -135,9 +230,9 @@ footer .brand { font-size: 1.45rem }
 .how-title > p { color: var(--muted); max-width: 46ch }
 .route { grid-area: route; position: relative; padding-left: clamp(64px, 13vw, 190px) }
 .road { position: absolute; left: 0; top: 0; width: clamp(48px, 10vw, 150px); height: 100%; overflow: visible; fill: none }
-.road path { vector-effect: non-scaling-stroke; stroke: var(--sand); stroke-width: clamp(22px, 3.6vw, 46px) }
-.road-line path { stroke: var(--orange); stroke-width: clamp(5px, .7vw, 8px) }
-.road-line path + path { stroke: var(--sand); stroke-width: clamp(1.5px, .22vw, 2.5px) }
+.road path { vector-effect: non-scaling-stroke; stroke: #c8d6bf; stroke-width: clamp(22px, 3.6vw, 46px) }
+.road-line path { stroke: var(--white); stroke-width: clamp(5px, .7vw, 8px) }
+.road-line path + path { stroke: #c05828; stroke-width: clamp(1.5px, .22vw, 2.5px); stroke-dasharray: 6 8 }
 .steps { list-style: none; margin: 0; padding: 0 }
 .steps li { padding-block: clamp(.4rem, 2vw, 1.6rem) clamp(1.6rem, 3.4vw, 3rem) }
 .steps li:last-child { padding-bottom: 0 }
@@ -145,13 +240,14 @@ footer .brand { font-size: 1.45rem }
 .odo { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-bottom: .75rem; color: var(--muted); font-size: .88rem; font-weight: 600 }
 /* Sei tamburi: una cifra tabellare (1ch) più la spaziatura, con un filo tra un tamburo e l'altro. */
 .odo b { padding: .5em 0 .5em .28em; border-radius: 7px; color: var(--paper); font: 600 1.12rem/1 Inter, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .56em; background: var(--deep) repeating-linear-gradient(90deg, #0000 0 calc(1ch + .56em - 1px), #fff6e64d 0 calc(1ch + .56em)); box-shadow: inset 0 2px 3px #0006 }
-.app-preview { grid-area: preview; width: min(100%, 15rem) }
+.app-preview { grid-area: preview; display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); align-items: end; gap: .5rem 1rem; max-width: 26rem; padding-top: 1rem; border-top: 1px dashed #9eb4a3 }
 .app-preview video, .video-card video { display: block; width: 100%; height: auto; border-radius: .7rem; background: var(--deep) }
 .app-preview video { aspect-ratio: 390 / 702; box-shadow: var(--lift) }
 .video-card video { aspect-ratio: 9 / 16 }
 .app-preview figcaption, .video-card figcaption { display: flex; align-items: baseline; gap: .75rem; padding: .8rem .25rem .25rem }
 .app-preview h3, .video-card h3 { flex: 1; font-size: 1.12rem }
 .app-preview time, .video-card time { flex: none; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums }
+.app-preview figcaption { flex-direction: column-reverse; gap: .4rem }
 
 /* Lo scontrino */
 .receipt-section { --hill: clamp(30px, 6vw, 84px); --sun: clamp(150px, 24vw, 330px); position: relative; overflow: hidden; background: var(--sage); padding-block: clamp(52px, 7vw, 104px) calc(clamp(52px, 7vw, 104px) + var(--hill)) }
@@ -162,6 +258,7 @@ footer .brand { font-size: 1.45rem }
 .receipt-links { grid-area: links; list-style: none; margin: 0; padding: 0; max-width: 30rem }
 .receipt-links a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-top: 1px solid #b9c6b0; color: var(--deep); font-weight: 660; text-decoration: none }
 .receipt-links li:last-child a { border-bottom: 1px solid #b9c6b0 }
+.receipt-links a:hover { text-decoration: underline }
 .scontrino-wrap { grid-area: receipt; align-self: center; rotate: 1.4deg; filter: drop-shadow(0 2px 2px #00443f1f) drop-shadow(0 16px 22px #00443f38) }
 .scontrino { --dente: 11px; display: grid; gap: .85rem; padding: clamp(20px, 3vw, 34px) clamp(18px, 3vw, 32px) calc(clamp(20px, 3vw, 34px) + var(--dente)); background: var(--white); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--dente) * 2) 100% }
 .scontrino-head { padding-bottom: .8rem; border-bottom: 2px dashed var(--line); color: var(--deep); font: 560 1.35rem var(--display); text-align: center }
@@ -204,15 +301,18 @@ footer .brand { font-size: 1.45rem }
 .social-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.4rem 1.6rem }
 .social-links a { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: 100px; box-shadow: inset 0 0 0 1.5px #5f8a80; color: var(--paper); font-size: .92rem; font-weight: 620; text-decoration: none }
 .social-links a:hover { background: var(--paper); color: var(--deep); box-shadow: none }
-.video-list { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 16.5rem); gap: 1.1rem; overflow-x: auto; padding: .4rem .4rem 1rem; scroll-snap-type: x proximity; scroll-padding-inline: .4rem; border-radius: 1.4rem }
+.video-list { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 16.5rem); gap: 1.1rem; overflow-x: auto; padding: .65rem .25rem 1.25rem; scroll-snap-type: x proximity; scroll-padding-inline: .25rem; border-block: 1px dashed #6d9383 }
 .video-list:focus-visible, .video-section :focus-visible { outline-color: var(--peach) }
-.video-card { scroll-snap-align: start; padding: .5rem; border-radius: 1.2rem; background: var(--white); color: var(--ink) }
+.video-card { scroll-snap-align: start; padding: .25rem }
+.video-card video { outline: 1px solid #81a393 }
+.video-card h3 { color: var(--paper) }
+.video-card time { color: var(--peach) }
 .video-cta { margin-top: 1.4rem }
 
 /* Strumenti: due biglietti con la matrice */
 .tool-section { padding-block: clamp(56px, 8vw, 112px) 0 }
-.tool-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-top: clamp(1.6rem, 3vw, 2.6rem) }
-.tool-links > a { display: grid; grid-template-columns: clamp(92px, 27%, 168px) 1fr; background: var(--white); border-radius: 22px; box-shadow: var(--lift); color: var(--ink); text-decoration: none; overflow: hidden }
+.tool-links { display: grid; grid-template-columns: 1.08fr .92fr; gap: 1.3rem; margin-top: clamp(1.6rem, 3vw, 2.6rem) }
+.tool-links > a { display: grid; grid-template-columns: clamp(92px, 27%, 168px) 1fr; background: var(--white); border: 1px solid #b0c1a8; border-radius: .65rem; color: var(--ink); text-decoration: none; overflow: hidden }
 .unit { display: grid; place-items: center; padding: .5rem; background: var(--deep); border-right: 3px dashed var(--white); color: var(--peach); font: 560 clamp(1.1rem, 1.9vw, 1.6rem) var(--display); text-align: center; font-variant-numeric: tabular-nums }
 .tool-links > a > div { padding: clamp(20px, 2.6vw, 36px) }
 .tool-links p { margin-top: .45rem; color: var(--muted) }
@@ -221,38 +321,53 @@ footer .brand { font-size: 1.45rem }
 
 /* Guide: l'indice del taccuino */
 .guide-list { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(24px, 6vw, 96px); padding-block: clamp(56px, 8vw, 112px) }
+.guide-cover::after { content: ''; display: block; width: min(76%, 16rem); aspect-ratio: 300 / 164; margin-top: 1.1rem; background: url("assets/taccuino-stradale.svg") center / contain no-repeat }
 .guide-list ul { list-style: none; padding: 0; margin: 0 }
 .guide-list li, details { border-bottom: 1px solid var(--line) }
 .guide-list li:first-child, .faq details:first-of-type { border-top: 1px solid var(--line) }
 .guide-list li a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 60px; padding: .7rem .2rem; color: var(--deep); font: 530 1.3rem/1.2 var(--display); text-decoration: none }
-.guide-list a:hover { color: var(--teal) }
-.guide-list .go { color: var(--orange) }
+.guide-list a:hover { color: var(--teal); text-decoration: underline }
+.guide-list .go { color: #a64b20 }
 
 /* Domande */
 .faq { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(24px, 6vw, 96px); padding-bottom: clamp(56px, 8vw, 112px) }
+.faq h2::after { content: ''; display: block; width: min(7rem, 60%); height: 6px; margin-top: .7rem; background: repeating-linear-gradient(90deg, #a64b20 0 9px, transparent 9px 15px) bottom / 100% 2px no-repeat }
 summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 60px; padding: .8rem .2rem; cursor: pointer; color: var(--deep); font-weight: 660; list-style: none }
 summary::-webkit-details-marker { display: none }
-summary::after { content: ''; flex: none; width: 14px; height: 14px; background: linear-gradient(var(--orange) 0 0) 50% / 100% 2.5px no-repeat, linear-gradient(var(--orange) 0 0) 50% / 2.5px 100% no-repeat }
+summary::after { content: ''; flex: none; width: 14px; height: 14px; background: linear-gradient(#a64b20 0 0) 50% / 100% 2.5px no-repeat, linear-gradient(#a64b20 0 0) 50% / 2.5px 100% no-repeat }
+.faq summary:hover { text-decoration: underline }
 details[open] summary::after { rotate: 45deg }
 details p { padding: 0 .2rem 1.1rem; max-width: 62ch }
 .faq div > p { margin-top: 1.1rem }
 
 /* Arrivo */
-.arrivo { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: 1.5rem; margin-bottom: clamp(28px, 4vw, 56px); padding: clamp(28px, 5vw, 72px) clamp(22px, 5vw, 72px) 0; background: var(--deep); border-radius: clamp(22px, 3vw, 36px); color: var(--paper) }
-.arrivo::before { content: ''; position: absolute; z-index: -1; right: clamp(-30px, 3vw, 60px); bottom: -34%; width: clamp(240px, 34vw, 440px); aspect-ratio: 1; border-radius: 50%; background: var(--orange) }
+.arrivo { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: 1.5rem; margin-bottom: clamp(28px, 4vw, 56px); padding: clamp(28px, 5vw, 72px) clamp(22px, 5vw, 72px) 0; background: var(--deep); border-radius: clamp(14px, 2.5vw, 26px); color: var(--paper) }
+.arrivo::before { content: ''; position: absolute; z-index: -1; inset: auto 0 0 auto; width: min(60%, 730px); aspect-ratio: 585 / 310; background: url("assets/piazzola.svg") right bottom / contain no-repeat }
 .arrivo > div { padding-bottom: clamp(28px, 5vw, 72px) }
 .arrivo h2 { color: var(--paper); max-width: 13ch }
 .arrivo p { margin-top: 1rem; max-width: 42ch; color: #dcebdd }
 .arrivo .app-cta { margin-top: 1.5rem }
-.arrivo-goccio { justify-self: center; width: min(100%, 250px) }
+.arrivo-goccio { justify-self: start; width: min(100%, 224px) }
 
 /* Guide, pagine legali e strumenti */
 .crumb { display: flex; flex-wrap: wrap; gap: .5rem; color: var(--muted); font-size: .85rem; margin: 1.5rem 0 }
 .crumb a { color: var(--teal) }
+.itinerario .crumb { align-items: center; padding-bottom: .75rem; background: repeating-linear-gradient(90deg, #779d85 0 7px, transparent 7px 12px) bottom / 100% 1px no-repeat }
+.itinerario .crumb::before { content: ''; flex: none; width: .44rem; height: .44rem; border: 1px solid #a34a21; border-radius: 50%; background: var(--orange) }
+.itinerario .crumb [aria-current="page"] { color: var(--deep); font-weight: 650 }
+.itinerario .reading h1 { font-size: clamp(2.5rem, 5vw, 4.5rem) }
+.itinerario .reading .example, .itinerario .tool-page .ticket { border-radius: .65rem }
+.itinerario .tool-page .ticket { border: 1px solid #b0c1a8 }
+.itinerario .tool-page .estimate { background: var(--deep) repeating-linear-gradient(90deg, transparent 0 12px, #ddf3d54a 12px 13px) 0 100% / 100% 8px no-repeat }
+.itinerario .ticket .fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)) }
+.itinerario .ticket .fields:has([name="regione"]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)) }
 .reading, .legal { width: min(790px, calc(100% - 40px)); margin: 0 auto clamp(55px, 8vw, 110px); overflow-wrap: break-word }
 .legal { padding-top: clamp(24px, 3.4vw, 48px) }
 .legal h1 { font-size: clamp(2.28rem, 5vw, 4.65rem); hyphens: auto }
-.legal nav { margin-top: 12px; font-size: .95rem }
+.legal .eyebrow { display: flex; align-items: center; gap: .6rem }
+.legal .eyebrow::before { content: ''; flex: 0 0 1.15rem; height: .33rem; border-block: 1px solid #a34a21; transform: skewX(-26deg) }
+.legal nav { margin-top: 12px; padding-block: .4rem; border-block: 1px solid var(--line); font-size: .95rem }
+.legal nav a { display: inline-block; padding-block: .15em }
 .legal nav [aria-current="page"] { color: var(--deep); font-weight: 700 }
 .reading h1, .legal h1 { margin: .25em 0 }
 .reading .lead { max-width: 65ch }
@@ -262,6 +377,9 @@ details p { padding: 0 .2rem 1.1rem; max-width: 62ch }
 .prose li, .legal li { margin-block: .5em }
 .prose ol > li::marker { color: var(--teal); font-weight: 700 }
 .example, .legal article, .ticket, .price-body { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3.4vw, 44px) }
+.legal article { border-block-start: 3px double #6f9481; border-radius: .45rem .45rem 1rem 1rem; overflow-wrap: anywhere }
+.legal article .callout { padding: .8rem 1rem; border-inline-start: 3px solid var(--teal); background: var(--sage) }
+.legal article :is(ul, ol) { padding-inline-start: 1.3em }
 .example { margin: 1.5rem 0; border: 0; border-top: 3px dashed var(--orange); border-radius: 0 0 18px 18px; box-shadow: var(--lift) }
 .example h2, .price-body > :first-child, .legal article > :first-child { margin-top: 0 }
 .source, .updated, .byline, .fine { font-size: .85rem; color: var(--muted) }
@@ -301,8 +419,12 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
 .consumo-ticket .estimate { gap: .75rem }
 .consumo-ticket .estimate output { font-size: clamp(1.6rem, 3.2vw, 2.45rem) }
 .tool-note { max-width: 70ch }
-.price-head { border-radius: 22px; padding: clamp(16px, 3vw, 40px); margin-top: 1rem }
-.price-head h1 { color: var(--paper); max-width: 32ch; font-size: clamp(2rem, 4.2vw, 3.8rem) }
+.price-head {
+  border-radius: 1rem .75rem .4rem .4rem; padding: clamp(16px, 3vw, 40px); margin-top: 1rem;
+  background: repeating-linear-gradient(90deg, #cee8d0b3 0 1px, transparent 1px 5%) left bottom / 100% 4px no-repeat,
+    linear-gradient(110deg, var(--deep), var(--night)), var(--deep);
+}
+.price-head h1 { color: var(--paper); max-width: 32ch; font-size: clamp(2rem, 4.2vw, 3.8rem); hyphens: auto; overflow-wrap: anywhere }
 .territorio { display: block }
 .data-rilievo { display: block; margin-top: .5rem; font: 500 1rem/1.5 Inter, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: normal }
 .price-body .media-aree h2 { margin-top: 0 }
@@ -319,12 +441,13 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
 .prices th, .prices td { text-align: right; padding: .72rem; border-bottom: 1px solid var(--line) }
 .prices th:first-child { text-align: left }
 .prices thead th { background: var(--sage); color: var(--deep); font-size: .85rem; vertical-align: bottom }
-.prices tbody tr:hover { background: #f6efdc }
+.prices tbody tr:nth-child(even) { background: #f4f4e9 }
+.prices tbody tr:is(:hover, :focus-within) { background: #f6efdc }
 .quotazioni { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: .75rem }
-.quotazioni > div { background: var(--sage); border-radius: .8rem; padding: 1rem }
+.quotazioni > div { background: var(--sage); border-bottom: 2px solid #84a18b; border-radius: .55rem; padding: 1rem }
 .quotazioni dt { font-weight: 650; font-size: .88rem }
 .quotazioni dd { font: 540 clamp(1.8rem,3vw,2.7rem) var(--display); color: var(--deep); font-variant-numeric: tabular-nums }
-.quotazioni small { font: 600 .85rem Inter, sans-serif }
+.quotazioni small { font: 600 .85rem Inter, sans-serif; white-space: nowrap }
 
 @media (min-width: 861px) {
   .steps { display: grid; align-content: space-between; height: 100% }
@@ -336,6 +459,10 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
   .hero h1 { max-width: 12ch; font-size: clamp(3.1rem, 13vw, 4.8rem) }
   .hero .lead { max-width: 50ch }
   .poster { margin-top: clamp(40px, 9vw, 60px) }
+  .map-intro, .atlas { grid-template-columns: minmax(0, 1fr) }
+  .atlas { background-size: auto 100%; gap: 1.6rem }
+  .atlas-phone { width: 100%; margin-inline: auto }
+  .atlas-auto { margin-top: 0; padding-top: 1.6rem; border-top: 1px dashed #9bbda7 }
   .how, .guide-list, .faq, .ticket, .receipt-section > .wrap, .tool-links { grid-template-columns: 1fr }
   .how { grid-template-areas: "intro" "route" "preview"; grid-template-rows: auto }
   .receipt-section > .wrap { grid-template-areas: "intro" "receipt" "links" }
@@ -351,27 +478,42 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
   .nav .brand img { width: 30px }
   .nav nav { gap: .8rem }
   .nav nav a { font-size: .82rem }
+  .itinerario .nav, .nav:has(+ .bollettino) { flex-wrap: wrap; gap: 0 }
+  .itinerario .nav .brand, .nav:has(+ .bollettino) .brand { min-height: 45px }
+  .itinerario .nav nav { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, max-content)); justify-content: space-between; gap: .2rem .55rem }
+  .itinerario .nav nav a { line-height: 1.2 }
+  .nav:has(+ .bollettino) nav { width: 100%; justify-content: space-between }
+  .partenza::before { background-position: right -7rem top -2rem; background-size: 32rem auto; mask-image: radial-gradient(ellipse 91% 19rem at 100% 0, #000 24%, transparent); opacity: .35 }
+  .hero-actions { gap: .3rem .75rem }
+  .calc-link { padding-inline-end: .4rem }
   .guide-list { grid-template-columns: minmax(0, 1fr) }
   .tool-links > a { grid-template-columns: clamp(92px, 27%, 168px) minmax(0, 1fr) }
   .guide-list h2, .tool-links > a > div { hyphens: auto; overflow-wrap: anywhere }
   .badge img { width: 172px }
   .screen-picker { flex-direction: column; align-items: stretch; gap: .5rem; font-size: .84rem }
   .screen-picker div { max-width: none }
-  .road-sign { display: none }
-  .roadbar .wrap { flex-wrap: wrap }
-  .roadbar a { margin-left: 0 }
+  .proof { --vano: 74px; font-size: 1.125rem }
+  .proof li { padding: .35rem .5rem }
+  .proof li:nth-child(even) { border-inline-start: 1px solid #aebeb0 }
+  .atlas { margin-inline: -.35rem; padding: .85rem }
+  .map-links { gap: 0 1rem }
+  .roadbar .wrap { grid-template-columns: auto minmax(0, 1fr); align-items: start }
+  .roadbar a { grid-column: 2; justify-self: start }
+  .app-preview { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .6rem }
+  .guide-cover::after { width: min(60%, 10.5rem) }
   .arrivo { grid-template-columns: 1fr }
   .arrivo > div { padding-bottom: 0 }
-  .arrivo-goccio { width: 190px }
-  .arrivo::before { bottom: -90px; right: 50%; translate: 50%; width: 300px }
+  .arrivo-goccio { width: min(58%, 170px); margin-left: 9% }
+  .arrivo::before { width: 100%; min-width: 300px }
   .next-stop { grid-template-columns: 1fr }
   footer { gap: .55rem }
   footer nav { width: 100% }
   .fields { gap: .75rem }
   .ticket { margin-block: 1.5rem }
   .ticket form, .estimate { padding: 1rem }
-  .quotazioni { grid-template-columns: repeat(2,1fr) }
-  .quotazioni > div { padding: .7rem }
+  .quotazioni { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .quotazioni > div { display: grid; align-content: space-between; gap: .35rem; padding: .7rem }
+  .quotazioni small { display: block }
   .price-body { padding-inline: .75rem }
   .prices th, .prices td { padding: .55rem .125rem; font-size: .88rem }
   .prices th:first-child { min-width: 76px }
@@ -401,7 +543,18 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outl
 }
 @keyframes mezzeria { from { opacity: .24 } to { opacity: 1 } }
 @media print {
-  .nav, footer, .skip, .badge, .hero-actions, .screen-picker, .video-section, .road { display: none }
+  .nav, footer, .skip, .badge, .hero-actions, .screen-picker, .video-section, .road, .journey-meter { display: none }
+  .itinerario::before, .itinerario::after, body:has(> .legal, > .bollettino)::after, .legal nav { display: none }
   body { background: white }
   .wrap, .reading, .legal { width: 100% }
+  .legal, .bollettino { margin: 0; padding: 0; color: black }
+  .legal article, .price-head, .price-body { border: 0; padding: 0 }
+  .legal article, .legal article .callout, .price-head, .price-body, .quotazioni > div, .price-body .action { background: white; color: black }
+  .legal :is(h1, h2, a, .eyebrow, .updated), .bollettino :is(h1, h2, a, .kicker, .source, .fine, dt, dd) { color: black }
+  .legal h1, .price-head h1 { font-size: 2rem }
+  .legal h2, .price-body h2 { font-size: 1.3rem; break-after: avoid }
+  .price-body .action { padding: 0; min-height: 0; text-decoration: underline }
+  .prices-scroll { overflow: visible; padding: 0 }
+  .prices :is(th, td) { min-width: 0; padding: .25em .35em }
+  .prices tr { break-inside: avoid }
 }
