@@ -115,9 +115,31 @@ footer .brand { font-size: 1.45rem }
 .screen-picker button { position: relative; min-height: 44px; padding: 0 .3rem; background: none; border: 0; border-radius: 100px; color: var(--paper); font: inherit; font-weight: 600; cursor: pointer }
 .screen-picker button[aria-pressed="true"] { color: var(--deep); font-weight: 720 }
 .screen-picker button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px }
-.proof { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem clamp(1.2rem, 3.4vw, 3.2rem); list-style: none; margin: clamp(30px, 4vw, 56px) 0 0; padding: 1.1rem 0 0; border-top: 2px dashed var(--line); color: var(--deep); font: 520 clamp(1.05rem, 1.6vw, 1.3rem) var(--display) }
-.proof li { display: flex; align-items: center; gap: .6rem }
-.proof li::before { content: ''; width: .42em; height: .78em; border: solid var(--orange); border-width: 0 3px 3px 0; rotate: 40deg; translate: 0 -.12em }
+
+/* Smalto e metallo della pompa del distributore. */
+.proof {
+  --vano: clamp(92px, 12vw, 160px);
+  grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center;
+  list-style: none; margin: clamp(30px, 4vw, 56px) 0 0; min-height: 98px;
+  padding: .8rem 0 .8rem var(--vano); border: 1px solid #aebeb0; border-radius: .75rem;
+  background: var(--sage); color: var(--deep); font: 540 1.375rem/1.2 var(--display);
+  box-shadow: inset 0 1px var(--white), 0 3px 6px #00443f12;
+}
+.proof::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: var(--vano);
+  border-inline-end: 1px solid #aebeb0; border-radius: .65rem 0 0 .65rem;
+  background: url("assets/pompa-fascia.svg") center / min(91%, 112px) auto no-repeat, linear-gradient(90deg, #eaf0e4, #d6e1d3);
+}
+.proof li { padding: .35em clamp(.85rem, 2.6vw, 2.4rem); overflow-wrap: anywhere }
+.proof li + li { border-inline-start: 1px solid #aebeb0 }
+@media (max-width: 800px) {
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 1.2rem }
+  .proof li:nth-child(odd) { border-inline-start: 0 }
+}
+@media (max-width: 480px) {
+  .proof { grid-template-columns: minmax(0, 1fr); font-size: 1.125rem }
+  .proof li + li { border-inline-start: 0 }
+}
 
 /* Tabellone dei prezzi */
 .roadbar { background: var(--deep); color: var(--paper) }
