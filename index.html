@@ -72,6 +72,11 @@ header p { max-width: 34ch; color: #e0d4bc; font-size: clamp(1rem, 2vw, 1.2rem);
 .portfolio { --accent: #52374b; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .project:focus-visible { outline-offset: -5px; }
+.entry { padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter); border-bottom: 1px solid var(--line); }
+.entry h2 { font: 750 clamp(1.25rem, 3vw, 1.75rem)/1.1 var(--display); letter-spacing: -.02em; }
+.entry ul { display: grid; gap: .25rem 2rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.entry a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-underline-offset: .2em; }
+@media (min-width: 48rem) { .entry ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 footer { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: .75rem 1.25rem; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-underline-offset: .2em; }
 @media (min-width: 48rem) {
@@ -161,6 +166,14 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
           </g>
         </svg>
       </a>
+      <nav class="entry" aria-labelledby="entry-title">
+        <h2 id="entry-title">Strumenti gratuiti</h2>
+        <ul>
+          <li><a href="Carburo/strumenti/costo-carburante-viaggio/">Calcola il costo del carburante per un viaggio</a></li>
+          <li><a href="PumpLog/strumenti/calcolo-massimale/">Calcola il massimale 1RM</a></li>
+          <li><a href="Cattedra/guide/punteggio-gps/">Come si calcola il punteggio GPS</a></li>
+        </ul>
+      </nav>
   </main>
   <footer>
     <a href="mailto:giuseppe.chirico.gc1@gmail.com">Contatti</a>
