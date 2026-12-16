@@ -105,3 +105,24 @@ test('Le guide Cattedra dichiarano datePublished e Fibbia ha una posa statica lo
   assert.match(landing, /src="\/Cattedra\/assets\/fibbia\.svg"/)
   assert.match(readFileSync(new URL('Cattedra/assets/fibbia.svg', root), 'utf8'), /<svg [^>]+viewBox=/)
 })
+
+test('La sitemap radice elenca home e landing delle tre app una volta, e la home linka gli strumenti reali', () => {
+  const urls = [...readFileSync(new URL('sitemap.xml', root), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url)
+  assert.deepEqual(urls, ['/', '/Carburo/', '/PumpLog/', '/Cattedra/'].map(path => origin + path))
+  assert.ok(urls.every(url => !url.includes('?')))
+
+  const html = readFileSync(new URL('index.html', root), 'utf8')
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'))
+  for (const dir of ['Carburo/', 'PumpLog/', 'Cattedra/']) assert.ok(main.includes('href="' + dir + '"'), dir)
+  const targets = ['Carburo/strumenti/costo-carburante-viaggio/', 'PumpLog/strumenti/calcolo-massimale/', 'Cattedra/guide/punteggio-gps/']
+  const section = main.match(/<nav class="entry"[\s\S]*?<\/nav>/)?.[0] ?? ''
+  assert.deepEqual([...section.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href), targets)
+  assert.doesNotMatch(section, /<a\b[^>]*>[^<]*<a\b/)
+  for (const target of targets) {
+    assert.ok(statSync(new URL(target + 'index.html', root)).isFile(), target)
+    assert.ok(readFileSync(new URL(target + 'index.html', root), 'utf8').includes('<link rel="canonical" href="' + origin + '/' + target + '">'), target)
+  }
+  for (const sitemap of ['PumpLog', 'Carburo', 'Cattedra', 'portfolio']) {
+    assert.ok(statSync(new URL(sitemap + '/sitemap.xml', root)).isFile(), sitemap)
+  }
+})
