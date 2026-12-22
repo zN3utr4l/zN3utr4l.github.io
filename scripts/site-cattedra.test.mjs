@@ -220,20 +220,26 @@ test('l’albo mostra tre catture con dimensioni, descrizioni e caricamento diff
 
 test('la prima schermata è completa prima della scelta e senza JavaScript', () => {
   const html = read('Cattedra/index.html')
-  const hero = html.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)[1]
+  const hero = html.match(/<section class="hero" id="interpelli"[^>]*>([\s\S]*?)<\/section>/)[1]
   const picker = hero.match(/<select id="provincia"[^>]*>([\s\S]*?)<\/select>/)[1]
   const provinces = [...picker.matchAll(/<option value="([A-Z]{2})">/g)].map(([, code]) => code)
   assert.equal(provinces.length, 107)
   assert.equal(new Set(provinces).size, provinces.length)
   assert.match(hero, /<label class="[^"]*" for="provincia">[^<]+<\/label>/)
-  assert.match(hero, /<h1[^>]*>[\s\S]*Cerco supplenze[\s\S]*<span class="senza-js[^"]*">nella mia provincia</)
+  assert.match(hero, /<h1[^>]*>[\s\S]*Insegno[\s\S]*e cerco supplenze[\s\S]*<span class="senza-js[^"]*">Cerco supplenze nella mia provincia</)
+  assert.match(hero, /<label class="[^"]*" for="materia">[^<]+<\/label>/)
+  const materie = hero.match(/<select id="materia"[^>]*>([\s\S]*?)<\/select>/)[1]
+  const gruppi = [...read('Cattedra/assets/lavagna.js').match(/MATERIE = \{([\s\S]*?)\n  \}/)[1].matchAll(/^    (\w+): /gm)]
+    .map(([, group]) => group)
+  assert.deepEqual([...materie.matchAll(/<option value="([^"]*)">/g)].map(([, value]) => value), ['', ...gruppi])
   assert.match(hero, /<p class="lead">[^<]+<\/p>/)
 
   const links = [...hero.matchAll(/(<a\b[^>]*>)([^<]+)<\/a>/g)].map(([, tag, text]) => [text, attrs(tag).href])
   assert.deepEqual(links, [
-    ['Apri Cattedra', app + '/?utm_source=sito&utm_medium=hero&utm_campaign=cattedra'],
     ['Guarda tutti i posti aperti', app + '/interpelli?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'],
   ])
+  assert.ok(html.includes('href="' + app + '/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra"'))
+  assert.match(hero, /Gratis, senza account/)
   assert.match(html, /<script defer src="\/Cattedra\/assets\/lavagna\.js"><\/script>/)
 })
 
@@ -260,6 +266,7 @@ test('le guide aprono con titolo e risposta sulla lavagna, indice e fonti a righ
 test('la privacy dichiara l’elenco chiesto all’apertura della pagina', () => {
   const html = read('Cattedra/privacy.html')
   assert.match(html, /Quando apri la pagina iniziale, il browser chiede a cattedra\.pages\.dev l’elenco pubblico degli avvisi[^<]+indirizzo IP[^<]+non la provincia che hai scelto/)
+  assert.match(html, /Solo quando scegli una materia chiede anche l’elenco pubblico degli avvisi per materia/)
 })
 
 test('video, sitemap, sottotitoli e saluto fanno riferimento ai file locali', () => {

@@ -27,6 +27,8 @@ class Nodo {
   prepend(...nodi) { this.figli.unshift(...nodi) }
   replaceChildren(...nodi) { this.testo = ''; this.figli = nodi }
   setAttribute(nome, valore) { this.attributi[nome] = valore }
+  getAttribute(nome) { return this.attributi[nome] ?? null }
+  removeAttribute(nome) { delete this.attributi[nome] }
   animate() { return { cancel() {} } }
   addEventListener(_, azione) { this.premi = azione }
   querySelector() { return new Nodo('div') }
@@ -36,29 +38,32 @@ class Nodo {
 }
 
 function apri(rispondi, ora = adesso) {
-  const nodi = Object.fromEntries(['provincia', 'nome-provincia', 'preposizione', 'cerchio', 'lavagna', 'italia', 'vai-provincia']
+  const nodi = Object.fromEntries(['provincia', 'nome-provincia', 'preposizione', 'cerchio', 'lavagna', 'italia', 'vai-provincia',
+    'materia', 'nome-materia', 'cancellino']
     .map(id => [id, new Nodo(id)]))
-  const hero = new Nodo('section')
   let cambia
-  Object.assign(nodi.provincia, { value: '', closest: () => hero, addEventListener: (_, azione) => { cambia = azione } })
+  Object.assign(nodi.provincia, { value: '', addEventListener: (_, azione) => { cambia = azione } })
   nodi.provincia.options = Object.entries(nomi).map(([value, textContent]) => ({ value, textContent }))
   nodi['vai-provincia'].href = interpelli
   nodi['vai-provincia'].textContent = 'Guarda tutti i posti aperti'
-  nodi.lavagna.append(new Nodo('p', 'Che cosa fa Cattedra'), nodi.italia)
+  nodi['nome-provincia'].textContent = 'una provincia'
+  nodi['nome-materia'].textContent = 'qualsiasi materia'
+  Object.assign(nodi.materia, { value: '', selectedOptions: [{ textContent: 'qualsiasi materia' }] })
+  nodi.lavagna.append(new Nodo('p', 'Che cosa fa Cattedra'))
   const richieste = []
   let orologio = 0, sveglie = []
   runInNewContext(script, {
     Intl, AbortController,
     Date: class extends Date { static now() { return ora } },
     document: { getElementById: id => nodi[id], createElement: tag => new Nodo(tag), createElementNS: (_, tag) => new Nodo(tag) },
-    matchMedia: () => ({ matches: false }),
+    matchMedia: () => ({ matches: true, addEventListener() {} }),
     requestAnimationFrame: disegna => { disegna() },
     setTimeout: (azione, attesa = 0) => { sveglie.push({ azione, quando: orologio + attesa }); return sveglie.at(-1) },
     clearTimeout: sveglia => { sveglie = sveglie.filter(una => una !== sveglia) },
     fetch: (url, opzioni) => new Promise((si, no) => {
       richieste.push({ url, opzioni })
       opzioni.signal.addEventListener('abort', () => no(new Error('tempo scaduto')))
-      rispondi(si, no)
+      rispondi(si, no, url)
     }),
   })
   const respiro = () => new Promise(setImmediate)
@@ -66,6 +71,11 @@ function apri(rispondi, ora = adesso) {
     nodi, richieste,
     get scritto() { return nodi.lavagna.textContent },
     scegli(sigla) { nodi.provincia.value = sigla; cambia() },
+    materia(gruppo) {
+      nodi.materia.value = gruppo
+      nodi.materia.selectedOptions = [{ textContent: gruppo || 'qualsiasi materia' }]
+      nodi.materia.premi()
+    },
     async passa(ms) {
       await respiro()
       orologio += ms
@@ -77,7 +87,9 @@ function apri(rispondi, ora = adesso) {
     },
   }
 }
-const elenco = provinces => si => si({ ok: true, json: async () => ({ version: 1, provinces }) })
+const elenco = (provinces, versione = 1) => si => si({ ok: true, json: async () => ({
+  version: versione, generatedAt: new Date(adesso).toISOString(), provinces
+}) })
 const avviso = (deadline, hours = 18, place = 'Rozzano', code = 'A022') => ({ deadline, hours, place, code })
 async function risposta(provinces, sigla = 'MI') {
   const p = apri(typeof provinces === 'function' ? provinces : elenco(provinces))
@@ -92,7 +104,7 @@ test('scelta la provincia, tre righe nell’ordine di chiusura e il conto', asyn
     avviso('2026-12-22T12:00:00Z'), avviso('2026-12-29T09:00:00Z', 1, 'Pioltello', 'A021')] }]))
   p.scegli('MI')
   assert.equal(p.nodi['vai-provincia'].href, pagina('MI'))
-  assert.equal(p.nodi['vai-provincia'].textContent, 'Guarda tutti i posti aperti a Milano')
+  assert.equal(p.nodi['vai-provincia'].attributi['aria-label'], 'Guarda tutti i posti aperti a Milano')
   await p.passa(240)
   assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['oggi, 13', 'domani, 9:30', 'mar 29, 10'])
   assert.deepEqual(p.nodi.lavagna.tutti('cosa').map(n => n.textContent), ['18 ore a Rozzano', '14 ore a Milano', '1 ora a Pioltello'])
@@ -175,9 +187,7 @@ test('una seconda scelta veloce annulla la risposta e la scrittura della prima',
   await p.passa(240)
   p.scegli('BA')
   arriva()
-  await p.passa(100)
-  assert.equal(p.scritto, 'Leggo i posti aperti a Milano…', 'il cancellino passa prima di riscrivere')
-  await p.passa(140)
+  await p.passa(0)
   assert.match(p.scritto, /Comune di BA/)
   assert.doesNotMatch(p.scritto, /Comune di MI/)
   assert.equal(p.richieste.length, 1)
@@ -210,6 +220,8 @@ test('prima della scelta la lavagna somma i posti d’Italia e propone le cinque
   assert.deepEqual(proposte(p), ['Milano', 'Roma', 'Torino', 'Bari', 'Napoli'])
   assert.match(p.nodi.italia.figli[1].figli[0].textContent, /^1\.199 posti aperti a Milano/)
   assert.ok(!p.nodi.italia.hidden)
+  assert.equal(p.nodi.provincia.value, 'MI')
+  assert.match(p.scritto, /1\.199 posti aperti a Milano/)
 })
 
 test('una provincia toccata sulla lavagna si sceglie e riusa la stessa lettura', async () => {
@@ -239,7 +251,7 @@ test('se il conto d’Italia non si legge il suo posto si chiude, senza frasi', 
   }
 })
 
-test('se la scelta arriva prima del conto, la risposta resta e il conto aspetta il ritorno', async () => {
+test('se la scelta arriva prima del conto, la risposta vince e il conto rimane in vista', async () => {
   let arriva
   const p = apri(si => { arriva = () => elenco(quattro)(si) })
   await p.passa(0)
@@ -248,8 +260,95 @@ test('se la scelta arriva prima del conto, la risposta resta e il conto aspetta 
   arriva()
   await p.passa(0)
   assert.match(p.scritto, /900 posti aperti a Roma$/)
-  p.scegli('')
-  assert.match(p.scritto, /Oggi in Italia/)
+  assert.match(p.nodi.italia.textContent, /Oggi in Italia/)
+})
+
+test('la materia chiede la bacheca una volta, scarta altre materie e riusa i dati al cambio di provincia', async () => {
+  let arrivaBacheca
+  const futuro = '2026-12-24T11:00:00Z'
+  const p = apri((si, _, url) => {
+    if (url.endsWith('index.json')) elenco(quattro)(si)
+    else arrivaBacheca = () => elenco([
+      { province: 'MI', groups: { letters: { open: 1, next: [avviso(futuro, 18, 'Lettere Milano')] } } },
+      { province: 'RM', groups: { maths: { open: 2, next: [
+        avviso(futuro, 8, 'Matematica Roma', 'A028'), avviso(futuro, 9, 'Materia errata', 'A022')
+      ] }, letters: { open: 0, next: [] } } }
+    ])(si)
+  })
+  await p.passa(0)
+  assert.equal(p.richieste.length, 1)
+  p.materia('letters')
+  assert.doesNotMatch(p.scritto, /Rozzano/)
+  p.scegli('RM')
+  p.materia('maths')
+  arrivaBacheca()
+  await p.passa(0)
+  assert.match(p.scritto, /Matematica Roma/)
+  assert.doesNotMatch(p.scritto, /Materia errata|Lettere Milano/)
+  p.materia('letters')
+  await p.passa(0)
+  assert.match(p.scritto, /non vedo posti aperti a Roma/)
+  p.materia('')
+  await p.passa(0)
+  assert.match(p.scritto, /900 posti aperti a Roma/)
+  assert.deepEqual(p.richieste.map(r => [r.url.split('/').at(-1), r.opzioni.credentials]), [
+    ['index.json', 'omit'], ['bacheca.json', 'omit']
+  ])
+})
+
+test('bacheca assente, scaduta nelle righe, di altra versione o in timeout', async () => {
+  for (const [bacheca, messaggio] of [
+    [si => si({ ok: false }), /Il filtro per materia/],
+    [elenco([], 2), /Il filtro per materia/],
+    [() => {}, /Il filtro per materia/],
+    [elenco([{ province: 'MI', groups: { letters: { open: 1, next: [avviso('2026-12-22T09:00:00Z')] } } }]),
+      /non vedo posti aperti/],
+  ]) {
+    const p = apri((si, no, url) => (url.endsWith('index.json') ? elenco(quattro) : bacheca)(si, no))
+    await p.passa(0)
+    p.materia('letters')
+    await p.passa(4000)
+    assert.match(p.scritto, messaggio)
+    assert.equal(p.nodi['vai-provincia'].href, pagina('MI'))
+    assert.equal(p.nodi.lavagna.tutti('quando').length, 0)
+    p.materia('maths')
+    await p.passa(0)
+    assert.equal(p.richieste.length, 2)
+  }
+})
+
+test('il totale combina e annulla le tre aggiunte senza sostituire le cifre immutate', () => {
+  const html = readFileSync(new URL('../Cattedra/index.html', import.meta.url), 'utf8')
+  const score = readFileSync(new URL('../Cattedra/assets/punteggio.js', import.meta.url), 'utf8')
+  const punti = new Nodo('span', html.match(/id="punti-gps">([^<]+)</)[1])
+  const totale = new Nodo('svg')
+  const path = cifra => Object.assign(new Nodo('path'), {
+    dataset: { cifra },
+    remove() { totale.figli = totale.figli.filter(n => n !== this) },
+  })
+  totale.append(...[...html.matchAll(/data-cifra="([^"]+)"/g)].map(([, cifra]) => path(cifra)))
+  const cifreFisse = totale.children.slice(2)
+  const voci = [...html.matchAll(/data-punti="(\d+)"/g)].map(([, numero]) => Object.assign(new Nodo('button'), { dataset: { punti: numero } }))
+  const pianerottolo = new Nodo('div')
+  const sezione = Object.assign(new Nodo('section'), {
+    querySelector: selettore => selettore === '.conto-scroll' ? pianerottolo : new Nodo('div'),
+    querySelectorAll: selettore => selettore === '[data-punti]' ? voci : [],
+  })
+  const nodi = { 'totale-gps': { querySelector: () => totale }, 'punti-gps': punti, punteggio: sezione }
+  runInNewContext(score, {
+    Intl, document: { getElementById: id => nodi[id], createElementNS: () => path() },
+    CSS: { supports: () => false }, matchMedia: () => ({ matches: true, addEventListener() {} }),
+    IntersectionObserver: class { observe() {} }, cancelAnimationFrame() {},
+  })
+  assert.ok(voci.every(voce => !voce.disabled))
+  for (const [voce, atteso] of [[0,69], [1,71], [2,74], [0,62], [1,60], [2,57]]) {
+    voci[voce].premi()
+    assert.equal(punti.textContent, `${atteso},00 punti`)
+    assert.equal(totale.children.length, 5)
+    assert.ok(cifreFisse.every(cifra => totale.children.includes(cifra)))
+    assert.ok(totale.children.some(n => n.dataset.cifra === `148-${String(atteso)[0]}`))
+    assert.ok(totale.children.some(n => n.dataset.cifra === `104-${String(atteso)[1]}`))
+  }
 })
 
 test('la scelta ripristinata dal browser si scrive da sola, con una sola lettura', async () => {

@@ -1,9 +1,8 @@
-// La lavagna che risponde: prima il conto di tutta Italia, poi i posti aperti nella provincia scelta.
+// La lavagna risponde per provincia e, su richiesta, per materia.
 // Il collegamento all'app vale sempre; dall'elenco pubblico entra nella pagina solo testo.
 {
-  const FEED = 'https://cattedra.pages.dev/feed/v1/index.json'
+  const FEED = 'https://cattedra.pages.dev/feed/v1/'
   const ATTESA = 4000
-  const CANCELLINO = 240
   const SEGNI = '/Cattedra/assets/segni.svg#'
 
   // Classe di concorso → segno: stessa tabella di packages/core/src/subjects/groups.ts nell'app.
@@ -33,13 +32,16 @@
 
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
   const provincia = document.getElementById('provincia')
+  const sceltaMateria = document.getElementById('materia')
+  const nomeMateria = document.getElementById('nome-materia')
+  const cancellino = document.getElementById('cancellino')
   const nome = document.getElementById('nome-provincia')
   const preposizione = document.getElementById('preposizione')
   const cerchio = document.getElementById('cerchio')
   const lavagna = document.getElementById('lavagna')
   const italia = document.getElementById('italia')
   const vai = document.getElementById('vai-provincia')
-  const prima = { nome: nome.textContent, vai: vai.textContent, href: vai.href, lavagna: [...lavagna.children] }
+  const prima = { nome: nome.textContent, href: vai.href, lavagna: [...lavagna.children] }
 
   const giorno = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' })
   const orologio = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: 'numeric',
@@ -59,21 +61,15 @@
   const testo = valore => typeof valore === 'string' && valore.trim() ? valore.trim() : null
 
   // Una voce dell'elenco ripulita di ciò che è già chiuso, o null se manca il conto o la lista.
-  function leggiVoce(voce, adesso) {
-    if (!Array.isArray(voce?.next) || !Number.isInteger(voce.open) || voce.open < 0) return null
+  function leggiVoce(voce, adesso, gruppo) {
+    if (!Array.isArray(voce?.next) || !Number.isSafeInteger(voce.open) || voce.open < 0) return null
     const prossimi = voce.next
       .filter(avviso => typeof avviso?.deadline === 'string' && !Number.isNaN(Date.parse(avviso.deadline)))
       .map(({ deadline, hours, place, code }) => ({ chiude: Date.parse(deadline),
         ore: Number.isFinite(hours) && hours > 0 ? hours : null, luogo: testo(place), classe: testo(code) }))
-    const aperti = prossimi.filter(({ chiude }) => chiude > adesso).sort((a, b) => a.chiude - b.chiude)
+    const aperti = prossimi.filter(({ chiude, classe }) => chiude > adesso && (!gruppo || materia.get(classe) === gruppo)).sort((a, b) => a.chiude - b.chiude)
     const quanti = Math.max(aperti.length, voce.open - (prossimi.length - aperti.length))
     return { quanti, righe: aperti.slice(0, 3) }
-  }
-
-  // I posti della provincia scelta, o null se non ci sono righe da mostrare per quelli contati.
-  function posti(indice, sigla, adesso) {
-    const letti = leggiVoce(indice?.provinces.find(una => una?.province === sigla), adesso)
-    return letti?.quanti && !letti.righe.length ? null : letti
   }
 
   // Il conto di tutta Italia e le province con più posti. Se manca anche una sola voce il totale non è vero: null.
@@ -86,23 +82,32 @@
     return quanti ? { quanti, prime } : null
   }
 
-  let memoria
+  async function leggiFeed(file) {
+    const annulla = new AbortController()
+    const sveglia = setTimeout(() => annulla.abort(), ATTESA)
+    try {
+      const risposta = await fetch(FEED + file + '.json', { credentials: 'omit', signal: annulla.signal })
+      const indice = risposta.ok ? await risposta.json() : null
+      if (indice?.version === 1 && typeof indice.generatedAt === 'string'
+          && Number.isFinite(Date.parse(indice.generatedAt)) && Array.isArray(indice.provinces)) return indice
+      return null
+    } catch {
+      return null
+    } finally {
+      clearTimeout(sveglia)
+    }
+  }
+
+  let memoria, bacheca, indiceLetto, nazionale
   function leggiIndice() {
-    return memoria ??= (async () => {
-      const annulla = new AbortController()
-      const sveglia = setTimeout(() => annulla.abort(), ATTESA)
-      try {
-        const risposta = await fetch(FEED, { credentials: 'omit', signal: annulla.signal })
-        const indice = risposta.ok ? await risposta.json() : null
-        if (!Array.isArray(indice?.provinces)) throw new TypeError('elenco non leggibile')
-        return indice
-      } catch {
-        memoria = null
-        return null
-      } finally {
-        clearTimeout(sveglia)
-      }
-    })()
+    return memoria ??= leggiFeed('index').then(indice => {
+      if (!indice) memoria = null
+      indiceLetto = indice
+      nazionale = nazione(indice, Date.now())
+      if (nazionale) scriviNazione(nazionale)
+      else italia.hidden = true
+      return indice
+    })
   }
 
   function elemento(tag, classe, contenuto = '') {
@@ -131,19 +136,17 @@
     for (let i = 0; i < Math.min(40, Math.max(intero, Math.ceil(ore ?? 0))); i++) {
       const casella = elemento('i', ore > i ? 'piena' : '')
       casella.style.setProperty('--parte', Math.min(1, Math.max(0, ore - i)))
-      casella.style.setProperty('--n', i)
       fila.append(casella)
     }
     return fila
   }
 
-  function riga({ chiude, ore, luogo, classe }, indice, adesso) {
+  function riga({ chiude, ore, luogo, classe }, adesso) {
     const quante = ore && `${ore.toLocaleString('it-IT')} ${ore === 1 ? 'ora' : 'ore'}`
     const cosa = quante && luogo ? `${quante} a ${luogo}`
       : quante ? `${quante}, comune non indicato`
         : luogo ? `${luogo}, ore non indicate` : 'Ore e comune non indicati'
-    const voce = elemento('li', 'scritto')
-    voce.style.setProperty('--i', indice)
+    const voce = elemento('li', 'riga-posto')
     const dettagli = elemento('span', 'dettagli')
     if (classe) {
       const etichetta = elemento('span', 'classe', classe)
@@ -158,120 +161,183 @@
   const numero = quanti => quanti.toLocaleString('it-IT', { useGrouping: 'always' })
 
   function scriviNazione({ quanti, prime }) {
-    const conto = elemento('p', 'totale scritto')
+    const conto = elemento('p', 'totale')
     conto.append(elemento('span', 'gesso', `Oggi in Italia ${numero(quanti)} ${quanti === 1 ? 'posto aperto' : 'posti aperti'}`))
     const elenco = elemento('ul', 'province')
-    elenco.append(...prime.map(({ sigla, posti }, i) => {
-      const voce = elemento('li', 'scritto')
+    elenco.append(...prime.map(({ sigla, posti }) => {
+      const voce = elemento('li', '')
       const tasto = elemento('button', '')
-      voce.style.setProperty('--i', i)
       tasto.type = 'button'
       tasto.append(elemento('strong', '', numero(posti.quanti)), elemento('span', 'sr-only', ` posti aperti ${dove(sigla)}`),
         elemento('span', 'provincia', nomeDi(sigla)), segno('chevron'))
       tasto.children[2].setAttribute('aria-hidden', 'true')
-      // Il tasto sparisce con la risposta: il fuoco passa alla scelta, in vista solo a chi usa la tastiera.
       tasto.addEventListener('click', ({ detail }) => {
         provincia.value = sigla
-        provincia.focus({ preventScroll: true, focusVisible: !detail })
-        scegli()
+        if (!detail) provincia.focus({ preventScroll: true })
+        cambiaProvincia()
       })
       voce.append(tasto)
       return voce
     }))
     italia.replaceChildren(conto, elenco)
+    italia.hidden = false
   }
 
-  function risposta(indice, sigla, dove, adesso) {
-    const letti = posti(indice, sigla, adesso)
-    if (!letti) return [elemento('p', 'frase scritto', `I posti aperti ${dove} li trovi nell’app, con la scadenza e l’avviso della scuola.`)]
-    const { quanti, righe } = letti
-    if (!quanti) return [elemento('p', 'frase scritto', `Adesso non vedo posti aperti ${dove}.`)]
-    const elenco = elemento('ul', 'posti')
-    elenco.append(...righe.map((una, i) => riga(una, i, adesso)))
-    const conto = elemento('p', 'conto scritto')
-    conto.append(elemento('span', 'gesso', `${numero(quanti)} ${quanti === 1 ? 'posto aperto' : 'posti aperti'} ${dove}`),
-      elemento('span', 'tratto'))
-    return [elemento('p', 'intro scritto', righe.length === 1 ? 'Il primo a chiudere' : 'I primi a chiudere'), elenco, conto]
-  }
-
-  // La lavagna è alta quanto quello che c'è scritto: il banco e ciò che segue raggiungono il posto nuovo scorrendo.
-  function conBanco(cambia) {
-    const hero = provincia.closest('.hero')
-    const banco = hero.querySelector('.mensola')
-    const da = banco.getBoundingClientRect().top
-    cambia()
-    const salto = da - banco.getBoundingClientRect().top
-    if (!salto || ridotto.matches) return
-    const sotto = [banco, hero.querySelector('.fibbia-slot:has(#saluta)')]
-    for (let dopo = hero.nextElementSibling; dopo; dopo = dopo.nextElementSibling) sotto.push(dopo)
-    for (const nodo of sotto) {
-      if (nodo && nodo.getBoundingClientRect().top < innerHeight) {
-        nodo.animate([{ transform: `translateY(${salto}px)` }, { transform: 'none' }],
-          { duration: 240, easing: 'cubic-bezier(.65, 0, .35, 1)' })
-      }
+  function risposta(indice, sigla, luogo, gruppo, adesso) {
+    const voce = indice?.provinces.find(una => una?.province === sigla)
+    const gruppi = voce?.groups
+    const dati = gruppo ? (gruppi && Object.hasOwn(gruppi, gruppo) ? gruppi[gruppo] : null) : voce
+    const letti = leggiVoce(dati, adesso, gruppo)
+    if (!letti || (letti.quanti && !letti.righe.length)) {
+      if (!gruppo) return [elemento('p', 'frase', `I posti aperti ${luogo} li trovi nell’app, con la scadenza e l’avviso della scuola.`)]
+      const frase = elemento('p', 'frase', 'Il filtro per materia è disponibile nell’app. ')
+      const link = elemento('a', '', sigla ? `Apri gli interpelli ${luogo}` : 'Apri gli interpelli')
+      link.href = vai.href
+      frase.append(link)
+      return [frase]
     }
+    const { quanti, righe } = letti
+    if (!quanti) return [elemento('p', 'frase', `Adesso non vedo posti aperti ${luogo}.`)]
+    const elenco = elemento('ul', 'posti')
+    elenco.append(...righe.map(una => riga(una, adesso)))
+    const conto = elemento('p', 'conto', `${numero(quanti)} ${quanti === 1 ? 'posto aperto' : 'posti aperti'} ${luogo}`)
+    return [elenco, conto]
   }
 
-  function scrivi(nodi) {
-    conBanco(() => {
-      lavagna.classList.remove('cancella')
-      lavagna.replaceChildren(...nodi)
+  const durataCancellino = 235
+  let movimenti = []
+  let scrittaPrima
+  let visibile = true
+  const stop = () => {
+    movimenti.forEach(animazione => animazione.cancel())
+    movimenti = []
+    scrittaPrima?.remove()
+    scrittaPrima = null
+  }
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(([voce]) => {
+      visibile = voce.isIntersecting
+      if (!visibile) stop()
+    }).observe(lavagna)
+  }
+  ridotto.addEventListener('change', stop)
+
+  function scrivi(nodi, conserva) {
+    stop()
+    const prima = conserva ? [...lavagna.children] : []
+    lavagna.replaceChildren(...nodi)
+    if (!visibile || ridotto.matches || !lavagna.animate) return
+
+    const righe = nodi[0].className === 'posti' ? [...nodi[0].children] : [nodi[0]]
+    if (nodi[1]) righe.push(nodi[1])
+    const easing = 'cubic-bezier(.4, 0, .3, 1)'
+    if (prima.length) {
+      scrittaPrima = elemento('div', 'scritta-prima')
+      scrittaPrima.setAttribute('aria-hidden', 'true')
+      scrittaPrima.inert = true
+      scrittaPrima.append(...prima)
+      cancellino.before(scrittaPrima)
+    }
+    movimenti = [
+      cancellino.animate([
+        { opacity: 1, transform: 'translate(-46px, 0)' },
+        { opacity: 1, offset: .77 },
+        { opacity: 0, transform: 'translate(100%, 55%)' }
+      ], { duration: durataCancellino, easing }),
+      ...righe.flatMap((riga, i) => {
+        const delay = durataCancellino + i * 340
+        const duration = i === righe.length - 1 && nodi[1] ? 440 : 575
+        const gessetto = elemento('span', 'punta-gesso')
+        gessetto.setAttribute('aria-hidden', 'true')
+        riga.append(gessetto)
+        return [
+          riga.animate([{ clipPath: 'inset(-4px 100% -4px 0)' }, { clipPath: 'inset(-4px 0 -4px 0)' }],
+            { duration, delay, easing, fill: 'backwards' }),
+          gessetto.animate([{ transform: 'translateX(0)', opacity: 1 },
+            { opacity: 1, offset: .94 }, { transform: 'translateX(100%)', opacity: 0 }],
+            { duration, delay, easing })
+        ]
+      })
+    ]
+    if (scrittaPrima) movimenti.push(scrittaPrima.animate(
+      [{ clipPath: 'inset(-4px 0 -4px 0)' }, { clipPath: 'inset(-4px 0 -4px 100%)' }],
+      { duration: durataCancellino, easing, fill: 'forwards' }))
+    const corrente = movimenti
+    Promise.allSettled(corrente.map(animazione => animazione.finished)).then(() => {
+      if (movimenti === corrente) stop()
     })
   }
 
-  let tratti = []
-  function segnaProvincia(sigla, dove) {
+  const opzione = sigla => opzioni.get(sigla)
+  const opzioni = new Map([...provincia.options].filter(({ value }) => value).map(opzione => [opzione.value, opzione]))
+  const nomeDi = sigla => opzione(sigla).textContent.replace(/(\/.*)? \([A-Z]{2}\)$/, '')
+  const dove = sigla => sigla ? `${{ AO: 'in', SU: 'nel' }[sigla] ?? 'a'} ${nomeDi(sigla)}` : 'nella tua provincia'
+
+  function segnaProvincia(sigla, luogo) {
     vai.href = sigla
       ? `https://cattedra.pages.dev/provincia/${sigla}?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra`
       : prima.href
-    vai.textContent = sigla ? `Guarda tutti i posti aperti ${dove}` : prima.vai
-    preposizione.textContent = dove.split(' ')[0]
-    nome.textContent = sigla ? dove.slice(dove.indexOf(' ') + 1) : prima.nome
-    provincia.closest('.hero').classList.toggle('scelto', Boolean(sigla))
-    tratti.forEach(tratto => tratto.cancel())
-    tratti = !sigla || ridotto.matches ? [] : [
-      nome.animate([{ clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% -5% -20% 0)' }],
-        { duration: 320, easing: 'cubic-bezier(.65, 0, .35, 1)' }),
-      cerchio.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-        { duration: 440, delay: 240, fill: 'backwards', easing: 'cubic-bezier(.65, 0, .35, 1)' })
-    ]
+    vai.setAttribute('aria-label', sigla ? `${vai.textContent} ${luogo}` : vai.textContent)
+    const parola = sigla ? luogo.split(' ')[0] : 'in'
+    if (preposizione.textContent !== parola) preposizione.textContent = parola
+    nome.textContent = sigla ? nomeDi(sigla) : prima.nome
+    if (nome.textContent.length > 14) nome.setAttribute('data-lungo', 'true')
+    else nome.removeAttribute('data-lungo')
   }
 
-  // «Milano (MI)» → «a Milano»; due province vogliono un'altra preposizione.
-  const opzione = sigla => sigla && [...provincia.options].find(({ value }) => value === sigla)
-  const nomeDi = sigla => opzione(sigla).textContent.replace(/(\/.*)? \([A-Z]{2}\)$/, '')
-  const dove = sigla => sigla ? `${{ AO: 'in', SU: 'nel' }[sigla] ?? 'a'} ${nomeDi(sigla)}` : 'a'
-
-  // Ogni scelta supera la precedente: chi arriva tardi trova il turno cambiato e non scrive.
+  // Il contatore nazionale è indipendente; solo l'ultima scelta può scrivere nella risposta.
   let turno = 0
+  let provinciaScelta = false
+  let scrittaPer
   async function scegli() {
     const mio = ++turno
+    stop()
     const sigla = provincia.value
+    const gruppo = sceltaMateria.value
+    const descrizione = sceltaMateria.selectedOptions[0].textContent
+    if (nomeMateria.textContent !== descrizione) nomeMateria.textContent = descrizione
     const luogo = dove(sigla)
     segnaProvincia(sigla, luogo)
-    lavagna.setAttribute('aria-live', 'polite')
-    if (!sigla) return scrivi(prima.lavagna)
-    let arrivata = false
-    const lettura = leggiIndice().then(indice => { arrivata = true; return indice })
-    if (!ridotto.matches) lavagna.classList.add('cancella')
-    await new Promise(fine => setTimeout(fine, ridotto.matches ? 0 : CANCELLINO))
-    if (mio !== turno) return
-    if (!arrivata) scrivi([elemento('p', 'frase', `Leggo i posti aperti ${luogo}…`)])
-    const indice = await lettura
-    if (mio === turno) scrivi(risposta(indice, sigla, luogo, Date.now()))
-  }
-  provincia.addEventListener('change', scegli)
 
-  // Il conto di tutta Italia si chiede dopo il primo disegno e la scelta riusa la stessa lettura.
-  // Se non si legge, il suo posto si chiude.
-  async function apri() {
-    const letta = nazione(await leggiIndice(), Date.now())
-    if (letta) scriviNazione(letta)
-    else conBanco(() => { italia.hidden = true })
+    if (!sigla && !gruppo) {
+      lavagna.replaceChildren(...prima.lavagna)
+      scrittaPer = undefined
+      return
+    }
+    const lettura = gruppo ? bacheca ??= leggiFeed('bacheca') : leggiIndice()
+    const conserva = (scrittaPer === gruppo || (!gruppo && scrittaPer === undefined)) && !!indiceLetto
+    if (!conserva && (gruppo || !indiceLetto)) {
+      lavagna.replaceChildren(elemento('p', 'frase', `Leggo i posti aperti ${luogo}…`))
+    }
+    const indice = await lettura
+    if (mio !== turno) return
+    if (scrittaPer !== undefined && visibile && !ridotto.matches && lavagna.animate) {
+      await new Promise(fine => setTimeout(fine, 0))
+    }
+    if (mio !== turno) return
+    const nodi = risposta(indice, sigla, luogo, gruppo, Date.now())
+    scrittaPer = gruppo
+    scrivi(nodi, conserva)
+    if (movimenti.length && sigla) movimenti.push(cerchio.animate(
+      [{ opacity: 1, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0, offset: .72 }, { opacity: 0 }],
+      { duration: 650, easing: 'ease-out' }))
   }
-  requestAnimationFrame(() => setTimeout(() => {
-    apri()
-    // Il browser può ripristinare la scelta di prima, senza un cambio che la annunci.
-    if (provincia.value && !turno) scegli()
-  }))
+
+  function cambiaProvincia() {
+    provinciaScelta = true
+    scegli()
+  }
+  provincia.addEventListener('change', cambiaProvincia)
+  sceltaMateria.addEventListener('change', scegli)
+
+  async function apri() {
+    if (provincia.value) provinciaScelta = true
+    const lettura = leggiIndice()
+    if (!turno && (provincia.value || sceltaMateria.value)) scegli()
+    await lettura
+    if (provinciaScelta || !nazionale?.prime.length) return
+    provincia.value = nazionale.prime[0].sigla
+    scegli()
+  }
+  requestAnimationFrame(() => setTimeout(apri))
 }
