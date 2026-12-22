@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#00443f">
+  <meta name="theme-color" content="#a9dcd6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07303a" media="(prefers-color-scheme: dark)">
   <title>Carburo: app per consumi e spese auto</title>
   <meta name="description" content="Registra rifornimenti e spese auto, misura i consumi tra due pieni e confronta i prezzi della benzina in zona con Carburo per Android.">
   <link rel="canonical" href="https://zn3utr4l.github.io/Carburo/">
@@ -19,7 +20,6 @@
   <link rel="icon" href="/Carburo/assets/carburo.png">
   <link rel="preload" href="/Carburo/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Carburo/assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/Carburo/assets/carta-stradale.svg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/mascotte.css">
   <link rel="stylesheet" href="/Carburo/style.css">
   <style>@view-transition { navigation: none }</style>
@@ -90,76 +90,127 @@
   <script defer src="/PumpLog/statistiche.js"></script>
 </head>
 <body class="itinerario itinerario-home">
-<div class="journey-meter" aria-hidden="true"><span></span></div>
+<svg class="disegni" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <g id="auto"><path d="M3 24c0-7 2-9 9-10l9-10c2-2 4-3 8-3h13c4 0 6 1 8 4l7 9c7 1 9 3 9 9v3H3z" fill="var(--auto)"/><path d="M17 13l7-8c1-1 3-2 5-2h4v10zM36 3h6c3 0 5 1 6 3l5 7H36z" fill="#d9f3ef"/><path d="M3 21h63v5H3z" fill="#c9501b"/><circle cx="17" cy="26" r="7" fill="#101a1a"/><circle cx="17" cy="26" r="3" fill="#dfe6e2"/><circle cx="53" cy="26" r="7" fill="#101a1a"/><circle cx="53" cy="26" r="3" fill="#dfe6e2"/><path d="M62 17h4v3h-4z" fill="#ffe9a8"/><path class="faro" d="M66 17l66-9v30l-66-18z" fill="#ffe9a8"/></g>
+  <g id="strada"><path d="M-60 177.9L-20 181.6L20 184.9L60 187.7L100 189.8L140 191.3L180 192.0L220 191.8L260 190.9L300 189.2L340 186.8L380 183.9L420 180.4L460 176.6L500 172.7L540 168.7L580 164.8L620 161.2L660 158.1L700 155.5L740 153.6L780 152.4L820 152.0L860 152.4L900 153.6L940 155.5L980 158.1L1020 161.3L1060 164.9L1100 168.7L1140 172.7L1180 176.7L1220 180.5L1260 183.9L1300 186.9L1340 189.3L1380 190.9L1420 191.8L1460 191.9L1500 191.3V262H-60z" fill="var(--dopo)"/><path d="M-60 177.9L-20 181.6L20 184.9L60 187.7L100 189.8L140 191.3L180 192.0L220 191.8L260 190.9L300 189.2L340 186.8L380 183.9L420 180.4L460 176.6L500 172.7L540 168.7L580 164.8L620 161.2L660 158.1L700 155.5L740 153.6L780 152.4L820 152.0L860 152.4L900 153.6L940 155.5L980 158.1L1020 161.3L1060 164.9L1100 168.7L1140 172.7L1180 176.7L1220 180.5L1260 183.9L1300 186.9L1340 189.3L1380 190.9L1420 191.8L1460 191.9L1500 191.3" fill="none" stroke="var(--asfalto)" stroke-width="54"/><path d="M-60 177.9L-20 181.6L20 184.9L60 187.7L100 189.8L140 191.3L180 192.0L220 191.8L260 190.9L300 189.2L340 186.8L380 183.9L420 180.4L460 176.6L500 172.7L540 168.7L580 164.8L620 161.2L660 158.1L700 155.5L740 153.6L780 152.4L820 152.0L860 152.4L900 153.6L940 155.5L980 158.1L1020 161.3L1060 164.9L1100 168.7L1140 172.7L1180 176.7L1220 180.5L1260 183.9L1300 186.9L1340 189.3L1380 190.9L1420 191.8L1460 191.9L1500 191.3" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="24 24" opacity=".85"/></g>
+  <g id="monti-a"><path d="M0 128C130 40 270 44 420 92S700 150 860 78s330-66 580 26v156H0z" fill="var(--colle-1)"/><path d="M0 168c160-70 300-54 470-14s300 6 430-34 330-40 540 26v114H0z" fill="var(--colle-2)"/></g>
+  <g id="monti-b"><path d="M0 78c150-50 290-20 420 22s240 46 400-14 380-70 620 34v140H0z" fill="var(--colle-1)"/><path d="M0 142c120-20 250-54 400-34s280 66 470 40 360-86 570-30v142H0z" fill="var(--colle-2)"/></g>
+  <g id="cipressi" fill="var(--chioma)"><path d="M0 0c-11-10-11-44 0-74 11 30 11 64 0 74zM24 4c-13-12-13-56 0-94 13 38 13 82 0 94zM50 2C40-7 40-37 50-62c10 25 10 55 0 64z"/></g>
+  <g id="casa"><path d="M0 0v-38h54V0z" fill="var(--muro)"/><path d="M-8-36L27-64l35 28z" fill="#c9623a"/><path d="M12-26h11v12H12zM32-26h11v12H32z" fill="var(--finestra)"/></g>
+  <g id="stazione"><path d="M14 0v-62M104 0v-62" stroke="var(--palo)" stroke-width="6"/><path d="M0-80h118v18H0z" fill="var(--auto)"/><path d="M0-66h118v5H0z" fill="#fff" opacity=".85"/><path d="M44 0v-36a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5V0z" fill="#00665f"/><path d="M49-35h16v11H49z" fill="#fff6e6"/><path d="M70-24c10-3 4 18 12 17 6-1 3-12 3-18" fill="none" stroke="var(--palo)" stroke-width="3"/><path d="M36 0h42v4H36z" fill="var(--palo)"/></g>
+  <g id="casello"><path d="M0-86h196v16H0z" fill="#00665f"/><path d="M12-70h22V0H12zM88-70h22V0H88zM164-70h20V0h-20z" fill="var(--muro)"/><path d="M16-58h14v18H16zM92-58h14v18H92z" fill="var(--finestra)"/><path d="M36-26h48M112-26l40-34" stroke="#fff" stroke-width="6"/><path d="M36-26h48M112-26l40-34" stroke="#c62f1f" stroke-width="6" stroke-dasharray="8 8"/><circle cx="61" cy="-78" r="5" fill="#ff9d8c"/><circle cx="137" cy="-78" r="5" fill="#a5f0c4"/></g>
+  <g id="officina"><path d="M0 0v-52h110V0z" fill="var(--muro)"/><path d="M-6-52h122v-14H-6z" fill="#00665f"/><path d="M14 0v-36h50V0z" fill="var(--palo)"/><path d="M14-28h50M14-20h50M14-12h50" stroke="var(--muro)" stroke-width="2"/><path d="M76-36h22v16H76z" fill="var(--finestra)"/></g>
+  <g id="paese"><path d="M0 0v-44h40V0zM52 0v-34h46V0zM150 0v-40h52V0z" fill="var(--muro)"/><path d="M-6-42L20-64l26 22zM46-32l29-24 29 24zM144-38l32-26 32 26z" fill="#c9623a"/><path d="M110 0v-84h26V0z" fill="var(--muro)"/><path d="M106-82l17-26 17 26z" fill="#c9623a"/><path d="M10-30h9v11h-9zM24-30h9v11h-9zM62-22h10v10H62zM80-22h10v10H80zM118-70h10v14h-10zM160-28h10v11h-10zM180-28h10v11h-10z" fill="var(--finestra)"/></g>
+</defs></svg>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav" id="inizio">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
   <nav aria-label="Principale"><a href="#mappa-prezzi">Mappa prezzi</a><a href="/Carburo/prezzi/">Medie regionali</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
 </header>
 <main id="contenuto">
-  <div class="partenza">
-  <section class="hero wrap" aria-labelledby="titolo">
-    <div class="hero-copy">
+  <section class="partenza" aria-labelledby="titolo">
+    <div class="wrap hero-copy">
       <h1 id="titolo">Quanto ti costa guidare?</h1>
       <p class="lead">Registra rifornimenti e spese auto, misura i consumi tra due pieni e confronta i prezzi della benzina in zona.</p>
       <div id="friend-notice" hidden>Codice amico <strong id="friend-code"></strong> pronto. Apri Carburo per aggiungerlo alle classifiche.</div>
       <div class="hero-actions"><a class="badge" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dhero"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Disponibile su Google Play"></a><span hidden><a id="open-app" class="action">Apri nell’app</a></span><a class="calc-link" href="#calcola">Calcola il tuo consumo <i class="go down" aria-hidden="true"></i></a></div>
+      <ul class="proof" role="list" aria-label="In breve"><li>Gratis</li><li>Senza pubblicità</li><li>Diario offline</li><li>Senza account</li></ul>
     </div>
-    <figure class="poster">
-      <div class="scene">
-        <picture class="landscape"><source media="(max-width: 500px)" type="image/avif" srcset="assets/strada-600.avif"><source type="image/avif" srcset="assets/strada-600.avif 600w, assets/strada-1100.avif 1100w" sizes="(max-width: 760px) 100vw, 52vw"><source type="image/webp" srcset="assets/strada-600.webp 600w, assets/strada-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 52vw"><img src="assets/strada.jpg" width="900" height="600" alt="" aria-hidden="true" fetchpriority="high"></picture>
-        <a class="phone" href="assets/garage.png" title="Ingrandisci la schermata" id="anteprima"><picture><source type="image/webp" srcset="/Carburo/assets/garage-270.webp 270w, /Carburo/assets/garage-540.webp 540w" sizes="(max-width: 760px) 35vw, 200px"><img src="/Carburo/assets/garage.png" width="540" height="960" alt="Pagina Carburo con consumo medio, costo al chilometro e ultimi movimenti" decoding="async"></picture></a>
-        <div class="mascotte-slot saluta-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio" disabled><video muted playsinline preload="none" poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button></div>
-      </div>
-      <figcaption class="screen-picker"><span>Dentro l’app</span><div aria-label="Schermata da mostrare" role="group" hidden>
-      <button type="button" data-screen="garage" aria-pressed="true">Garage</button><button type="button" data-screen="consumo" aria-pressed="false">Consumi</button><button type="button" data-screen="spese" aria-pressed="false">Spese</button><button type="button" data-screen="mappa" aria-pressed="false">Prezzi vicino a te</button></div></figcaption>
-    </figure>
-    <ul class="proof" role="list" aria-label="In breve"><li>Gratis</li><li>Senza pubblicità</li><li>Diario offline</li><li>Senza account</li></ul>
+    <div class="panorama">
+      <div class="pista" aria-hidden="true"><svg class="alba" viewBox="0 0 1440 560" focusable="false"><circle class="sole" cx="930" cy="282" r="70" fill="var(--sole)"/><path d="M0 266c190-116 380-96 580-36s370 12 540-62 220-24 320 12v380H0z" fill="var(--colle-1)"/><path d="M0 350c230-122 410-62 620-12s410-98 820-24v246H0z" fill="var(--colle-2)"/><path d="M0 430c240-90 460-60 700-20s460 30 740-54v204H0z" fill="var(--colle-3)"/><use href="#cipressi" transform="translate(1120 402) scale(1.2)"/><use href="#cipressi" transform="translate(560 420) scale(0.8)"/><use href="#casa" transform="translate(880 412) scale(0.9)"/><use href="#cipressi" transform="translate(200 424) scale(1.1)"/><use href="#casa" transform="translate(300 414) scale(0.8)"/><g transform="translate(0 300)"><use href="#strada"/></g></svg><svg class="auto via" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
+      <div class="mascotte-slot saluta-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio" disabled><video muted playsinline preload="none" poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button></div>
+    </div>
   </section>
-  </div>
-  <section class="map-spread" id="mappa-prezzi" aria-labelledby="titolo-mappa"><div class="wrap">
-    <div class="map-intro">
-      <h2 id="titolo-mappa">La prossima sosta, sulla mappa</h2>
-      <div><p>Confronta i prezzi dei distributori vicini in Carburo. Puoi passare dalla mappa all’elenco.</p>
-      <p class="map-note">Milano e Bologna sono due esempi indipendenti con prezzi dimostrativi.</p></div>
+  <section class="tappa pieno" id="come-funziona" aria-labelledby="titolo-pieno"><div class="wrap">
+      <div class="racconto"><p class="segnale"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7zM14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Il pieno</p><h2 id="titolo-pieno">Il diario comincia al distributore.</h2>
+        <p>Fotografa lo scontrino o il display della pompa e Carburo compila importo, litri, prezzo e data; se preferisci, li scrivi tu.</p></div>
+      <figure class="dallo-scontrino">
+        <div class="foglietto"><p><b>Benzina self</b></p><p>33,00 L <span>1,739 €/L</span></p><p>02/12/2026 <span>57,39 €</span></p></div>
+        <a class="schermo" id="anteprima" href="assets/garage.png" data-titolo="Il pieno nel diario"><picture><source type="image/webp" srcset="assets/garage-270.webp 270w, assets/garage-540.webp 540w" sizes="260px"><img src="assets/garage.png" width="540" height="960" alt="Pagina Carburo con consumo medio, costo al chilometro e ultimi movimenti, tra cui un rifornimento da 33 litri del 2 dicembre" loading="lazy" decoding="async"></picture><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
+        <figcaption>Lo scontrino di esempio e la sua riga tra gli ultimi movimenti.</figcaption>
+      </figure>
     </div>
-    <div class="atlas">
+    <div class="tratto torna" style="--dopo:var(--tarda)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-a"/><use href="#stazione" transform="translate(470 152) scale(1.1)"/><use href="#cipressi" transform="translate(660 140) scale(0.8)"/><use href="#casa" transform="translate(250 162) scale(1)"/><use href="#cipressi" transform="translate(1060 146) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div><div class="cartello"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Il consumo</p></div>
+    </div>
+  </section>
+  <section class="tappa consumo" aria-labelledby="titolo-consumo"><div class="wrap">
+      <div class="racconto"><h2 id="titolo-consumo">Leggi il consumo reale</h2>
+        <p>Tra due pieni completi, Carburo calcola quanti litri usi ogni 100 km e tiene conto dei rabbocchi intermedi.</p></div>
+      <figure class="intervallo">
+        <div class="cippi"><p class="cippo"><b>24.000</b> km<span>primo pieno</span></p><p class="mezzo"><b>630 km</b><span>con 42 litri</span></p><p class="cippo"><b>24.630</b> km<span>secondo pieno</span></p></div>
+        <figcaption>In questo esempio l’auto usa <b>6,67 litri ogni 100 km</b>.</figcaption>
+      </figure>
+      <a class="schermo" href="assets/consumo.png" data-titolo="Consumo misurato"><picture><source type="image/webp" srcset="assets/consumo-270.webp 270w, assets/consumo-540.webp 540w" sizes="260px"><img src="assets/consumo.png" width="540" height="960" alt="Statistiche con periodo personalizzato e consumo misurato tra pieni completi" loading="lazy" decoding="async"></picture><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
+    </div>
+    <div class="tratto" style="--dopo:var(--mezzo)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-b"/><use href="#cipressi" transform="translate(880 138) scale(0.9)"/><use href="#paese" transform="translate(1060 140) scale(1)"/><use href="#casa" transform="translate(240 134) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div><div class="totem"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7zM14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Prezzi vicini</p><p class="cifra">1,729 <small>€/L</small></p></div>
+    </div>
+  </section>
+  <section class="tappa prezzi" id="mappa-prezzi" aria-labelledby="titolo-mappa"><div class="wrap">
+    <div class="racconto">
+      <h2 id="titolo-mappa">La prossima sosta, sulla mappa</h2>
+      <p>Confronta i prezzi dei distributori vicini in Carburo, sulla mappa o in elenco.</p>
+      <p class="map-note">Milano e Bologna sono due esempi indipendenti con prezzi dimostrativi.</p>
+    </div>
       <figure class="atlas-phone">
         <figcaption><h3>Nell’app sul telefono</h3><p>Milano, con i prezzi al litro e la media di zona.</p></figcaption>
-        <a class="map-shot" href="assets/prezzi-mappa.webp"><img src="assets/prezzi-mappa.webp" width="1080" height="2214" alt="Mappa di Milano in Carburo, con sette distributori e una media dimostrativa di 1,782 euro al litro" loading="lazy" decoding="async"><span>Ingrandisci la mappa del telefono <i class="zoom-mark" aria-hidden="true"></i></span></a>
+        <a class="schermo" href="assets/prezzi-mappa.webp" data-titolo="Nell’app sul telefono"><img src="assets/prezzi-mappa.webp" width="1080" height="2214" alt="Mappa di Milano in Carburo, con sette distributori e una media dimostrativa di 1,782 euro al litro" loading="lazy" decoding="async"><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
       </figure>
       <figure class="atlas-auto">
         <figcaption><h3>Su Android Auto</h3><p>Sui display compatibili con Android Auto, la mappa dei distributori è affiancata alla lista con prezzi e distanze. Qui, Bologna nell’emulatore.</p></figcaption>
-        <a class="map-shot" href="assets/prezzi-android-auto.webp"><img src="assets/prezzi-android-auto.webp" width="800" height="480" alt="Schermata dell’emulatore Android Auto con tre prezzi dimostrativi in elenco e i distributori sulla mappa di Bologna" loading="lazy" decoding="async"><span>Ingrandisci la schermata Android Auto <i class="zoom-mark" aria-hidden="true"></i></span></a>
+        <a class="schermo" href="assets/prezzi-android-auto.webp" data-titolo="Su Android Auto"><img src="assets/prezzi-android-auto.webp" width="800" height="480" alt="Schermata dell’emulatore Android Auto con tre prezzi dimostrativi in elenco e i distributori sulla mappa di Bologna" loading="lazy" decoding="async"><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
       </figure>
-    </div>
     <div class="map-links">
       <a href="assets/mappa.png">Apri la schermata dell’elenco <i class="go" aria-hidden="true"></i></a>
       <a href="guide/prezzi-benzina-vicino/">Come confrontare i prezzi <i class="go" aria-hidden="true"></i></a>
     </div>
-    <dialog class="capture-viewer" aria-labelledby="titolo-cattura">
-      <div class="capture-head"><h3 id="titolo-cattura">Schermata Carburo</h3><form method="dialog"><button type="submit" autofocus>Chiudi</button></form></div>
-      <label class="check capture-zoom"><input type="checkbox" aria-controls="immagine-ingrandita">Dimensione originale</label>
-      <p class="capture-hint" id="guida-ingrandimento">Scorri l’immagine per vedere il resto</p>
-      <div class="capture-image" id="immagine-ingrandita" tabindex="0" role="region" aria-labelledby="titolo-cattura" aria-describedby="guida-ingrandimento"><img src="assets/prezzi-mappa.webp" width="1080" height="2214" alt="Mappa di Milano in Carburo, con sette distributori e una media dimostrativa di 1,782 euro al litro" loading="lazy"></div>
-    </dialog>
-  </div></section>
-  <div class="roadbar"><div class="wrap"><span class="road-sign" aria-hidden="true">€/L</span><div><strong>Prezzi alla pompa</strong><span>Medie regionali ufficiali MIMIT</span></div><a href="prezzi/">Scegli la tua regione <i class="go" aria-hidden="true"></i></a></div></div>
-  <section class="wrap how" id="come-funziona"><div class="how-title"><h2>Il diario comincia al distributore.</h2><p>Ti bastano lo scontrino e il contachilometri. Al pieno successivo puoi già confrontare i primi risultati.</p>
-  </div>
-    <div class="route">
-      <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M50 0C50 10 18 12 18 24S82 38 82 52 20 66 24 80 50 92 50 100"/></svg>
-      <svg class="road road-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M50 0C50 10 18 12 18 24S82 38 82 52 20 66 24 80 50 92 50 100"/><path d="M50 0C50 10 18 12 18 24S82 38 82 52 20 66 24 80 50 92 50 100"/></svg>
-      <ol class="steps"><li><p class="odo"><b>024000</b> km, primo pieno</p><h3>Segna il pieno</h3><p>Scegli il veicolo e registra litri, importo e chilometri. Per un’elettrica puoi annotare i kWh della ricarica.</p></li>
-      <li><p class="odo"><b>024630</b> km, secondo pieno</p><h3>Leggi il consumo reale</h3><p>Tra due pieni completi, Carburo calcola quanti litri usi ogni 100 km. Nello storico ritrovi i rifornimenti usati nel calcolo.</p></li>
-      <li><p class="odo"><b>030000</b> km, tagliando</p><h3>Aggiungi il resto del viaggio</h3><p>Tagliandi, gomme e parcheggi completano il conto. Imposta i promemoria per data o chilometraggio.</p></li></ol>
+    <p class="medie"><strong>Prezzi alla pompa</strong> <span>Medie regionali ufficiali MIMIT</span> <a href="prezzi/">Scegli la tua regione <i class="go" aria-hidden="true"></i></a></p>
     </div>
-    <figure class="app-preview">
+    <div class="tratto torna" style="--dopo:var(--pomeriggio)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-a"/><use href="#casello" transform="translate(452 154) scale(1)"/><use href="#cipressi" transform="translate(760 134) scale(0.8)"/><use href="#cipressi" transform="translate(1080 150) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div><div class="cartello"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-7H9a3 3 0 0 1 0-7h7"/></svg>Il viaggio</p></div>
+    </div>
+  </section>
+  <section class="tappa viaggi" aria-labelledby="titolo-viaggi"><div class="wrap">
+      <div class="racconto"><h2 id="titolo-viaggi">Dalla partenza al parcheggio</h2>
+        <p>Se attivi i viaggi, Carburo registra il percorso sul telefono e collega al viaggio pedaggi e parcheggi.</p>
+        <ol class="percorso"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-7H9a3 3 0 0 1 0-7h7"/></svg><div><h3>Partenza</h3><p>Avvii tu la registrazione, oppure parte con il Bluetooth dell’auto.</p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V9h7v12M4 9l3.5-4L11 9M11 13h10M14 13v3M18 13v3"/></svg><div><h3>Casello</h3><p>Riconosce entrata e uscita e ti propone il pedaggio da confermare.</p></div></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 20V4h5a4.5 4.5 0 0 1 0 9H8"/></svg><div><h3>Parcheggio</h3><p>Può segnare dove hai lasciato l’auto a fine viaggio.</p></div></li></ol></div>
+      <a class="schermo" href="assets/viaggi.webp" data-titolo="Viaggi registrati"><img src="assets/viaggi.webp" width="390" height="702" alt="Statistiche con un viaggio registrato di 11 km, il tempo in movimento e la velocità media, sopra i costi del periodo" loading="lazy" decoding="async"><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
+    </div>
+    <div class="tratto" style="--dopo:var(--tardo)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-b"/><use href="#officina" transform="translate(820 138) scale(1)"/><use href="#cipressi" transform="translate(560 132) scale(0.8)"/><use href="#paese" transform="translate(180 138) scale(0.9)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div><div class="cartello"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6a4 4 0 0 1 5-3l-3 3 1 2 2 1 2-3a5 5 0 0 1-6 6L8 20a2.1 2.1 0 0 1-3-3l8-8a5 5 0 0 1 2-3z"/></svg>Le scadenze</p></div>
+    </div>
+  </section>
+  <section class="tappa scadenze" aria-labelledby="titolo-scadenze"><div class="wrap">
+      <div class="racconto"><h2 id="titolo-scadenze">Le scadenze le vedi arrivare</h2>
+        <p>Imposta i promemoria per data o chilometraggio: Carburo ti avvisa prima che scadano.</p>
+        <ul class="portale" role="list"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Assicurazione</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h6"/></svg>Bollo</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16l2-6h12l2 6v3H4zM4 16h16M8 19v2M16 19v2M9 6l2 2 4-4"/></svg>Revisione</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6a4 4 0 0 1 5-3l-3 3 1 2 2 1 2-3a5 5 0 0 1-6 6L8 20a2.1 2.1 0 0 1-3-3l8-8a5 5 0 0 1 2-3z"/></svg>Tagliando</li></ul></div>
+      <figure class="app-preview">
       <video id="anteprima-video" muted width="390" height="702" poster="media/posters/preview-carburo-home.avif" aria-labelledby="titolo-preview-carburo" controls playsinline preload="none" loading="lazy">
         <source src="media/previews/preview-carburo.mp4" type="video/mp4">
       </video>
       <figcaption><h3 id="titolo-preview-carburo">Carburo in uso: rifornimenti, prezzi vicini, scadenze e costi</h3><time datetime="PT7.9S">0:08</time></figcaption>
     </figure>
+    </div>
+    <div class="tratto torna" style="--dopo:var(--oro)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-a"/><use href="#casa" transform="translate(470 152) scale(1)"/><use href="#cipressi" transform="translate(570 146) scale(1)"/><use href="#cipressi" transform="translate(230 164) scale(1)"/><use href="#paese" transform="translate(960 138) scale(0.8)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div><div class="cartello"><p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>I costi</p></div>
+    </div>
+  </section>
+  <section class="tappa costi" aria-labelledby="titolo-costi"><div class="wrap">
+      <div class="racconto"><h2 id="titolo-costi">Tutto il conto, chilometro per chilometro</h2>
+        <p>Tagliandi, gomme e parcheggi si sommano al carburante, così sai quanto spendi in tutto e quanto ti costa ogni chilometro.</p></div>
+      <a class="schermo" href="assets/spese.png" data-titolo="Movimenti"><picture><source type="image/webp" srcset="assets/spese-270.webp 270w, assets/spese-540.webp 540w" sizes="260px"><img src="assets/spese.png" width="540" height="960" alt="Elenco dei movimenti con rifornimenti e spese raggruppati per mese" loading="lazy" decoding="async"></picture><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
+      <figure class="composizione">
+        <figcaption>Un esempio dalle Statistiche di Carburo</figcaption>
+        <p class="somma"><b>826,88 €</b> in tutto, <b>0,17 €</b> al chilometro</p>
+        <ul role="list"><li style="--parte:56"><b>Carburante</b> 464,88 €</li><li style="--parte:39"><b>Tagliando</b> 320,00 €</li><li style="--parte:5"><b>Autolavaggio</b> 42,00 €</li></ul>
+      </figure>
+    </div>
+    <div class="tratto" style="--dopo:var(--tramonto)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-b"/><use href="#cipressi" transform="translate(520 128) scale(1)"/><use href="#cipressi" transform="translate(980 146) scale(0.8)"/><use href="#casa" transform="translate(1160 134) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
+    </div>
   </section>
   <section class="receipt-section" id="calcola" aria-labelledby="titolo-calcola"><div class="wrap">
     <div class="receipt-copy"><h2 id="titolo-calcola">Fai la prova con l’ultimo scontrino.</h2>
@@ -178,7 +229,11 @@
       <p class="fine">Solo carburante: pedaggi, manutenzione e costi fissi sono voci a parte.</p>
     </form></div>
     <ul class="receipt-links"><li><a href="strumenti/convertitore-consumi/">Converti km/L e L/100 km <i class="go" aria-hidden="true"></i></a></li><li><a href="strumenti/costo-carburante-viaggio/">Calcola il costo di un viaggio <i class="go" aria-hidden="true"></i></a></li><li><a href="guide/consumo-auto/">Come si misura tra due pieni <i class="go" aria-hidden="true"></i></a></li></ul>
-  </div></section>
+  </div>
+    <div class="tratto torna" style="--dopo:var(--crepuscolo)" aria-hidden="true">
+      <div class="pista"><svg class="sole-basso" viewBox="0 0 260 260" focusable="false"><circle cx="130" cy="130" r="128" fill="var(--sole)"/></svg><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-a"/><use href="#cipressi" transform="translate(480 146) scale(1)"/><use href="#paese" transform="translate(700 142) scale(0.9)"/><use href="#cipressi" transform="translate(1200 128) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
+    </div>
+  </section>
   <section class="video-section" aria-labelledby="titolo-video"><div class="wrap">
     <h2 id="titolo-video">Carburo e le storie di Goccio</h2>
     <p class="video-intro">Tachimetri, pompe e pneumatici spiegati in circa un minuto.</p>
@@ -226,7 +281,12 @@
         </figure>
     </div>
     <a class="badge video-cta" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dvideo%26utm_campaign%3Dstorie"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Installa Carburo da Google Play" loading="lazy"></a>
-  </div></section>
+  </div>
+    <div class="tratto" style="--dopo:var(--notte)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-b"/><use href="#paese" transform="translate(840 146) scale(1)"/><use href="#cipressi" transform="translate(540 130) scale(0.8)"/><use href="#casa" transform="translate(260 134) scale(1)"/><use href="#casa" transform="translate(1180 124) scale(0.9)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
+    </div>
+  </section>
+  <div class="notte">
   <section class="tool-section wrap" id="strumenti">
     <h2>Fai due conti prima di partire.</h2>
     <div class="tool-links"><a href="strumenti/costo-carburante-viaggio/"><span class="unit">€/viaggio</span><div><h3>Costo del viaggio</h3><p>Da distanza e consumo alla spesa per il carburante.</p><span class="link-mark">Calcola la spesa <i class="go" aria-hidden="true"></i></span></div></a>
@@ -242,17 +302,26 @@
 <details><summary>Posso tenere più veicoli nello stesso diario?</summary><p>Sì. Nel garage puoi aggiungere auto, moto e veicoli elettrici e registrare i movimenti per il veicolo che hai selezionato.</p></details>
 <details><summary>Come porto via i miei dati?</summary><p>Puoi esportare rifornimenti e spese in CSV oppure salvare un backup JSON del diario. Le foto di veicoli, ricevute e documenti richiedono una copia separata.</p></details>
   <p><a href="privacy.html">Leggi l’informativa privacy</a></p></div></section>
-  <section class="wrap arrivo" aria-labelledby="titolo-arrivo">
-    <div><h2 id="titolo-arrivo">La risposta arriva al secondo pieno.</h2>
+  </div>
+  <section class="arrivo" aria-labelledby="titolo-arrivo">
+    <div class="wrap"><h2 id="titolo-arrivo">La risposta arriva al secondo pieno.</h2>
       <p>Installa Carburo, segna il pieno di oggi e quello dopo. Il consumo reale e il costo al chilometro li calcola lui.</p>
       <p class="app-cta"><a class="badge" data-play-position="arrivo" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Darrivo"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Disponibile su Google Play" loading="lazy"></a></p></div>
-    <img class="arrivo-goccio" src="assets/goccio.png" width="288" height="360" alt="" aria-hidden="true" loading="lazy">
+    <div class="tratto" style="--dopo:var(--fondo-piede)" aria-hidden="true">
+      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-a"/><g fill="#f4f1e4"><circle cx="470" cy="20" r="2"/><circle cx="560" cy="-14" r="3"/><circle cx="655" cy="34" r="2"/><circle cx="742" cy="-40" r="2.5"/><circle cx="838" cy="12" r="2"/><circle cx="900" cy="-96" r="3"/><circle cx="1000" cy="40" r="2"/><circle cx="1070" cy="-60" r="2"/><circle cx="1130" cy="-190" r="3"/><circle cx="1190" cy="20" r="3"/><circle cx="1240" cy="-110" r="2"/><circle cx="1300" cy="-20" r="2"/><circle cx="1345" cy="-210" r="2.5"/><circle cx="1390" cy="-90" r="3"/><circle cx="80" cy="30" r="2"/><circle cx="190" cy="6" r="3"/><circle cx="330" cy="28" r="2"/><path d="M962-62a38 38 0 1 0 34 56 32 32 0 0 1-34-56z"/></g><use href="#stazione" transform="translate(800 136) scale(1.15)"/><use href="#cipressi" transform="translate(540 146) scale(0.8)"/><use href="#casa" transform="translate(250 140) scale(1)"/><use href="#paese" transform="translate(1130 132) scale(1)"/><use href="#strada"/></svg><svg class="auto arriva" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
+    </div>
   </section>
-<p class="wrap fine trademark">Google Play e il logo di Google Play sono marchi di Google LLC.</p>
+  <dialog class="capture-viewer" aria-labelledby="titolo-cattura">
+      <div class="capture-head"><h3 id="titolo-cattura">Schermata Carburo</h3><form method="dialog"><button type="submit" autofocus>Chiudi</button></form></div>
+      <label class="check capture-zoom"><input type="checkbox" aria-controls="immagine-ingrandita">Dimensione originale</label>
+      <p class="capture-hint" id="guida-ingrandimento">Scorri l’immagine per vedere il resto</p>
+      <div class="capture-image" id="immagine-ingrandita" tabindex="0" role="region" aria-labelledby="titolo-cattura" aria-describedby="guida-ingrandimento"><img src="assets/prezzi-mappa.webp" width="1080" height="2214" alt="Mappa di Milano in Carburo, con sette distributori e una media dimostrativa di 1,782 euro al litro" loading="lazy"></div>
+    </dialog>
 </main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
   <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav>
-  <a class="back-to-start" href="#inizio">Torna all’inizio <i class="go" aria-hidden="true"></i></a></footer>
+  <a class="back-to-start" href="#inizio">Torna all’inizio <i class="go" aria-hidden="true"></i></a>
+  <p class="fine trademark">Google Play e il logo di Google Play sono marchi di Google LLC.</p></footer>
   <script>
     const anteprimaVideo = document.getElementById('anteprima-video')
     const movimentoVideoRidotto = matchMedia('(prefers-reduced-motion: reduce)')

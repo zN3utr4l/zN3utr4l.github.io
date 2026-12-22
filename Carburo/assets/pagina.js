@@ -1,19 +1,4 @@
-// Schermate: il cambio fatto da garage.js passa in una view transition, dove il browser la offre.
-const selettore = document.querySelector('.screen-picker')
-const schermata = document.querySelector('#anteprima img')
 const movimentoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
-let ripetuto = false
-selettore?.addEventListener('click', event => {
-  const button = event.target.closest('[data-screen]')
-  if (!button || ripetuto || movimentoRidotto.matches || !document.startViewTransition) return
-  event.stopPropagation()
-  document.startViewTransition(async () => {
-    ripetuto = true
-    button.click()
-    ripetuto = false
-    try { await schermata.decode() } catch { /* l'immagine compare appena pronta */ }
-  })
-}, true)
 
 const visualizzatore = document.querySelector('.capture-viewer')
 if (typeof visualizzatore?.showModal === 'function') {
@@ -21,8 +6,8 @@ if (typeof visualizzatore?.showModal === 'function') {
   const foto = cornice.querySelector('img')
   const originale = visualizzatore.querySelector('input')
   let apertura
-  document.querySelector('.atlas').addEventListener('click', event => {
-    const link = event.target.closest('.map-shot')
+  document.getElementById('contenuto').addEventListener('click', event => {
+    const link = event.target.closest('.schermo')
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const cattura = link.querySelector('img')
     foto.width = cattura.getAttribute('width')
@@ -30,7 +15,7 @@ if (typeof visualizzatore?.showModal === 'function') {
     foto.alt = cattura.alt
     foto.src = link.href
     originale.checked = false
-    visualizzatore.querySelector('h3').textContent = link.closest('figure').querySelector('h3').textContent
+    visualizzatore.querySelector('h3').textContent = link.dataset.titolo
     apertura = link
     visualizzatore.showModal()
     cornice.scrollTop = 0
@@ -43,16 +28,27 @@ if (typeof visualizzatore?.showModal === 'function') {
 if (!CSS.supports('animation-timeline: scroll(root block)')) {
   const barra = document.body
   const pagina = document.scrollingElement
+  const tratti = document.querySelectorAll('.tappa .tratto, .receipt-section .tratto, .video-section .tratto')
+  const partenza = document.querySelector('.partenza'), arriva = document.querySelector('.arriva')
   let fotogramma
+  const limita = valore => Math.min(1, Math.max(0, valore))
   function aggiornaStrada() {
     if (fotogramma) return
     fotogramma = requestAnimationFrame(() => {
       fotogramma = 0
       const percorso = pagina.scrollHeight - pagina.clientHeight
-      const avanzamento = percorso > 0 ? Math.min(1, Math.max(0, pagina.scrollTop / percorso)) : 0
-      barra.style.setProperty('--avanzamento', avanzamento)
+      barra.style.setProperty('--avanzamento', percorso > 0 ? limita(pagina.scrollTop / percorso) : 0)
+      if (!arriva) return
+      // Gli stessi intervalli di style.css, --margine compreso.
+      const alta = innerHeight, margine = Number(getComputedStyle(barra).getPropertyValue('--margine'))
+      partenza.style.setProperty('--strada', limita(pagina.scrollTop / (alta * .9)))
+      arriva.style.setProperty('--strada', limita(1 - (percorso - pagina.scrollTop) / (alta * .65)))
+      for (const { tratto, top, height } of [...tratti].map(tratto => ({ tratto, top: tratto.getBoundingClientRect().top, height: tratto.offsetHeight }))) {
+        tratto.style.setProperty('--strada', limita(((alta - top) / (alta + height) + margine) / (1 + 2 * margine)))
+      }
     })
   }
+  barra.classList.add('in-viaggio')
   addEventListener('scroll', aggiornaStrada, { passive: true })
   addEventListener('resize', aggiornaStrada)
   if ('ResizeObserver' in window) new ResizeObserver(aggiornaStrada).observe(document.body)

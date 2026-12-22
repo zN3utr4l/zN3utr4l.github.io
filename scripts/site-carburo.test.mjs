@@ -120,14 +120,60 @@ test('la mappa prezzi è raggiungibile e offre entrambe le immagini originali an
   assert.match(html, /<dialog\b[^>]*aria-labelledby="[^\"]+"/)
 })
 
-test('la barra del viaggio segue lo scorrimento e il saluto di Goccio parte su richiesta', async () => {
+test('le sei tappe seguono l’ordine del viaggio, ognuna con la sua schermata e la strada che continua', async () => {
   const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
-  const css = await readFile(join(root, 'Carburo/style.css'), 'utf8')
-  assert.match(html, /class="journey-meter" aria-hidden="true"/)
+  const tappe = [...html.matchAll(/<section class="tappa (\w+)"[^>]*>([\s\S]*?)<\/section>/g)]
+  assert.deepEqual(tappe.map(([, nome]) => nome), ['pieno', 'consumo', 'prezzi', 'viaggi', 'scadenze', 'costi'])
+  for (const [, nome, corpo] of tappe) {
+    assert.match(corpo, /<h2\b/, nome)
+    assert.match(corpo, /class="schermo"|<video\b/, nome)
+    assert.match(corpo, /<div class="tratto[^>]*aria-hidden="true"/, nome)
+  }
+  for (const schermata of ['garage.png', 'consumo.png', 'spese.png', 'mappa.png']) assert.ok(html.includes('href="assets/' + schermata + '"'), schermata)
+})
+
+test('l’auto avanza con lo scorrimento muovendo solo transform e il saluto di Goccio parte su richiesta', async () => {
+  const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
+  const css = (await readFile(join(root, 'Carburo/style.css'), 'utf8')).replaceAll('\r', '')
   assert.match(css, /animation-timeline:\s*scroll\(root block\)/)
+  assert.match(css, /view-timeline:\s*--tratto block/)
+  const animazioni = [...css.matchAll(/@keyframes ([\w-]+) \{([\s\S]*?\})\s*\}/g)]
+  assert.ok(['guida', 'partenza', 'arrivo', 'sorge', 'tramonta'].every(nome => animazioni.some(([, trovata]) => trovata === nome)))
+  for (const [, nome, passi] of animazioni) {
+    for (const [, proprieta] of passi.matchAll(/[{;]\s*([\w-]+):/g)) assert.equal(proprieta, 'transform', nome)
+  }
+  // Fuori dal consenso al movimento non parte niente: la scena resta ferma.
+  const [prima, dopo] = css.split('@media (prefers-reduced-motion: no-preference) {')
+  assert.doesNotMatch(prima, /animation(?:-name)?:\s*(?:guida|partenza|arrivo|sorge|tramonta)/)
+  assert.match(dopo, /animation: guida/)
   const greeting = html.match(/<button id="saluta"[\s\S]*?<\/button>/)?.[0]
   assert.ok(greeting)
   assert.doesNotMatch(greeting, /\sautoplay\b/)
+})
+
+test('senza linea temporale di scorrimento lo script sposta l’auto avanti e indietro', async () => {
+  const script = await readFile(join(root, 'Carburo/assets/pagina.js'), 'utf8')
+  const stile = () => ({ valori: {}, setProperty(nome, valore) { this.valori[nome] = valore } })
+  const pagina = { scrollHeight: 5000, clientHeight: 1000, scrollTop: 0 }
+  const tratto = { style: stile(), offsetHeight: 200, getBoundingClientRect: () => ({ top: 2000 - pagina.scrollTop }) }
+  const partenza = { style: stile() }, arriva = { style: stile() }
+  const body = { style: stile(), classList: { add() {} } }
+  const ascolti = {}
+  runInNewContext(script, {
+    CSS: { supports: () => false }, matchMedia: () => ({ matches: false }), innerHeight: 1000, window: {},
+    getComputedStyle: () => ({ getPropertyValue: () => '.2' }), requestAnimationFrame: fn => { fn() },
+    addEventListener: (tipo, fn) => { ascolti[tipo] = fn },
+    document: {
+      body, scrollingElement: pagina, getElementById: () => null, querySelectorAll: () => [tratto],
+      querySelector: selettore => ({ '.partenza': partenza, '.arriva': arriva })[selettore] ?? null,
+    },
+  })
+  const passo = scrollTop => { pagina.scrollTop = scrollTop; ascolti.scroll(); return [partenza, tratto, arriva].map(({ style }) => style.valori['--strada']) }
+  assert.deepEqual(passo(0), [0, 0, 0])
+  const mezzo = passo(1600)
+  assert.ok(Math.abs(mezzo[1] - .5) < .001)
+  assert.deepEqual(passo(4000), [1, 1, 1])
+  assert.deepEqual(passo(1600), mezzo)
 })
 
 test('le pagine statiche caricano statistiche locali e le due informative le descrivono', async () => {
