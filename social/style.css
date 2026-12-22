@@ -1,0 +1,33 @@
+/* Foglio delle due pagine legali di Promo Studio: solo le regole che usano. */
+:root {
+  color-scheme: light;
+  background: #faf8f4;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: #5a4331 #1a1410;
+}
+* { box-sizing: border-box; }
+::selection { background: #ff7a3d; color: #2b1206; }
+body, h1, h2, p, ul { margin: 0; }
+body { min-width: 0; background: #17120f; color: #f7eadc; font: 1rem/normal "Arial Narrow", "Aptos Narrow", "Segoe UI", sans-serif; }
+a { color: inherit; text-underline-offset: .2em; -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 3px solid #ff7a3d; outline-offset: 4px; }
+h1, h2 { letter-spacing: -.025em; text-wrap: balance; }
+p { max-width: 68ch; text-wrap: pretty; }
+.nav.shell { width: min(1160px, calc(100% - 40px)); height: 82px; margin: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #52483f; }
+.nav .logo { font-size: 23px; font-weight: 950; letter-spacing: -.04em; text-decoration: none; }
+.nav .logo i { color: #dedb3b; }
+.nav.shell nav { display: flex; gap: 1.5rem; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+.nav.shell nav a { padding-block: .7rem; text-decoration: none; }
+.legal { width: min(820px, calc(100% - 40px)); margin: 75px auto 120px; }
+.legal h1 { font: 950 clamp(48px,7vw,78px)/.9 "Arial Narrow","Aptos Narrow","Segoe UI",sans-serif; letter-spacing: -.075em; margin: 25px 0 35px; }
+.legal h1 span, .legal h2 { color: #ff6d2d; }
+.legal .kicker, .legal .updated { color: #b9a996; font: 11px ui-monospace, monospace; }
+.legal .kicker { font-weight: 700; letter-spacing: .18em; margin-bottom: .75rem; }
+.legal .updated { margin-block: 1rem 1.5rem; }
+.legal article { background: #24201f; color: #d4c5b5; border: 1px solid #52483f; padding: clamp(23px,5vw,48px); margin-top: 35px; font-size: 1rem; line-height: 1.75; overflow-wrap: anywhere; }
+.legal article p { margin-block: .8rem; max-width: none; }
+.legal article h2 { font: 700 25px/1.2 "Arial Narrow","Aptos Narrow","Segoe UI",sans-serif; margin: 40px 0 10px; }
+.legal article a { text-decoration-thickness: .075em; }
+.legal article a:hover { text-decoration-thickness: .15em; }
+.callout { background: #302b26; color: #f7eadc; padding: 1rem 1.25rem; border: 1px solid #dedb3b; border-radius: .75rem; }
