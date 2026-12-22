@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calcolo massimale 1RM con Epley | PumpLog</title>
   <meta name="description" content="Stima il massimale da peso e ripetizioni con la formula di Epley. Prova il calcolatore gratuito anche offline e scopri come interpretare il risultato.">
-  <meta name="theme-color" content="#1a1410">
+  <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef0f1" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://zn3utr4l.github.io/PumpLog/strumenti/calcolo-massimale/">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="PumpLog">
@@ -25,6 +26,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
   <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,9 +57,9 @@
   ]
 }</script>
   <script defer src="/PumpLog/statistiche.js"></script>
-  <script defer src="/PumpLog/lettura.js"></script>
+  <noscript><style>.scelta, .avvisi, .tool-buttons { display: none; }</style></noscript>
 </head>
-<body class="diario strumento">
+<body class="strumento">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="mast"><div class="wrap mast-inner">
     <a class="wordmark" href="../../" aria-label="PumpLog, pagina iniziale"><img src="../../assets/icon.png" srcset="../../assets/icon-96.png 96w, ../../assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" aria-hidden="true" width="40" height="40">PumpLog</a>
@@ -70,13 +72,15 @@
     <p class="intro">Stima il peso di una singola ripetizione partendo da una serie.</p>
     <div class="tool-box">
       <section class="tool-controls" aria-labelledby="serie"><h2 id="serie">La tua serie</h2>
+        <div class="scelta" role="group" aria-label="Unità di misura"><button type="button" data-unita="kg" aria-pressed="true">Chili (kg)</button><button type="button" data-unita="lb" aria-pressed="false">Libbre (lb)</button></div>
         <div class="fields">
-          <label for="peso">Peso (kg)<input id="peso" type="number" inputmode="decimal" min="0" step="any" value="60" required></label>
+          <label for="peso">Peso (<span data-sigla>kg</span>)<input id="peso" type="number" inputmode="decimal" min="0" step="any" value="60" required></label>
           <label for="ripetizioni">Ripetizioni<input id="ripetizioni" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required aria-describedby="range"></label>
         </div>
         <p class="help" id="range">Usa il carico totale e da 1 a 10 ripetizioni complete.</p>
       </section>
-      <div class="tool-result"><strong>Massimale stimato</strong><output class="readout" for="peso ripetizioni" aria-label="Massimale stimato"><span id="stima">70</span><small>kg</small></output><p id="serie-letta" aria-live="polite">60 kg × 5 ripetizioni</p></div>
+      <div class="tool-result"><strong>Massimale stimato</strong><output class="readout" for="peso ripetizioni" aria-label="Massimale stimato"><span id="stima">70</span><small data-sigla>kg</small></output><p id="serie-letta" aria-live="polite">60 kg × 5 ripetizioni</p>
+        <table class="percentuali" id="percentuali"><caption>Quanto caricare, per percentuale</caption><thead><tr><th scope="col">Del massimale</th><th scope="col">Peso</th><th scope="col">Ripetizioni</th></tr></thead><tbody><tr><th scope="row">95%</th><td>67,5 kg</td><td>2</td></tr><tr><th scope="row">90%</th><td>62,5 kg</td><td>4</td></tr><tr><th scope="row">85%</th><td>60 kg</td><td>6</td></tr><tr><th scope="row">80%</th><td>55 kg</td><td>8</td></tr><tr><th scope="row">75%</th><td>52,5 kg</td><td>10</td></tr><tr><th scope="row">70%</th><td>50 kg</td><td>12</td></tr><tr><th scope="row">65%</th><td>45 kg</td><td>15</td></tr><tr><th scope="row">60%</th><td>42,5 kg</td><td>18</td></tr></tbody></table></div>
     </div>
     <noscript><p class="note">Per usare lo strumento attiva JavaScript nel browser.</p></noscript>
     <p class="offline-state" id="offline-state"></p>
@@ -103,7 +107,18 @@
     <nav aria-label="Informazioni e assistenza"><a href="../../privacy.html">Privacy</a><a href="../../community-terms.html">Termini community</a><a href="../../community-rules.html">Regole community</a><a href="../../delete-account.html">Eliminazione account</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Assistenza">Assistenza</a></nav>
     <p class="credit">Google Play è un marchio di Google LLC.</p>
   </div></footer>
+  <script id="conti">
+    // Percentuali, ripetizioni e arrotondamento di oneRmTable nell’app: 2,5 kg o 5 lb, senza pesi ripetuti.
+    function tabellaCarichi(massimale, unita) {
+      const passo = unita === 'lb' ? 5 : 2.5
+      const visti = new Set()
+      return [[95, 2], [90, 4], [85, 6], [80, 8], [75, 10], [70, 12], [65, 15], [60, 18]]
+        .map(([percento, ripetizioni]) => ({ percento, peso: Math.round(massimale * percento / 100 / passo) * passo, ripetizioni }))
+        .filter(riga => riga.peso > 0 && !visti.has(riga.peso) && visti.add(riga.peso))
+    }
+  </script>
   <script>
+    let unita = 'kg'
     const peso = document.getElementById('peso')
     const ripetizioni = document.getElementById('ripetizioni')
     const cifra = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 })
@@ -118,8 +133,23 @@
       ripetizioni.setAttribute('aria-invalid', String(!repsValide))
       document.getElementById('stima').textContent = valido ? cifra.format(stima) : '—'
       let messaggio = 'Inserisci un peso positivo e da 1 a 10 ripetizioni intere.'
-      if (valido) messaggio = cifra.format(kg) + ' kg × ' + reps + (reps === 1 ? ' ripetizione' : ' ripetizioni')
+      if (valido) messaggio = cifra.format(kg) + ' ' + unita + ' × ' + reps + (reps === 1 ? ' ripetizione' : ' ripetizioni')
       document.getElementById('serie-letta').textContent = messaggio
+      const tabella = document.getElementById('percentuali')
+      const righe = valido ? tabellaCarichi(stima, unita) : []
+      tabella.hidden = !righe.length
+      tabella.tBodies[0].innerHTML = righe.map(riga => `<tr><th scope="row">${riga.percento}%</th><td>${cifra.format(riga.peso)} ${unita}</td><td>${riga.ripetizioni}</td></tr>`).join('')
+    }
+    for (const scelta of document.querySelectorAll('[data-unita]')) {
+      scelta.addEventListener('click', () => {
+        if (scelta.dataset.unita === unita) return
+        unita = scelta.dataset.unita
+        const fattore = unita === 'lb' ? 2.2046226218 : 1 / 2.2046226218
+        if (Number.isFinite(peso.valueAsNumber)) peso.value = Math.round(peso.valueAsNumber * fattore * 10) / 10
+        for (const altra of document.querySelectorAll('[data-unita]')) altra.setAttribute('aria-pressed', String(altra === scelta))
+        for (const sigla of document.querySelectorAll('[data-sigla]')) sigla.textContent = unita
+        aggiornaStima()
+      })
     }
     peso.addEventListener('input', aggiornaStima)
     ripetizioni.addEventListener('input', aggiornaStima)

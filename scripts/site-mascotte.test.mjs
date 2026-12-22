@@ -5,9 +5,9 @@ import vm from 'node:vm'
 
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8')
-const pages = [['Carburo', 'Goccio'], ['Cattedra', 'Fibbia'], ['PumpLog', 'Ghisa']]
+const pages = [['Carburo', 'Goccio'], ['Cattedra', 'Fibbia']]
 
-test('ogni landing ha uno slot nel hero, il controller condiviso e nessuna mascotte fluttuante doppia', () => {
+test('Carburo e Cattedra hanno uno slot nel hero, il controller condiviso e nessuna mascotte fluttuante doppia', () => {
   for (const [dir, nome] of pages) {
     const html = read(dir + '/index.html')
     assert.match(html, /<script (?:defer )?src="\/mascotte\.js"><\/script>/, dir)
@@ -29,10 +29,17 @@ test('Fibbia vive trasparente: niente foto incorniciata né filmato prima dell�
   assert.match(html, /id="saluta"[^>]*><img src="\/Cattedra\/assets\/fibbia\.svg"/)
 })
 
+test('Ghisa sta una volta sola nella landing, accanto alla prova, senza il controller fluttuante', () => {
+  const html = read('PumpLog/index.html')
+  assert.doesNotMatch(html, /mascotte\.(?:js|css)/)
+  assert.equal((html.match(/assets\/ghisa\.svg/g) || []).length, 1)
+  assert.match(html, /id="prova"[\s\S]*id="ghisa-prova"[\s\S]*id="annuncio"/)
+})
+
 test('Goccio e Ghisa usano il loro repertorio reale', () => {
   assert.match(read('Carburo/garage.js'), /\['wave', 'cheer', 'point', 'think', 'tap'\]/)
-  assert.match(read('PumpLog/index.html'), /\['wave', 'curl', 'flex', 'drink', 'cheer'\]/)
-  assert.match(read('PumpLog/index.html'), /GhisaLive\.equipGhisa\(rig, 'headphones'\)/)
+  assert.match(read('PumpLog/prova.js'), /\['wave', 'curl', 'flex', 'drink', 'cheer'\]/)
+  assert.match(read('PumpLog/prova.js'), /GhisaLive\.equipGhisa\(rig, 'headphones'\)/)
 })
 
 test('il CSS condiviso ancora la mascotte nell’angolo con safe area e rispetta stampa e movimento', () => {
