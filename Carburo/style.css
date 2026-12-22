@@ -473,12 +473,20 @@ input, select { font: inherit; font-size: 1rem; min-height: 48px; background: va
 input:hover, select:hover { border-color: var(--link) }
 input:focus-visible, select:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; border-color: var(--link) }
 .check { display: flex; align-items: center; min-height: 48px; gap: .6rem }
-.check input { width: 1.25rem; height: 1.25rem; min-height: 0 }
+.check input { appearance: none; position: relative; flex: none; width: 54px; height: 32px; min-height: 0; padding: 0; border-radius: 16px; border: 2px solid var(--soft); cursor: pointer }
+.check input::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 20px; border-radius: 10px; background: var(--soft) }
+.check input:checked { background: var(--link); border-color: var(--link) }
+.check input:checked::before { background: var(--field); translate: 22px 0 }
+@media (forced-colors: active) { .check input { appearance: auto; width: 1.25rem; height: 1.25rem } .check input::before { content: none } }
 .estimate, .price-head { background: var(--deep); color: var(--paper) }
 .estimate { display: flex; flex-direction: column; justify-content: center; border-left: 3px dashed var(--ground) }
 .estimate h2 { font-size: 1.35rem; letter-spacing: -.01em; color: var(--paper); margin-bottom: .8rem }
 .estimate output { display: block; overflow-wrap: anywhere; font: 520 clamp(2.35rem, 4.7vw, 4.6rem)/1.08 var(--display); color: var(--peach); font-variant-numeric: tabular-nums }
 .estimate p { margin-top: .75rem }
+.taniche { display: flex; align-items: center; gap: .5rem; height: 66px; margin-top: 1rem }
+.taniche svg { flex: none; width: 38px; height: 50px; overflow: visible }
+.taniche b { font-size: 1rem; font-weight: 600; line-height: 1.2 }
+.taniche .liquido { transform: translateY(calc((1 - var(--pieno, 0)) * 47px)) }
 .consumo-ticket form { align-content: center }
 .consumo-ticket h2 { margin: 0 }
 .consumo-ticket .estimate { gap: .75rem }
@@ -627,13 +635,24 @@ input:focus-visible, select:focus-visible { outline: 3px solid var(--link); outl
   100% { transform: translate(700px, 155.5px) rotate(-3.2deg) }
 }
 @keyframes sorge { from { transform: none } to { transform: translateY(-110px) } }
+@keyframes schiaccia { 35% { transform: scale(1.45, .72) } 75% { transform: scale(.94, 1.05) } }
+@keyframes schiaccia-su { 35% { transform: scale(1.45, .72) } 75% { transform: scale(.94, 1.05) } }
+@keyframes ondeggia { 0% { transform: translateX(-24px) } 60% { transform: translateX(-3px) } 80% { transform: translateX(3px) } 100% { transform: none } }
 @keyframes tramonta { from { transform: translateY(-10px) } to { transform: translateY(190px) } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   @view-transition { navigation: auto }
   .nav .brand { view-transition-name: marca }
   .badge, .calc-link, .action, .tool-links > a, .next-stop > a { transition: translate .2s var(--ease), scale .15s var(--ease) }
-  .badge:hover, .tool-links > a:hover, .next-stop > a:hover { translate: 0 -3px }
+  .badge { translate: var(--mx, 0) var(--my, 0) }
+  .badge img { transition: translate .2s var(--ease); translate: calc(var(--mx, 0px) * .5) calc(var(--my, 0px) * .5) }
+  .check input { transition: background-color .28s var(--ease), border-color .28s var(--ease) }
+  .check input::before { transition: translate .28s var(--ease), background-color .28s var(--ease) }
+  .check .mosso::before { animation: schiaccia .34s var(--ease) }
+  .check .mosso:checked::before { animation-name: schiaccia-su }
+  .taniche .liquido { transition: transform .7s var(--ease) }
+  .taniche .onda { animation: ondeggia .9s ease-out 1 }
+  .tool-links > a:hover, .next-stop > a:hover { translate: 0 -3px }
   .badge:active, .calc-link:active, .action:active, .tool-links > a:active, .next-stop > a:active { scale: .96 }
   .go { transition: translate .2s var(--ease) }
   a:hover > .go:not(.down), a:hover .link-mark .go { translate: .25em -.08em }

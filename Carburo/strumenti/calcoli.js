@@ -8,6 +8,26 @@ const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR'
 function positivo(input) {
   return leggiNumero(input.value, input.name === 'km' || input.name === 'distanza')
 }
+// Taniche da 20 litri, l'ultima al livello che resta. Oltre quattro ne basta una con il numero.
+const taniche = document.getElementById('taniche')
+const sagoma = 'M8 12a4 4 0 0 1 4-4h12l6-6h8v8l4 4v40a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z'
+function disegnaTaniche(litri) {
+  const quante = Number.isFinite(litri) && litri > 0 ? Math.ceil(litri / 20) : 0
+  const viste = quante > 4 ? 1 : quante
+  while (taniche.querySelectorAll('svg').length > viste) taniche.querySelector('svg:last-of-type').remove()
+  for (let n = taniche.querySelectorAll('svg').length; n < viste; n++) {
+    taniche.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 46 60"><defs><clipPath id="tanica-' + n + '"><path d="' + sagoma + '"/></clipPath></defs><g clip-path="url(#tanica-' + n + ')"><g class="liquido"><path class="onda" fill="#ff8a4c" d="M-24 13q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0V64H-24Z"/></g></g><path d="' + sagoma + '" fill="none" stroke="#ffc7a3" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 15h8" stroke="#ffc7a3" stroke-width="2.5" stroke-linecap="round"/></svg>')
+  }
+  const disegni = taniche.querySelectorAll('svg')
+  // Il livello parte da vuoto: la misura letta qui dà alla transizione un inizio.
+  if (viste) disegni[viste - 1].getBoundingClientRect()
+  disegni.forEach((svg, n) => {
+    const piena = quante > viste || n < quante - 1
+    svg.querySelector('.liquido').style.setProperty('--pieno', piena ? 1 : litri / 20 - (quante - 1))
+  })
+  taniche.querySelector('b')?.remove()
+  if (quante) taniche.insertAdjacentHTML('beforeend', '<b>' + (quante > viste ? '× ' + decimali.format(quante) + ' ' : '') + (quante === 1 ? 'tanica' : 'taniche') + ' da 20 L</b>')
+}
 function aggiorna() {
   const consumo = positivo(campi.consumo)
   const perCento = campi.unita.value === 'l100'
@@ -17,6 +37,7 @@ function aggiorna() {
     prezzo = positivo(campi.prezzo)
     const litri = perCento ? km * consumo / 100 : km / consumo
     totale = litri * prezzo
+    if (taniche) disegnaTaniche(litri)
     testo = euro.format(totale)
     spiegazione = decimali.format(litri) + ' L per ' + decimali.format(km) + ' km' + (campi.ritorno.checked ? ', andata e ritorno.' : ', sola andata.')
   } else {
@@ -37,6 +58,7 @@ function aggiorna() {
 
 form.addEventListener('submit', event => event.preventDefault())
 form.addEventListener('input', aggiorna)
+campi.ritorno?.addEventListener('change', () => campi.ritorno.classList.add('mosso'))
 aggiorna()
 
 async function caricaMedie() {

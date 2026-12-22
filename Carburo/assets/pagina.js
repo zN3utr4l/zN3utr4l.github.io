@@ -88,3 +88,19 @@ if (scontrino) {
   for (const campo of scontrino.querySelectorAll('input')) campo.readOnly = false
   aggiornaScontrino()
 }
+
+// Il bottone di Google Play si sposta di poco verso il puntatore, solo dove c'è un mouse.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  for (const bottone of document.querySelectorAll('.badge')) {
+    bottone.addEventListener('pointermove', event => {
+      if (movimentoRidotto.matches) return
+      const area = bottone.getBoundingClientRect()
+      bottone.style.setProperty('--mx', ((event.clientX - area.x) / area.width - .5) * 12 + 'px')
+      bottone.style.setProperty('--my', ((event.clientY - area.y) / area.height - .5) * 8 + 'px')
+    })
+    bottone.addEventListener('pointerleave', () => {
+      bottone.style.removeProperty('--mx')
+      bottone.style.removeProperty('--my')
+    })
+  }
+}
