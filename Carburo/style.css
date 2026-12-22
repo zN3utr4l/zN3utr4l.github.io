@@ -54,8 +54,10 @@
   caret-color: var(--link);
   scrollbar-color: var(--link) transparent;
 }
+/* La landing è una giornata di guida e la racconta a tutti; il tema scuro vale per le altre pagine. */
+:root:has(.itinerario-home) { color-scheme: light }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(.itinerario-home)) {
     --ground: #052422;
     --panel: #0b322e;
     --ink: #f4f1e4;
@@ -190,18 +192,6 @@ footer .trademark { flex-basis: 100%; color: var(--paper-soft) }
 .video-section, .notte, .arrivo {
   --ink: #f4f1e4; --soft: #b5cbc2; --line: #2c5a53; --link: #8fe6d8; --mark: #ffb987; --panel: #0b322e;
   --muro: #29504a; --finestra: #ffd98a; --palo: #56766f; --asfalto: #131f20; --faro: .28; --auto: #ff8a52;
-}
-@media (prefers-color-scheme: dark) {
-  .itinerario-home { --soft: #c4d5cb; --muro: #6d7d69; --finestra: #ffd98a; --palo: #0a211f; --auto: #ff8a52; --faro: .22 }
-  .dallo-scontrino::before { filter: brightness(1.8) }
-  .partenza { --colle-1: #12443f; --colle-2: #0f3a35; --colle-3: #0c322e; --chioma: #0a2f2b }
-  .pieno { --colle-1: #0d3833; --colle-2: #0a2f2b; --chioma: #07211f }
-  .consumo { --colle-1: #113e32; --colle-2: #0e342a; --chioma: #08231c }
-  .prezzi { --colle-1: #174638; --colle-2: #123a2e; --chioma: #0a261e }
-  .viaggi { --colle-1: #2c4428; --colle-2: #233820; --chioma: #152514 }
-  .scadenze { --colle-1: #3e3e21; --colle-2: #31321b; --chioma: #1f2011 }
-  .costi { --colle-1: #48341e; --colle-2: #392a18; --chioma: #241a0e }
-  .receipt-section { --colle-1: #4a281a; --colle-2: #351f15; --chioma: #1f120c; --sole: #e58f4e }
 }
 .itinerario-home section:not(.partenza) { background: var(--aria) }
 .itinerario-home section a:not(.badge, .schermo, .action, .tool-links > a) { color: inherit }
