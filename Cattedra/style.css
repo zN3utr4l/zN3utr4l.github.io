@@ -258,7 +258,7 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 .albo h2 { grid-area: head; }
 .albo-prove { grid-area: prove; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.5rem; }
 .albo-copy { grid-column: 1 / -1; }
-.albo-copy .button { margin-top: .9rem; }
+.albo-copy .button { margin-block: .9rem 1.1rem; }
 .albo-photo, .phone img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--register-active); }
 .albo-photo-provincia { aspect-ratio: 412 / 470; object-fit: cover; object-position: center 73%; }
 .albo-caption { margin-top: .4rem; color: var(--muted); font-size: .875rem; }
@@ -422,7 +422,9 @@ article section:target > h2 { text-decoration: underline var(--margin-ink); text
 
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
-  .button, .mast .open-app { transition: scale .14s var(--ease-out); }
+  .button, .mast .open-app { transition: scale .14s var(--ease-out), translate .45s linear(0, .5 18%, .93 34%, 1.05 48%, 1.01 66%, 1); }
+  :is(.button, .open-app):hover, :is(.button, .open-app):hover .voce { transition: scale .14s var(--ease-out), translate .12s ease-out; }
+  .voce { transition: translate .45s linear(0, .5 18%, .93 34%, 1.05 48%, 1.01 66%, 1); }
   .button:active, .mast .open-app:active { scale: .97; }
   summary::before { transition: rotate .2s var(--ease-out); }
   details[open] p { animation: srotola .24s var(--ease-out); }
