@@ -91,8 +91,10 @@
     <div class="wrap invitations">
       <p class="notice" id="join-notice" hidden><strong>Invito a una sfida.</strong> Codice <b id="join-code"></b>. Apri PumpLog per entrare.</p>
       <p class="notice" id="partner-notice" hidden><strong>Allenamento condiviso.</strong> Codice <b id="partner-code"></b>. Apri PumpLog per partecipare.</p>
+      <p class="notice" id="pt-notice" hidden><strong>Invito di un personal trainer.</strong> Apri PumpLog per collegarti al tuo PT con il codice <b id="pt-code"></b>.</p>
       <p class="notice" id="auth-notice" hidden><strong>Accesso con Google.</strong> Torna in PumpLog per completare l’operazione.</p>
       <a class="button" id="open-app" href="#" hidden>Apri nell’app</a>
+      <a class="button" id="pt-play" data-play-position="invito" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dinvito" hidden>Scarica da Google Play</a>
     </div>
     <section class="hero" aria-labelledby="titolo"><div class="wrap hero-grid">
       <div class="hero-copy">
@@ -259,12 +261,26 @@
     const query = new URLSearchParams(location.search)
     const join = query.get('join')
     const partner = query.get('partner')
-    const notice = join ? 'join' : partner ? 'partner' : query.get('auth') === 'google' ? 'auth' : null
+    const rawPt = query.get('pt')?.trim()
+    const pt = /^PT-[2-9A-FWX]{6}$/i.test(rawPt ?? '') ? rawPt.toUpperCase() : null
+    const notice = pt ? 'pt' : join ? 'join' : partner ? 'partner' : query.get('auth') === 'google' ? 'auth' : null
     if (notice) {
       document.getElementById(notice + '-notice').hidden = false
-      if (join || partner) document.getElementById(notice + '-code').textContent = (join || partner).toUpperCase()
+      const code = pt || join || partner
+      if (code) document.getElementById(notice + '-code').textContent = code.toUpperCase()
       const link = document.getElementById('open-app')
-      link.href = 'intent://zn3utr4l.github.io/PumpLog/' + location.search + '#Intent;scheme=https;package=io.github.zn3utr4l.pumplog;end'
+      let search = location.search
+      let fallback = ''
+      if (pt) {
+        search = '?pt=' + pt
+        const play = document.getElementById('pt-play')
+        play.hidden = false
+        fallback = 'S.browser_fallback_url=' + encodeURIComponent(play.href) + ';'
+      } else if (query.has('pt')) {
+        query.delete('pt')
+        search = '?' + query.toString()
+      }
+      link.href = 'intent://zn3utr4l.github.io/PumpLog/' + search + '#Intent;scheme=https;package=io.github.zn3utr4l.pumplog;' + fallback + 'end'
       link.hidden = false
     }
   </script>

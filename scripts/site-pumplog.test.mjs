@@ -13,6 +13,7 @@ const pages = readdirSync(new URL('PumpLog/', root), { recursive: true })
   .map(path => 'PumpLog/' + path.replaceAll('\\', '/'))
 const route = path => '/' + path.replace(/index\.html$/, '')
 const landing = read('PumpLog/index.html')
+const legalFiles = ['privacy.html', 'community-terms.html', 'community-rules.html', 'delete-account.html']
 
 function attributes(tag) {
   return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)]
@@ -41,12 +42,42 @@ test('Ogni pagina ha metadati coerenti e una propria anteprima 1200 × 630', () 
     const image = new URL(meta('og:image'))
     assert.equal(image.origin, site, path)
     assert.equal(meta('twitter:image'), image.href, path)
-    assert.ok(!images.has(image.href), path + ' immagine dedicata')
-    images.add(image.href)
+    if (path.startsWith('PumpLog/en/')) {
+      assert.equal(image.href, attributes(read(path.replace('/en/', '/')).match(/<meta property="og:image"[^>]+>/)[0]).content, path)
+    } else {
+      assert.ok(!images.has(image.href), path + ' immagine dedicata')
+      images.add(image.href)
+    }
     const png = readFileSync(new URL(image.pathname.slice(1), root))
     assert.equal(png.toString('ascii', 1, 4), 'PNG', path)
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], path)
   }
+})
+
+test('Le pagine legali hanno date, ancore e collegamenti bilingui', () => {
+  for (const file of legalFiles) {
+    const it = read('PumpLog/' + file)
+    const en = read('PumpLog/en/' + file)
+    const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id)
+    assert.deepEqual(ids(en), ids(it), file)
+    for (const [html, lang, other, prefix, date] of [
+      [it, 'it', 'en', 'en/', '22 dicembre 2026'],
+      [en, 'en', 'it', '../', '22 December 2026']
+    ]) {
+      assert.ok(html.includes(`<html lang="${lang}">`), file)
+      assert.match(html, new RegExp(`<p class="updated">[^<]*${date}`), file)
+      assert.ok(html.includes(`<link rel="alternate" hreflang="${other}" href="${site}/PumpLog/${other === 'en' ? 'en/' : ''}${file}">`), file)
+      assert.ok(html.includes(`<a href="${prefix}${file}" hreflang="${other}" lang="${other}">`), file)
+    }
+  }
+})
+
+test('La privacy descrive backup automatico e comando reale per gli errori', () => {
+  const privacy = read('PumpLog/privacy.html')
+  assert.doesNotMatch(privacy, /backup[^.<]*solo su tua richiesta/i)
+  assert.match(privacy, /class="callout"[^\n]*segnalazioni di errore/)
+  assert.match(privacy, /Download\/PumpLog/)
+  assert.match(privacy, /Tu → Impostazioni → Privacy e assistenza → Segnalazioni di errore/)
 })
 
 test('Link, risorse locali e destinazioni dei frammenti esistono', () => {
@@ -172,7 +203,7 @@ test('Tutti i link Play attribuiscono il canale, la pagina o la posizione', () =
     const html = read(path)
     const links = [...html.matchAll(/https:\/\/play\.google\.com\/[^"\s<]+/g)]
     const positions = path === 'PumpLog/index.html'
-      ? ['hero', 'testata', 'hero', 'video', 'chiusura', 'barra']
+      ? ['hero', 'testata', 'invito', 'hero', 'video', 'chiusura', 'barra']
       : links.map(() => slug)
     assert.equal(links.length, positions.length, path)
     if (!html.includes('http-equiv="refresh"')) assert.ok(links.length, path)
@@ -184,7 +215,7 @@ test('Tutti i link Play attribuiscono il canale, la pagina o la posizione', () =
       const channel = position === 'video' ? 'video' : medium
       assert.equal(url.searchParams.get('referrer'), 'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + position, path)
     }
-    if (path === 'PumpLog/index.html') assert.equal(links[0][0], links[2][0].replaceAll('&amp;', '&'))
+    if (path === 'PumpLog/index.html') assert.equal(links[0][0], links[3][0].replaceAll('&amp;', '&'))
   }
 })
 
@@ -215,19 +246,81 @@ test('I tre video pubblicano file locali e metadati coerenti con i player', () =
 test('Inviti e ritorno Google mantengono avviso, precedenza, codice e intent Android', () => {
   const script = landing.match(/<script id="app-links">([\s\S]*?)<\/script>/)?.[1]
   assert.ok(script, 'gestore App Links')
-  for (const [search, kind, value] of [
+  for (const [search, kind, value, intentSearch] of [
     ['', null], ['?auth=other', null], ['?join=', null], ['?join=ab12', 'join', 'AB12'],
     ['?partner=xy98', 'partner', 'XY98'], ['?auth=google&code=a%2Bb', 'auth'],
-    ['?join=abc&partner=def&auth=google', 'join', 'ABC'], ['?partner=abc&auth=google', 'partner', 'ABC']
+    ['?join=abc&partner=def&auth=google', 'join', 'ABC'], ['?partner=abc&auth=google', 'partner', 'ABC'],
+    ['?pt=pt-ab23wx', 'pt', 'PT-AB23WX', '?pt=PT-AB23WX'], ['?pt=PT-222222&join=abc', 'pt', 'PT-222222', '?pt=PT-222222'],
+    ['?pt=', null], ['?pt=PT-AB23W', null], ['?pt=PT-AB23WXZ', null], ['?pt=PT-AB23W0', null], ['?pt=PT-AB23WZ', null],
+    ['?pt=%3Cb%3E', null], ['?pt=%E2%84%AA-invalid', null], ['?pt=%23Intent%3Bend&join=abc', 'join', 'ABC', '?join=abc']
   ]) {
     const nodes = new Map([...landing.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)]
-      .map(([tag, id]) => [id, { hidden: /\bhidden\b/.test(tag), textContent: '' }]))
+      .map(([tag, id]) => [id, { hidden: /\bhidden\b/.test(tag), textContent: '', href: attributes(tag).href }]))
     runInNewContext(script, { URLSearchParams, location: { search }, document: { getElementById: id => nodes.get(id) } })
-    for (const notice of ['join', 'partner', 'auth']) assert.equal(nodes.get(notice + '-notice').hidden, notice !== kind, search)
+    for (const notice of ['join', 'partner', 'pt', 'auth']) assert.equal(nodes.get(notice + '-notice').hidden, notice !== kind, search)
     if (value) assert.equal(nodes.get(kind + '-code').textContent, value, search)
     const link = nodes.get('open-app')
     assert.equal(link.hidden, !kind, search)
-    if (kind) assert.equal(link.href, 'intent://zn3utr4l.github.io/PumpLog/' + search + '#Intent;scheme=https;package=io.github.zn3utr4l.pumplog;end')
+    const fallback = nodes.get('pt-play')
+    assert.equal(fallback.hidden, kind !== 'pt', search)
+    if (kind) {
+      const intent = link.href.split('#Intent;')
+      assert.equal(intent[0], 'intent://zn3utr4l.github.io/PumpLog/' + (intentSearch ?? search), search)
+      assert.match(intent[1], /^scheme=https;package=io\.github\.zn3utr4l\.pumplog;/)
+      if (kind === 'pt') assert.ok(intent[1].includes('S.browser_fallback_url=' + encodeURIComponent(fallback.href) + ';'))
+      else assert.equal(intent[1], 'scheme=https;package=io.github.zn3utr4l.pumplog;end')
+    }
+  }
+})
+
+test('Il codice PT non compare negli eventi delle statistiche', () => {
+  const code = 'PT-AB23WX'
+  const events = []
+  runInNewContext(read('PumpLog/statistiche.js'), {
+    URL, location: { href: site + '/PumpLog/?pt=' + code },
+    navigator: { sendBeacon: (_url, data) => events.push(data) },
+    window: {}, performance: { getEntriesByType: () => [] },
+    document: {
+      referrer: '', addEventListener() {}, querySelectorAll: () => [],
+      querySelector: selector => selector === '#pt-notice:not([hidden])'
+    }
+  })
+  assert.deepEqual(events.map(event => JSON.parse(event)), [
+    { site: 'pumplog', event: 'visita', page: '/PumpLog/', source: 'diretto' }
+  ])
+})
+
+test('La cache degli strumenti include le risorse e riapre le pagine con parametri', async () => {
+  const scope = site + '/PumpLog/strumenti/'
+  const handlers = new Map()
+  const files = new Set()
+  const cache = { addAll: urls => urls.forEach(url => files.add(url)) }
+  runInNewContext(read('PumpLog/strumenti/offline-worker.js'), {
+    URL, self: { registration: { scope }, addEventListener: (type, handler) => handlers.set(type, handler) },
+    caches: { open: async () => cache, match: async request => files.has(request) ? request : undefined },
+    fetch: async () => { throw new Error('offline') }
+  })
+  let pending
+  handlers.get('install')({ waitUntil: promise => { pending = promise } })
+  await pending
+  for (const name of ['calcolo-massimale/', 'timer-recupero/']) {
+    const url = new URL(name, scope).href
+    let response
+    handlers.get('fetch')({
+      request: { url: url + '?utm_source=sito', method: 'GET', mode: 'navigate' },
+      respondWith: result => { response = result }
+    })
+    assert.equal(await response, url)
+    const html = read('PumpLog/strumenti/' + name + 'index.html')
+    for (const [tag] of html.matchAll(/<(?:img|script|link)\b[^>]*>/g)) {
+      const { src, srcset, href, rel } = attributes(tag)
+      const assets = [src, ...(['icon', 'apple-touch-icon', 'stylesheet'].includes(rel) ? [href] : []),
+        ...(srcset || '').split(',').map(part => part.trim().split(/\s+/)[0])]
+      for (const asset of assets.filter(Boolean)) assert.ok(files.has(new URL(asset, url).href), asset)
+    }
+  }
+  for (const [, asset] of read('PumpLog/style.css').matchAll(/url\("([^"]+(?:\.woff2|disco-1rm\.svg|cronometro-recupero\.svg))"\)/g)) {
+    assert.ok(files.has(new URL('../' + asset, scope).href), asset)
   }
 })
 
