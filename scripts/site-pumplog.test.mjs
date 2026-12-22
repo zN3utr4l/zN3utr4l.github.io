@@ -395,6 +395,28 @@ test('Senza JavaScript la landing mostra la serie disegnata, i muscoli e i dieci
   assert.match(read('PumpLog/style.css'), /:root:not\(\.js\) \.solo-js, \.js \.senza-js \{ display: none !important; \}/)
 })
 
+test('Senza JavaScript la prima scena è disegnata e tutte le righe si leggono', () => {
+  const context = { Prova: prova() }
+  runInNewContext(read('PumpLog/oltre.js'), context)
+  const righe = [...landing.matchAll(/<details name="oltre"( open)?><summary><h3>([^<]+)<\/h3><p>([^<]+)<\/p><\/summary><div class="scena" data-scena="(\w+)" role="img" aria-label="([^"]+)">(.*?)<\/div><\/details>/g)]
+  assert.deepEqual(righe.map(([,,,, nome]) => nome), Object.keys(context.Oltre.SCENE))
+  righe.forEach(([, aperta, , , nome, descrizione, disegno], i) => {
+    assert.equal(Boolean(aperta), i === 0, nome)
+    assert.equal(descrizione, context.Oltre.SCENE[nome][0])
+    assert.equal(disegno, i ? '' : context.Oltre.disegna(nome))
+  })
+})
+
+test('Il massimale carica la barra della percentuale, in chili e in libbre', () => {
+  const { barra } = prova()
+  assert.equal(barra(55, 'kg').testo, '15 + 2,5 per lato')
+  assert.equal(barra(205, 'lb').testo, '45 + 35 per lato')
+  assert.equal(barra(45, 'lb').testo, 'Solo la barra, 45 lb')
+  assert.equal(barra(15, 'kg').testo, 'Meno della sola barra, che pesa 20 kg')
+  const html = read('PumpLog/strumenti/calcolo-massimale/index.html')
+  assert.ok(html.includes(`aria-hidden="true">${barra(55, 'kg').disegno}</div>`))
+})
+
 test('La landing dichiara l’app Android gratuita', () => {
   const app = JSON.parse(landing.match(/<script type="application\/ld\+json" id="dati-app">([\s\S]*?)<\/script>/)[1])
   assert.equal(app['@type'], 'MobileApplication')

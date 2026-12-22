@@ -1,3 +1,4 @@
+'use strict'
 // La serie da provare nella landing. Conti e consiglio seguono le regole dell’app:
 // domain/plates.ts, domain/loadPanel.ts, domain/strength.ts, domain/routineProgression.ts e domain/coach.ts.
 var Prova = (() => {
@@ -6,6 +7,10 @@ var Prova = (() => {
   const DISCHI = [
     [25, '#c4332b', 112, 36, '#fff'], [20, '#2b5fa6', 112, 32, '#fff'], [15, '#dba716', 112, 28, '#1d1805'],
     [10, '#28784a', 112, 24, '#fff'], [5, '#e4e6e8', 72, 21, '#17191b'], [2.5, '#4a5057', 58, 18, '#fff'], [1.25, '#9aa2a9', 46, 15, '#17191b']
+  ]
+  const DISCHI_LB = [
+    [45, '#2b5fa6', 112, 36, '#fff'], [35, '#dba716', 112, 32, '#1d1805'], [25, '#28784a', 112, 28, '#fff'],
+    [10, '#e4e6e8', 72, 21, '#17191b'], [5, '#4a5057', 58, 18, '#fff'], [2.5, '#9aa2a9', 46, 15, '#17191b']
   ]
   const ESERCIZI = {
     bil: { nome: 'Panca piana', schema: '3 × 4-6', max: 6, kg: 102.5, rip: 6, passo: 2.5, scorsa: [[100, 6], [100, 5], [97.5, 5]],
@@ -23,9 +28,9 @@ var Prova = (() => {
   const uguali = (a, b) => Math.abs(a - b) < .005
 
   /** I dischi più pesanti che non superano il peso da un lato, come plateBreakdown. */
-  function metti(lato) {
+  function metti(lato, tavola = DISCHI) {
     const dischi = []
-    for (const [peso] of DISCHI) while (lato >= peso - 1e-9) { dischi.push(peso); lato -= peso }
+    for (const [peso] of tavola) while (lato >= peso - 1e-9) { dischi.push(peso); lato -= peso }
     return dischi
   }
   const somma = dischi => dischi.reduce((a, b) => a + b, 0)
@@ -80,13 +85,14 @@ var Prova = (() => {
     return kg ? `+${it(kg)} × ${rip}` : `${rip} rip`
   }
 
+  function suBarra(peso, dischi, vuota, unita) {
+    if (peso < vuota) return `Meno della sola barra, che pesa ${vuota} ${unita}`
+    return dischi.length ? dischi.map(it).join(' + ') + ' per lato' : `Solo la barra, ${vuota} ${unita}`
+  }
   function descrivi(tipo, kg, dischi) {
     const resto = fuori(tipo, kg, dischi)
     const avanzo = resto ? `, +${it(resto)} kg fuori dai dischi` : ''
-    if (tipo === 'bil') {
-      if (kg < BARRA) return `Meno della sola barra, che pesa ${BARRA} kg`
-      return (dischi.length ? dischi.map(it).join(' + ') + ' per lato' : `Solo la barra, ${BARRA} kg`) + avanzo
-    }
+    if (tipo === 'bil') return suBarra(kg, dischi, BARRA, 'kg') + (kg < BARRA ? '' : avanzo)
     if (tipo === 'man') return 'Peso di ogni manubrio'
     if (tipo === 'cav') {
       const n = scala(kg).filter(p => !p.extra).findIndex(p => uguali(p.k, kg))
@@ -99,24 +105,24 @@ var Prova = (() => {
   const svg = (contenuto, altezza = 120) => `<svg viewBox="0 0 330 ${altezza}" aria-hidden="true" focusable="false"><g id="carico">${contenuto}</g></svg>`
   const testo = (x, y, corpo, colore, t, altro = '') => `<text x="${x}" y="${y}" font-size="${corpo}" fill="${colore}" text-anchor="middle" dominant-baseline="central"${altro}>${t}</text>`
 
-  function bilanciere(dischi) {
-    const pesi = dischi.map(k => DISCHI.find(d => d[0] === k))
+  function bilanciere(dischi, tavola = DISCHI) {
+    const pesi = dischi.map(k => tavola.find(d => d[0] === k))
     // Oltre la lunghezza del manicotto i dischi si assottigliano, senza sparire.
     const stretta = Math.min(1, 186 / (pesi.reduce((a, d) => a + d[3] + 1.5, 0) || 1))
     let x = 113
     const montati = pesi.map(([k, colore, alto, spesso, scritta], i) => {
       const largo = +(spesso * stretta).toFixed(1), y = 60 - alto / 2, cx = +(x + largo / 2).toFixed(1), vert = spesso < 22 || stretta < .8
-      const g = `<g class="disco" data-togli="${i}"><rect x="${x}" y="${y}" width="${largo}" height="${alto}" rx="5" fill="${colore}"/><rect x="${x}" y="${y}" width="${largo}" height="${alto}" rx="5" fill="url(#d1)"/><path d="M${x + 2} ${y + 10}h${+(largo - 4).toFixed(1)}M${x + 2} ${y + alto - 10}h${+(largo - 4).toFixed(1)}" stroke="#000" stroke-opacity=".22" stroke-width="2"/>${vert ? testo(cx, 60, 12, scritta, it(k), ` transform="rotate(-90 ${cx} 60)"`) : testo(cx, y + 28, 17, scritta, it(k))}</g>`
+      const g = `<g class="disco" data-k="${k}" data-togli="${i}"><rect x="${x}" y="${y}" width="${largo}" height="${alto}" rx="5" fill="${colore}"/><rect x="${x}" y="${y}" width="${largo}" height="${alto}" rx="5" fill="url(#d1)"/><path d="M${x + 2} ${y + 10}h${+(largo - 4).toFixed(1)}M${x + 2} ${y + alto - 10}h${+(largo - 4).toFixed(1)}" stroke="#000" stroke-opacity=".22" stroke-width="2"/>${vert ? testo(cx, 60, 12, scritta, it(k), ` transform="rotate(-90 ${cx} 60)"`) : testo(cx, y + 28, 17, scritta, it(k))}</g>`
       x = +(x + largo + 1.5).toFixed(1)
       return g
     }).join('')
-    return svg(`<rect x="-500" y="53" width="600" height="14" fill="url(#d2)"/><rect x="-500" y="53" width="574" height="14" fill="url(#d4)"/><rect x="109" y="49.5" width="216" height="21" rx="3" fill="url(#d2)"/><rect x="97" y="37" width="15" height="46" rx="4" fill="url(#d2)"/>${montati}<g class="fermo"><rect x="${x + 1}" y="43" width="14" height="34" rx="4" fill="url(#d3)"/><rect x="${x + 5}" y="30" width="6" height="17" rx="3" fill="url(#d3)"/></g>`)
+    return svg(`<rect x="-500" y="53" width="600" height="14" fill="url(#d2)"/><rect x="-500" y="53" width="574" height="14" fill="url(#d4)"/><rect x="109" y="49.5" width="216" height="21" rx="3" fill="url(#d2)"/><rect x="97" y="37" width="15" height="46" rx="4" fill="url(#d2)"/>${montati}<g class="fermo" data-k="fermo"><rect x="${x + 1}" y="43" width="14" height="34" rx="4" fill="url(#d3)"/><rect x="${x + 5}" y="30" width="6" height="17" rx="3" fill="url(#d3)"/></g>`)
   }
 
   function manubri(kg) {
     const h = 52 + Math.min(56, kg * 1.3), w = +(34 + Math.min(34, kg * .7)).toFixed(1)
     const testa = (x, s) => `<path d="M${x} ${60 - h * .34}l${8 * s} ${-h * .16}h${(w - 16) * s}l${8 * s} ${h * .16}v${h * .68}l${-8 * s} ${h * .16}h${-(w - 16) * s}l${-8 * s} ${-h * .16}z" fill="url(#d3)" stroke="#5d656c" stroke-width="1.5"/><path d="M${x + (w - 8) * s} ${60 - h * .42}v${h * .84}" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>${testo(x + w / 2 * s, 61, it(kg).length > 3 ? 16 : 20, '#f0f1f2', it(kg))}`
-    return svg(`<g class="manubrio"><rect x="109" y="49" width="112" height="22" rx="10" fill="url(#d2)"/><rect x="125" y="49" width="80" height="22" fill="url(#d4)"/>${testa(114, -1)}${testa(216, 1)}</g>`)
+    return svg(`<g class="manubrio" data-k="${kg}"><rect x="109" y="49" width="112" height="22" rx="10" fill="url(#d2)"/><rect x="125" y="49" width="80" height="22" fill="url(#d4)"/>${testa(114, -1)}${testa(216, 1)}</g>`)
   }
 
   function pacco(kg) {
@@ -124,9 +130,9 @@ var Prova = (() => {
     const da = Math.max(0, Math.min(pesi.length - n, sopra - 3))
     const righe = pesi.slice(da, da + n).map((p, i) => {
       const y = i * passo + 1, su = p.k <= kg + .005, x = p.extra ? 63 : 55
-      return `<g class="piastra" data-kg="${p.k}"><rect x="${x}" y="${y}" width="${330 - 2 * x}" height="18.4" rx="2.5" fill="url(#${su ? 'd2' : 'd3'})"/>${p.extra ? `<rect class="extra" x="${x}" y="${y}" width="6" height="18.4" rx="2"/>` : ''}<text x="${x + 13}" y="${y + 9.8}" font-size="13.5" fill="${su ? '#17191b' : '#c4c9ce'}" dominant-baseline="central">${it(p.k)}</text><circle cx="165" cy="${y + 9.2}" r="3" fill="#0c0d0f"/></g>`
+      return `<g class="piastra" data-k="${p.k}" data-kg="${p.k}"><rect x="${x}" y="${y}" width="${330 - 2 * x}" height="18.4" rx="2.5" fill="url(#${su ? 'd2' : 'd3'})"/>${p.extra ? `<rect class="extra" x="${x}" y="${y}" width="6" height="18.4" rx="2"/>` : ''}<text x="${x + 13}" y="${y + 9.8}" font-size="13.5" fill="${su ? '#17191b' : '#c4c9ce'}" dominant-baseline="central">${it(p.k)}</text><circle cx="165" cy="${y + 9.2}" r="3" fill="#0c0d0f"/></g>`
     }).join('')
-    const spina = kg > 0 ? `<g class="spina" data-y="${(sopra - da) * passo}" transform="translate(0 ${(sopra - da) * passo})"><g><path d="M165 10.2h132" stroke-width="5"/><circle cx="302" cy="10.2" r="9"/></g></g>` : ''
+    const spina = kg > 0 ? `<g class="spina" transform="translate(0 ${(sopra - da) * passo})"><g data-k="spina"><path d="M165 10.2h132" stroke-width="5"/><circle cx="302" cy="10.2" r="9"/></g></g>` : ''
     return svg(`<path d="M104 0v142M226 0v142" stroke="#7f868d" stroke-width="4"/>${righe}${spina}`, 142)
   }
 
@@ -145,13 +151,19 @@ var Prova = (() => {
     const passo = Math.min(n > 2 ? 36 : 46, 210 / Math.max(1, n - 1)), x0 = +(165 - (n - 1) * passo / 2).toFixed(1), xn = +(x0 + (n - 1) * passo).toFixed(1)
     const appesi = dischi.map((k, i) => {
       const [, colore, , , scritta] = DISCHI.find(d => d[0] === k), r = raggi[k] ?? 38
-      return `<g class="disco" data-togli="${i}"><g transform="translate(${+(x0 + i * passo).toFixed(1)} 79)"><circle r="${r}" fill="${colore}"/><circle r="${r - 1.2}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.8"/><circle r="${r * .7}" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2"/><circle r="6.5" fill="#d3d8dc"/><circle r="3" fill="#1b1e21"/>${testo(0, -r * .42, r > 30 ? 17 : k === 1.25 ? 11 : 13, scritta, it(k))}</g></g>`
+      return `<g class="disco" data-k="${k}" data-togli="${i}"><g transform="translate(${+(x0 + i * passo).toFixed(1)} 79)"><circle r="${r}" fill="${colore}"/><circle r="${r - 1.2}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.8"/><circle r="${r * .7}" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2"/><circle r="6.5" fill="#d3d8dc"/><circle r="3" fill="#1b1e21"/>${testo(0, -r * .42, r > 30 ? 17 : k === 1.25 ? 11 : 13, scritta, it(k))}</g></g>`
     }).join('')
-    return svg(`<path d="M41 0C51 21 97 31 165 31S279 21 289 0H257C245 9 211 13 165 13S85 9 73 0z" fill="url(#d3)" stroke="#5d656c" stroke-width="1.2"/><path d="M49 3C65 20 109 27 165 27S265 20 281 3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="4 3"/><g fill="none" stroke="#a9b0b6" stroke-width="3.2"><circle cx="83" cy="23" r="7.5"/><circle cx="247" cy="23" r="7.5"/></g>${n ? catena(88, 29, x0 - 4, 77) + catena(242, 29, xn + 4, 77) : catena(89, 28, 165, 66) + catena(241, 28, 165, 66)}${n > 1 ? `<path d="M${x0} 79H${xn}" stroke="#a9b0b6" stroke-width="6" stroke-linecap="round"/>` : ''}${appesi}`)
+    return svg(`<path d="M41 0C51 21 97 31 165 31S279 21 289 0H257C245 9 211 13 165 13S85 9 73 0z" fill="url(#d3)" stroke="#5d656c" stroke-width="1.2"/><path d="M49 3C65 20 109 27 165 27S265 20 281 3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="4 3"/><g fill="none" stroke="#a9b0b6" stroke-width="3.2"><circle cx="83" cy="23" r="7.5"/><circle cx="247" cy="23" r="7.5"/></g><g class="appeso">${n ? catena(88, 29, x0 - 4, 77) + catena(242, 29, xn + 4, 77) : catena(89, 28, 165, 66) + catena(241, 28, 165, 66)}${n > 1 ? `<path d="M${x0} 79H${xn}" stroke="#a9b0b6" stroke-width="6" stroke-linecap="round"/>` : ''}${appesi}</g>`)
   }
 
   function disegna(tipo, kg, dischi) {
     return { bil: () => bilanciere(dischi), man: () => manubri(kg), cav: () => pacco(kg), cor: () => cintura(dischi) }[tipo]()
+  }
+  /** Il bilanciere dello strumento del massimale, in chili o in libbre. */
+  function barra(peso, unita) {
+    const [vuota, tavola] = unita === 'lb' ? [45, DISCHI_LB] : [BARRA, DISCHI]
+    const dischi = metti((peso - vuota) / 2, tavola)
+    return { disegno: bilanciere(dischi, tavola), testo: suBarra(peso, dischi, vuota, unita) }
   }
   const perLato = (tipo, kg) => tipo === 'bil' ? metti((kg - BARRA) / 2) : tipo === 'cor' ? metti(kg) : []
 
@@ -167,19 +179,91 @@ var Prova = (() => {
     return DISCHI.slice(tipo === 'cor' ? 1 : 0).map(d => `<button class="solo-js" type="button" data-metti="${d[0]}" aria-label="Aggiungi ${it(d[0])} chili${tipo === 'bil' ? ' per lato' : ''}">${faccia(d)}</button>`).join('')
   }
 
-  return { ESERCIZI, metti, fuori, scala, prossima, record, serie, descrivi, disegna, perLato, rastrelliera, it, tondo }
+  /* Movimento: si anima solo ciò che cambia, con trasformazioni e opacità. */
+  const EASE = 'cubic-bezier(.2, 0, 0, 1)'
+  /** Da dove arriva ogni pezzo: dalla punta della barra, dall’alto sulla catena, di fianco i manubri e lo spinotto. */
+  const arrivo = (el, tipo) => el.matches('.manubrio') ? 'translateX(110px)' : el.matches('.disco') && tipo === 'cor' ? 'translateY(-90px)' : 'translateX(230px)'
+  const entra = (el, da, ms, delay = 0) => el.animate([{ transform: da, opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }], { duration: ms, delay, easing: EASE, fill: 'backwards' })
+  const assesta = (svg, delay) => svg.querySelector('.appeso')?.animate([{ transform: 'none' }, { transform: 'translateY(5px)' }, { transform: 'translateY(-2px)' }, { transform: 'none' }], { duration: 260, delay, easing: 'ease-out' })
+
+  /** Il carico si monta un pezzo alla volta; restituisce i movimenti, così chi chiama può farli aspettare. */
+  function monta(svg, tipo, distacco = 70) {
+    const pezzi = [...svg.querySelectorAll('.disco, .manubrio')], ultimo = Math.max(0, pezzi.length - 1) * distacco
+    const mosse = pezzi.map((el, i) => entra(el, arrivo(el, tipo), 260, i * distacco))
+    for (const el of svg.querySelectorAll('.fermo, .spina > g')) mosse.push(entra(el, el.matches('.fermo') ? 'translateX(230px)' : 'translateX(90px)', 260, ultimo))
+    if (tipo === 'cor' && pezzi.length) mosse.push(assesta(svg, ultimo + 200))
+    return mosse
+  }
+
+  /**
+   * Mette il disegno nuovo al posto del vecchio. Chi resta parte da dove si vede adesso, chi è nuovo entra, chi manca esce:
+   * un tocco rapido non aspetta la fine del precedente.
+   */
+  function cambia(palco, disegno, tipo, fermo) {
+    const prima = palco.querySelector('svg')
+    if (fermo || !prima?.getClientRects().length) { palco.innerHTML = disegno; return }
+    const vecchi = [...prima.firstElementChild.querySelectorAll('[data-k]')].map(el => {
+      const { transform, opacity } = getComputedStyle(el)
+      return { el, k: el.dataset.k, r: el.getBoundingClientRect(), ora: { transform, opacity } }
+    })
+    const escono = prima.querySelector('.escono') ?? document.createElementNS('http://www.w3.org/2000/svg', 'g')
+    escono.setAttribute('class', 'escono')
+    palco.innerHTML = disegno
+    const svg = palco.querySelector('svg'), scala = svg.getScreenCTM().a
+    const ms = tipo === 'bil' || tipo === 'cor' ? 260 : 240, nuovi = []
+    let scorre = 0
+    for (const el of svg.firstElementChild.querySelectorAll('[data-k]')) {
+      const i = vecchi.findIndex(v => v.k === el.dataset.k)
+      if (i < 0) { nuovi.push(el); continue }
+      const [v] = vecchi.splice(i, 1), r = el.getBoundingClientRect(), x = (v.r.x - r.x) / scala, y = (v.r.y - r.y) / scala
+      if (el.matches('.piastra')) scorre = y
+      if (Math.abs(x) + Math.abs(y) > .3) el.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: ms, easing: EASE })
+    }
+    const verso = tipo === 'man' && nuovi.length && vecchi.length ? Math.sign(nuovi[0].dataset.k - vecchi[0].k) || 1 : 1
+    for (const el of nuovi) {
+      const da = !el.matches('.piastra') ? tipo === 'man' ? `translateX(${110 * verso}px)` : arrivo(el, tipo)
+        : el.querySelector('.extra') ? 'translateX(-60px)' : `translateY(${scorre}px)`
+      entra(el, da, ms)
+    }
+    if (tipo === 'cor' && nuovi.length) assesta(svg, 200)
+    for (const { el, ora } of vecchi) {
+      const a = el.matches('.piastra') ? `translateY(${-scorre}px)` : tipo === 'man' ? `translateX(${-110 * verso}px)` : arrivo(el, tipo)
+      for (const vecchia of el.getAnimations()) vecchia.cancel()
+      escono.append(el)
+      el.animate([ora, { transform: a, opacity: 0 }], { duration: tipo === 'man' ? 240 : 180, easing: EASE, fill: 'forwards' }).finished.then(() => el.remove(), () => {})
+    }
+    if (escono.childElementCount) svg.append(escono)
+  }
+
+  return { ESERCIZI, metti, fuori, scala, prossima, record, serie, descrivi, disegna, barra, monta, cambia, perLato, rastrelliera, it, tondo }
 })()
 
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && document.getElementById('prova')) {
   const { ESERCIZI, it, tondo } = Prova
   const $ = id => document.getElementById(id)
   const fermo = matchMedia('(prefers-reduced-motion: reduce)')
-  const muovi = (el, da, ms) => { if (el && !fermo.matches) el.animate([da, { transform: 'none', opacity: 1 }], { duration: ms, easing: 'cubic-bezier(.2,0,0,1)' }) }
+  const EASE = 'cubic-bezier(.2, 0, 0, 1)'
+  const muovi = (el, da, a, ms, delay = 0) => { if (el && !fermo.matches) el.animate([da, a], { duration: ms, delay, easing: EASE, fill: 'backwards' }) }
+  const SALE = { transform: 'translateY(16px)', opacity: 0 }, FERMO = { transform: 'none', opacity: 1 }
+
+  /** Prepara i movimenti quando l’elemento si affaccia e li fa partire, una volta sola, quando si vede bene. */
+  function quandoSiVede(el, soglia, prepara) {
+    if (!el || fermo.matches) return
+    let mosse
+    new IntersectionObserver((voci, osservatore) => {
+      const { isIntersecting, intersectionRatio } = voci.at(-1)
+      if (!isIntersecting) return
+      if (!mosse) { mosse = prepara(); for (const m of mosse) m.pause() }
+      if (intersectionRatio < soglia) return
+      osservatore.disconnect()
+      for (const m of mosse) m.play()
+    }, { threshold: [0, soglia] }).observe(el)
+  }
   const icona = (nome, etichetta) => `<svg class="icona ${nome}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${nome}"/></svg><span class="sr-only">${etichetta}</span>`
 
   const nuovo = tipo => ({ kg: ESERCIZI[tipo].kg, rip: ESERCIZI[tipo].rip, dischi: Prova.perLato(tipo, ESERCIZI[tipo].kg), fatte: [] })
   const stati = {}
-  let tipo = 'bil', s = stati.bil = nuovo('bil')
+  let tipo = 'bil', s = stati.bil = nuovo('bil'), disegnato = Prova.disegna(tipo, s.kg, s.dischi)
   const peso = $('peso-serie'), rip = $('rip-serie'), palco = $('palco'), registra = $('registra')
 
   function tabella() {
@@ -193,15 +277,19 @@ if (typeof document !== 'undefined') {
   }
 
   /** Ridisegna solo il carico; `scritto` lascia stare il campo che si sta usando. */
-  function mostra(scritto) {
-    const spina = palco.querySelector('.spina')?.dataset.y
+  function mostra(scritto, altroAttrezzo) {
     if (scritto !== peso) peso.value = it(s.kg)
     if (scritto !== rip) rip.value = s.rip
     $('piu-zavorra').hidden = tipo !== 'cor' || !s.kg
     $('carico-testo').textContent = Prova.descrivi(tipo, s.kg, s.dischi)
-    palco.innerHTML = Prova.disegna(tipo, s.kg, s.dischi)
-    const adesso = palco.querySelector('.spina')
-    if (adesso && spina) muovi(adesso.firstChild, { transform: `translateY(${spina - adesso.dataset.y}px)` }, 160)
+    const disegno = Prova.disegna(tipo, s.kg, s.dischi)
+    // Se il carico è lo stesso non si tocca: un movimento in corso arriva in fondo.
+    if (altroAttrezzo || disegno !== disegnato) {
+      palco.classList.add('mosso')
+      Prova.cambia(palco, disegno, tipo, altroAttrezzo || fermo.matches)
+      if (altroAttrezzo && !fermo.matches) Prova.monta(palco.firstElementChild, tipo)
+      disegnato = disegno
+    }
     const fine = s.fatte.length === 3
     registra.lastChild.textContent = fine ? 'Ricomincia la prova' : 'Registra serie ' + (s.fatte.length + 1)
     tabella()
@@ -227,7 +315,6 @@ if (typeof document !== 'undefined') {
     if (tipo === 'bil' && s.kg < 20) return carica(20 + 2 * k)
     if (nuovoPeso > 500) return
     carica(nuovoPeso, [...s.dischi, k])
-    muovi([...palco.querySelectorAll('.disco')].at(-1), { transform: tipo === 'bil' ? 'translateX(150px)' : 'translateY(-60px)', opacity: 0 }, 180)
   }
   function togli(i) {
     const k = s.dischi[i]
@@ -238,11 +325,10 @@ if (typeof document !== 'undefined') {
       const pesi = Prova.scala(s.kg).map(p => p.k)
       return carica((verso > 0 ? pesi.find(k => k > s.kg + .005) : pesi.findLast(k => k < s.kg - .005)) ?? s.kg)
     }
-    const n = s.dischi.length, dopo = s.kg + verso * ESERCIZI[tipo].passo
+    const dopo = s.kg + verso * ESERCIZI[tipo].passo
     // I pulsanti partono dalla barra vuota; sotto i suoi 20 kg si scrive il numero.
     if (tipo === 'bil' && dopo < 20) return carica(verso > 0 || s.kg > 20 ? 20 : s.kg)
     carica(dopo)
-    if (verso > 0 && s.dischi.length >= n) muovi([...palco.querySelectorAll('.disco')].at(-1), { transform: tipo === 'bil' ? 'translateX(150px)' : 'translateY(-60px)', opacity: 0 }, 180)
   }
 
   function esito(serie) {
@@ -270,19 +356,44 @@ if (typeof document !== 'undefined') {
       m.classList.toggle('primario', e.primari.includes(nome))
       m.classList.toggle('secondario', e.secondari.includes(nome))
     }
-    // La classe tolta e rimessa riavvia il riempimento.
-    const corpi = $('corpi')
-    corpi.classList.remove('riempi')
-    void corpi.offsetWidth
-    corpi.classList.add('riempi')
+    accendi()
+    muovi($('miniatura').firstElementChild, { opacity: .1 }, { opacity: 1 }, 420, 60)
     $('miniatura').setAttribute('viewBox', e.riquadro)
     for (const u of document.querySelectorAll('#miniatura use')) u.setAttribute('href', '#corpo-' + e.vista)
     $('muscoli-primari').textContent = e.nomi[0]
     $('muscoli-secondari').textContent = e.nomi[1] ?? ''
     $('riga-secondari').hidden = !e.nomi[1]
     rastrelliera()
-    mostra()
+    mostra(null, true)
     esito()
+  }
+
+  /** I muscoli si accendono uno dopo l’altro, prima quelli che lavorano di più; poi torna il disegno fermo. */
+  function accendi() {
+    const corpi = $('corpi'), mosse = []
+    for (const g of corpi.querySelectorAll('.accesi')) g.remove()
+    corpi.classList.toggle('spenti', !fermo.matches)
+    if (fermo.matches) return mosse
+    const gruppi = [...corpi.querySelectorAll('.corpo')].map(corpo => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g')
+      g.setAttribute('class', 'accesi')
+      corpo.lastElementChild.before(g)
+      return g
+    })
+    for (const classe of ['primario', 'secondario']) ['a', 'p'].forEach((vista, n) => {
+      for (const m of document.querySelectorAll(`#corpo-${vista} .${classe}`)) {
+        const luce = document.createElementNS('http://www.w3.org/2000/svg', 'g'), d = m.getAttribute('d')
+        luce.innerHTML = `<path class="luce-${classe}" d="${d}"/>${classe === 'primario' ? `<path fill="url(#fibre)" d="${d}"/>` : ''}`
+        gruppi[n].append(luce)
+        mosse.push(luce.animate([{ opacity: .1 }, { opacity: 1 }], { duration: 420, delay: 60 + 45 * mosse.length, easing: EASE, fill: 'backwards' }))
+      }
+    })
+    mosse.at(-1).finished.then(() => {
+      if (!gruppi[0].isConnected) return
+      corpi.classList.remove('spenti')
+      for (const g of gruppi) g.remove()
+    }, () => {})
+    return mosse
   }
 
   function leggi(campo) {
@@ -329,20 +440,39 @@ if (typeof document !== 'undefined') {
     s.fatte.push(serie)
     mostra()
     esito(serie)
-    muovi($('serie-' + s.fatte.length).cells[2], { transform: 'translateX(-14px)', opacity: 0 }, 180)
+    const riga = $('serie-' + s.fatte.length)
+    for (const cella of [riga.cells[0], riga.cells[2]]) muovi(cella, SALE, FERMO, 240)
+    muovi($('prossima-peso'), SALE, FERMO, 240, 120)
+    muovi($('prossima-perche'), SALE, FERMO, 240, 180)
+    if (serie.record.length) coppa(riga.cells[3].firstElementChild)
+    else muovi(riga.cells[3].firstElementChild, { opacity: 0 }, { opacity: 1 }, 180, 120)
     Ghisa.fai(serie.record.length ? 'cheer' : ['flex', 'curl', 'drink'][s.fatte.length - 1])
   })
+
+  /** La coppa del record si disegna e un anello d’oro la attraversa una volta: in tutto 840 ms. */
+  function coppa(svg) {
+    if (fermo.matches) return
+    svg.replaceChildren(...[...$('i-record').children].map(p => p.cloneNode()))
+    const [massa, tratto] = svg.children
+    tratto.setAttribute('pathLength', 1)
+    muovi(tratto, { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }, 420, 200)
+    muovi(massa, { opacity: 0 }, { opacity: 1 }, 240, 460)
+    const anello = document.createElement('i')
+    anello.className = 'anello'
+    svg.after(anello)
+    muovi(anello, { transform: 'scale(.5)', opacity: 1 }, { transform: 'scale(1.9)', opacity: 0 }, 380, 460)
+  }
 
   /* Ghisa guarda il carico e reagisce; il suo disegno vero arriva al primo tocco. */
   var Ghisa = (() => {
     const bottone = $('ghisa-prova'), gesti = ['wave', 'curl', 'flex', 'drink', 'cheer']
-    let rig, attesa, turno = 0, frame, ultimo, sguardo = 0
+    let rig, attesa, turno = 0, frame, ultimo, visibile = false
     function passoAnimazione(ora) {
       const dt = Math.min(.1, (ora - ultimo) / 1000)
       ultimo = ora
-      sguardo -= dt
       rig.update(dt)
-      frame = document.hidden || (rig.curName === 'idle' && sguardo <= 0) ? 0 : requestAnimationFrame(passoAnimazione)
+      // Respira finché si vede; con il movimento ridotto fa solo i gesti.
+      frame = rig.curName === 'idle' && (fermo.matches || !visibile) ? 0 : requestAnimationFrame(passoAnimazione)
     }
     function vai() {
       if (frame) return
@@ -364,6 +494,7 @@ if (typeof document !== 'undefined') {
         rig.update(0)
         bottone.replaceChildren(svg)
         attesa.poi()
+        new IntersectionObserver(voci => { visibile = voci.at(-1).isIntersecting; if (visibile && !fermo.matches) vai() }).observe(bottone)
       }
       document.head.append(attesa)
     }
@@ -378,7 +509,6 @@ if (typeof document !== 'undefined') {
           const x = b.left + b.width * .45 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2, d = Math.hypot(x, y) || 1
           rig.look.tx = x / d
           rig.look.ty = y / d
-          sguardo = .7
           vai()
         })
       }
@@ -400,10 +530,50 @@ if (typeof document !== 'undefined') {
       lettura.setAttribute('aria-valuetext', `${data}: ${serie}, massimale stimato ${kg}`)
     }
     lettura.addEventListener('input', leggiPunto)
-    if (!fermo.matches) new IntersectionObserver(([v], o) => {
-      if (!v.isIntersecting) return
-      o.disconnect()
-      document.querySelector('.curva').classList.add('disegna')
-    }, { threshold: .4 }).observe(document.querySelector('.curva'))
+  }
+
+  /** Una classe accende i movimenti scritti nel foglio di stile. */
+  const conClasse = el => () => { el.classList.add('si-muove'); return el.getAnimations({ subtree: true }) }
+  for (const el of document.querySelectorAll('.curva, .tool-link')) quandoSiVede(el, .4, conClasse(el))
+  quandoSiVede($('corpi'), .35, accendi)
+
+  // La barra di chiusura si carica davanti a chi arriva, con il peso appena provato.
+  const chiusura = document.querySelector('.closing-carico')
+  quandoSiVede(chiusura, .5, () => {
+    const copia = chiusura.firstElementChild
+    chiusura.innerHTML = $('carico').innerHTML
+    const mosse = Prova.monta(chiusura, tipo, 140)
+    Promise.all(mosse.map(m => m.finished)).then(() => chiusura.replaceChildren(copia), () => {})
+    return mosse
+  })
+
+  /* Le scene accanto alle righe: la prima è già nella pagina, le altre arrivano quando ci si avvicina. */
+  const oltre = $('oltre-lista')
+  if (oltre) {
+    const righe = [...oltre.querySelectorAll('details')], largo = matchMedia('(min-width: 960px)')
+    let altezza
+    for (const riga of righe) {
+      // A schermo largo una scena resta sempre aperta.
+      riga.firstElementChild.addEventListener('click', e => {
+        altezza = riga.getBoundingClientRect().top
+        if (riga.open && largo.matches) e.preventDefault()
+      })
+      riga.addEventListener('toggle', () => {
+        if (!riga.open) return
+        for (const altra of righe) if (altra !== riga) altra.open = false
+        // Sul telefono si chiude la scena sopra: la riga toccata resta sotto il dito.
+        if (altezza !== undefined) scrollBy({ top: riga.getBoundingClientRect().top - altezza, behavior: 'instant' })
+        altezza = undefined
+        riga.dispatchEvent(new CustomEvent('scena', { bubbles: true }))
+      })
+    }
+    new IntersectionObserver((voci, osservatore) => {
+      if (!voci.at(-1).isIntersecting) return
+      osservatore.disconnect()
+      const script = document.createElement('script')
+      script.src = 'oltre.js'
+      document.head.append(script)
+    }, { rootMargin: '900px 0px' }).observe(oltre)
+    quandoSiVede(oltre, .25, conClasse(oltre))
   }
 }

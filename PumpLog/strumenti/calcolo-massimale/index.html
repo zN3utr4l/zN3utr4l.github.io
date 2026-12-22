@@ -57,9 +57,9 @@
   ]
 }</script>
   <script defer src="/PumpLog/statistiche.js"></script>
-  <noscript><style>.scelta, .avvisi, .tool-buttons { display: none; }</style></noscript>
+  <noscript><style>.scelta, .avvisi, .tool-buttons, .tocca { display: none; }</style></noscript>
 </head>
-<body class="strumento">
+<body class="strumento"><!-- disegni --><svg class="scorta" width="0" height="0" aria-hidden="true"><defs><linearGradient id="d1" x2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".16" stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="d2" x2="0" y2="1"><stop stop-color="#f1f3f4"/><stop offset=".42" stop-color="#a9b0b6"/><stop offset="1" stop-color="#5a6167"/></linearGradient><linearGradient id="d3" x2="0" y2="1"><stop stop-color="#4a5158"/><stop offset=".5" stop-color="#2b3035"/><stop offset="1" stop-color="#16191c"/></linearGradient><pattern id="d4" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0M0 0l4 4" stroke="#000" stroke-opacity=".3" stroke-width=".8"/></pattern></defs></svg><!-- /disegni -->
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="mast"><div class="wrap mast-inner">
     <a class="wordmark" href="../../" aria-label="PumpLog, pagina iniziale"><img src="../../assets/icon.png" srcset="../../assets/icon-96.png 96w, ../../assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" aria-hidden="true" width="40" height="40">PumpLog</a>
@@ -80,7 +80,9 @@
         <p class="help" id="range">Usa il carico totale e da 1 a 10 ripetizioni complete.</p>
       </section>
       <div class="tool-result"><strong>Massimale stimato</strong><output class="readout" for="peso ripetizioni" aria-label="Massimale stimato"><span id="stima">70</span><small data-sigla>kg</small></output><p id="serie-letta" aria-live="polite">60 kg × 5 ripetizioni</p>
-        <table class="percentuali" id="percentuali"><caption>Quanto caricare, per percentuale</caption><thead><tr><th scope="col">Del massimale</th><th scope="col">Peso</th><th scope="col">Ripetizioni</th></tr></thead><tbody><tr><th scope="row">95%</th><td>67,5 kg</td><td>2</td></tr><tr><th scope="row">90%</th><td>62,5 kg</td><td>4</td></tr><tr><th scope="row">85%</th><td>60 kg</td><td>6</td></tr><tr><th scope="row">80%</th><td>55 kg</td><td>8</td></tr><tr><th scope="row">75%</th><td>52,5 kg</td><td>10</td></tr><tr><th scope="row">70%</th><td>50 kg</td><td>12</td></tr><tr><th scope="row">65%</th><td>45 kg</td><td>15</td></tr><tr><th scope="row">60%</th><td>42,5 kg</td><td>18</td></tr></tbody></table></div>
+        <table class="percentuali" id="percentuali"><caption>Quanto caricare, per percentuale <span class="tocca">Tocca una riga per vedere la barra carica.</span></caption><thead><tr><th scope="col">Del massimale</th><th scope="col">Peso</th><th scope="col">Ripetizioni</th></tr></thead><tbody><tr><th scope="row"><span>95%</span><i style="--v:0.95"></i></th><td>67,5 kg</td><td>2</td></tr><tr><th scope="row"><span>90%</span><i style="--v:0.9"></i></th><td>62,5 kg</td><td>4</td></tr><tr><th scope="row"><span>85%</span><i style="--v:0.85"></i></th><td>60 kg</td><td>6</td></tr><tr class="scelto"><th scope="row"><span>80%</span><i style="--v:0.8"></i></th><td>55 kg</td><td>8</td></tr><tr><th scope="row"><span>75%</span><i style="--v:0.75"></i></th><td>52,5 kg</td><td>10</td></tr><tr><th scope="row"><span>70%</span><i style="--v:0.7"></i></th><td>50 kg</td><td>12</td></tr><tr><th scope="row"><span>65%</span><i style="--v:0.65"></i></th><td>45 kg</td><td>15</td></tr><tr><th scope="row"><span>60%</span><i style="--v:0.6"></i></th><td>42,5 kg</td><td>18</td></tr></tbody></table></div>
+      <div class="tool-carico" id="carico-scelto"><p><strong id="carico-peso">80%, 55 kg</strong><span id="carico-dischi">15 + 2,5 per lato</span></p><div class="carico-disegno" id="carico-disegno" aria-hidden="true"><svg viewBox="0 0 330 120" aria-hidden="true" focusable="false"><g id="carico"><rect x="-500" y="53" width="600" height="14" fill="url(#d2)"/><rect x="-500" y="53" width="574" height="14" fill="url(#d4)"/><rect x="109" y="49.5" width="216" height="21" rx="3" fill="url(#d2)"/><rect x="97" y="37" width="15" height="46" rx="4" fill="url(#d2)"/><g class="disco" data-k="15" data-togli="0"><rect x="113" y="4" width="28" height="112" rx="5" fill="#dba716"/><rect x="113" y="4" width="28" height="112" rx="5" fill="url(#d1)"/><path d="M115 14h24M115 106h24" stroke="#000" stroke-opacity=".22" stroke-width="2"/><text x="127" y="32" font-size="17" fill="#1d1805" text-anchor="middle" dominant-baseline="central">15</text></g><g class="disco" data-k="2.5" data-togli="1"><rect x="142.5" y="31" width="18" height="58" rx="5" fill="#4a5057"/><rect x="142.5" y="31" width="18" height="58" rx="5" fill="url(#d1)"/><path d="M144.5 41h14M144.5 79h14" stroke="#000" stroke-opacity=".22" stroke-width="2"/><text x="151.5" y="60" font-size="12" fill="#fff" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 151.5 60)">2,5</text></g><g class="fermo" data-k="fermo"><rect x="163" y="43" width="14" height="34" rx="4" fill="url(#d3)"/><rect x="167" y="30" width="6" height="17" rx="3" fill="url(#d3)"/></g></g></svg></div>
+      </div>
     </div>
     <noscript><p class="note">Per usare lo strumento attiva JavaScript nel browser.</p></noscript>
     <p class="offline-state" id="offline-state"></p>
@@ -107,6 +109,7 @@
     <nav aria-label="Informazioni e assistenza"><a href="../../privacy.html">Privacy</a><a href="../../community-terms.html">Termini community</a><a href="../../community-rules.html">Regole community</a><a href="../../delete-account.html">Eliminazione account</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Assistenza">Assistenza</a></nav>
     <p class="credit">Google Play è un marchio di Google LLC.</p>
   </div></footer>
+  <script src="../../prova.js"></script>
   <script id="conti">
     // Percentuali, ripetizioni e arrotondamento di oneRmTable nell’app: 2,5 kg o 5 lb, senza pesi ripetuti.
     function tabellaCarichi(massimale, unita) {
@@ -122,6 +125,49 @@
     const peso = document.getElementById('peso')
     const ripetizioni = document.getElementById('ripetizioni')
     const cifra = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 })
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)')
+    const stimaScritta = document.getElementById('stima')
+    const tabella = document.getElementById('percentuali')
+    const carico = document.getElementById('carico-scelto')
+    let mostrata = 70
+    let righe = []
+    let scritte = ''
+    let percento = 80
+    let frame
+
+    // Il numero scorre dal valore che si legge adesso al nuovo; chi ascolta sente solo l’ultimo.
+    function scorriStima(stima) {
+      cancelAnimationFrame(frame)
+      const da = mostrata
+      const inizio = performance.now()
+      const passo = ora => {
+        const quota = fermo.matches ? 1 : Math.min(1, Math.max(0, (ora - inizio) / 240))
+        mostrata = quota === 1 ? stima : da + (stima - da) * (1 - (1 - quota) ** 3)
+        stimaScritta.textContent = cifra.format(mostrata)
+        stimaScritta.parentElement.setAttribute('aria-busy', String(quota < 1))
+        if (quota < 1) frame = requestAnimationFrame(passo)
+      }
+      if (stima === da) passo(Infinity)
+      else passo(inizio)
+    }
+
+    // La barra carica con la percentuale scelta nella tabella.
+    function mostraCarico() {
+      const scelta = righe.find(riga => riga.percento === percento) ?? righe[0]
+      for (const pulsante of tabella.querySelectorAll('[data-percento]')) {
+        const attivo = Number(pulsante.dataset.percento) === scelta?.percento
+        pulsante.setAttribute('aria-pressed', String(attivo))
+        pulsante.closest('tr').classList.toggle('scelto', attivo)
+      }
+      // Oltre questo peso i dischi non stanno più su una barra.
+      carico.hidden = !scelta || !window.Prova || scelta.peso > (unita === 'lb' ? 1100 : 500)
+      if (carico.hidden) return
+      const { disegno, testo } = Prova.barra(scelta.peso, unita)
+      document.getElementById('carico-peso').textContent = `${scelta.percento}%, ${cifra.format(scelta.peso)} ${unita}`
+      document.getElementById('carico-dischi').textContent = testo
+      Prova.cambia(document.getElementById('carico-disegno'), disegno, 'bil', fermo.matches)
+    }
+
     function aggiornaStima() {
       const kg = peso.valueAsNumber
       const reps = ripetizioni.valueAsNumber
@@ -131,14 +177,24 @@
       const valido = pesoValido && repsValide && Number.isFinite(stima)
       peso.setAttribute('aria-invalid', String(!pesoValido))
       ripetizioni.setAttribute('aria-invalid', String(!repsValide))
-      document.getElementById('stima').textContent = valido ? cifra.format(stima) : '—'
+      if (valido) scorriStima(stima)
+      else {
+        cancelAnimationFrame(frame)
+        stimaScritta.parentElement.setAttribute('aria-busy', 'false')
+        stimaScritta.textContent = '—'
+      }
       let messaggio = 'Inserisci un peso positivo e da 1 a 10 ripetizioni intere.'
       if (valido) messaggio = cifra.format(kg) + ' ' + unita + ' × ' + reps + (reps === 1 ? ' ripetizione' : ' ripetizioni')
       document.getElementById('serie-letta').textContent = messaggio
-      const tabella = document.getElementById('percentuali')
-      const righe = valido ? tabellaCarichi(stima, unita) : []
+      righe = valido ? tabellaCarichi(stima, unita) : []
       tabella.hidden = !righe.length
-      tabella.tBodies[0].innerHTML = righe.map(riga => `<tr><th scope="row">${riga.percento}%</th><td>${cifra.format(riga.peso)} ${unita}</td><td>${riga.ripetizioni}</td></tr>`).join('')
+      const nuove = righe.map(riga => `<tr><th scope="row"><button type="button" data-percento="${riga.percento}" aria-label="${riga.percento}%, carica la barra"><span>${riga.percento}%</span><i style="--v:${riga.percento / 100}"></i></button></th><td>${cifra.format(riga.peso)} ${unita}</td><td>${riga.ripetizioni}</td></tr>`).join('')
+      if (nuove === scritte) return
+      // Le barre si allungano solo all’apertura della pagina.
+      if (scritte) tabella.classList.add('ferma')
+      scritte = nuove
+      tabella.tBodies[0].innerHTML = nuove
+      mostraCarico()
     }
     for (const scelta of document.querySelectorAll('[data-unita]')) {
       scelta.addEventListener('click', () => {
@@ -151,9 +207,16 @@
         aggiornaStima()
       })
     }
+    tabella.addEventListener('click', evento => {
+      const pulsante = evento.target.closest('tbody tr')?.querySelector('[data-percento]')
+      if (!pulsante) return
+      percento = Number(pulsante.dataset.percento)
+      mostraCarico()
+    })
     peso.addEventListener('input', aggiornaStima)
     ripetizioni.addEventListener('input', aggiornaStima)
     window.addEventListener('pageshow', aggiornaStima)
+    aggiornaStima()
   </script>
   <script defer src="../offline.js"></script>
 </body>
