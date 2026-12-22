@@ -179,7 +179,8 @@ test('la landing mostra la schermata e collega gli strumenti alle rispettive vis
   const shot = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => attrs(tag))
     .find(img => img.id === 'schermata')
   assert.ok(shot && Number(shot.height) > Number(shot.width) && shot.alt.trim(), 'schermata con descrizione e dimensioni')
-  assert.equal(shot.src, '/Cattedra/assets/app/oggi.webp')
+  assert.equal(shot.src, '/Cattedra/assets/app/interpelli.webp')
+  assert.match(html, /data-screen="interpelli" aria-pressed="true"/)
   const screens = [...html.matchAll(/data-screen="([^"]+)"/g)].map(([, screen]) => screen)
   assert.deepEqual(screens, ['oggi', 'interpelli', 'graduatorie', 'punteggio', 'scadenze'])
   for (const screen of screens) {
@@ -217,33 +218,48 @@ test('l’albo mostra tre catture con dimensioni, descrizioni e caricamento diff
   }
 })
 
-test('il selettore conserva il ripiego su Interpelli e apre le province scelte', () => {
+test('la prima schermata è completa prima della scelta e senza JavaScript', () => {
   const html = read('Cattedra/index.html')
-  const picker = html.match(/<select id="provincia" hidden>([\s\S]*?)<\/select>/)[1]
+  const hero = html.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)[1]
+  const picker = hero.match(/<select id="provincia"[^>]*>([\s\S]*?)<\/select>/)[1]
   const provinces = [...picker.matchAll(/<option value="([A-Z]{2})">/g)].map(([, code]) => code)
   assert.equal(provinces.length, 107)
   assert.equal(new Set(provinces).size, provinces.length)
+  assert.match(hero, /<label class="[^"]*" for="provincia">[^<]+<\/label>/)
+  assert.match(hero, /<h1[^>]*>[\s\S]*Cerco supplenze[\s\S]*<span class="senza-js[^"]*">nella mia provincia</)
+  assert.match(hero, /<p class="lead">[^<]+<\/p>/)
 
-  const va = attrs(html.match(/<a\b[^>]*id="vai-provincia"[^>]*>/)[0])
-  const campaign = '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
-  assert.equal(va.href, app + '/interpelli' + campaign)
-  let update
-  const province = { value: '', labels: [{}], addEventListener: (_, cb) => { update = cb } }
-  const link = { href: va.href, addEventListener() {}, querySelector: () => null }
-  const inline = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1]
-  runInNewContext(inline, {
-    matchMedia: () => ({ addEventListener() {} }),
-    document: { getElementById: id => ({ provincia: province, 'vai-provincia': link }[id] ?? link),
-      querySelectorAll: () => [] },
-    cancelAnimationFrame() {},
-    IntersectionObserver: class { observe() {} },
-  })
-  for (const code of ['MI', 'RM', 'SU']) {
-    assert.ok(provinces.includes(code))
-    province.value = code
-    update()
-    assert.equal(link.href, app + '/provincia/' + code + campaign)
+  const links = [...hero.matchAll(/(<a\b[^>]*>)([^<]+)<\/a>/g)].map(([, tag, text]) => [text, attrs(tag).href])
+  assert.deepEqual(links, [
+    ['Apri Cattedra', app + '/?utm_source=sito&utm_medium=hero&utm_campaign=cattedra'],
+    ['Guarda tutti i posti aperti', app + '/interpelli?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'],
+  ])
+  assert.match(html, /<script defer src="\/Cattedra\/assets\/lavagna\.js"><\/script>/)
+})
+
+test('ogni segno usato nelle pagine e sulla lavagna esiste tra quelli dell’app', () => {
+  const signs = new Set([...read('Cattedra/assets/segni.svg').matchAll(/<symbol id="([^"]+)"/g)].map(([, id]) => id))
+  const used = files().flatMap(file => [...read(file).matchAll(/segni\.svg#([\w-]+)"/g)].map(([, id]) => id))
+  const subjects = [...read('Cattedra/assets/lavagna.js').match(/MATERIE = \{([\s\S]*?)\n  \}/)[1].matchAll(/^    (\w+): /gm)]
+    .map(([, group]) => 'subject-' + group)
+  assert.equal(subjects.length, 16)
+  for (const id of [...used, ...subjects]) assert.ok(signs.has(id), id)
+})
+
+test('le guide aprono con titolo e risposta sulla lavagna, indice e fonti a righe', () => {
+  for (const file of files().filter(file => file.includes('/guide/'))) {
+    const html = read(file)
+    const board = html.match(/<div class="article-head">([\s\S]*?)<\/div><\/div>/)[1]
+    assert.match(board, /<h1>[\s\S]*<\/h1>\s*<p class="lead">[^<]+\.<\/p>/, file)
+    const sources = html.match(/<section class="sources"[^>]*>([\s\S]*?)<\/section>/)[1]
+    assert.equal((sources.match(/<li><svg\b/g) ?? []).length, (sources.match(/<li>/g) ?? []).length, file)
+    assert.match(sources, /<ul class="register">/, file)
   }
+})
+
+test('la privacy dichiara l’elenco chiesto all’apertura della pagina', () => {
+  const html = read('Cattedra/privacy.html')
+  assert.match(html, /Quando apri la pagina iniziale, il browser chiede a cattedra\.pages\.dev l’elenco pubblico degli avvisi[^<]+indirizzo IP[^<]+non la provincia che hai scelto/)
 })
 
 test('video, sitemap, sottotitoli e saluto fanno riferimento ai file locali', () => {

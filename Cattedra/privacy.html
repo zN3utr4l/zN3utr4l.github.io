@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0060DF">
+  <meta name="theme-color" content="#1e4d3b">
   <title>Privacy e statistiche del sito Cattedra</title>
   <meta name="description" content="Come il sito Cattedra conta visite e clic senza cookie, quali dati riceve il servizio di statistiche e dove trovare l’informativa della web app.">
   <link rel="canonical" href="https://zn3utr4l.github.io/Cattedra/privacy.html">
@@ -24,6 +24,8 @@
   <meta name="twitter:title" content="Privacy e statistiche del sito Cattedra">
   <meta name="twitter:description" content="Come il sito Cattedra conta visite e clic senza cookie, quali dati riceve il servizio di statistiche e dove trovare l’informativa della web app.">
   <meta name="twitter:image" content="https://zn3utr4l.github.io/Cattedra/assets/privacy.jpg">
+  <link rel="preload" href="/Cattedra/assets/fonts/bricolage-lavagna.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Cattedra/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/Cattedra/style.css">
   <script type="application/ld+json">
   {
@@ -77,6 +79,7 @@
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <svg class="filtro" width="0" height="0" aria-hidden="true"><filter id="chalk" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1 .9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
   <header class="mast"><div class="wrap mast-inner">
     <a class="wordmark" href="/Cattedra/"><img src="/Cattedra/assets/favicon.svg" width="36" height="36" alt="" aria-hidden="true">Cattedra</a>
     <nav aria-label="Principale"><a href="/Cattedra/#guide">Guide</a><a class="open-app" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=testata&amp;utm_campaign=privacy">Apri l’app</a></nav>
@@ -84,14 +87,16 @@
   <main id="contenuto">
     <div class="article-head"><div class="wrap">
       <nav class="crumb" aria-label="Percorso"><a href="/Cattedra/">Cattedra</a><span aria-hidden="true">/</span><span aria-current="page">Privacy del sito</span></nav>
-      <h1>Privacy del sito Cattedra</h1>
-      <p class="date">Aggiornato al <time datetime="2026-12-02">2 dicembre 2026</time></p>
+      <h1><span class="gesso">Privacy del sito Cattedra</span></h1>
+      <p class="date">Aggiornato al <time datetime="2026-12-22">22 dicembre 2026</time></p>
     </div></div>
     <article class="wrap policy">
       <h2>Statistiche delle visite</h2>
       <p>Giuseppe Chirico cura questo sito su GitHub Pages. Per capire quali guide vengono lette conta le aperture di pagina, escludendo ricariche e ritorni dalla cronologia. Conta anche i clic verso l’app e la posizione del collegamento, per esempio nella testata o in fondo a una guida.</p>
       <p>Il contatore invia al servizio del titolare su Cloudflare Workers Analytics Engine la pagina, il tipo di evento e la categoria della provenienza. Se l’indirizzo contiene i parametri UTM, registra le etichette di fonte, mezzo e campagna. Il servizio conserva gli eventi per tre mesi. Il conteggio rispetta Global Privacy Control e Do Not Track.</p>
       <p>Le statistiche funzionano senza cookie, memoria locale, identificativi personali o impronte del dispositivo. Il dataset statistico esclude indirizzo IP, user agent e URL completo della pagina di provenienza.</p>
+      <h2>Il conto dei posti aperti</h2>
+      <p>Quando apri la pagina iniziale, il browser chiede a cattedra.pages.dev l’elenco pubblico degli avvisi di tutta Italia, per contare i posti aperti e mostrarti quelli della provincia che scegli. Quell’indirizzo riceve il tuo indirizzo IP, il tipo di browser e il nome del sito da cui parte la richiesta, non la provincia che hai scelto.</p>
       <h2>Quando apri l’app</h2>
       <p>I link verso Cattedra indicano all’app il sito di partenza, la pagina e la posizione del link. I conteggi aggregati permettono di confrontare visite, clic e arrivi. Per i dati gestiti all’interno dell’app, consulta <a href="https://cattedra.pages.dev/privacy?utm_source=sito&amp;utm_medium=testo&amp;utm_campaign=privacy">l’informativa privacy di Cattedra</a>.</p>
       <h2>Contatti</h2>
