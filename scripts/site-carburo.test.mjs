@@ -434,8 +434,8 @@ test('le sette informative hanno le stesse sezioni, statistiche, lingue alternat
       const url = new URL(informativa(altra), base).href
       assert.ok(html.includes(`<link rel="alternate" hreflang="${altra}" href="${url}">`), lingua + ' → ' + altra)
     }
-    for (const id of ['exports', 'android-backup']) assert.ok(html.includes('id="' + id + '"'), lingua)
+    for (const id of ['exports', 'android-backup', 'app-lock']) assert.ok(html.includes('id="' + id + '"'), lingua)
   }
-  assert.deepEqual([...new Set(sezioni)], [13])
+  assert.deepEqual([...new Set(sezioni)], [14])
   assert.match(await readFile(join(root, 'Carburo/delete-account.html'), 'utf8'), /<nav aria-label="Principale">/)
 })
