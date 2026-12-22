@@ -167,7 +167,7 @@ footer .trademark { flex-basis: 100%; color: var(--paper-soft) }
 .action { background: var(--orange); color: var(--orange-ink) }
 .action:hover { background: #ff9562 }
 .app-link { display: inline-flex; align-items: center; font-weight: 680; color: var(--ink) }
-.text-link, .link-mark { color: var(--ink); font-weight: 700; font-size: 1rem }
+.link-mark { color: var(--ink); font-weight: 700; font-size: 1rem }
 
 /* La landing è una giornata di guida. Ogni tappa ha la luce della sua ora:
    --aria il fondo, --colle-1 e --colle-2 le colline, --dopo (sul tratto) la terra della tappa che segue. */
@@ -457,7 +457,7 @@ details p { padding: 0 .2rem 1.1rem; max-width: 62ch }
 .legal article :is(ul, ol) { padding-inline-start: 1.3em }
 .example { margin: 1.5rem 0; border: 0; border-top: 3px dashed var(--orange); border-radius: 0 0 18px 18px }
 .example h2, .price-body > :first-child, .legal article > :first-child { margin-top: 0 }
-.source, .updated, .byline, .fine { font-size: 1rem; color: var(--soft) }
+.source, .updated, .fine { font-size: 1rem; color: var(--soft) }
 .install-note { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-block: 1.1rem; padding: 1.1rem 1.3rem; background: var(--panel); border-radius: 14px }
 .install-note > div { flex: 1 1 23rem }
 .install-note strong { color: var(--ink) }

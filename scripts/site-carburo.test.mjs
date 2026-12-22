@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { runInNewContext } from 'node:vm'
+import { createContext, runInContext, runInNewContext } from 'node:vm'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const base = new URL('https://zn3utr4l.github.io/')
@@ -176,7 +176,7 @@ test('senza linea temporale di scorrimento lo script sposta l’auto avanti e in
   assert.deepEqual(passo(1600), mezzo)
 })
 
-test('le pagine statiche caricano statistiche locali e le due informative le descrivono', async () => {
+test('le pagine statiche caricano solo statistiche e script locali', async () => {
   for (const name of files) {
     const page = await readFile(join(root, 'Carburo', name), 'utf8')
     const scripts = [...page.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map(([, src]) => src)
@@ -185,10 +185,6 @@ test('le pagine statiche caricano statistiche locali e le due informative le des
       assert.equal(scripts.filter(src => src === '/PumpLog/statistiche.js').length, 1, name)
     }
     for (const src of scripts) assert.equal(new URL(src, base).origin, base.origin, name)
-  }
-  for (const [file, title] of [['privacy.html', 'Statistiche del sito'], ['privacy-en.html', 'Website statistics']]) {
-    const policy = await readFile(join(root, 'Carburo', file), 'utf8')
-    assert.match(policy, new RegExp(title + '[\\s\\S]*Cloudflare Workers Analytics Engine'))
   }
 })
 
@@ -223,7 +219,8 @@ test('il codice amico apre soltanto gli inviti validi', async () => {
   const html = await readFile(join(root, 'Carburo/index.html'), 'utf8')
   assert.match(html, /id="friend-notice" hidden/)
   const script = await readFile(join(root, 'Carburo/invito.js'), 'utf8')
-  for (const [search, valid] of [['', false], ['?friend=invalid', false], ['?friend=0123456789ABCDEF', true]]) {
+  for (const [search, valid] of [['', false], ['?friend=invalid', false], ['?friend=0123456789ABCDEF', true],
+    ['?friend=0123456789abcdef&friend=fedcba9876543210', false], ['?friend=0123456789abcdef&friend=', false]]) {
     const nodes = { 'friend-code': {}, 'friend-notice': { hidden: true }, 'open-app': { parentElement: { hidden: true } } }
     runInNewContext(script, { URLSearchParams, location: { search }, document: { getElementById: id => nodes[id] } })
     assert.equal(nodes['friend-notice'].hidden, !valid)
@@ -233,4 +230,212 @@ test('il codice amico apre soltanto gli inviti validi', async () => {
       assert.equal(nodes['open-app'].href, 'intent://zn3utr4l.github.io/Carburo/' + search + '#Intent;scheme=https;package=io.github.zn3utr4l.carburo;end')
     }
   }
+})
+
+// Stessa tabella per scontrino, viaggio e guida: [testo, come distanza, come litri/euro/prezzo].
+const NUMERI = [
+  ['1.200', 1200, 1.2], ['1.200,5', 1200.5, 1200.5], ['1200', 1200, 1200], ['42,5', 42.5, 42.5],
+  ['1.799', 1799, 1.799], ['1,799', 1.799, 1.799], ['0', NaN, NaN], ['-3', NaN, NaN], ['abc', NaN, NaN], ['', NaN, NaN],
+]
+const OGGI = '2026-12-22T10:00:00Z'
+const due = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
+const valuta = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
+
+function elemento(value = '', name = '') {
+  const ascolti = {}
+  return {
+    get value() { return value }, set value(v) { value = String(v) }, name, textContent: '', hidden: false, checked: false, readOnly: true, ascolti,
+    addEventListener(tipo, fn) { (ascolti[tipo] ??= []).push(fn) },
+    removeEventListener(tipo, fn) { ascolti[tipo] = (ascolti[tipo] ?? []).filter(f => f !== fn) },
+    emetti(tipo) { for (const fn of ascolti[tipo] ?? []) fn({ preventDefault() {} }) },
+    setAttribute() {}, classList: { toggle() {}, add() {} }, style: { setProperty() {} }, add() {},
+  }
+}
+
+// Esegue gli script veri nell’ordine in cui li carica la pagina.
+async function pagina(pageFile, nodi, extra = {}) {
+  const html = await readFile(join(root, pageFile), 'utf8')
+  const pageUrl = new URL(pageFile.replace('index.html', ''), base)
+  const context = createContext({
+    URL, URLSearchParams, Intl, location: { search: '' }, navigator: {}, matchMedia: () => ({ matches: true }),
+    CSS: { supports: () => true }, window: {}, document: {
+      getElementById: id => nodi[id] ?? null, querySelector: () => null, querySelectorAll: () => [],
+      body: elemento(), scrollingElement: {},
+    },
+    ...extra,
+  })
+  for (const [, src] of html.matchAll(/<script defer src="([^"]+)"/g)) {
+    const path = new URL(src, pageUrl).pathname.slice(1)
+    if (path.startsWith('Carburo/')) runInContext(await readFile(join(root, path), 'utf8'), context)
+  }
+  return context
+}
+
+test('lo scontrino della home legge i numeri scritti all’italiana', async () => {
+  const campi = { litri: elemento('1'), euro: elemento('1'), km: elemento('1') }
+  const nodi = {
+    scontrino: Object.assign(elemento(), { elements: campi, querySelectorAll: () => Object.values(campi) }),
+    'esempio-km': elemento(), 'esempio-kml': elemento(), 'esempio-l100': elemento(), 'esempio-eurkm': elemento(),
+  }
+  await pagina('Carburo/index.html', nodi)
+  const scrivi = valori => {
+    for (const [nome, valore] of Object.entries(valori)) campi[nome].value = valore
+    nodi.scontrino.emetti('input')
+  }
+  const atteso = (v, unit, min) => Number.isNaN(v) ? '—'
+    : v.toLocaleString('it-IT', { minimumFractionDigits: min, maximumFractionDigits: 2 }) + ' ' + unit
+  for (const [testo, distanza, quantita] of NUMERI) {
+    scrivi({ litri: '1', euro: '1', km: testo })
+    assert.equal(nodi['esempio-kml'].textContent, atteso(distanza, 'km/L', 0), 'km ' + testo)
+    scrivi({ litri: testo, euro: '1', km: '100' })
+    assert.equal(nodi['esempio-kml'].textContent, atteso(100 / quantita, 'km/L', 0), 'litri ' + testo)
+    scrivi({ litri: '1', euro: testo, km: '1' })
+    assert.equal(nodi['esempio-eurkm'].textContent, atteso(quantita, '€', 2), 'euro ' + testo)
+  }
+})
+
+async function viaggio({ medie, prezzo = '' } = {}) {
+  const campi = {
+    km: elemento('100', 'km'), consumo: elemento('6'), unita: elemento('l100'), ritorno: elemento(),
+    prezzo: elemento(prezzo), regione: elemento(), carburante: elemento('Benzina'),
+  }
+  const nodi = {
+    calcolatore: Object.assign(elemento(), { elements: campi }),
+    risultato: elemento(), dettaglio: elemento(), 'fonte-prezzo': elemento(),
+  }
+  const context = await pagina('Carburo/strumenti/costo-carburante-viaggio/index.html', nodi, {
+    Option: function () {},
+    Date: class extends Date { constructor(...a) { super(...(a.length ? a : [OGGI])) } },
+    fetch: async () => ({ ok: Boolean(medie), json: async () => medie }),
+  })
+  await new Promise(resolve => setImmediate(resolve))
+  return { campi, nodi, context, scrivi(valori) {
+    for (const [nome, valore] of Object.entries(valori)) campi[nome].value = valore
+    nodi.calcolatore.emetti('input')
+  } }
+}
+
+test('il calcolo del viaggio legge i numeri scritti all’italiana', async () => {
+  const { nodi, scrivi } = await viaggio()
+  const atteso = v => Number.isNaN(v) ? '—' : valuta.format(v)
+  for (const [testo, distanza, quantita] of NUMERI) {
+    scrivi({ km: testo, consumo: '6', prezzo: '2' })
+    assert.equal(nodi.risultato.textContent, atteso(distanza * 6 / 100 * 2), 'km ' + testo)
+    scrivi({ km: '100', consumo: '1', prezzo: testo })
+    assert.equal(nodi.risultato.textContent, atteso(quantita), 'prezzo ' + testo)
+  }
+  for (const parziale of ['6,', '6.']) {
+    scrivi({ km: '100', consumo: parziale, prezzo: '2' })
+    assert.equal(nodi.risultato.textContent, valuta.format(12), parziale)
+  }
+})
+
+test('la guida ai consumi legge gli stessi numeri e dice cosa controllare', async () => {
+  const campi = { litri: elemento('42'), distanza: elemento('630', 'distanza'), consumo: elemento(), unita: elemento('kml') }
+  const nodi = {
+    calcolatore: Object.assign(elemento(), { elements: campi }),
+    risultato: elemento(), dettaglio: Object.assign(elemento(), { hidden: true }), 'km-l': elemento(),
+  }
+  await pagina('Carburo/guide/consumo-auto/index.html', nodi)
+  const controlla = (litri, distanza, kml, nome) => {
+    campi.litri.value = litri
+    campi.distanza.value = distanza
+    nodi.calcolatore.emetti('input')
+    const valido = !Number.isNaN(kml)
+    assert.equal(nodi['km-l'].textContent, valido ? due.format(kml) + ' km/L' : '', nome)
+    assert.equal(nodi.dettaglio.hidden, valido, nome)
+    if (!valido) assert.equal(nodi.dettaglio.textContent, 'Controlla litri e chilometri.', nome)
+  }
+  for (const [testo, distanza, quantita] of NUMERI) {
+    controlla('1', testo, distanza, 'km ' + testo)
+    controlla(testo, '100', 100 / quantita, 'litri ' + testo)
+  }
+})
+
+const medie = data => ({ data, regioni: { Lombardia: { Benzina: 1.799, Gasolio: 1.9 }, Lazio: { Benzina: 1.8, Gasolio: 1.7 } } })
+
+test('il viaggio propone l’ultima media di al massimo due giorni, con la sua data', async () => {
+  for (const [data, giorno] of [['2026-12-22', '22/12/2026'], ['2026-12-21', '21/12/2026'], ['2026-12-20', '20/12/2026']]) {
+    const { campi, nodi } = await viaggio({ medie: medie(data) })
+    assert.equal(campi.prezzo.value, '1,799', data)
+    assert.ok(nodi['fonte-prezzo'].textContent.includes(giorno), data)
+  }
+  for (const data of ['2026-12-19', '2026-12-23']) {
+    const { campi, nodi } = await viaggio({ medie: medie(data) })
+    assert.equal(campi.prezzo.value, '', data)
+    assert.match(nodi['fonte-prezzo'].textContent, /Ultima rilevazione/)
+  }
+})
+
+test('il prezzo scritto a mano resta cambiando regione o carburante', async () => {
+  for (const data of ['2026-12-22', '2026-12-01']) {
+    const { campi } = await viaggio({ medie: medie(data) })
+    campi.prezzo.value = '1,555'
+    campi.prezzo.emetti('input')
+    campi.regione.value = 'Lazio'
+    campi.regione.emetti('change')
+    campi.carburante.value = 'Gasolio'
+    campi.carburante.emetti('change')
+    assert.equal(campi.prezzo.value, '1,555', data)
+  }
+  const { campi } = await viaggio({ medie: medie('2026-12-22') })
+  campi.prezzo.value = ''
+  campi.prezzo.emetti('input')
+  campi.regione.value = 'Lazio'
+  campi.regione.emetti('change')
+  assert.equal(campi.prezzo.value, '1,800', 'un campo svuotato torna a proporre la media')
+})
+
+test('il service worker conserva gli script degli strumenti e ignora l’àncora', async () => {
+  const ascolti = {}
+  let salvati
+  const self = { location: { href: new URL('Carburo/strumenti/sw.js', base).href }, addEventListener: (t, fn) => { ascolti[t] = fn }, skipWaiting() {} }
+  runInNewContext(await readFile(join(root, 'Carburo/strumenti/sw.js'), 'utf8'), {
+    URL, self, caches: { open: async () => ({ addAll: async files => { salvati = files }, add: async () => {}, match: async () => 'copia' }) },
+  })
+  let installazione
+  ascolti.install({ waitUntil: p => { installazione = p } })
+  await installazione
+  for (const tool of ['costo-carburante-viaggio', 'convertitore-consumi']) {
+    const html = await readFile(join(root, 'Carburo/strumenti', tool, 'index.html'), 'utf8')
+    for (const [, src] of html.matchAll(/<script defer src="([^"]+)"/g)) {
+      const url = new URL(src, new URL('Carburo/strumenti/' + tool + '/', base))
+      if (url.pathname.startsWith('/Carburo/') && !url.pathname.endsWith('pagina.js')) assert.ok(salvati.includes(url.href), url.href)
+    }
+    let risposto = false
+    ascolti.fetch({ request: { method: 'GET', url: new URL('Carburo/strumenti/' + tool + '/#contenuto', base).href }, respondWith() { risposto = true } })
+    assert.ok(risposto, tool)
+  }
+})
+
+// Voci di menu copiate da lib/l10n/app_<lingua>.arb dell’app, e data di ogni informativa.
+const INFORMATIVE = {
+  it: ['Statistiche del sito', '22 dicembre 2026', 'Principale', 'Altro → Impostazioni → Segnalazioni di errore', 'Importo pedaggi da Autostrade', 'Impostazioni → Viaggi'],
+  en: ['Website statistics', '22 December 2026', 'Main', 'More → Settings → Error reports', 'Toll amounts from Autostrade', 'Settings → Trips'],
+  de: ['Website-Statistiken', '22. Dezember 2026', 'Hauptnavigation', 'Mehr → Einstellungen → Fehlerberichte', 'Mautbeträge von Autostrade', 'Einstellungen → Fahrten'],
+  es: ['Estadísticas del sitio', '22 de diciembre de 2026', 'Principal', 'Más → Ajustes → Informes de errores', 'Importes de peajes de Autostrade', 'Ajustes → Viajes'],
+  fr: ['Statistiques du site', '22 décembre 2026', 'Principale', 'Plus → Réglages → Rapports d’erreur<', 'Montants des péages via Autostrade', 'Réglages → Trajets'],
+  nl: ['Websitestatistieken', '22 december 2026', 'Hoofdnavigatie', 'Meer → Instellingen → Foutmeldingen', 'Tolbedragen van Autostrade', 'Instellingen → Ritten'],
+  pt: ['Estatísticas do site', '22 de dezembro de 2026', 'Principal', 'Mais → Definições → Relatórios de erros', 'Valores de portagens da Autostrade', 'Definições → Viagens'],
+}
+const informativa = lingua => 'Carburo/privacy' + (lingua === 'it' ? '' : '-' + lingua) + '.html'
+
+test('le sette informative hanno le stesse sezioni, statistiche, lingue alternative e voci dell’app', async () => {
+  const sezioni = []
+  for (const [lingua, [statistiche, giorno, menu, errori, pedaggi, viaggi]] of Object.entries(INFORMATIVE)) {
+    const html = await readFile(join(root, informativa(lingua)), 'utf8')
+    sezioni.push(html.match(/<h2>/g).length)
+    assert.match(html, new RegExp('<h2>' + statistiche + '</h2>[\\s\\S]*Cloudflare Workers Analytics Engine'), lingua)
+    for (const testo of [giorno, `<nav aria-label="${menu}">`, errori.replace('<', '</em>'), pedaggi, viaggi]) {
+      assert.ok(html.includes(testo), lingua + ' ' + testo)
+    }
+    assert.doesNotMatch(html, /Paramètres →|dans les Paramètres/)
+    for (const altra of Object.keys(INFORMATIVE)) {
+      const url = new URL(informativa(altra), base).href
+      assert.ok(html.includes(`<link rel="alternate" hreflang="${altra}" href="${url}">`), lingua + ' → ' + altra)
+    }
+    for (const id of ['exports', 'android-backup']) assert.ok(html.includes('id="' + id + '"'), lingua)
+  }
+  assert.deepEqual([...new Set(sezioni)], [13])
+  assert.match(await readFile(join(root, 'Carburo/delete-account.html'), 'utf8'), /<nav aria-label="Principale">/)
 })

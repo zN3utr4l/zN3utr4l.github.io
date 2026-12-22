@@ -59,12 +59,7 @@ if (!CSS.supports('animation-timeline: scroll(root block)')) {
 const scontrino = document.getElementById('scontrino')
 const contachilometri = document.getElementById('esempio-km')
 function numero(name) {
-  let text = scontrino.elements[name].value.replace(/\s/g, '')
-  // «1.200» e «1.200,5» usano il punto per le migliaia; «6.5» resta un decimale.
-  if (/^[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(text)) text = text.replaceAll('.', '')
-  if (!/^(\d+([.,]\d*)?|[.,]\d+)(e[+-]?\d+)?$/i.test(text)) return null
-  const value = Number(text.replace(',', '.'))
-  return Number.isFinite(value) && value > 0 ? value : null
+  return leggiNumero(scontrino.elements[name].value, name === 'km')
 }
 function scrivi(id, value, unit, digits) {
   document.getElementById(id).textContent = value === null ? '—'
@@ -72,8 +67,8 @@ function scrivi(id, value, unit, digits) {
 }
 function aggiornaScontrino() {
   const litri = numero('litri'), euro = numero('euro'), km = numero('km')
-  const distanza = km === null ? '—' : String(km).replace('.', ',')
-  scontrino.elements.km.setAttribute('aria-invalid', String(km === null))
+  const distanza = Number.isNaN(km) ? '—' : String(km).replace('.', ',')
+  scontrino.elements.km.setAttribute('aria-invalid', String(Number.isNaN(km)))
   if (contachilometri.textContent !== distanza) {
     contachilometri.textContent = distanza
     contachilometri.classList.toggle('cifre-lunghe', distanza.length > 10)

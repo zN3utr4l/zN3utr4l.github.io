@@ -6,9 +6,7 @@ const decimali = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
 const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
 
 function positivo(input) {
-  const testo = input.value.trim().replace(',', '.')
-  const valore = /^\d*\.?\d+$/.test(testo) ? Number(testo) : NaN
-  return Number.isFinite(valore) && valore > 0 ? valore : NaN
+  return leggiNumero(input.value, input.name === 'km' || input.name === 'distanza')
 }
 function aggiorna() {
   const consumo = positivo(campi.consumo)
@@ -48,26 +46,36 @@ async function caricaMedie() {
   const dati = await risposta.json()
   const data = new Date(dati.data + 'T12:00:00Z')
   const giorno = data.toLocaleDateString('it-IT', { timeZone: 'Europe/Rome' })
-  const corrente = () => giorno === new Date().toLocaleDateString('it-IT', { timeZone: 'Europe/Rome' })
+  // Giorni di calendario italiani tra la rilevazione e oggi: fino a due la media si propone.
+  const recente = () => {
+    const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+    const eta = (Date.parse(oggi) - Date.parse(dati.data)) / 86400000
+    return eta >= 0 && eta <= 2
+  }
+  let aMano = Boolean(campi.prezzo.value)
   const regione = campi.regione
   for (const nome of Object.keys(dati.regioni)) regione.add(new Option(nome, nome))
   const richiesta = new URLSearchParams(location.search).get('regione')
   regione.value = Object.hasOwn(dati.regioni, richiesta) ? richiesta : 'Lombardia'
   function scegliPrezzo() {
+    if (aMano) return aggiorna()
     const prezzo = dati.regioni[regione.value]?.[campi.carburante.value]
-    if (corrente() && Number.isFinite(prezzo) && prezzo > 0) {
+    if (recente() && Number.isFinite(prezzo) && prezzo > 0) {
       campi.prezzo.value = prezzo.toFixed(3).replace('.', ',')
       fonte.textContent = 'Media MIMIT del ' + giorno + ' · ' + regione.value + '. Puoi modificare il prezzo.'
     } else {
       campi.prezzo.value = ''
-      fonte.textContent = regione.value ? 'Media del giorno non disponibile. Ultima rilevazione: ' + giorno + '. Inserisci il prezzo alla pompa.' : 'Inserisci il prezzo esposto alla pompa.'
+      fonte.textContent = regione.value ? 'Media recente non disponibile. Ultima rilevazione: ' + giorno + '. Inserisci il prezzo alla pompa.' : 'Inserisci il prezzo esposto alla pompa.'
     }
     aggiorna()
   }
   regione.addEventListener('change', scegliPrezzo)
   campi.carburante.addEventListener('change', scegliPrezzo)
-  campi.prezzo.addEventListener('input', () => { fonte.textContent = 'Prezzo inserito manualmente.' })
-  if (!campi.prezzo.value) scegliPrezzo()
+  campi.prezzo.addEventListener('input', () => {
+    aMano = Boolean(campi.prezzo.value)
+    fonte.textContent = 'Prezzo inserito manualmente.'
+  })
+  scegliPrezzo()
 }
 if (campi.prezzo) caricaMedie().catch(() => {})
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {})

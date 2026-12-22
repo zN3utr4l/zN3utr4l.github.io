@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="/Carburo/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Carburo","item":"https://zn3utr4l.github.io/Carburo/"},{"@type":"ListItem","position":2,"name":"Consumo pieno a pieno","item":"https://zn3utr4l.github.io/Carburo/guide/consumo-auto/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Misurare il consumo tra due pieni","step":[{"@type":"HowToStep","name":"Apri l’intervallo","text":"Fai un pieno e annota il contachilometri."},{"@type":"HowToStep","name":"Segna ogni sosta","text":"Conserva i litri dei rifornimenti intermedi."},{"@type":"HowToStep","name":"Chiudi al pieno successivo","text":"Calcola la distanza e somma i litri successivi al primo pieno, incluso il pieno finale."}]}</script>
+  <script defer src="/Carburo/assets/numeri.js"></script>
   <script defer src="/Carburo/strumenti/calcoli.js"></script>
   <script defer src="/Carburo/guide/consumo-auto/consumo.js"></script>
   <script defer src="/PumpLog/statistiche.js"></script>
@@ -59,8 +60,8 @@
     <div aria-live="polite" aria-atomic="true">
       <output id="km-l" aria-label="Chilometri al litro"></output>
       <output id="risultato" aria-label="Litri per 100 chilometri"></output>
+      <p id="dettaglio" hidden></p>
     </div>
-    <span id="dettaglio" hidden></span>
   </div>
 </section>
 <h2>Quando manca uno scontrino</h2>
