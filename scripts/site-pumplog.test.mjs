@@ -13,6 +13,7 @@ const pages = readdirSync(new URL('PumpLog/', root), { recursive: true })
   .map(path => 'PumpLog/' + path.replaceAll('\\', '/'))
 const route = path => '/' + path.replace(/index\.html$/, '')
 const landing = read('PumpLog/index.html')
+const legalFiles = ['privacy.html', 'community-terms.html', 'community-rules.html', 'delete-account.html']
 
 function attributes(tag) {
   return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)]
@@ -41,12 +42,42 @@ test('Ogni pagina ha metadati coerenti e una propria anteprima 1200 × 630', () 
     const image = new URL(meta('og:image'))
     assert.equal(image.origin, site, path)
     assert.equal(meta('twitter:image'), image.href, path)
-    assert.ok(!images.has(image.href), path + ' immagine dedicata')
-    images.add(image.href)
+    if (path.startsWith('PumpLog/en/')) {
+      assert.equal(image.href, attributes(read(path.replace('/en/', '/')).match(/<meta property="og:image"[^>]+>/)[0]).content, path)
+    } else {
+      assert.ok(!images.has(image.href), path + ' immagine dedicata')
+      images.add(image.href)
+    }
     const png = readFileSync(new URL(image.pathname.slice(1), root))
     assert.equal(png.toString('ascii', 1, 4), 'PNG', path)
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], path)
   }
+})
+
+test('Le pagine legali hanno date, ancore e collegamenti bilingui', () => {
+  for (const file of legalFiles) {
+    const it = read('PumpLog/' + file)
+    const en = read('PumpLog/en/' + file)
+    const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id)
+    assert.deepEqual(ids(en), ids(it), file)
+    for (const [html, lang, other, prefix, date] of [
+      [it, 'it', 'en', 'en/', '22 dicembre 2026'],
+      [en, 'en', 'it', '../', '22 December 2026']
+    ]) {
+      assert.ok(html.includes(`<html lang="${lang}">`), file)
+      assert.match(html, new RegExp(`<p class="updated">[^<]*${date}`), file)
+      assert.ok(html.includes(`<link rel="alternate" hreflang="${other}" href="${site}/PumpLog/${other === 'en' ? 'en/' : ''}${file}">`), file)
+      assert.ok(html.includes(`<a href="${prefix}${file}" hreflang="${other}" lang="${other}">`), file)
+    }
+  }
+})
+
+test('La privacy descrive backup automatico e comando reale per gli errori', () => {
+  const privacy = read('PumpLog/privacy.html')
+  assert.doesNotMatch(privacy, /backup[^.<]*solo su tua richiesta/i)
+  assert.match(privacy, /class="callout"[^\n]*segnalazioni di errore/)
+  assert.match(privacy, /Download\/PumpLog/)
+  assert.match(privacy, /Tu → Impostazioni → Privacy e assistenza → Segnalazioni di errore/)
 })
 
 test('Link, risorse locali e destinazioni dei frammenti esistono', () => {
@@ -103,6 +134,18 @@ test('La scheda su tre giorni collega il PDF di esempio e il programma completo'
   const program = JSON.parse(read(dir + name + '.json'))
   assert.deepEqual(program.days.map(day => day.label), ['A', 'B', 'C'])
   assert.ok(program.days.every(day => day.groups.length >= 4))
+})
+
+test('Le cinque schermate della landing sono descritte e i loro AVIF a 486 restano sotto 40 kB', () => {
+  const figures = [...landing.matchAll(/<figure class="schermata" [^>]*>([\s\S]*?)<\/figure>/g)].map(match => match[1])
+  assert.equal(figures.length, 5)
+  for (const figure of figures) {
+    const { src, alt } = attributes(figure.match(/<img\b[^>]*>/)[0])
+    assert.ok(alt?.trim(), src)
+    assert.match(figure, /<figcaption>\S/, src)
+    const avif = figure.match(/(assets\/\w+-486\.avif) 486w/)[1]
+    assert.ok(statSync(new URL('PumpLog/' + avif, root)).size < 40_000, avif)
+  }
 })
 
 test('Le schermate delle guide sono WebP locali, descritte e sotto 64 KiB', () => {
@@ -172,7 +215,7 @@ test('Tutti i link Play attribuiscono il canale, la pagina o la posizione', () =
     const html = read(path)
     const links = [...html.matchAll(/https:\/\/play\.google\.com\/[^"\s<]+/g)]
     const positions = path === 'PumpLog/index.html'
-      ? ['hero', 'testata', 'hero', 'video', 'chiusura', 'barra']
+      ? ['hero', 'testata', 'invito', 'hero', 'video', 'chiusura', 'barra']
       : links.map(() => slug)
     assert.equal(links.length, positions.length, path)
     if (!html.includes('http-equiv="refresh"')) assert.ok(links.length, path)
@@ -184,7 +227,7 @@ test('Tutti i link Play attribuiscono il canale, la pagina o la posizione', () =
       const channel = position === 'video' ? 'video' : medium
       assert.equal(url.searchParams.get('referrer'), 'utm_source=sito&utm_medium=' + channel + '&utm_campaign=' + position, path)
     }
-    if (path === 'PumpLog/index.html') assert.equal(links[0][0], links[2][0].replaceAll('&amp;', '&'))
+    if (path === 'PumpLog/index.html') assert.equal(links[0][0], links[3][0].replaceAll('&amp;', '&'))
   }
 })
 
@@ -215,19 +258,82 @@ test('I tre video pubblicano file locali e metadati coerenti con i player', () =
 test('Inviti e ritorno Google mantengono avviso, precedenza, codice e intent Android', () => {
   const script = landing.match(/<script id="app-links">([\s\S]*?)<\/script>/)?.[1]
   assert.ok(script, 'gestore App Links')
-  for (const [search, kind, value] of [
+  for (const [search, kind, value, intentSearch] of [
     ['', null], ['?auth=other', null], ['?join=', null], ['?join=ab12', 'join', 'AB12'],
     ['?partner=xy98', 'partner', 'XY98'], ['?auth=google&code=a%2Bb', 'auth'],
-    ['?join=abc&partner=def&auth=google', 'join', 'ABC'], ['?partner=abc&auth=google', 'partner', 'ABC']
+    ['?join=abc&partner=def&auth=google', 'join', 'ABC'], ['?partner=abc&auth=google', 'partner', 'ABC'],
+    ['?pt=pt-ab23wx', 'pt', 'PT-AB23WX', '?pt=PT-AB23WX'], ['?pt=PT-222222&join=abc', 'pt', 'PT-222222', '?pt=PT-222222'],
+    ['?pt=', null], ['?pt=PT-AB23W', null], ['?pt=PT-AB23WXZ', null], ['?pt=PT-AB23W0', null], ['?pt=PT-AB23WZ', null],
+    ['?pt=%3Cb%3E', null], ['?pt=%E2%84%AA-invalid', null], ['?pt=%23Intent%3Bend&join=abc', 'join', 'ABC', '?join=abc']
   ]) {
     const nodes = new Map([...landing.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)]
-      .map(([tag, id]) => [id, { hidden: /\bhidden\b/.test(tag), textContent: '' }]))
+      .map(([tag, id]) => [id, { hidden: /\bhidden\b/.test(tag), textContent: '', href: attributes(tag).href }]))
     runInNewContext(script, { URLSearchParams, location: { search }, document: { getElementById: id => nodes.get(id) } })
-    for (const notice of ['join', 'partner', 'auth']) assert.equal(nodes.get(notice + '-notice').hidden, notice !== kind, search)
+    for (const notice of ['join', 'partner', 'pt', 'auth']) assert.equal(nodes.get(notice + '-notice').hidden, notice !== kind, search)
     if (value) assert.equal(nodes.get(kind + '-code').textContent, value, search)
     const link = nodes.get('open-app')
     assert.equal(link.hidden, !kind, search)
-    if (kind) assert.equal(link.href, 'intent://zn3utr4l.github.io/PumpLog/' + search + '#Intent;scheme=https;package=io.github.zn3utr4l.pumplog;end')
+    const fallback = nodes.get('pt-play')
+    assert.equal(fallback.hidden, kind !== 'pt', search)
+    if (kind) {
+      const intent = link.href.split('#Intent;')
+      assert.equal(intent[0], 'intent://zn3utr4l.github.io/PumpLog/' + (intentSearch ?? search), search)
+      assert.match(intent[1], /^scheme=https;package=io\.github\.zn3utr4l\.pumplog;/)
+      if (kind === 'pt') assert.ok(intent[1].includes('S.browser_fallback_url=' + encodeURIComponent(fallback.href) + ';'))
+      else assert.equal(intent[1], 'scheme=https;package=io.github.zn3utr4l.pumplog;end')
+    }
+  }
+})
+
+test('L’invito PT si conta senza il suo codice', () => {
+  const code = 'PT-AB23WX'
+  const events = []
+  runInNewContext(read('PumpLog/statistiche.js'), {
+    URL, location: { href: site + '/PumpLog/?pt=' + code },
+    navigator: { sendBeacon: (_url, data) => events.push(data) },
+    window: {}, performance: { getEntriesByType: () => [] },
+    document: {
+      referrer: '', addEventListener() {}, querySelectorAll: () => [],
+      querySelector: selector => selector === '#pt-notice:not([hidden])'
+    }
+  })
+  assert.deepEqual(events.map(event => JSON.parse(event)), [
+    { site: 'pumplog', event: 'visita', page: '/PumpLog/', source: 'diretto' },
+    { site: 'pumplog', event: 'app-link', page: '/PumpLog/', source: 'diretto', detail: 'pt' }
+  ])
+})
+
+test('La cache degli strumenti include le risorse e riapre le pagine con parametri', async () => {
+  const scope = site + '/PumpLog/strumenti/'
+  const handlers = new Map()
+  const files = new Set()
+  const cache = { addAll: urls => urls.forEach(url => files.add(url)) }
+  runInNewContext(read('PumpLog/strumenti/offline-worker.js'), {
+    URL, self: { registration: { scope }, addEventListener: (type, handler) => handlers.set(type, handler) },
+    caches: { open: async () => cache, match: async request => files.has(request) ? request : undefined },
+    fetch: async () => { throw new Error('offline') }
+  })
+  let pending
+  handlers.get('install')({ waitUntil: promise => { pending = promise } })
+  await pending
+  for (const name of ['calcolo-massimale/', 'timer-recupero/']) {
+    const url = new URL(name, scope).href
+    let response
+    handlers.get('fetch')({
+      request: { url: url + '?utm_source=sito', method: 'GET', mode: 'navigate' },
+      respondWith: result => { response = result }
+    })
+    assert.equal(await response, url)
+    const html = read('PumpLog/strumenti/' + name + 'index.html')
+    for (const [tag] of html.matchAll(/<(?:img|script|link)\b[^>]*>/g)) {
+      const { src, srcset, href, rel } = attributes(tag)
+      const assets = [src, ...(['icon', 'apple-touch-icon', 'stylesheet'].includes(rel) ? [href] : []),
+        ...(srcset || '').split(',').map(part => part.trim().split(/\s+/)[0])]
+      for (const asset of assets.filter(Boolean)) assert.ok(files.has(new URL(asset, url).href), asset)
+    }
+  }
+  for (const [, asset] of read('PumpLog/style.css').matchAll(/url\("([^"]+\.woff2)"\)/g)) {
+    assert.ok(files.has(new URL('../' + asset, scope).href), asset)
   }
 })
 
@@ -236,48 +342,109 @@ test('Il kill-switch PWA coincide con la versione pubblicata', () => {
   assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a503af451a6c93382eb560d218afb9f7059a4da3c5ff513dafc9441786ef7db4')
 })
 
-test('Il bilanciere segue la lettura anche senza la timeline CSS', () => {
-  const script = read('PumpLog/lettura.js')
-  const listeners = new Map()
-  const frames = []
-  const values = []
-  const root = {
-    scrollHeight: 1400,
-    clientHeight: 400,
-    style: { setProperty: (name, value) => values.push([name, value]) }
-  }
-  const window = {
-    scrollY: 0,
-    addEventListener: (name, handler, options) => listeners.set(name, { handler, options })
-  }
-  const context = {
-    window,
-    document: { documentElement: root, body: {} },
-    CSS: { supports: () => true },
-    ResizeObserver: class { observe() {} },
-    requestAnimationFrame: callback => frames.push(callback)
-  }
-  runInNewContext(script, context)
-  assert.equal(listeners.size, 0)
-  assert.equal(frames.length, 0)
+function prova() {
+  const context = { Intl }
+  runInNewContext(read('PumpLog/prova.js'), context)
+  return context.Prova
+}
+// I valori nati in un altro contesto si confrontano come dati.
+const dati = value => JSON.parse(JSON.stringify(value))
 
-  context.CSS.supports = () => false
-  runInNewContext(script, context)
-  const scroll = listeners.get('scroll')
-  assert.equal(scroll.options.passive, true)
-  frames.shift()()
-  window.scrollY = 250
-  scroll.handler()
-  scroll.handler()
-  assert.equal(frames.length, 1)
-  frames.shift()()
-  window.scrollY = 1010
-  scroll.handler()
-  frames.shift()()
-  root.scrollHeight = root.clientHeight
-  listeners.get('resize').handler()
-  frames.shift()()
-  assert.deepEqual(values, [
-    ['--lettura', '0%'], ['--lettura', '25%'], ['--lettura', '100%'], ['--lettura', '0%']
-  ])
+test('I dischi della prova fanno il peso scritto e dichiarano quello che resta fuori', () => {
+  const { perLato, fuori, descrivi } = prova()
+  for (const [tipo, kg, dischi, resto] of [
+    ['bil', 102.5, [25, 15, 1.25], 0], ['bil', 103, [25, 15, 1.25], .5], ['bil', 20, [], 0], ['bil', 21, [], 1], ['bil', 15, [], 0],
+    ['bil', 22.49, [], 2.49], ['bil', 500, [...Array(9).fill(25), 15], 0], ['cor', 0, [], 0], ['cor', 10, [10], 0], ['cor', 27.6, [25, 2.5], .1]
+  ]) {
+    assert.deepEqual(dati(perLato(tipo, kg)), dischi, tipo + ' ' + kg)
+    assert.equal(fuori(tipo, kg, perLato(tipo, kg)), resto, tipo + ' ' + kg)
+  }
+  assert.equal(descrivi('bil', 103, [25, 15, 1.25]), '25 + 15 + 1,25 per lato, +0,5 kg fuori dai dischi')
+  assert.equal(descrivi('bil', 15, []), 'Meno della sola barra, che pesa 20 kg')
+})
+
+test('Un peso fuori dalla scala della macchina si aggiunge tra le piastre', () => {
+  const { scala, descrivi } = prova()
+  assert.deepEqual(dati(scala(37)).filter(p => p.k > 30 && p.k < 45), [{ k: 35 }, { k: 37, extra: true }, { k: 40 }])
+  assert.ok(!scala(35).some(p => p.extra))
+  assert.match(descrivi('cav', 35, []), /^7ª piastra/)
+  assert.equal(descrivi('cav', 37, []), 'Peso aggiunto tra le piastre')
+})
+
+test('La prossima volta segue le regole dell’app e tace dove non ne hanno una', () => {
+  const { prossima } = prova()
+  for (const [tipo, serie, kg] of [
+    ['bil', [[102.5, 6]], 102.5], ['bil', [[102.5, 3]], 102.5], ['bil', [[102.5, 7]], 105], ['bil', [[102.5, 6], [102.5, 7]], 105],
+    ['bil', [[110, 7]], 110], ['bil', [[90, 9]], 90], ['bil', [[90, 9], [102.5, 5]], 105],
+    ['man', [[20, 11]], 22.5], ['cav', [[35, 13]], 40], ['cav', [[37, 13]], 37],
+    ['cor', [[10, 8]], 10], ['cor', [[10, 9]], 12.5], ['cor', [[15, 9]], null], ['cor', [[0, 20]], null], ['bil', [[0, 6]], null]
+  ]) assert.equal(prossima(tipo, serie.map(([kg, rip]) => ({ kg, rip })))?.kg ?? null, kg, tipo + ' ' + JSON.stringify(serie))
+})
+
+test('I record contano tutte le serie precedenti e la stima si ferma a 12 ripetizioni', () => {
+  const { record } = prova()
+  assert.deepEqual(dati(record('bil', 102.5, 6)), ['peso massimo', 'massimale stimato'])
+  assert.deepEqual(dati(record('bil', 102.5, 1)), ['peso massimo'])
+  assert.deepEqual(dati(record('bil', 100, 7)), ['massimale stimato'])
+  assert.deepEqual(dati(record('bil', 100, 6)), [])
+  assert.deepEqual(dati(record('bil', 100, 20)), [])
+  assert.deepEqual(dati(record('bil', 102.5, 6, [{ kg: 102.5, rip: 6 }])), [])
+})
+
+test('Senza JavaScript la landing mostra la serie disegnata, i muscoli e i dieci allenamenti', () => {
+  const { ESERCIZI, disegna, perLato, descrivi, prossima, serie, rastrelliera } = prova()
+  const { kg, rip } = ESERCIZI.bil
+  const dischi = perLato('bil', kg)
+  assert.ok(landing.includes(`<div class="palco" id="palco">${disegna('bil', kg, dischi)}</div>`))
+  assert.ok(landing.includes(`id="rastrelliera">${rastrelliera('bil', kg)}</div>`))
+  assert.ok(landing.includes(`id="carico-testo">${descrivi('bil', kg, dischi)}</p>`))
+  assert.ok(landing.includes(`<span class="senza-js">${prossima('bil', [{ kg, rip }]).perche}</span>`))
+  ESERCIZI.bil.scorsa.forEach((scorsa, i) => assert.match(landing, new RegExp(`id="serie-${i + 1}"[^>]*><th scope="row">${i + 1}</th><td>${serie('bil', ...scorsa)}</td>`)))
+  assert.equal(landing.match(/class="m m-chest primario"/g).length, landing.match(/\bm-chest\b/g).length)
+  assert.equal(landing.match(/<table id="curva-dati">[\s\S]*?<\/table>/)[0].match(/<tr>/g).length, 11)
+  const comandi = [...landing.match(/id="prova"[\s\S]*?<\/section>/)[0].matchAll(/<(?:button|input|fieldset)\b[^>]*>/g)].map(([tag]) => tag)
+  for (const tag of comandi.filter(tag => !/type="radio"/.test(tag))) assert.match(tag, /class="[^"]*\bsolo-js\b|\sdisabled>|\sdisabled\s/, tag)
+  assert.match(read('PumpLog/style.css'), /:root:not\(\.js\) \.solo-js, \.js \.senza-js \{ display: none !important; \}/)
+})
+
+test('Senza JavaScript la prima scena è disegnata e tutte le righe si leggono', () => {
+  const context = { Prova: prova() }
+  runInNewContext(read('PumpLog/oltre.js'), context)
+  const righe = [...landing.matchAll(/<details name="oltre"( open)?><summary><h3>([^<]+)<\/h3><p>([^<]+)<\/p><\/summary><div class="scena" data-scena="(\w+)" role="img" aria-label="([^"]+)">(.*?)<\/div><\/details>/g)]
+  assert.deepEqual(righe.map(([,,,, nome]) => nome), Object.keys(context.Oltre.SCENE))
+  righe.forEach(([, aperta, , , nome, descrizione, disegno], i) => {
+    assert.equal(Boolean(aperta), i === 0, nome)
+    assert.equal(descrizione, context.Oltre.SCENE[nome][0])
+    assert.equal(disegno, i ? '' : context.Oltre.disegna(nome))
+  })
+})
+
+test('Il massimale carica la barra della percentuale, in chili e in libbre', () => {
+  const { barra } = prova()
+  assert.equal(barra(55, 'kg').testo, '15 + 2,5 per lato')
+  assert.equal(barra(205, 'lb').testo, '45 + 35 per lato')
+  assert.equal(barra(45, 'lb').testo, 'Solo la barra, 45 lb')
+  assert.equal(barra(15, 'kg').testo, 'Meno della sola barra, che pesa 20 kg')
+  const html = read('PumpLog/strumenti/calcolo-massimale/index.html')
+  assert.ok(html.includes(`aria-hidden="true">${barra(55, 'kg').disegno}</div>`))
+})
+
+test('La landing dichiara l’app Android gratuita', () => {
+  const app = JSON.parse(landing.match(/<script type="application\/ld\+json" id="dati-app">([\s\S]*?)<\/script>/)[1])
+  assert.equal(app['@type'], 'MobileApplication')
+  assert.equal(app.operatingSystem, 'Android')
+  assert.ok(app.applicationCategory)
+  assert.equal(app.offers.price, '0')
+})
+
+test('La tabella dei carichi arrotonda come l’app, in chili e in libbre', () => {
+  const html = read('PumpLog/strumenti/calcolo-massimale/index.html')
+  const context = {}
+  runInNewContext(html.match(/<script id="conti">([\s\S]*?)<\/script>/)[1], context)
+  const pesi = (massimale, unita) => dati(context.tabellaCarichi(massimale, unita)).map(riga => riga.peso)
+  assert.deepEqual(pesi(70, 'kg'), [67.5, 62.5, 60, 55, 52.5, 50, 45, 42.5])
+  assert.deepEqual(pesi(225, 'lb'), [215, 205, 190, 180, 170, 160, 145, 135])
+  assert.deepEqual(pesi(5, 'kg'), [5, 2.5])
+  assert.deepEqual(pesi(0, 'kg'), [])
+  assert.deepEqual([...html.matchAll(/<td>([\d,]+) kg<\/td>/g)].map(([, peso]) => Number(peso.replace(',', '.'))), pesi(70, 'kg'))
 })
