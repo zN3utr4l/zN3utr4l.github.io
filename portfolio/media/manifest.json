@@ -182,8 +182,8 @@
       "app": "cattedra",
       "kind": "preview",
       "title": {
-        "en": "Cattedra in use: browsing teacher calls and appointments",
-        "it": "Cattedra in uso: consultazione di interpelli e nomine"
+        "en": "Cattedra in use: the school calls of a province",
+        "it": "Cattedra in uso: gli interpelli di una provincia"
       },
       "src": {
         "mp4": "media/previews/preview-cattedra.mp4",
@@ -191,7 +191,7 @@
       },
       "width": 390,
       "height": 844,
-      "durationS": 10.5,
+      "durationS": 8.63,
       "poster": "media/posters/preview-cattedra.avif",
       "burnedInSubs": false
     },
@@ -200,17 +200,17 @@
       "app": "carburo",
       "kind": "preview",
       "title": {
-        "en": "Carburo in use: a saved fill-up, fuel prices nearby, deadlines and costs",
-        "it": "Carburo in uso: un rifornimento salvato, i prezzi dei distributori vicini, le scadenze e i costi"
+        "en": "Carburo in use: the costs of the month, then the fuel prices nearby",
+        "it": "Carburo in uso: le spese del mese, poi i prezzi dei distributori vicini"
       },
       "src": {
         "mp4": "media/previews/preview-carburo.mp4",
         "webm": "media/previews/preview-carburo.webm"
       },
       "width": 390,
-      "height": 702,
-      "durationS": 7.9,
-      "poster": "media/posters/preview-carburo-home.avif",
+      "height": 694,
+      "durationS": 8.17,
+      "poster": "media/posters/preview-carburo.avif",
       "burnedInSubs": false
     }
   ],
