@@ -211,10 +211,10 @@ test('la lavagna scrive comuni e posti come li dice chi insegna', async () => {
   const p = await risposta([{ province: 'MI', open: 3, next: [
     avviso('2026-12-23T09:00:00Z', null, 'MILANO', 'EEEE'),
     avviso('2026-12-24T09:00:00Z', 12, "REGGIO NELL'EMILIA", 'ADSS'),
-    avviso('2026-12-24T10:00:00Z', 18, 'CIVITELLA IN VAL DI CHIANA', 'A022')
+    avviso('2026-12-24T11:00:00Z', 6, "FORLI'", 'A022')
   ] }])
   assert.deepEqual(p.nodi.lavagna.tutti('cosa').map(n => n.testo),
-    ['Milano, ore non indicate', '12 ore a Reggio nell’Emilia', '18 ore a Civitella in Val di Chiana'])
+    ['Milano, ore non indicate', '12 ore a Reggio nell’Emilia', '6 ore a Forlì'])
   assert.deepEqual(p.nodi.lavagna.tutti('classe').map(n => n.testo), ['primaria', 'sostegno superiori', 'A022'])
 })
 

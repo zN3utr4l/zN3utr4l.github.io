@@ -36,7 +36,8 @@
     ADMM: 'sostegno medie', ADSS: 'sostegno superiori' }
 
   // I comuni del registro sono tutti maiuscoli: «REGGIO NELL'EMILIA» diventa «Reggio nell’Emilia».
-  const comune = luogo => !luogo || luogo !== luogo.toUpperCase() ? luogo : luogo.toLowerCase().replaceAll("'", '’')
+  const comune = luogo => !luogo || luogo !== luogo.toUpperCase() ? luogo : luogo.toLowerCase()
+    .replace(/([aeiou])'$/, (_, vocale) => (vocale + '\u0300').normalize('NFC')).replaceAll("'", '’')
     .replace(/\p{L}+/gu, (parola, inizio) => inizio && /^(?:a|al|alla|con|d|da|dal|de|dei|del|dell|della|delle|di|e|ed|in|la|le|li|nel|nell|nella|sul|sull|sulla)$/.test(parola)
       ? parola : parola[0].toUpperCase() + parola.slice(1))
 
