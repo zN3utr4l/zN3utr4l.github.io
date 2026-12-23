@@ -535,7 +535,21 @@ if (typeof document !== 'undefined' && document.getElementById('prova')) {
   /** Una classe accende i movimenti scritti nel foglio di stile. */
   const conClasse = el => () => { el.classList.add('si-muove'); return el.getAnimations({ subtree: true }) }
   for (const el of document.querySelectorAll('.curva, .tool-link')) quandoSiVede(el, .4, conClasse(el))
+  quandoSiVede($('schermate'), .25, conClasse($('schermate')))
   quandoSiVede($('corpi'), .35, accendi)
+
+  // Il badge di Google Play si sporge di pochi pixel verso il puntatore, solo con mouse o trackpad.
+  const badge = document.querySelector('.hero .badge-link')
+  if (badge && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let r
+    badge.addEventListener('pointerenter', () => { r = badge.getBoundingClientRect() })
+    badge.addEventListener('pointermove', e => {
+      if (fermo.matches || !r) return
+      const lato = (v, inizio, misura) => Math.max(-1, Math.min(1, (v - inizio) / misura * 2 - 1)) * 5
+      badge.style.translate = `${lato(e.clientX, r.left, r.width).toFixed(1)}px ${lato(e.clientY, r.top, r.height).toFixed(1)}px`
+    })
+    badge.addEventListener('pointerleave', () => { badge.style.translate = '' })
+  }
 
   // La barra di chiusura si carica davanti a chi arriva, con il peso appena provato.
   const chiusura = document.querySelector('.closing-carico')

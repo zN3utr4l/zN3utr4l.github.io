@@ -136,6 +136,18 @@ test('La scheda su tre giorni collega il PDF di esempio e il programma completo'
   assert.ok(program.days.every(day => day.groups.length >= 4))
 })
 
+test('Le cinque schermate della landing sono descritte e i loro AVIF a 486 restano sotto 40 kB', () => {
+  const figures = [...landing.matchAll(/<figure class="schermata" [^>]*>([\s\S]*?)<\/figure>/g)].map(match => match[1])
+  assert.equal(figures.length, 5)
+  for (const figure of figures) {
+    const { src, alt } = attributes(figure.match(/<img\b[^>]*>/)[0])
+    assert.ok(alt?.trim(), src)
+    assert.match(figure, /<figcaption>\S/, src)
+    const avif = figure.match(/(assets\/\w+-486\.avif) 486w/)[1]
+    assert.ok(statSync(new URL('PumpLog/' + avif, root)).size < 40_000, avif)
+  }
+})
+
 test('Le schermate delle guide sono WebP locali, descritte e sotto 64 KiB', () => {
   for (const [page, count] of [
     ['guide/creare-scheda-palestra', 7],

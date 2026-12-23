@@ -1,5 +1,5 @@
 // Solo gli strumenti pubblici usano questa cache. Il kill-switch della vecchia PWA resta nella directory superiore.
-const cacheName = 'pumplog-strumenti-v4'
+const cacheName = 'pumplog-strumenti-v5'
 const files = [
   'calcolo-massimale/', 'timer-recupero/', 'offline.js', '../style.css', '../prova.js', '../statistiche.js',
   '../assets/guide/massimale-percentuali.webp',

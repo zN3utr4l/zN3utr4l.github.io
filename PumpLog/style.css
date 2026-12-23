@@ -117,7 +117,7 @@ p { max-width: 66ch; text-wrap: pretty; }
 .button.outline, .store-nav { background: var(--surface-2); color: var(--text); }
 .button.outline:hover, .store-nav:hover { background: var(--surface-3); }
 .store-nav { font-size: .95rem; font-weight: 600; }
-.badge-link { display: inline-block; border-radius: 8px; transition: scale .15s var(--ease); }
+.badge-link { display: inline-block; border-radius: 8px; transition: scale .15s var(--ease), translate .15s var(--ease); }
 /* Il file ufficiale ha un margine trasparente sopra e sotto: qui si compensa. */
 .badge-link img { width: 196px; height: auto; margin-block: -8px; }
 .secondary, .text-link { color: var(--text); font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
@@ -280,13 +280,14 @@ p { max-width: 66ch; text-wrap: pretty; }
 .curva-dati :is(th, td) { padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
 .curva-dati thead th { color: var(--muted); font-size: .875rem; }
 
-/* L’app: tre schermate e la registrazione */
+/* L’app: cinque schermate e la registrazione */
 .app-testo { max-width: 46rem; }
 .schermate { display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 15.5rem); gap: 1.25rem; margin: 2rem calc(50% - 50vw) 0; padding: 4px var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-color: var(--edge) transparent; }
 .schermata { scroll-snap-align: start; min-width: 0; }
 .ingrandisci { display: block; width: 100%; padding: 0; border: 0; border-radius: 22px; background: none; cursor: zoom-in; }
 .ingrandisci:disabled { cursor: default; }
 .schermata :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 486 / 990; object-fit: cover; border: 1px solid var(--line); border-radius: 22px; background: var(--surface-2); }
+.screen { display: block; border-radius: 22px; background: #101214; }
 .schermata h3 { margin-top: 1rem; }
 .schermata figcaption p { margin-top: .3rem; color: var(--muted); font-size: .95rem; }
 .schermate:focus-visible, .video-list:focus-visible { outline-offset: -3px; }
@@ -520,9 +521,9 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 
 /* Quello che sta sotto la prima schermata si disegna quando ci si avvicina; le altezze sono quelle vere, così le ancore non saltano. */
 .andamento, #schermate, .oltre, .strumenti, .storie, .closing { content-visibility: auto; contain-intrinsic-size: auto var(--alta); }
-.andamento { --alta: 640px; } #schermate { --alta: 620px; } .oltre { --alta: 1210px; } .strumenti { --alta: 1090px; } .storie { --alta: 1085px; } .closing { --alta: 550px; }
+.andamento { --alta: 640px; } #schermate { --alta: 665px; } .oltre { --alta: 1210px; } .strumenti { --alta: 1090px; } .storie { --alta: 1085px; } .closing { --alta: 550px; }
 @media (min-width: 720px) {
-  .andamento { --alta: 757px; } #schermate { --alta: 674px; } .oltre { --alta: 751px; } .strumenti { --alta: 660px; } .storie { --alta: 780px; } .closing { --alta: 870px; }
+  .andamento { --alta: 757px; } #schermate { --alta: 686px; } .oltre { --alta: 751px; } .strumenti { --alta: 660px; } .storie { --alta: 780px; } .closing { --alta: 870px; }
 }
 @media print { .andamento, #schermate, .oltre, .strumenti, .storie, .closing { content-visibility: visible; } }
 
@@ -594,7 +595,7 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
   .tool-link:first-child .tool-lavoro { grid-template-columns: auto 1fr; gap: 2.5rem; }
   .tool-link:last-child .tool-lavoro { grid-template-columns: 190px 1fr; }
   .guide-list a { grid-template-columns: 104px 1fr; gap: 1.75rem; }
-  .schermate { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .schermate { gap: 1.75rem; margin-inline: 0; padding-inline: 4px; scroll-padding-inline: 4px; }
   .storie-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4rem; }
   .video-list { grid-auto-columns: 17rem; }
   .tool-box { grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr; }
@@ -634,6 +635,7 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
   .si-muove .barre i { animation: allunga .5s var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
   .percentuali:not(.ferma) i { animation: allunga .5s var(--ease) both; }
   .si-muove .muscolo .livello { animation: riempi .7s var(--ease) both; }
+  .schermate.si-muove :is(.screen img, video) { animation: accende .5s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
   .guide-list a:hover .acceso { stroke-dasharray: 160; animation: traccia-segno .6s var(--ease); }
   .oltre-lista.si-muove [open] :is(.cade, .scende, .sale, .spunta, .spunta-dopo, .da-sinistra, .da-destra, .cresce, .allunga, .appare, .da-spento, .tratto) { animation: .42s var(--ease) calc(var(--i, 0) * 80ms) both; }
   .oltre-lista.si-muove [open] .cade { animation-name: cade; animation-delay: calc(var(--i) * 90ms + 240ms); }
@@ -666,6 +668,7 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
   @keyframes sale { from { transform: translateY(24px); opacity: 0; } }
   @keyframes da-sinistra { from { transform: translateX(-60px); opacity: 0; } }
   @keyframes da-destra { from { transform: translateX(60px); opacity: 0; } }
+  @keyframes accende { from { opacity: .15; } }
   @keyframes appare { from { opacity: 0; } }
   @keyframes da-spento { from { transform: translateX(-30px); } }
 }
