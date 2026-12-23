@@ -164,16 +164,16 @@
       "app": "pumplog",
       "kind": "preview",
       "title": {
-        "en": "PumpLog in use: logging a workout",
-        "it": "PumpLog in uso: registrazione di un allenamento"
+        "en": "PumpLog in use: a set logged, then the rest",
+        "it": "PumpLog in uso: una serie registrata, poi il recupero"
       },
       "src": {
         "mp4": "media/previews/preview-pumplog.mp4",
         "webm": "media/previews/preview-pumplog.webm"
       },
       "width": 390,
-      "height": 844,
-      "durationS": 10,
+      "height": 846,
+      "durationS": 8.17,
       "poster": "media/posters/preview-pumplog.avif",
       "burnedInSubs": false
     },
@@ -217,24 +217,20 @@
   "screens": {
     "pumplog": {
       "en": [
-        "media/screens/pumplog/en/01.avif",
-        "media/screens/pumplog/en/02.avif",
-        "media/screens/pumplog/en/03.avif",
-        "media/screens/pumplog/en/04.avif",
-        "media/screens/pumplog/en/05.avif",
-        "media/screens/pumplog/en/06.avif",
-        "media/screens/pumplog/en/07.avif",
-        "media/screens/pumplog/en/08.avif"
+        "media/screens/pumplog/en/01-allenamento.avif",
+        "media/screens/pumplog/en/02-record.avif",
+        "media/screens/pumplog/en/03-progressi.avif",
+        "media/screens/pumplog/en/04-scheda.avif",
+        "media/screens/pumplog/en/05-sfide.avif",
+        "media/screens/pumplog/en/06-oggi.avif"
       ],
       "it": [
-        "media/screens/pumplog/it/01.avif",
-        "media/screens/pumplog/it/02.avif",
-        "media/screens/pumplog/it/03.avif",
-        "media/screens/pumplog/it/04.avif",
-        "media/screens/pumplog/it/05.avif",
-        "media/screens/pumplog/it/06.avif",
-        "media/screens/pumplog/it/07.avif",
-        "media/screens/pumplog/it/08.avif"
+        "media/screens/pumplog/it/01-allenamento.avif",
+        "media/screens/pumplog/it/02-record.avif",
+        "media/screens/pumplog/it/03-progressi.avif",
+        "media/screens/pumplog/it/04-scheda.avif",
+        "media/screens/pumplog/it/05-sfide.avif",
+        "media/screens/pumplog/it/06-oggi.avif"
       ]
     },
     "carburo": {
@@ -244,7 +240,8 @@
         "media/screens/carburo/en/03.avif",
         "media/screens/carburo/en/04.avif",
         "media/screens/carburo/en/05.avif",
-        "media/screens/carburo/en/06.avif"
+        "media/screens/carburo/en/06.avif",
+        "media/screens/carburo/en/07.avif"
       ],
       "it": [
         "media/screens/carburo/it/01.avif",
@@ -252,7 +249,8 @@
         "media/screens/carburo/it/03.avif",
         "media/screens/carburo/it/04.avif",
         "media/screens/carburo/it/05.avif",
-        "media/screens/carburo/it/06.avif"
+        "media/screens/carburo/it/06.avif",
+        "media/screens/carburo/it/07.avif"
       ]
     },
     "cattedra": {
