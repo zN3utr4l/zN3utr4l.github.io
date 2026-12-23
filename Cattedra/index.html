@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0060DF">
+  <meta name="theme-color" content="#1e4d3b">
   <title>Cattedra | GPS, supplenze e strumenti per docenti</title>
   <meta name="description" content="Cattedra è l’app web gratuita per docenti precari. Controlla il punteggio GPS, cerca interpelli e consulta gli strumenti per lo stipendio e la carriera.">
   <link rel="canonical" href="https://zn3utr4l.github.io/Cattedra/">
@@ -24,9 +24,8 @@
   <meta name="twitter:title" content="Cattedra | GPS, supplenze e strumenti per docenti">
   <meta name="twitter:description" content="Cattedra è l’app web gratuita per docenti precari. Controlla il punteggio GPS, cerca interpelli e consulta gli strumenti per lo stipendio e la carriera.">
   <meta name="twitter:image" content="https://zn3utr4l.github.io/Cattedra/assets/cattedra.jpg">
-  <link rel="preload" href="/Cattedra/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/Cattedra/assets/fonts/bricolage-lavagna.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/Cattedra/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/Cattedra/assets/mappa-gesso.svg" as="image" fetchpriority="high" media="screen">
   <link rel="stylesheet" href="/mascotte.css">
   <link rel="stylesheet" href="/Cattedra/style.css">
   <script type="application/ld+json">
@@ -157,82 +156,110 @@
   </script>
   <script defer src="/PumpLog/statistiche.js"></script>
   <script defer src="/Cattedra/assets/gesso.js"></script>
+  <script defer src="/Cattedra/assets/lavagna.js"></script>
+  <script defer src="/Cattedra/assets/punteggio.js"></script>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <svg class="filtro" width="0" height="0" aria-hidden="true"><filter id="chalk" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1 .9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
   <div class="chalk-progress" aria-hidden="true"></div>
   <header class="mast" id="inizio" tabindex="-1"><div class="wrap mast-inner">
-    <a class="wordmark" href="/Cattedra/"><img src="/Cattedra/assets/favicon.svg" width="36" height="36" alt="" aria-hidden="true">Cattedra</a>
-    <nav aria-label="Principale"><a href="/Cattedra/#strumenti">Strumenti</a><a href="/Cattedra/#guide">Guide</a><a href="/Cattedra/#faq">FAQ</a><a class="open-app" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=testata&amp;utm_campaign=cattedra">Apri l’app</a></nav>
+    <a class="wordmark" href="/Cattedra/">Cattedra</a>
+    <nav aria-label="Principale"><a class="ampio" href="#interpelli">Interpelli</a><a class="ampio" href="#punteggio">Punteggio</a><a class="ampio" href="/Cattedra/#guide">Guide</a><a class="open-app" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=testata&amp;utm_campaign=cattedra">Apri Cattedra</a></nav>
   </div></header>
   <main id="contenuto" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="titolo"><div class="board">
-      <div class="hero-copy">
-        <h1 id="titolo">Chi cerca supplenti nella mia provincia?</h1>
-        <svg class="chalk-line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9c40-6 78 4 120-1s96-6 174 1"/></svg>
-        <p class="lead">L’app web gratuita per docenti precari. Cerca gli interpelli delle scuole, calcola il punteggio GPS e ricevi promemoria per le scadenze.</p>
-        <div class="hero-actions">
-          <a class="button gold" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra">Apri Cattedra</a>
-          <div class="picker">
-            <label for="provincia" hidden>Interpelli per provincia
-              <svg id="sigla-provincia" viewBox="0 0 58 34" width="58" height="34" aria-hidden="true">
-                <path pathLength="1" d="M37 5C24 0 9 5 5 14c-6 13 13 20 32 15 13-3 19-9 16-15-2-5-7-8-14-10"/>
-                <text x="29" y="23"></text>
-              </svg>
-            </label>
-            <div class="picker-row">
-              <select id="provincia" hidden><option value="">Scegli provincia</option><option value="AG">Agrigento (AG)</option><option value="AL">Alessandria (AL)</option><option value="AN">Ancona (AN)</option><option value="AR">Arezzo (AR)</option><option value="AP">Ascoli Piceno (AP)</option><option value="AT">Asti (AT)</option><option value="AV">Avellino (AV)</option><option value="BA">Bari (BA)</option><option value="BT">Barletta-Andria-Trani (BT)</option><option value="BL">Belluno (BL)</option><option value="BN">Benevento (BN)</option><option value="BG">Bergamo (BG)</option><option value="BI">Biella (BI)</option><option value="BO">Bologna (BO)</option><option value="BZ">Bolzano/Bozen (BZ)</option><option value="BS">Brescia (BS)</option><option value="BR">Brindisi (BR)</option><option value="CA">Cagliari (CA)</option><option value="CL">Caltanissetta (CL)</option><option value="CB">Campobasso (CB)</option><option value="CE">Caserta (CE)</option><option value="CT">Catania (CT)</option><option value="CZ">Catanzaro (CZ)</option><option value="CH">Chieti (CH)</option><option value="CO">Como (CO)</option><option value="CS">Cosenza (CS)</option><option value="CR">Cremona (CR)</option><option value="KR">Crotone (KR)</option><option value="CN">Cuneo (CN)</option><option value="EN">Enna (EN)</option><option value="FM">Fermo (FM)</option><option value="FE">Ferrara (FE)</option><option value="FI">Firenze (FI)</option><option value="FG">Foggia (FG)</option><option value="FC">Forlì-Cesena (FC)</option><option value="FR">Frosinone (FR)</option><option value="GE">Genova (GE)</option><option value="GO">Gorizia (GO)</option><option value="GR">Grosseto (GR)</option><option value="IM">Imperia (IM)</option><option value="IS">Isernia (IS)</option><option value="AQ">L'Aquila (AQ)</option><option value="SP">La Spezia (SP)</option><option value="LT">Latina (LT)</option><option value="LE">Lecce (LE)</option><option value="LC">Lecco (LC)</option><option value="LI">Livorno (LI)</option><option value="LO">Lodi (LO)</option><option value="LU">Lucca (LU)</option><option value="MC">Macerata (MC)</option><option value="MN">Mantova (MN)</option><option value="MS">Massa-Carrara (MS)</option><option value="MT">Matera (MT)</option><option value="ME">Messina (ME)</option><option value="MI">Milano (MI)</option><option value="MO">Modena (MO)</option><option value="MB">Monza e della Brianza (MB)</option><option value="NA">Napoli (NA)</option><option value="NO">Novara (NO)</option><option value="NU">Nuoro (NU)</option><option value="OR">Oristano (OR)</option><option value="PD">Padova (PD)</option><option value="PA">Palermo (PA)</option><option value="PR">Parma (PR)</option><option value="PV">Pavia (PV)</option><option value="PG">Perugia (PG)</option><option value="PU">Pesaro e Urbino (PU)</option><option value="PE">Pescara (PE)</option><option value="PC">Piacenza (PC)</option><option value="PI">Pisa (PI)</option><option value="PT">Pistoia (PT)</option><option value="PN">Pordenone (PN)</option><option value="PZ">Potenza (PZ)</option><option value="PO">Prato (PO)</option><option value="RG">Ragusa (RG)</option><option value="RA">Ravenna (RA)</option><option value="RC">Reggio Calabria (RC)</option><option value="RE">Reggio nell'Emilia (RE)</option><option value="RI">Rieti (RI)</option><option value="RN">Rimini (RN)</option><option value="RM">Roma (RM)</option><option value="RO">Rovigo (RO)</option><option value="SA">Salerno (SA)</option><option value="SS">Sassari (SS)</option><option value="SV">Savona (SV)</option><option value="SI">Siena (SI)</option><option value="SR">Siracusa (SR)</option><option value="SO">Sondrio (SO)</option><option value="SU">Sud Sardegna (SU)</option><option value="TA">Taranto (TA)</option><option value="TE">Teramo (TE)</option><option value="TR">Terni (TR)</option><option value="TO">Torino (TO)</option><option value="TP">Trapani (TP)</option><option value="TN">Trento (TN)</option><option value="TV">Treviso (TV)</option><option value="TS">Trieste (TS)</option><option value="UD">Udine (UD)</option><option value="AO">Valle d'Aosta/Vallée d'Aoste (AO)</option><option value="VA">Varese (VA)</option><option value="VE">Venezia (VE)</option><option value="VB">Verbano-Cusio-Ossola (VB)</option><option value="VC">Vercelli (VC)</option><option value="VR">Verona (VR)</option><option value="VV">Vibo Valentia (VV)</option><option value="VI">Vicenza (VI)</option><option value="VT">Viterbo (VT)</option></select>
-              <a class="button ghost" id="vai-provincia" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=provincia&amp;utm_campaign=cattedra">Cerca nella tua provincia</a>
+    <section class="hero" id="interpelli" aria-labelledby="titolo">
+      <div class="board"><div class="wrap">
+        <label class="sr-only con-js" for="materia">Materia che insegni</label>
+        <label class="sr-only con-js" for="provincia">Provincia in cui cerchi supplenze</label>
+        <h1 id="titolo"><span class="con-js"><span class="domanda"><span class="gesso">Insegno</span>
+          <span class="scelta"><span class="nome gesso" id="nome-materia" aria-hidden="true">qualsiasi materia</span><svg class="ic giu" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg><select id="materia" autocomplete="off"><option value="">qualsiasi materia</option><option value="letters">lettere</option><option value="maths">matematica</option><option value="science">scienze</option><option value="languages">lingue</option><option value="humanities">storia e filosofia</option><option value="art">arte e disegno</option><option value="music">musica</option><option value="sport">scienze motorie</option><option value="technology">tecnologia</option><option value="computing">informatica</option><option value="law">diritto ed economia</option><option value="lab">in laboratorio</option><option value="support">sul sostegno</option><option value="infant">all’infanzia</option><option value="primary">alla primaria</option><option value="educator">come educatore</option></select></span>
+          </span><span class="domanda"><span class="gesso">e cerco supplenze</span> <span class="gesso" id="preposizione">in</span>
+          <span class="scelta"><svg class="cerchio" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path id="cerchio" pathLength="1" d="M128 5C82-1 22 3 7 20c-14 18 24 33 88 33 62 0 104-12 101-29C193 9 150 2 104 5"/></svg><span class="nome gesso" id="nome-provincia" aria-hidden="true">provincia</span><svg class="ic giu" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg><select id="provincia" autocomplete="off"><option value="">Scegli provincia</option><option value="AG">Agrigento (AG)</option><option value="AL">Alessandria (AL)</option><option value="AN">Ancona (AN)</option><option value="AR">Arezzo (AR)</option><option value="AP">Ascoli Piceno (AP)</option><option value="AT">Asti (AT)</option><option value="AV">Avellino (AV)</option><option value="BA">Bari (BA)</option><option value="BT">Barletta-Andria-Trani (BT)</option><option value="BL">Belluno (BL)</option><option value="BN">Benevento (BN)</option><option value="BG">Bergamo (BG)</option><option value="BI">Biella (BI)</option><option value="BO">Bologna (BO)</option><option value="BZ">Bolzano/Bozen (BZ)</option><option value="BS">Brescia (BS)</option><option value="BR">Brindisi (BR)</option><option value="CA">Cagliari (CA)</option><option value="CL">Caltanissetta (CL)</option><option value="CB">Campobasso (CB)</option><option value="CE">Caserta (CE)</option><option value="CT">Catania (CT)</option><option value="CZ">Catanzaro (CZ)</option><option value="CH">Chieti (CH)</option><option value="CO">Como (CO)</option><option value="CS">Cosenza (CS)</option><option value="CR">Cremona (CR)</option><option value="KR">Crotone (KR)</option><option value="CN">Cuneo (CN)</option><option value="EN">Enna (EN)</option><option value="FM">Fermo (FM)</option><option value="FE">Ferrara (FE)</option><option value="FI">Firenze (FI)</option><option value="FG">Foggia (FG)</option><option value="FC">Forlì-Cesena (FC)</option><option value="FR">Frosinone (FR)</option><option value="OT">Gallura Nord-Est Sardegna (OT)</option><option value="GE">Genova (GE)</option><option value="GO">Gorizia (GO)</option><option value="GR">Grosseto (GR)</option><option value="IM">Imperia (IM)</option><option value="IS">Isernia (IS)</option><option value="SP">La Spezia (SP)</option><option value="AQ">L'Aquila (AQ)</option><option value="LT">Latina (LT)</option><option value="LE">Lecce (LE)</option><option value="LC">Lecco (LC)</option><option value="LI">Livorno (LI)</option><option value="LO">Lodi (LO)</option><option value="LU">Lucca (LU)</option><option value="MC">Macerata (MC)</option><option value="MN">Mantova (MN)</option><option value="MS">Massa-Carrara (MS)</option><option value="MT">Matera (MT)</option><option value="VS">Medio Campidano (VS)</option><option value="ME">Messina (ME)</option><option value="MI">Milano (MI)</option><option value="MO">Modena (MO)</option><option value="MB">Monza e Brianza (MB)</option><option value="NA">Napoli (NA)</option><option value="NO">Novara (NO)</option><option value="NU">Nuoro (NU)</option><option value="OG">Ogliastra (OG)</option><option value="OR">Oristano (OR)</option><option value="PD">Padova (PD)</option><option value="PA">Palermo (PA)</option><option value="PR">Parma (PR)</option><option value="PV">Pavia (PV)</option><option value="PG">Perugia (PG)</option><option value="PU">Pesaro e Urbino (PU)</option><option value="PE">Pescara (PE)</option><option value="PC">Piacenza (PC)</option><option value="PI">Pisa (PI)</option><option value="PT">Pistoia (PT)</option><option value="PN">Pordenone (PN)</option><option value="PZ">Potenza (PZ)</option><option value="PO">Prato (PO)</option><option value="RG">Ragusa (RG)</option><option value="RA">Ravenna (RA)</option><option value="RC">Reggio Calabria (RC)</option><option value="RE">Reggio nell'Emilia (RE)</option><option value="RI">Rieti (RI)</option><option value="RN">Rimini (RN)</option><option value="RM">Roma (RM)</option><option value="RO">Rovigo (RO)</option><option value="SA">Salerno (SA)</option><option value="SS">Sassari (SS)</option><option value="SV">Savona (SV)</option><option value="SI">Siena (SI)</option><option value="SR">Siracusa (SR)</option><option value="SO">Sondrio (SO)</option><option value="CI">Sulcis Iglesiente (CI)</option><option value="TA">Taranto (TA)</option><option value="TE">Teramo (TE)</option><option value="TR">Terni (TR)</option><option value="TO">Torino (TO)</option><option value="TP">Trapani (TP)</option><option value="TN">Trento (TN)</option><option value="TV">Treviso (TV)</option><option value="TS">Trieste (TS)</option><option value="UD">Udine (UD)</option><option value="AO">Valle d'Aosta/Vallée d'Aoste (AO)</option><option value="VA">Varese (VA)</option><option value="VE">Venezia (VE)</option><option value="VB">Verbano-Cusio-Ossola (VB)</option><option value="VC">Vercelli (VC)</option><option value="VR">Verona (VR)</option><option value="VV">Vibo Valentia (VV)</option><option value="VI">Vicenza (VI)</option><option value="VT">Viterbo (VT)</option></select></span></span></span><span class="senza-js gesso">Cerco supplenze nella mia provincia</span></h1>
+        <p class="lead">L’app web gratuita per docenti precari: interpelli, punteggio GPS e scadenze con l’atto accanto.</p>
+        <div class="risposta">
+          <div id="lavagna">
+            <p class="frase con-js">Scegli materia e provincia: qui scrivo gli interpelli aperti.</p>
+          </div>
+          <span id="cancellino" class="cancellino" aria-hidden="true"></span>
+        </div>
+        <div class="italia" id="italia" hidden></div>
+        <div class="mascotte-slot fibbia-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia" disabled><img src="/Cattedra/assets/fibbia.svg" width="288" height="360" alt="" aria-hidden="true"></button></div>
+      </div></div>
+      <div class="mensola"><div class="wrap hero-actions">
+        <a class="button" id="vai-provincia" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=provincia&amp;utm_campaign=cattedra">Guarda tutti gli interpelli aperti</a>
+        <span>Gratis, senza account</span>
+      </div></div>
+    </section>
+    <ul class="strap wrap" aria-label="Cosa puoi dare per certo">
+      <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#check"/></svg>Gratis, senza pubblicità</li>
+      <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#check"/></svg>Nessun account</li>
+      <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#check"/></svg>Il profilo resta sul tuo dispositivo</li>
+      <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#check"/></svg>Nell’app ogni avviso rimanda all’atto</li>
+    </ul>
+    <section id="punteggio" class="punteggio" aria-labelledby="titolo-punteggio">
+      <div class="conto-scroll">
+        <div class="lavagna-gps">
+          <div class="wrap somma">
+            <h2 id="titolo-punteggio">Quanto vale il tuo punteggio GPS?</h2>
+            <p>Esempio · A022, II fascia · Tabella A/4</p>
+            <dl class="addendi">
+              <div><dt>Laurea, 110/110</dt><dd>29,00</dd></div>
+              <div><dt>Inglese C1</dt><dd>4,00</dd></div>
+              <div><dt>Servizio specifico 2024/25</dt><dd>12,00</dd></div>
+              <div><dt>Servizio specifico 2025/26</dt><dd>12,00</dd></div>
+            </dl>
+            <svg class="riga-gps" viewBox="0 0 640 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9Q193 3 330 7T637 6"/></svg>
+            <div class="esito-gps">
+              <p>Totale dell’esempio</p>
+              <output id="totale-gps" aria-live="polite" aria-atomic="true"><span class="sr-only" id="punti-gps">57,00 punti</span><svg viewBox="0 0 236 88" aria-hidden="true">
+                <path data-cifra="148-5" transform="translate(44 3)" pathLength="1" d="M33 8H11L8 34C20 26 36 33 35 50 34 71 11 75 5 60"/>
+                <path data-cifra="104-7" transform="translate(88 3)" pathLength="1" d="M5 8H36C26 28 19 48 16 70"/>
+                <path data-cifra="88-," transform="translate(132 3)" pathLength="1" d="M8 64C10 68 8 76 3 80"/>
+                <path data-cifra="44-0" transform="translate(148 3)" pathLength="1" d="M20 6C8 6 5 22 5 38S9 70 20 70 35 54 35 38 32 6 20 6"/>
+                <path data-cifra="0-0" transform="translate(192 3)" pathLength="1" d="M20 6C8 6 5 22 5 38S9 70 20 70 35 54 35 38 32 6 20 6"/>
+              </svg></output>
+              <span class="cancellino" aria-hidden="true"></span>
+              <span class="gessetto-gps" aria-hidden="true"></span>
+            </div>
+            <div class="aggiunte">
+              <h3>Cosa puoi aggiungere</h3>
+              <ul aria-label="Varianti dell’esempio">
+                <li><button type="button" aria-pressed="false" data-punti="12" disabled><span class="spunta" aria-hidden="true"></span><span>Servizio specifico 2026/27 fino a giugno</span><strong>+12,00</strong></button></li>
+                <li><button type="button" aria-pressed="false" data-punti="2" disabled><span class="spunta" aria-hidden="true"></span><span>Inglese C2 al posto del C1</span><strong>+2,00</strong></button></li>
+                <li><button type="button" aria-pressed="false" data-punti="3" disabled><span class="spunta" aria-hidden="true"></span><span>CLIL da 60 CFU con certificazione linguistica</span><strong>+3,00</strong></button></li>
+              </ul>
             </div>
           </div>
+          <div class="mensola"><div class="wrap hero-actions">
+            <a class="button" href="https://cattedra.pages.dev/punteggio?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Calcola il tuo punteggio</a>
+            <span>Titoli e servizi restano sul tuo dispositivo</span>
+          </div></div>
         </div>
       </div>
-      <figure class="scene">
-          <p class="chalk" id="lavagna" aria-live="polite"><strong>Oggi</strong> <span>Scegli la provincia e vedi gli interpelli aperti.</span></p>
-          <svg class="chalk-arrow" viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M4 14c38-14 82-4 104 38"/><path pathLength="1" d="M90 44l19 9 4-21"/></svg>
-          <div class="phone"><img id="schermata" src="/Cattedra/assets/app/oggi.webp" srcset="/Cattedra/assets/app/oggi-360.webp 360w, /Cattedra/assets/app/oggi.webp 720w" sizes="(max-width: 520px) 36vw, (max-width: 900px) 180px, 210px" width="720" height="1558" fetchpriority="high" decoding="async" alt="Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli»."></div>
-          <div class="mascotte-slot fibbia-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia" disabled><img src="/Cattedra/assets/fibbia.svg" width="288" height="360" alt="" aria-hidden="true"></button></div>
-      </figure>
-      <div class="screen-picker" hidden><span id="dentro">Dentro l’app</span><div role="group" aria-labelledby="dentro">
-          <button type="button" data-screen="oggi" aria-pressed="true">Oggi</button><button type="button" data-screen="interpelli" aria-pressed="false">Interpelli</button><button type="button" data-screen="graduatorie" aria-pressed="false">Graduatorie</button><button type="button" data-screen="punteggio" aria-pressed="false">Punteggio</button><button type="button" data-screen="scadenze" aria-pressed="false">Scadenze</button></div></div>
-    </div></section>
-    <ul class="strap" aria-label="Cosa puoi dare per certo">
-      <li>Gratis, senza pubblicità</li>
-      <li>Nessun account</li>
-      <li>Il profilo resta sul tuo dispositivo</li>
-      <li>Ogni dato rimanda all’atto ufficiale</li>
-    </ul>
+    </section>
     <section class="wrap albo" aria-labelledby="titolo-passi">
-        <h2 id="titolo-passi">Interpelli e punteggio GPS, in pratica</h2>
-        <ol class="steps" role="list">
-          <li>
-            <div class="step-copy"><h3>Scegli la provincia</h3><p>Vedi gli interpelli aperti delle scuole, senza registrarti.</p></div>
-            <figure class="step-evidence">
-              <img class="albo-photo albo-photo-provincia" src="/Cattedra/assets/esito/provincia-aperti.webp" width="412" height="915" loading="lazy" decoding="async" alt="Interpelli aperti a Torino con un esempio di sostegno alla primaria, quattro giorni per candidarsi e link all’atto della scuola.">
-              <figcaption class="albo-caption">Esempio con dati dimostrativi</figcaption>
-            </figure>
-          </li>
-          <li>
-            <div class="step-copy">
-              <h3>Apri l’avviso</h3><p>Trovi scuola, classe di concorso e scadenza, con il collegamento all’atto pubblicato.</p>
-              <a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a>
-            </div>
-          </li>
-          <li>
-            <div class="step-copy"><h3>Imposta il profilo quando ti serve</h3><p>Per calcolare il punteggio GPS inserisci titoli e servizi: restano sul tuo dispositivo.</p></div>
-            <figure class="step-evidence">
-              <img class="albo-photo" src="/Cattedra/assets/esito/voce-punteggio.webp" width="412" height="595" loading="lazy" decoding="async" alt="Voce A.1 del diploma tecnico con 15,50 punti, voto 83/110, sette scatti e fonte nell’Allegato A6, pagina 1.">
-            </figure>
-          </li>
-        </ol>
-        <aside class="albo-note" aria-labelledby="titolo-avvisi-email">
-          <div>
-            <h3 id="titolo-avvisi-email">Fatti avvisare</h3>
-            <p>Se vuoi, ricevi via email i nuovi interpelli per la tua provincia e classe di concorso.</p>
-            <p><a href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Attiva gli avvisi nell’app</a></p>
+        <h2 id="titolo-passi">Gli avvisi e le fonti nell’app</h2>
+        <div class="albo-prove">
+          <div class="albo-copy">
+            <p>Negli interpelli trovi scuola, classe di concorso e scadenza, con il collegamento all’atto pubblicato. Puoi consultarli senza registrarti.</p>
+            <a class="button" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Cerca tra gli interpelli</a>
+            <p>Per calcolare il tuo punteggio con titoli e servizi, <a href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra">apri Cattedra</a> e imposta il tuo profilo.</p>
           </div>
-          <img class="albo-photo" src="/Cattedra/assets/esito/avvisi-email-attivazione.webp" width="412" height="287" loading="lazy" decoding="async" alt="Richiesta di avvisi email ADEE a Torino, con link di conferma valido 48 ore e possibilità di riprovare dopo un’ora.">
-        </aside>
+          <figure>
+            <img class="albo-photo albo-photo-provincia" src="/Cattedra/assets/esito/provincia-aperti.webp" width="412" height="915" loading="lazy" decoding="async" alt="Interpelli aperti a Torino con un esempio di sostegno alla primaria, quattro giorni per candidarsi e link all’atto della scuola.">
+            <figcaption class="albo-caption">Interpelli per provincia · Esempio con dati dimostrativi</figcaption>
+          </figure>
+          <figure>
+            <img class="albo-photo" src="/Cattedra/assets/esito/voce-punteggio.webp" width="412" height="595" loading="lazy" decoding="async" alt="Voce A.1 del diploma tecnico con 15,50 punti, voto 83/110, sette scatti e fonte nell’Allegato A6, pagina 1.">
+            <figcaption class="albo-caption">Le voci del punteggio e la fonte</figcaption>
+          </figure>
+          <figure>
+            <img class="albo-photo" src="/Cattedra/assets/esito/avvisi-email-attivazione.webp" width="412" height="287" loading="lazy" decoding="async" alt="Richiesta di avvisi email ADEE a Torino, con link di conferma valido 48 ore e possibilità di riprovare dopo un’ora.">
+            <figcaption class="albo-caption">Puoi ricevere via email i nuovi interpelli per la tua provincia e classe di concorso. <a class="testo" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Attiva gli avvisi nell’app</a></figcaption>
+          </figure>
+        </div>
       <figure class="app-preview">
         <video id="anteprima-video" muted playsinline controls preload="none" loading="lazy" width="390" height="844" poster="/Cattedra/media/posters/preview-cattedra.avif" aria-label="Cattedra in uso: consultazione di interpelli e nomine">
           <source src="/Cattedra/media/previews/preview-cattedra.mp4" type="video/mp4">
@@ -240,23 +267,48 @@
         <figcaption><h3>Cattedra in uso: consultazione di interpelli e nomine</h3><time datetime="PT10.5S">0:11</time></figcaption>
       </figure>
     </section>
-    <div class="register-band">
-      <section class="wrap" id="strumenti" aria-labelledby="titolo-strumenti">
+    <section class="wrap strumenti" id="strumenti" aria-labelledby="titolo-strumenti">
         <h2 id="titolo-strumenti">Gli strumenti di Cattedra</h2>
         <p class="section-intro">Per ricostruire il punteggio in vista del prossimo aggiornamento delle graduatorie, tieni a portata di mano le date dei contratti e i titoli conseguiti.</p>
-        <ul class="register">
-          <li><a href="https://cattedra.pages.dev/punteggio?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Punteggio GPS</a><p>Controlla quanti punti derivano dal titolo di accesso, dagli altri titoli e dai servizi che hai inserito nel profilo.</p></li>
-          <li><a href="https://cattedra.pages.dev/simulatore?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Simulatore</a><p>Aggiungi al piano un titolo o un periodo di supplenza per vedere come cambierebbe il tuo punteggio.</p></li>
-          <li><a href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Interpelli</a><p>Filtra gli avvisi per provincia e classe di concorso e apri il testo della scuola che cerca un supplente.</p></li>
-          <li><a href="https://cattedra.pages.dev/concorsi?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Concorsi</a><p>Consulta i bandi aperti e ritrova rettifiche, avvisi sulle prove e graduatorie nella sezione dedicata agli esiti.</p></li>
-          <li><a href="https://cattedra.pages.dev/scadenze?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Scadenze</a><p>Consulta le date per mese e scarica il file da importare nel tuo calendario.</p></li>
-          <li><a href="https://cattedra.pages.dev/strumenti/stipendio?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Stipendio</a><p>Stima il lordo e il netto indicativi in base al grado di scuola, al contratto e all’anzianità stipendiale.</p></li>
-          <li><a href="https://cattedra.pages.dev/strumenti/cedolino?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Cedolino NoiPA</a><p>Trascrivi i totali della rata per confrontare lordo, ritenute e netto del cedolino con la stima.</p></li>
-          <li><a href="https://cattedra.pages.dev/strumenti/carta-docente?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Carta del docente</a><p>Registra una spesa con l’annualità di credito utilizzata per tenere aggiornato il tuo saldo locale.</p></li>
+        <ul class="register due">
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#score"/></svg><div><a href="https://cattedra.pages.dev/punteggio?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Punteggio GPS</a><p>Controlla quanti punti derivano dal titolo di accesso, dagli altri titoli e dai servizi che hai inserito nel profilo.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#simulate"/></svg><div><a href="https://cattedra.pages.dev/simulatore?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Simulatore</a><p>Aggiungi al piano un titolo o un periodo di supplenza per vedere come cambierebbe il tuo punteggio.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#work"/></svg><div><a href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Interpelli</a><p>Filtra gli avvisi per provincia e classe di concorso e apri il testo della scuola che cerca un supplente.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#contest"/></svg><div><a href="https://cattedra.pages.dev/concorsi?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Concorsi</a><p>Consulta i bandi aperti e ritrova rettifiche, avvisi sulle prove e graduatorie nella sezione dedicata agli esiti.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#calendar"/></svg><div><a href="https://cattedra.pages.dev/scadenze?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Scadenze</a><p>Consulta le date per mese e scarica il file da importare nel tuo calendario.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#salary"/></svg><div><a href="https://cattedra.pages.dev/strumenti/stipendio?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Stipendio</a><p>Stima il lordo e il netto indicativi in base al grado di scuola, al contratto e all’anzianità stipendiale.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#payslip"/></svg><div><a href="https://cattedra.pages.dev/strumenti/cedolino?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Cedolino NoiPA</a><p>Trascrivi i totali della rata per confrontare lordo, ritenute e netto del cedolino con la stima.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#teacher-card"/></svg><div><a href="https://cattedra.pages.dev/strumenti/carta-docente?utm_source=sito&amp;utm_medium=strumenti&amp;utm_campaign=cattedra">Carta del docente</a><p>Registra una spesa con l’annualità di credito utilizzata per tenere aggiornato il tuo saldo locale.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
         </ul>
-      </section>
-    </div>
-    <section class="desk-band" aria-labelledby="titolo-video"><div class="wrap video-section">
+    </section>
+    <section class="banda" aria-labelledby="titolo-dentro"><div class="wrap dentro">
+        <h2 id="titolo-dentro">Guarda dentro l’app</h2>
+        <div class="phone"><img id="schermata" src="/Cattedra/assets/app/interpelli.webp" sizes="(max-width: 760px) 190px, 270px" width="720" height="1558" loading="lazy" decoding="async" alt="Schermata Interpelli: il conteggio degli avvisi in tutta Italia, i filtri e il primo avviso in elenco."></div>
+        <div class="screen-picker" hidden><div role="group" aria-labelledby="titolo-dentro">
+          <button type="button" data-screen="oggi" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#home"/></svg><span><strong>Oggi</strong> <span>Scegli la provincia e vedi gli interpelli aperti.</span></span></button>
+          <button type="button" data-screen="interpelli" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#work"/></svg><span><strong>Interpelli</strong> <span>Gli avvisi delle scuole, con filtri per provincia e classe.</span></span></button>
+          <button type="button" data-screen="graduatorie" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#ranking"/></svg><span><strong>Graduatorie</strong> <span>Le nomine lette dai bollettini, con il link all’atto.</span></span></button>
+          <button type="button" data-screen="punteggio" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#score"/></svg><span><strong>Punteggio</strong> <span>Il calcolo comincia dalla tua classe di concorso.</span></span></button>
+          <button type="button" data-screen="scadenze" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#calendar"/></svg><span><strong>Scadenze</strong> <span>Date certe e date attese, con l’atto di riferimento.</span></span></button>
+        </div></div>
+    </div></section>
+    <section class="wrap library" id="guide" aria-labelledby="titolo-guide">
+      <h2 id="titolo-guide">Guide per la scuola</h2>
+      <div class="shelves">
+        <div><h3>Graduatorie e supplenze</h3><ul class="register">
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#score"/></svg><div><a href="/Cattedra/guide/punteggio-gps/">Punteggio GPS</a><p>Trova la tabella della tua fascia e verifica le singole voci.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#work"/></svg><div><a href="/Cattedra/guide/interpelli-scuola/">Interpelli per provincia</a><p>Dall’elenco provinciale all’avviso e ai documenti per rispondere.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#contest"/></svg><div><a href="/Cattedra/guide/convocazione-concorso/">Convocazione al concorso</a><p>Dal calendario pubblico alla lettera con la tua sede d’esame.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+        </ul></div>
+        <div><h3>Stipendio e carriera</h3><ul class="register">
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#payslip"/></svg><div><a href="/Cattedra/guide/cedolino-noipa/">Cedolino NoiPA</a><p>Ritrova rata, trattenute e netto quando lo stipendio cambia.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#teacher-card"/></svg><div><a href="/Cattedra/guide/carta-docente/">Buono Carta del docente</a><p>Crea il buono sul portale ministeriale e tieni traccia della spesa.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+          <li><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#mobility"/></svg><div><a href="/Cattedra/guide/punteggio-mobilita/">Punteggio di mobilità</a><p>Distingui servizio, titoli ed esigenze di famiglia per un trasferimento.</p></div><svg class="ic va" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#chevron"/></svg></li>
+        </ul></div>
+      </div>
+      <p class="after"><a class="button ghost" href="https://cattedra.pages.dev/punteggio?utm_source=sito&amp;utm_medium=guide&amp;utm_campaign=cattedra">Calcola il tuo punteggio in Cattedra</a></p>
+    </section>
+    <section class="banda" aria-labelledby="titolo-video"><div class="wrap video-section">
       <div class="video-copy">
         <h2 id="titolo-video">Fibbia prepara la domanda GPS.</h2>
         <p>Un minuto e mezzo di sola musica: Fibbia riempie il fascicolo dei timbri. Nell’app ogni timbro corrisponde a un passo vero della tua preparazione.</p>
@@ -276,28 +328,12 @@
         <figcaption><h3 id="titolo-launch-cattedra-vertical">Cattedra: la tua domanda GPS, un timbro alla volta con Fibbia</h3><time datetime="PT1M30.5S">1:31</time></figcaption>
       </figure>
     </div></section>
-    <section class="wrap library" id="guide" aria-labelledby="titolo-guide">
-      <h2 id="titolo-guide">Guide per la scuola</h2>
-      <div class="shelves">
-        <div class="shelf"><h3>Graduatorie e supplenze</h3><ul>
-          <li><a href="/Cattedra/guide/punteggio-gps/"><span><strong>Punteggio GPS</strong><small>Trova la tabella della tua fascia e verifica le singole voci.</small></span></a></li>
-          <li><a href="/Cattedra/guide/interpelli-scuola/"><span><strong>Interpelli per provincia</strong><small>Dall’elenco provinciale all’avviso e ai documenti per rispondere.</small></span></a></li>
-          <li><a href="/Cattedra/guide/convocazione-concorso/"><span><strong>Convocazione al concorso</strong><small>Dal calendario pubblico alla lettera con la tua sede d’esame.</small></span></a></li>
-        </ul></div>
-        <div class="shelf"><h3>Stipendio e carriera</h3><ul>
-          <li><a href="/Cattedra/guide/cedolino-noipa/"><span><strong>Cedolino NoiPA</strong><small>Ritrova rata, trattenute e netto quando lo stipendio cambia.</small></span></a></li>
-          <li><a href="/Cattedra/guide/carta-docente/"><span><strong>Buono Carta del docente</strong><small>Crea il buono sul portale ministeriale e tieni traccia della spesa.</small></span></a></li>
-          <li><a href="/Cattedra/guide/punteggio-mobilita/"><span><strong>Punteggio di mobilità</strong><small>Distingui servizio, titoli ed esigenze di famiglia per un trasferimento.</small></span></a></li>
-        </ul></div>
-      </div>
-      <p class="after"><a class="button ghost" href="https://cattedra.pages.dev/punteggio?utm_source=sito&amp;utm_medium=guide&amp;utm_campaign=cattedra">Calcola il tuo punteggio in Cattedra</a></p>
-    </section>
     <section class="wrap answers" id="faq" aria-labelledby="titolo-faq">
       <div class="answers-head">
         <h2 id="titolo-faq">Domande frequenti</h2>
         <p><a class="button ghost" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=faq&amp;utm_campaign=cattedra">Apri Cattedra</a></p>
       </div>
-      <div>
+      <div class="quaderno">
         <details><summary>Quanto costa usare Cattedra?</summary><p>Cattedra è gratuita e senza pubblicità. Puoi usarla dal browser del telefono o del computer.</p></details>
         <details><summary>Serve un account o un profilo per iniziare?</summary><p>Puoi consultare interpelli, concorsi e scadenze senza registrarti. Per calcolare il tuo punteggio o provare uno scenario, l’app ti chiede di impostare un profilo con i dati della graduatoria sul dispositivo che stai usando.</p></details>
         <details><summary>Come trovo gli interpelli della mia provincia?</summary><p>Apri Interpelli e scegli la provincia e la classe di concorso: l’elenco mostra gli avvisi delle scuole con la scadenza. Da ogni avviso apri l’atto pubblicato dalla scuola, dove trovi requisiti e modalità di risposta. I passaggi sono nella guida «Interpelli per provincia».</p></details>
@@ -309,7 +345,7 @@
     <section class="closing" aria-labelledby="titolo-chiusura"><div class="wrap closing-inner">
       <img src="/Cattedra/assets/fibbia.webp" srcset="/Cattedra/assets/fibbia-440.webp 440w, /Cattedra/assets/fibbia.webp 740w" sizes="(max-width: 760px) min(calc((100vw - 40px) * .7), 256px), 320px" width="740" height="727" loading="lazy" fetchpriority="low" decoding="async" alt="Fibbia, uno zaino blu con due fibbie gialle, indica la scrivania con una campanella in mano.">
       <div>
-        <h2 id="titolo-chiusura">Si apre dal browser: non c’è niente da installare.</h2>
+        <h2 id="titolo-chiusura"><span class="gesso">Si apre dal browser: non c’è niente da installare.</span></h2>
         <p>Funziona sul telefono e sul computer. Se vuoi, puoi aggiungerla alla schermata Home.</p>
         <a class="button gold" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=chiusura&amp;utm_campaign=cattedra">Apri Cattedra</a>
       </div>
@@ -318,7 +354,7 @@
   <footer><div class="wrap footer-inner">
     <div><a class="wordmark" href="/Cattedra/"><img src="/Cattedra/assets/favicon.svg" width="36" height="36" alt="" aria-hidden="true" loading="lazy">Cattedra</a><p>Un progetto di Giuseppe Chirico.</p><p class="notice">Progetto indipendente, non affiliato al Ministero dell’Istruzione e del Merito (MIM) né agli Uffici scolastici: in caso di divergenza fa fede l’atto ufficiale.</p></div>
     <nav aria-label="Informazioni e assistenza">
-      <a href="/Cattedra/#guide">Tutte le guide</a><a href="/Cattedra/privacy.html">Privacy del sito</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=Cattedra">Contatti</a>
+      <a href="/Cattedra/#strumenti">Strumenti</a><a href="/Cattedra/#guide">Tutte le guide</a><a href="/Cattedra/#faq">Domande frequenti</a><a href="/Cattedra/privacy.html">Privacy del sito</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=Cattedra">Contatti</a>
       <a class="back-top" href="#inizio">Torna in alto <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>
     </nav>
   </div></footer>
@@ -326,53 +362,26 @@
   <script>
     const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
 
-    // Provincia: il collegamento resta valido senza JavaScript; con la scelta punta alla pagina della provincia.
-    const provincia = document.getElementById('provincia')
-    const vai = document.getElementById('vai-provincia')
-    const sigla = document.getElementById('sigla-provincia')?.querySelector('text')
-    const cerchio = sigla?.previousElementSibling
-    const interpelli = vai.href
-    provincia.hidden = false
-    provincia.labels[0].hidden = false
-    vai.textContent = 'Vedi avvisi'
-    function puntaProvincia() {
-      vai.href = provincia.value
-        ? 'https://cattedra.pages.dev/provincia/' + provincia.value + '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
-        : interpelli
-      if (!sigla || sigla.textContent === provincia.value) return
-      sigla.textContent = provincia.value
-      cerchio.getAnimations?.().forEach(tratto => tratto.cancel())
-      if (provincia.value && !ridotto.matches) {
-        cerchio.animate?.([{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }],
-          { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' })
-      }
-    }
-    provincia.addEventListener('change', puntaProvincia)
-    puntaProvincia()
-
     const schermate = {
-      oggi: ['Oggi', 'Scegli la provincia e vedi gli interpelli aperti.', 'Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli».'],
-      interpelli: ['Interpelli', 'Gli avvisi delle scuole, con filtri per provincia e classe.', 'Schermata Interpelli: il conteggio degli avvisi in tutta Italia, i filtri e il primo avviso in elenco.'],
-      graduatorie: ['Graduatorie', 'Le nomine lette dai bollettini, con il link all’atto.', 'Schermata Graduatorie, scheda Nomine: i filtri per provincia e classe di concorso.'],
-      punteggio: ['Punteggio', 'Il calcolo comincia dalla tua classe di concorso.', 'Schermata Punteggio, primo passo del calcolo: la scelta della classe di concorso.'],
-      scadenze: ['Scadenze', 'Date certe e date attese, con l’atto di riferimento.', 'Schermata Scadenze: la prossima tappa con l’atto di riferimento e la mobilità segnata come «Data attesa».']
+      oggi: 'Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli».',
+      interpelli: 'Schermata Interpelli: il conteggio degli avvisi in tutta Italia, i filtri e il primo avviso in elenco.',
+      graduatorie: 'Schermata Graduatorie, scheda Nomine: i filtri per provincia e classe di concorso.',
+      punteggio: 'Schermata Punteggio, primo passo del calcolo: la scelta della classe di concorso.',
+      scadenze: 'Schermata Scadenze: la prossima tappa con l’atto di riferimento e la mobilità segnata come «Data attesa».'
     }
     const schermata = document.getElementById('schermata')
-    const formatiOggi = schermata.srcset
-    const lavagna = document.getElementById('lavagna')
+    const formatiOggi = '/Cattedra/assets/app/oggi-360.webp 360w, /Cattedra/assets/app/oggi.webp 720w'
     const pulsanti = document.querySelectorAll('[data-screen]')
     pulsanti[0]?.closest('.screen-picker').removeAttribute('hidden')
     for (const pulsante of pulsanti) {
       pulsante.addEventListener('click', async () => {
-        const [titolo, riga, alt] = schermate[pulsante.dataset.screen]
+        const alt = schermate[pulsante.dataset.screen]
         const src = '/Cattedra/assets/app/' + pulsante.dataset.screen + '.webp'
         const srcset = pulsante.dataset.screen === 'oggi' ? formatiOggi : ''
         function cambia() {
           schermata.srcset = srcset
           schermata.src = src
           schermata.alt = alt
-          lavagna.firstElementChild.textContent = titolo
-          lavagna.lastElementChild.textContent = riga
           for (const altro of pulsanti) altro.setAttribute('aria-pressed', String(altro === pulsante))
         }
         if (ridotto.matches || !document.startViewTransition) return cambia()
@@ -391,9 +400,14 @@
 
     const saluto = document.getElementById('saluta')
     if (typeof Mascotte !== 'undefined') {
-      Mascotte.dock(saluto, 'Fibbia')
+      // Accompagna la lettura solo se fuori dalla colonna del testo c'è posto per lei e per la sua ×.
+      const margine = matchMedia('(min-width: 1456px)')
+      if (margine.matches) {
+        Mascotte.dock(saluto, 'Fibbia')
+        margine.addEventListener('change', () => document.querySelector('.mascotte-chiudi')?.click(), { once: true })
+      }
       Mascotte.anima(saluto, '/Cattedra/assets/fibbia-live.js', svg => {
-        svg.setAttribute('viewBox', '0 24 288 360')
+        svg.setAttribute('viewBox', '0 24 288 252')
         return FibbiaLive.buildFibbia(svg)
       }, ['wave', 'bravo', 'stamp', 'cheer'])
     }
