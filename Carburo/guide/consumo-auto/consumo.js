@@ -5,7 +5,9 @@
     const consumo = positivo(campi.distanza) / positivo(campi.litri)
     campi.consumo.value = consumo
     aggiorna()
-    if (risultato.textContent === '—') {
+    dettaglio.hidden = risultato.textContent !== '—'
+    if (!dettaglio.hidden) {
+      dettaglio.textContent = 'Controlla litri e chilometri.'
       risultato.textContent = ''
       chilometriAlLitro.textContent = ''
       return
