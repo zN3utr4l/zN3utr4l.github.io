@@ -223,7 +223,7 @@ test('la prima schermata è completa prima della scelta e senza JavaScript', () 
   const hero = html.match(/<section class="hero" id="interpelli"[^>]*>([\s\S]*?)<\/section>/)[1]
   const picker = hero.match(/<select id="provincia"[^>]*>([\s\S]*?)<\/select>/)[1]
   const provinces = [...picker.matchAll(/<option value="([A-Z]{2})">/g)].map(([, code]) => code)
-  assert.equal(provinces.length, 107)
+  assert.equal(provinces.length, 110, 'le province dell’app, Sardegna compresa')
   assert.equal(new Set(provinces).size, provinces.length)
   assert.match(hero, /<label class="[^"]*" for="provincia">[^<]+<\/label>/)
   assert.match(hero, /<h1[^>]*>[\s\S]*Insegno[\s\S]*e cerco supplenze[\s\S]*<span class="senza-js[^"]*">Cerco supplenze nella mia provincia</)
@@ -236,7 +236,7 @@ test('la prima schermata è completa prima della scelta e senza JavaScript', () 
 
   const links = [...hero.matchAll(/(<a\b[^>]*>)([^<]+)<\/a>/g)].map(([, tag, text]) => [text, attrs(tag).href])
   assert.deepEqual(links, [
-    ['Guarda tutti i posti aperti', app + '/interpelli?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'],
+    ['Guarda tutti gli interpelli aperti', app + '/interpelli?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'],
   ])
   assert.ok(html.includes('href="' + app + '/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra"'))
   assert.match(hero, /Gratis, senza account/)

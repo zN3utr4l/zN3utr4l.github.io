@@ -8,7 +8,7 @@ const interpelli = 'https://cattedra.pages.dev/interpelli?utm_source=sito&utm_me
 const pagina = sigla => 'https://cattedra.pages.dev/provincia/' + sigla + '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
 const adesso = Date.parse('2026-12-22T09:00:00Z')
 const nomi = { '': 'Scegli provincia', MI: 'Milano (MI)', BA: 'Bari (BA)', AO: "Valle d'Aosta/Vallée d'Aoste (AO)",
-  RM: 'Roma (RM)', TO: 'Torino (TO)', NA: 'Napoli (NA)', PA: 'Palermo (PA)' }
+  RM: 'Roma (RM)', TO: 'Torino (TO)', NA: 'Napoli (NA)', PA: 'Palermo (PA)', AN: 'Ancona (AN)', VS: 'Medio Campidano (VS)' }
 
 class Nodo {
   constructor(tag, testo = '') {
@@ -45,17 +45,17 @@ function apri(rispondi, ora = adesso) {
   Object.assign(nodi.provincia, { value: '', addEventListener: (_, azione) => { cambia = azione } })
   nodi.provincia.options = Object.entries(nomi).map(([value, textContent]) => ({ value, textContent }))
   nodi['vai-provincia'].href = interpelli
-  nodi['vai-provincia'].textContent = 'Guarda tutti i posti aperti'
+  nodi['vai-provincia'].textContent = 'Guarda tutti i interpelli aperti'
   nodi['nome-provincia'].textContent = 'una provincia'
   nodi['nome-materia'].textContent = 'qualsiasi materia'
   Object.assign(nodi.materia, { value: '', selectedOptions: [{ textContent: 'qualsiasi materia' }] })
   nodi.lavagna.append(new Nodo('p', 'Che cosa fa Cattedra'))
   const richieste = []
-  let orologio = 0, sveglie = []
+  let orologio = 0, sveglie = [], scarto = 0
   runInNewContext(script, {
     Intl, AbortController,
-    Date: class extends Date { static now() { return ora } },
-    document: { getElementById: id => nodi[id], createElement: tag => new Nodo(tag), createElementNS: (_, tag) => new Nodo(tag) },
+    Date: class extends Date { static now() { return ora + scarto } },
+    document: { visibilityState: 'visible', addEventListener: (_, azione) => { nodi.torna = azione }, getElementById: id => nodi[id], createElement: tag => new Nodo(tag), createElementNS: (_, tag) => new Nodo(tag) },
     matchMedia: () => ({ matches: true, addEventListener() {} }),
     requestAnimationFrame: disegna => { disegna() },
     setTimeout: (azione, attesa = 0) => { sveglie.push({ azione, quando: orologio + attesa }); return sveglie.at(-1) },
@@ -70,6 +70,7 @@ function apri(rispondi, ora = adesso) {
   return {
     nodi, richieste,
     get scritto() { return nodi.lavagna.textContent },
+    ritorna(ms) { scarto += ms; nodi.torna() },
     scegli(sigla) { nodi.provincia.value = sigla; cambia() },
     materia(gruppo) {
       nodi.materia.value = gruppo
@@ -104,12 +105,12 @@ test('scelta la provincia, tre righe nell’ordine di chiusura e il conto', asyn
     avviso('2026-12-22T12:00:00Z'), avviso('2026-12-29T09:00:00Z', 1, 'Pioltello', 'A021')] }]))
   p.scegli('MI')
   assert.equal(p.nodi['vai-provincia'].href, pagina('MI'))
-  assert.equal(p.nodi['vai-provincia'].attributi['aria-label'], 'Guarda tutti i posti aperti a Milano')
+  assert.equal(p.nodi['vai-provincia'].attributi['aria-label'], 'Guarda tutti i interpelli aperti a Milano')
   await p.passa(240)
-  assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['oggi, 13', 'domani, 9:30', 'mar 29, 10'])
+  assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['entro oggi alle\u00a013', 'entro domani alle\u00a09:30', 'entro martedì\u00a029 alle\u00a010'])
   assert.deepEqual(p.nodi.lavagna.tutti('cosa').map(n => n.textContent), ['18 ore a Rozzano', '14 ore a Milano', '1 ora a Pioltello'])
   assert.deepEqual(p.nodi.lavagna.tutti('caselle').map(n => n.tutti('piena').length), [18, 14, 1])
-  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, '7 posti aperti a Milano')
+  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, '7 interpelli aperti a Milano')
   const segni = p.nodi.lavagna.tutti('classe').map(n => n.figli[0]?.figli[0].attributi.href)
   assert.deepEqual(segni, ['/Cattedra/assets/segni.svg#subject-letters', '/Cattedra/assets/segni.svg#subject-maths', undefined])
 
@@ -126,15 +127,15 @@ test('scelta la provincia, tre righe nell’ordine di chiusura e il conto', asyn
 test('le righe già chiuse spariscono anche dal conto; le ore si leggono in Italia', async () => {
   const p = await risposta([{ province: 'MI', open: 3, next: [
     avviso('2026-12-22T09:00:00Z', 6, 'Chiuso'), avviso('2026-12-22T22:59:00Z'), avviso('2027-01-07T11:00:00Z')] }])
-  assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['oggi, 23:59', 'gio 7 gen, 12'])
-  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, '2 posti aperti a Milano')
+  assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['entro oggi alle\u00a023:59', 'entro giovedì\u00a07 gennaio alle\u00a012'])
+  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, '2 interpelli aperti a Milano')
   const chiusi = await risposta([{ province: 'MI', open: 1, next: [avviso('2026-12-21T09:00:00Z')] }])
-  assert.equal(chiusi.scritto, 'Adesso non vedo posti aperti a Milano.')
+  assert.equal(chiusi.scritto, 'Adesso non vedo interpelli aperti a Milano.')
 })
 
 test('se l’atto dà solo il giorno, la lavagna non inventa un’ora', async () => {
   const p = await risposta([{ province: 'MI', open: 2, next: [avviso('2026-12-22T22:59:59.999Z'), avviso('2026-12-23T22:59:59Z')] }])
-  assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['oggi', 'domani'])
+  assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['entro oggi', 'entro domani'])
 })
 
 test('ore, comune e classe mancanti si dichiarano o si tacciono', async () => {
@@ -144,17 +145,16 @@ test('ore, comune e classe mancanti si dichiarano o si tacciono', async () => {
     ['Aosta, ore non indicate', '12 ore, comune non indicato', 'Ore e comune non indicati'])
   assert.equal(p.nodi.lavagna.tutti('ignote').length, 2)
   assert.equal(p.nodi.lavagna.tutti('classe').length, 2)
-  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, "3 posti aperti in Valle d'Aosta")
+  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, "3 interpelli aperti in Valle d'Aosta")
 })
 
 test('senza «next», con una forma sbagliata o senza rete resta una frase vera, mai una riga', async () => {
-  const frase = 'I posti aperti a Milano li trovi nell’app, con la scadenza e l’avviso della scuola.'
+  const frase = 'Gli interpelli aperti a Milano li trovi nell’app, con la scadenza e l’avviso della scuola.'
   for (const [caso, provinces] of [
     ['senza next', [{ province: 'MI', count: 12 }]],
     ['provincia assente', [{ province: 'BA', open: 1, next: [avviso('2026-12-23T09:00:00Z')] }]],
     ['next non elenco', [{ province: 'MI', open: 1, next: { deadline: 1 } }]],
     ['conto non numero', [{ province: 'MI', open: '7', next: [avviso('2026-12-23T09:00:00Z')] }]],
-    ['righe illeggibili', [null, { province: 'MI', open: 4, next: [null, 3, avviso('domani'), avviso(12)] }]],
     ['province non elenco', { MI: 1 }],
     ['risposta 500', si => si({ ok: false })],
     ['non JSON', si => si({ ok: true, json: async () => JSON.parse('<') })],
@@ -172,11 +172,11 @@ test('dopo quattro secondi smette di aspettare e la scelta seguente riprova', as
   const p = apri(si => { if (risponde) elenco([{ province: 'BA', open: 1, next: [avviso('2026-12-23T09:00:00Z', 6, 'Bitonto')] }])(si) })
   p.scegli('MI')
   await p.passa(240)
-  assert.equal(p.scritto, 'Leggo i posti aperti a Milano…')
+  assert.equal(p.scritto, 'Leggo gli interpelli aperti a Milano…')
   await p.passa(3759)
-  assert.equal(p.scritto, 'Leggo i posti aperti a Milano…')
+  assert.equal(p.scritto, 'Leggo gli interpelli aperti a Milano…')
   await p.passa(1)
-  assert.match(p.scritto, /^I posti aperti a Milano li trovi nell’app/)
+  assert.match(p.scritto, /^Gli interpelli aperti a Milano li trovi nell’app/)
   risponde = true
   p.scegli('BA')
   await p.passa(240)
@@ -221,12 +221,12 @@ test('prima della scelta la lavagna somma i posti d’Italia e propone le cinque
   assert.equal(p.richieste.length, 0, 'la lettura parte dopo il primo disegno')
   await p.passa(0)
   assert.equal(p.richieste.length, 1)
-  assert.equal(p.nodi.italia.tutti('totale')[0].textContent, 'Oggi in Italia 7.198 posti aperti')
+  assert.equal(p.nodi.italia.tutti('totale')[0].textContent, 'Oggi in Italia 7.198 interpelli aperti')
   assert.deepEqual(proposte(p), ['Milano', 'Roma', 'Torino', 'Bari', 'Napoli'])
-  assert.match(p.nodi.italia.figli[1].figli[0].textContent, /^1\.199 posti aperti a Milano/)
+  assert.match(p.nodi.italia.figli[1].figli[0].textContent, /^1\.199 interpelli aperti a Milano/)
   assert.ok(!p.nodi.italia.hidden)
   assert.equal(p.nodi.provincia.value, 'MI')
-  assert.match(p.scritto, /1\.199 posti aperti a Milano/)
+  assert.match(p.scritto, /1\.199 interpelli aperti a Milano/)
 })
 
 test('una provincia toccata sulla lavagna si sceglie e riusa la stessa lettura', async () => {
@@ -236,7 +236,7 @@ test('una provincia toccata sulla lavagna si sceglie e riusa la stessa lettura',
   assert.equal(p.nodi.provincia.value, 'RM')
   assert.equal(p.nodi['vai-provincia'].href, pagina('RM'))
   await p.passa(240)
-  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, '900 posti aperti a Roma')
+  assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, '900 interpelli aperti a Roma')
   assert.equal(p.richieste.length, 1)
 })
 
@@ -264,7 +264,7 @@ test('se la scelta arriva prima del conto, la risposta vince e il conto rimane i
   await p.passa(240)
   arriva()
   await p.passa(0)
-  assert.match(p.scritto, /900 posti aperti a Roma$/)
+  assert.match(p.scritto, /900 interpelli aperti a Roma$/)
   assert.match(p.nodi.italia.textContent, /Oggi in Italia/)
 })
 
@@ -292,22 +292,22 @@ test('la materia chiede la bacheca una volta, scarta altre materie e riusa i dat
   assert.doesNotMatch(p.scritto, /Materia errata|Lettere Milano/)
   p.materia('letters')
   await p.passa(0)
-  assert.match(p.scritto, /non vedo posti aperti a Roma/)
+  assert.match(p.scritto, /non vedo interpelli aperti a Roma/)
   p.materia('')
   await p.passa(0)
-  assert.match(p.scritto, /900 posti aperti a Roma/)
+  assert.match(p.scritto, /900 interpelli aperti a Roma/)
   assert.deepEqual(p.richieste.map(r => [r.url.split('/').at(-1), r.opzioni.credentials]), [
     ['index.json', 'omit'], ['bacheca.json', 'omit']
   ])
 })
 
 test('bacheca assente, scaduta nelle righe, di altra versione o in timeout', async () => {
-  for (const [bacheca, messaggio] of [
-    [si => si({ ok: false }), /Il filtro per materia/],
-    [elenco([], 2), /Il filtro per materia/],
-    [() => {}, /Il filtro per materia/],
+  for (const [bacheca, messaggio, letture = 3] of [
+    [si => si({ ok: false }), /non riesco a leggere gli avvisi per materia/],
+    [elenco([], 2), /non riesco a leggere gli avvisi per materia/],
+    [() => {}, /non riesco a leggere gli avvisi per materia/],
     [elenco([{ province: 'MI', groups: { letters: { open: 1, next: [avviso('2026-12-22T09:00:00Z')] } } }]),
-      /non vedo posti aperti/],
+      /non vedo interpelli aperti/, 2],
   ]) {
     const p = apri((si, no, url) => (url.endsWith('index.json') ? elenco(quattro) : bacheca)(si, no))
     await p.passa(0)
@@ -318,7 +318,7 @@ test('bacheca assente, scaduta nelle righe, di altra versione o in timeout', asy
     assert.equal(p.nodi.lavagna.tutti('quando').length, 0)
     p.materia('maths')
     await p.passa(0)
-    assert.equal(p.richieste.length, 2)
+    assert.equal(p.richieste.length, letture, 'una lettura non riuscita si riprova')
   }
 })
 
@@ -343,6 +343,7 @@ test('il totale combina e annulla le tre aggiunte senza sostituire le cifre immu
   runInNewContext(score, {
     Intl, document: { getElementById: id => nodi[id], createElementNS: () => path() },
     CSS: { supports: () => false }, matchMedia: () => ({ matches: true, addEventListener() {} }),
+    addEventListener() {}, location: { hash: '' },
     IntersectionObserver: class { observe() {} }, cancelAnimationFrame() {},
   })
   assert.ok(voci.every(voce => !voce.disabled))
@@ -361,6 +362,47 @@ test('la scelta ripristinata dal browser si scrive da sola, con una sola lettura
   p.nodi.provincia.value = 'RM'
   await p.passa(0)
   await p.passa(240)
-  assert.match(p.scritto, /900 posti aperti a Roma$/)
+  assert.match(p.scritto, /900 interpelli aperti a Roma$/)
   assert.equal(p.richieste.length, 1)
+})
+
+test('un conto senza orari verificati si dice, e una materia che la bacheca non nomina vale zero', async () => {
+  const p = apri((si, _, url) => (url.endsWith('index.json')
+    ? elenco([{ province: 'AN', open: 27, next: [] }, { province: 'VS', open: 1, next: [] }])
+    : elenco([{ province: 'AN', groups: {} }]))(si))
+  p.scegli('AN')
+  await p.passa(240)
+  assert.equal(p.scritto, '27 interpelli aperti ad Ancona. Nell’app trovi le scadenze e l’avviso di ogni scuola.')
+  const illeggibili = await risposta([null, { province: 'MI', open: 4, next: [null, 3, avviso('domani'), avviso(12)] }])
+  assert.match(illeggibili.scritto, /^4 interpelli aperti a Milano\./)
+  assert.equal(illeggibili.nodi.lavagna.tutti('quando').length, 0)
+  p.scegli('VS')
+  await p.passa(240)
+  assert.match(p.scritto, /^1 interpello aperto nel Medio Campidano\./)
+  p.scegli('AN')
+  p.materia('music')
+  await p.passa(240)
+  assert.equal(p.scritto, 'Adesso non vedo interpelli aperti ad Ancona.')
+})
+
+test('una scheda ripresa dopo ore rilegge l’elenco; dopo un minuto no', async () => {
+  const p = apri(elenco(quattro))
+  await p.passa(0)
+  p.scegli('RM')
+  await p.passa(240)
+  p.ritorna(60e3)
+  await p.passa(0)
+  assert.equal(p.richieste.length, 1)
+  p.ritorna(3 * 36e5)
+  await p.passa(0)
+  assert.equal(p.richieste.length, 2)
+  assert.match(p.scritto, /900 interpelli aperti a Roma$/)
+})
+
+test('la risposta d’esempio non si annuncia: la lavagna parla solo dopo una scelta', async () => {
+  const p = apri(elenco(quattro))
+  await p.passa(0)
+  assert.equal(p.nodi.lavagna.getAttribute('aria-live'), null)
+  p.scegli('RM')
+  assert.equal(p.nodi.lavagna.getAttribute('aria-live'), 'polite')
 })

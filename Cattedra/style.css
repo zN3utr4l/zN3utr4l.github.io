@@ -165,6 +165,9 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 .js .risposta { min-height: 10.25rem; }
 #lavagna { position: relative; min-width: 0; }
 .scritta-prima { position: absolute; inset: 0 0 auto; pointer-events: none; }
+/* Il posto del conto è suo da subito: quando arriva, il bottone sotto non si sposta. */
+.js .italia { min-height: 5rem; }
+.js .italia[hidden] { display: block !important; visibility: hidden; }
 .italia { width: min(760px, 100% - clamp(120px, 20vw, 310px)); }
 .totale { color: var(--chalk); font: 700 1.5rem/1.15 var(--display); letter-spacing: -.01em; }
 .province { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .3rem; padding: 0; list-style: none; }
@@ -174,10 +177,12 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 .province .ic { width: 14px; height: 14px; stroke-width: 2.2; }
 .province button:hover .provincia { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .lead { max-width: 34em; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.5; }
+#punteggio { scroll-margin-top: calc(var(--chalk-rail) - 28px); }
+.hero .lead { margin-top: clamp(12px, 2svh, 20px); }
 .frase, .conto { position: relative; color: var(--chalk); font: 700 1.35rem/1.2 var(--display); letter-spacing: -.01em; }
 .frase a { color: var(--chalk-gold); }
 .posti { padding: 0; list-style: none; }
-.posti li { position: relative; display: grid; grid-template-columns: minmax(7rem, 19%) minmax(0, 1fr) auto; align-items: baseline; gap: .8rem; padding-block: .35rem; }
+.posti li { position: relative; display: grid; grid-template-columns: minmax(9.5rem, 38%) minmax(0, 1fr) auto; align-items: baseline; gap: .8rem; padding-block: .35rem; }
 .quando, .cosa { font: 700 clamp(1.15rem, 1.9vw, 1.69rem)/1.12 var(--display); letter-spacing: -.005em; }
 .quando { color: var(--chalk-gold); font-variant-numeric: tabular-nums; }
 .cosa { color: var(--chalk); overflow-wrap: anywhere; }
@@ -194,6 +199,7 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 #saluta :is(img, svg) { object-fit: cover; object-position: top; }
 .mensola, .closing { border-top: 14px solid var(--wood-light); }
 .mensola { border-color: var(--wood-light); background: linear-gradient(var(--wood), #e8a04a 2px, #cf8630); }
+.mensola :focus-visible { outline-color: var(--ink); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; min-height: 98px; padding-block: 14px; color: #2b1a06; font-weight: 600; }
 .hero-actions .button { background: var(--ink); color: #fff; }
 .hero-actions .button:hover { background: #243963; }
@@ -457,7 +463,9 @@ article section:target > h2 { text-decoration: underline var(--margin-ink); text
 @media print {
   .chalk-progress, body:has(.policy)::before, .mast nav, .rail, .hero-actions, .fibbia-slot, .screen-picker, .strap, video, footer nav { display: none; }
   .reading { display: block; }
-  .mast, .board, .article-head, .banda, .closing, .tool, .mensola { background: white; color: black; }
+  .mast, .board, .lavagna-gps, .article-head, .banda, .closing, .tool, .mensola { background: white; color: black; }
+  .lavagna-gps :is(h2, h3, p, dt, dd, button, strong) { color: black; }
+  .lavagna-gps path { stroke: black; }
   .gesso { filter: none; }
   .mast .wordmark, .board h1, .scelta, .lead, .frase, .conto, .quando, .cosa, .classe, .article-head :is(h1, a, .lead), .closing :is(h2, p) { color: black; }
   .article-head, .mensola, .closing, footer { border: 0; }

@@ -3,6 +3,7 @@
 {
   const FEED = 'https://cattedra.pages.dev/feed/v1/'
   const ATTESA = 4000
+  const FRESCO = 10 * 60e3
   const SEGNI = '/Cattedra/assets/segni.svg#'
 
   // Classe di concorso → segno: stessa tabella di packages/core/src/subjects/groups.ts nell'app.
@@ -44,20 +45,20 @@
   const prima = { nome: nome.textContent, href: vai.href, lavagna: [...lavagna.children] }
 
   const giorno = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' })
-  const orologio = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: 'numeric',
-    month: 'short', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
+  const orologio = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'long', day: 'numeric',
+    month: 'long', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
   const parti = istante => Object.fromEntries(orologio.formatToParts(istante).map(({ type, value }) => [type, value]))
 
-  // «oggi, 13», «domani, 9:30», «mar 29, 10»; il mese compare solo se non è quello in corso.
+  // «entro oggi alle 13», «entro martedì 29 alle 10»; il mese compare solo se non è quello in corso.
   function scadenza(istante, adesso) {
     const { weekday, day, month, hour, minute } = parti(istante)
     const distanza = (Date.parse(giorno.format(istante)) - Date.parse(giorno.format(adesso))) / 864e5
-    const data = distanza === 0 ? 'oggi' : distanza === 1 ? 'domani'
-      : `${weekday} ${day}${month === parti(adesso).month ? '' : ' ' + month}`
+    const data = 'entro ' + (distanza === 0 ? 'oggi' : distanza === 1 ? 'domani'
+      : `${weekday}\u00a0${day}${month === parti(adesso).month ? '' : ' ' + month}`)
     // 23:59:59 vuol dire che l'atto dà solo il giorno: un'ora sarebbe inventata.
     if (hour === '23' && minute === '59' && Math.floor(istante / 1000) % 60 === 59) return data
     const ora = Number(hour)
-    return `${data}, ${minute === '00' && ora ? ora : `${ora}:${minute}`}`
+    return `${data} ${ora === 1 ? 'all’' : 'alle\u00a0'}${minute === '00' && ora ? ora : `${ora}:${minute}`}`
   }
 
   const testo = valore => typeof valore === 'string' && valore.trim() ? valore.trim() : null
@@ -74,7 +75,7 @@
     return { quanti, righe: aperti.slice(0, 3) }
   }
 
-  // Il conto di tutta Italia e le province con più posti. Se manca anche una sola voce il totale non è vero: null.
+  // Il conto di tutta Italia e le province con più interpelli. Se manca anche una sola voce il totale non è vero: null.
   function nazione(indice, adesso) {
     const conti = indice?.provinces.map(voce => ({ sigla: voce?.province, posti: leggiVoce(voce, adesso) }))
     if (!conti?.every(({ posti }) => posti)) return null
@@ -100,7 +101,7 @@
     }
   }
 
-  let memoria, bacheca, indiceLetto, nazionale
+  let memoria, bacheca, indiceLetto, nazionale, lettoAlle
   function leggiIndice() {
     return memoria ??= leggiFeed('index').then(indice => {
       if (!indice) memoria = null
@@ -108,7 +109,16 @@
       nazionale = nazione(indice, Date.now())
       if (nazionale) scriviNazione(nazionale)
       else italia.hidden = true
+      lettoAlle = Date.now()
       return indice
+    })
+  }
+
+  // Una lettura non riuscita non resta: la scelta seguente riprova.
+  function leggiBacheca() {
+    return bacheca ??= leggiFeed('bacheca').then(letta => {
+      if (!letta) bacheca = null
+      return letta
     })
   }
 
@@ -161,16 +171,17 @@
   }
 
   const numero = quanti => quanti.toLocaleString('it-IT', { useGrouping: 'always' })
+  const conta = quanti => `${numero(quanti)} ${quanti === 1 ? 'interpello aperto' : 'interpelli aperti'}`
 
   function scriviNazione({ quanti, prime }) {
     const conto = elemento('p', 'totale')
-    conto.append(elemento('span', 'gesso', `Oggi in Italia ${numero(quanti)} ${quanti === 1 ? 'posto aperto' : 'posti aperti'}`))
+    conto.append(elemento('span', 'gesso', `Oggi in Italia ${conta(quanti)}`))
     const elenco = elemento('ul', 'province')
     elenco.append(...prime.map(({ sigla, posti }) => {
       const voce = elemento('li', '')
       const tasto = elemento('button', '')
       tasto.type = 'button'
-      tasto.append(elemento('strong', '', numero(posti.quanti)), elemento('span', 'sr-only', ` posti aperti ${dove(sigla)}`),
+      tasto.append(elemento('strong', '', numero(posti.quanti)), elemento('span', 'sr-only', ` interpelli aperti ${dove(sigla)}`),
         elemento('span', 'provincia', nomeDi(sigla)), segno('chevron'))
       tasto.children[2].setAttribute('aria-hidden', 'true')
       tasto.addEventListener('click', ({ detail }) => {
@@ -188,21 +199,23 @@
   function risposta(indice, sigla, luogo, gruppo, adesso) {
     const voce = indice?.provinces.find(una => una?.province === sigla)
     const gruppi = voce?.groups
-    const dati = gruppo ? (gruppi && Object.hasOwn(gruppi, gruppo) ? gruppi[gruppo] : null) : voce
+    // Nella bacheca compaiono solo le materie che hanno almeno un avviso.
+    const dati = !gruppo ? voce : gruppi && typeof gruppi === 'object' ? (Object.hasOwn(gruppi, gruppo) ? gruppi[gruppo] : { open: 0, next: [] }) : null
     const letti = leggiVoce(dati, adesso, gruppo)
     if (!letti || (letti.quanti && !letti.righe.length)) {
-      if (!gruppo) return [elemento('p', 'frase', `I posti aperti ${luogo} li trovi nell’app, con la scadenza e l’avviso della scuola.`)]
-      const frase = elemento('p', 'frase', 'Il filtro per materia è disponibile nell’app. ')
-      const link = elemento('a', '', sigla ? `Apri gli interpelli ${luogo}` : 'Apri gli interpelli')
+      if (letti) return [elemento('p', 'frase', `${conta(letti.quanti)} ${luogo}. Nell’app trovi le scadenze e l’avviso di ogni scuola.`)]
+      if (!gruppo) return [elemento('p', 'frase', `Gli interpelli aperti ${luogo} li trovi nell’app, con la scadenza e l’avviso della scuola.`)]
+      const frase = elemento('p', 'frase', 'Adesso non riesco a leggere gli avvisi per materia. ')
+      const link = elemento('a', 'testo', sigla ? `Apri gli interpelli ${luogo}` : 'Apri gli interpelli')
       link.href = vai.href
       frase.append(link)
       return [frase]
     }
     const { quanti, righe } = letti
-    if (!quanti) return [elemento('p', 'frase', `Adesso non vedo posti aperti ${luogo}.`)]
+    if (!quanti) return [elemento('p', 'frase', `Adesso non vedo interpelli aperti ${luogo}.`)]
     const elenco = elemento('ul', 'posti')
     elenco.append(...righe.map(una => riga(una, adesso)))
-    const conto = elemento('p', 'conto', `${numero(quanti)} ${quanti === 1 ? 'posto aperto' : 'posti aperti'} ${luogo}`)
+    const conto = elemento('p', 'conto', `${conta(quanti)} ${luogo}`)
     return [elenco, conto]
   }
 
@@ -273,7 +286,8 @@
   const opzione = sigla => opzioni.get(sigla)
   const opzioni = new Map([...provincia.options].filter(({ value }) => value).map(opzione => [opzione.value, opzione]))
   const nomeDi = sigla => opzione(sigla).textContent.replace(/(\/.*)? \([A-Z]{2}\)$/, '')
-  const dove = sigla => sigla ? `${{ AO: 'in', SU: 'nel' }[sigla] ?? 'a'} ${nomeDi(sigla)}` : 'nella tua provincia'
+  const DAVANTI = { AO: 'in', OG: 'in', OT: 'in', VS: 'nel', CI: 'nel', VB: 'nel' }
+  const dove = sigla => sigla ? `${DAVANTI[sigla] ?? (/^A/.test(nomeDi(sigla)) ? 'ad' : 'a')} ${nomeDi(sigla)}` : 'nella tua provincia'
 
   function segnaProvincia(sigla, luogo) {
     vai.href = sigla
@@ -306,10 +320,10 @@
       scrittaPer = undefined
       return
     }
-    const lettura = gruppo ? bacheca ??= leggiFeed('bacheca') : leggiIndice()
+    const lettura = gruppo ? leggiBacheca() : leggiIndice()
     const conserva = (scrittaPer === gruppo || (!gruppo && scrittaPer === undefined)) && !!indiceLetto
     if (!conserva && (gruppo || !indiceLetto)) {
-      lavagna.replaceChildren(elemento('p', 'frase', `Leggo i posti aperti ${luogo}…`))
+      lavagna.replaceChildren(elemento('p', 'frase', `Leggo gli interpelli aperti ${luogo}…`))
     }
     const indice = await lettura
     if (mio !== turno) return
@@ -327,10 +341,24 @@
 
   function cambiaProvincia() {
     provinciaScelta = true
+    annuncia()
     scegli()
   }
   provincia.addEventListener('change', cambiaProvincia)
-  sceltaMateria.addEventListener('change', scegli)
+  sceltaMateria.addEventListener('change', () => {
+    annuncia()
+    scegli()
+  })
+  // La risposta d'esempio non si annuncia: parla solo a chi ha scelto.
+  function annuncia() { lavagna.setAttribute('aria-live', 'polite') }
+
+  // Una scheda lasciata aperta non mostra scadenze di ieri.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !lettoAlle || Date.now() - lettoAlle < FRESCO) return
+    memoria = bacheca = null
+    leggiIndice()
+    if (provincia.value || sceltaMateria.value) scegli()
+  })
 
   async function apri() {
     if (provincia.value) provinciaScelta = true

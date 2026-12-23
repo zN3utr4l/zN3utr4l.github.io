@@ -193,5 +193,14 @@
     ferma()
     adatta()
   })
+  // Chi arriva dal menu trova la somma già scritta; chi scorre la vede scriversi.
+  function arriva() {
+    if (location.hash !== '#punteggio' || usato) return
+    usato = true
+    cancelAnimationFrame(frame)
+    disegna(1)
+  }
+  addEventListener('hashchange', arriva)
   adatta()
+  arriva()
 }
