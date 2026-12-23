@@ -6,6 +6,12 @@ const root = new URL('../', import.meta.url)
 const origin = 'https://zn3utr4l.github.io'
 const labels = ['Instagram', 'Facebook', 'YouTube', 'TikTok']
 
+function jsonLd(html, page) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  assert.ok(blocks.length, page + ' senza JSON-LD')
+  return blocks.map(([, json]) => JSON.parse(json))
+}
+
 for (const [site, instagram, facebook, youtube, tiktok] of [
   ['PumpLog', 'pumplog.app', 'pumplogapp/', 'pumplogapp', 'pumplog.app'],
   ['Carburo', 'carburo.app', 'carburoapp/', 'carburoapp', 'carburo.app'],
@@ -28,8 +34,7 @@ for (const [site, instagram, facebook, youtube, tiktok] of [
       assert.equal(content.replace(/<svg\b[\s\S]*?<\/svg>/, '').trim(), labels[index])
     }
 
-    for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-      const data = JSON.parse(json)
+    for (const data of jsonLd(html, site)) {
       for (const item of data['@graph'] ?? [data]) {
         if (['Organization', 'SoftwareApplication', 'WebApplication'].includes(item['@type'])) {
           assert.deepEqual(item.sameAs, profiles)
@@ -94,7 +99,9 @@ test('Il favicon di Carburo è l’icona 512 × 512 di Play, non una copia ridot
 test('La radice ha una sitemap dichiarata in robots.txt e un WebPage JSON-LD', () => {
   assert.match(readFileSync(new URL('sitemap.xml', root), 'utf8'), /<loc>https:\/\/zn3utr4l\.github\.io\/<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/)
   assert.match(readFileSync(new URL('robots.txt', root), 'utf8'), /^Sitemap: https:\/\/zn3utr4l\.github\.io\/sitemap\.xml$/m)
-  assert.match(readFileSync(new URL('index.html', root), 'utf8'), /"@type":"WebPage"[^<]*"inLanguage":"it"/)
+  const [page] = jsonLd(readFileSync(new URL('index.html', root), 'utf8'), 'index.html')
+  assert.equal(page['@type'], 'WebPage')
+  assert.equal(page.inLanguage, 'it')
 })
 
 test('Le guide Cattedra dichiarano datePublished e Fibbia ha una posa statica locale', () => {
@@ -113,7 +120,7 @@ test('La sitemap radice elenca home e landing delle tre app una volta, e la home
 
   const html = readFileSync(new URL('index.html', root), 'utf8')
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'))
-  for (const dir of ['Carburo/', 'PumpLog/', 'Cattedra/']) assert.ok(main.includes('href="' + dir + '"'), dir)
+  for (const dir of ['Carburo/', 'PumpLog/', 'Cattedra/', '/portfolio/']) assert.ok(main.includes('href="' + dir + '"'), dir)
   const targets = ['Carburo/strumenti/costo-carburante-viaggio/', 'PumpLog/strumenti/calcolo-massimale/', 'Cattedra/guide/punteggio-gps/']
   const section = main.match(/<nav class="entry"[\s\S]*?<\/nav>/)?.[0] ?? ''
   assert.deepEqual([...section.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href), targets)
@@ -124,5 +131,36 @@ test('La sitemap radice elenca home e landing delle tre app una volta, e la home
   }
   for (const sitemap of ['PumpLog', 'Carburo', 'Cattedra', 'portfolio']) {
     assert.ok(statSync(new URL(sitemap + '/sitemap.xml', root)).isFile(), sitemap)
+  }
+})
+
+test('404.html è italiana, autonoma, non indicizzata e porta alle quattro sezioni', () => {
+  const html = readFileSync(new URL('404.html', root), 'utf8')
+  assert.match(html, /<html lang="it">/)
+  assert.match(html, /<title>Pagina non trovata<\/title>/)
+  assert.match(html, /<meta name="robots" content="noindex">/)
+  assert.match(html, /<style>[\s\S]*prefers-color-scheme:\s*dark[\s\S]*<\/style>/)
+  assert.doesNotMatch(html, /<script|<img|<link[^>]*rel="stylesheet"|@import|url\(/)
+  assert.deepEqual([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href),
+    ['/', '/Carburo/', '/PumpLog/', '/Cattedra/', '/portfolio/', '/portfolio/'])
+  assert.match(html, /<p lang="en">[^<]*<a href="\/portfolio\/">/)
+})
+
+test('Le pagine di Promo Studio hanno foglio, canonical e anteprima propri e si collegano tra loro', () => {
+  const css = readFileSync(new URL('social/style.css', root), 'utf8')
+  assert.doesNotMatch(css, /url\(|@import/)
+  for (const [name, other] of [['privacy.html', 'terms.html'], ['terms.html', 'privacy.html']]) {
+    const html = readFileSync(new URL('social/' + name, root), 'utf8')
+    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(([, href]) => href), ['style.css'], name)
+    const url = origin + '/social/' + name
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '">'), name)
+    assert.ok(html.includes('<meta property="og:url" content="' + url + '">'), name)
+    for (const key of ['title', 'description']) assert.match(html, new RegExp('<meta property="og:' + key + '" content="[^"]+">'), name)
+    assert.ok(html.includes('<meta property="og:image" content="' + origin + '/og.png">'), name)
+    assert.ok(statSync(new URL('og.png', root)).isFile())
+    assert.match(html, /<span class="logo">Promo Studio<i>\.<\/i><\/span>/, name)
+    assert.match(html, /<a href="\.\.\/">Home<\/a>/, name)
+    assert.ok(html.includes('<a href="' + other + '">'), name)
+    assert.doesNotMatch(html, /PumpLog\/|Carburo\/|Cattedra\//, name)
   }
 })

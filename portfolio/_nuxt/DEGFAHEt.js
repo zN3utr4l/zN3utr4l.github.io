@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{D as e,M as t,R as n,V as r,Z as i}from"#entry";import{i as a}from"./D1D07Kao.js";var o=[`href`,`download`],s=Object.assign(a(t({__name:`Button`,props:{href:{},variant:{},download:{type:Boolean}},setup(t){return(a,s)=>(n(),e(`a`,{href:t.href,download:t.download||void 0,class:i([`btn`,`btn--${t.variant??`primary`}`])},[r(a.$slots,`default`,{},void 0,!0)],10,o))}}),[[`__scopeId`,`data-v-df579417`]]),{__name:`UiButton`});export{s as t};
