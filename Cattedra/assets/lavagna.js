@@ -54,6 +54,8 @@
     const distanza = (Date.parse(giorno.format(istante)) - Date.parse(giorno.format(adesso))) / 864e5
     const data = distanza === 0 ? 'oggi' : distanza === 1 ? 'domani'
       : `${weekday} ${day}${month === parti(adesso).month ? '' : ' ' + month}`
+    // 23:59:59 vuol dire che l'atto dà solo il giorno: un'ora sarebbe inventata.
+    if (hour === '23' && minute === '59' && Math.floor(istante / 1000) % 60 === 59) return data
     const ora = Number(hour)
     return `${data}, ${minute === '00' && ora ? ora : `${ora}:${minute}`}`
   }

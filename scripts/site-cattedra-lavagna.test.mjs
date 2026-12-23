@@ -132,6 +132,11 @@ test('le righe già chiuse spariscono anche dal conto; le ore si leggono in Ital
   assert.equal(chiusi.scritto, 'Adesso non vedo posti aperti a Milano.')
 })
 
+test('se l’atto dà solo il giorno, la lavagna non inventa un’ora', async () => {
+  const p = await risposta([{ province: 'MI', open: 2, next: [avviso('2026-12-22T22:59:59.999Z'), avviso('2026-12-23T22:59:59Z')] }])
+  assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['oggi', 'domani'])
+})
+
 test('ore, comune e classe mancanti si dichiarano o si tacciono', async () => {
   const p = await risposta([{ province: 'AO', open: 3, next: [avviso('2026-12-23T09:00:00Z', null, 'Aosta', null),
     avviso('2026-12-23T10:00:00Z', 12, null), avviso('2026-12-23T11:00:00Z', null, null)] }], 'AO')
