@@ -149,10 +149,11 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 .senza-js, .js .con-js { display: inline; }
 .con-js, .js .senza-js { display: none; }
 .js .sr-only.con-js { display: block; }
-.scelta { position: relative; display: inline-block; max-width: 100%; min-height: 48px; color: var(--chalk-gold); border-bottom: .045em solid; overflow-wrap: anywhere; }
+.scelta { position: relative; display: inline-block; max-width: 100%; padding-inline-end: .42em; min-height: 48px; color: var(--chalk-gold); border-bottom: .045em solid; overflow-wrap: anywhere; }
 .nome { position: relative; }
-.scelta .ic { width: .3em; height: .3em; margin-inline: .12em .06em; vertical-align: .13em; stroke-width: 2.6; }
+.scelta .ic { width: .3em; height: .3em; margin-inline: .12em -.42em; vertical-align: .13em; stroke-width: 2.6; }
 .scelta:has([data-lungo="true"]) { font-size: .73em; }
+/* La freccetta sta nel margine riservato: non va mai a capo da sola. */
 /* Il select vero copre le parole scritte: nome lungo a capo, tocco e tastiera del sistema. */
 .scelta select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 48px; opacity: 0; font: inherit; font-size: 1rem; cursor: pointer; }
 .scelta select option { color: var(--ink); }
@@ -382,7 +383,7 @@ article section:target > h2 { text-decoration: underline var(--margin-ink); text
   .quando { grid-row: span 2; }
   .dettagli { grid-column: 2; }
   .caselle { display: flex; flex-wrap: wrap; }
-  .italia { width: 100%; }
+  .italia { width: 100%; padding-bottom: 1rem; }
   .province { gap: 0 .75rem; }
   .province li:nth-child(n+4) { display: none; }
   .fibbia-slot { width: 116px; right: -12px; }
