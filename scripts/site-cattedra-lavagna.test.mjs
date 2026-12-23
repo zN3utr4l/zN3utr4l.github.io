@@ -207,6 +207,17 @@ test('il testo dell’elenco resta testo', async () => {
   assert.equal(p.nodi.lavagna.tutti('classe')[0].figli.length, 0)
 })
 
+test('la lavagna scrive comuni e posti come li dice chi insegna', async () => {
+  const p = await risposta([{ province: 'MI', open: 3, next: [
+    avviso('2026-12-23T09:00:00Z', null, 'MILANO', 'EEEE'),
+    avviso('2026-12-24T09:00:00Z', 12, "REGGIO NELL'EMILIA", 'ADSS'),
+    avviso('2026-12-24T10:00:00Z', 18, 'CIVITELLA IN VAL DI CHIANA', 'A022')
+  ] }])
+  assert.deepEqual(p.nodi.lavagna.tutti('cosa').map(n => n.testo),
+    ['Milano, ore non indicate', '12 ore a Reggio nell’Emilia', '18 ore a Civitella in Val di Chiana'])
+  assert.deepEqual(p.nodi.lavagna.tutti('classe').map(n => n.testo), ['primaria', 'sostegno superiori', 'A022'])
+})
+
 const quattro = [
   { province: 'MI', open: 1200, next: [avviso('2026-12-22T08:00:00Z'), avviso('2026-12-23T09:00:00Z')] },
   { province: 'BA', open: 40, next: [avviso('2026-12-22T08:00:00Z')] },

@@ -31,6 +31,15 @@
   const materia = new Map(Object.entries(MATERIE)
     .flatMap(([segno, classi]) => classi.split(' ').map(classe => [classe, segno])))
 
+  // Le sigle dei posti senza numero dicono poco: qui si leggono a parole.
+  const POSTI = { AAAA: 'infanzia', EEEE: 'primaria', PPPP: 'educatore', ADAA: 'sostegno infanzia', ADEE: 'sostegno primaria',
+    ADMM: 'sostegno medie', ADSS: 'sostegno superiori' }
+
+  // I comuni del registro sono tutti maiuscoli: «REGGIO NELL'EMILIA» diventa «Reggio nell’Emilia».
+  const comune = luogo => !luogo || luogo !== luogo.toUpperCase() ? luogo : luogo.toLowerCase().replaceAll("'", '’')
+    .replace(/\p{L}+/gu, (parola, inizio) => inizio && /^(?:a|al|alla|con|d|da|dal|de|dei|del|dell|della|delle|di|e|ed|in|la|le|li|nel|nell|nella|sul|sull|sulla)$/.test(parola)
+      ? parola : parola[0].toUpperCase() + parola.slice(1))
+
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
   const provincia = document.getElementById('provincia')
   const sceltaMateria = document.getElementById('materia')
@@ -69,7 +78,7 @@
     const prossimi = voce.next
       .filter(avviso => typeof avviso?.deadline === 'string' && !Number.isNaN(Date.parse(avviso.deadline)))
       .map(({ deadline, hours, place, code }) => ({ chiude: Date.parse(deadline),
-        ore: Number.isFinite(hours) && hours > 0 ? hours : null, luogo: testo(place), classe: testo(code) }))
+        ore: Number.isFinite(hours) && hours > 0 ? hours : null, luogo: comune(testo(place)), classe: testo(code) }))
     const aperti = prossimi.filter(({ chiude, classe }) => chiude > adesso && (!gruppo || materia.get(classe) === gruppo)).sort((a, b) => a.chiude - b.chiude)
     const quanti = Math.max(aperti.length, voce.open - (prossimi.length - aperti.length))
     return { quanti, righe: aperti.slice(0, 3) }
@@ -161,7 +170,7 @@
     const voce = elemento('li', 'riga-posto')
     const dettagli = elemento('span', 'dettagli')
     if (classe) {
-      const etichetta = elemento('span', 'classe', classe)
+      const etichetta = elemento('span', 'classe', POSTI[classe] ?? classe)
       if (materia.has(classe)) etichetta.prepend(segno('subject-' + materia.get(classe)))
       dettagli.append(etichetta)
     }
