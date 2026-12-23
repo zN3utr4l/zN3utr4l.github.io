@@ -121,6 +121,7 @@
       const pianifica = () => { frame ||= requestAnimationFrame(aggiorna) }
       addEventListener('scroll', pianifica, { passive: true, signal })
       addEventListener('resize', pianifica, { signal })
+      ridotto.addEventListener('change', pianifica, { signal })
       const osserva = new ResizeObserver(pianifica)
       osserva.observe(document.documentElement)
       osserva.observe(slot)
@@ -161,7 +162,18 @@
         slot.append(host)
         ancora.remove()
         chiudi.remove()
-        host.focus({ preventScroll: true })
+        const r = slot.getBoundingClientRect()
+        if (!host.disabled && r.bottom > 0 && r.top < innerHeight) return host.focus({ preventScroll: true })
+        // Lo slot è lontano: il focus resta dove si sta leggendo, sul titolo o link visibile più in alto.
+        let vicino, distanza = Infinity
+        for (const el of document.querySelectorAll('main :is(h1,h2,h3,a[href]), footer :is(h2,h3,a[href])')) {
+          const q = el.getBoundingClientRect()
+          if (!q.width || !q.height || q.bottom <= 0 || q.top >= innerHeight || q.right <= 0 || q.left >= innerWidth) continue
+          if (Math.abs(q.top) < distanza) { vicino = el; distanza = Math.abs(q.top) }
+        }
+        if (!vicino) return
+        if (vicino.tabIndex < 0) vicino.setAttribute('tabindex', '-1')
+        vicino.focus({ preventScroll: true })
       })
       aggiorna()
       prossimo()
