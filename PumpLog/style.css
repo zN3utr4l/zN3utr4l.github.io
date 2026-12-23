@@ -539,6 +539,11 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
   :root:has(.install-bar) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
   .mast { position: static; }
   .mast .store-nav { display: none; }
+  /* Chi arriva da una ricerca trova l’app subito. La sezione in cui sta è già nel percorso sotto la testata. */
+  :is(.guida, .strumento) .mast nav a:is([href$="#app"], [href*="#ghisa"]), .guida .mast nav a[href$="#guide"], .strumento .mast nav a[href$="#strumenti"] { display: none; }
+  :is(.guida, .strumento) .mast nav { margin-right: 0; }
+  :is(.guida, .strumento) .mast .store-nav { display: inline-flex; min-height: 48px; padding-inline: .875rem; font-size: .875rem; white-space: nowrap; }
+  :is(.guida, .strumento) .mast .store-nav span { display: none; }
   .mast-inner { flex-wrap: wrap; gap: 0 .5rem; min-height: 56px; }
   .mast .wordmark { gap: .45rem; font-size: 1.1875rem; }
   .mast .wordmark img { width: 30px; height: 30px; }
