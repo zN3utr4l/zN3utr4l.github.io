@@ -135,8 +135,8 @@
     "@graph": [
       {
         "@type": "VideoObject",
-        "name": "Cattedra in uso: consultazione di interpelli e nomine",
-        "description": "Una registrazione dello schermo mostra la consultazione degli interpelli e delle nomine in Cattedra.",
+        "name": "Cattedra in uso: dagli interpelli al punteggio",
+        "description": "Una registrazione dello schermo mostra gli interpelli del giorno, un avviso aperto e il punteggio in Cattedra.",
         "thumbnailUrl": "https://zn3utr4l.github.io/Cattedra/media/posters/preview-cattedra.avif",
         "uploadDate": "2026-12-03T12:00:00+01:00",
         "duration": "PT10.5S",
@@ -248,23 +248,23 @@
             <p>Per calcolare il tuo punteggio con titoli e servizi, <a href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra">apri Cattedra</a> e imposta il tuo profilo.</p>
           </div>
           <figure>
-            <img class="albo-photo albo-photo-provincia" src="/Cattedra/assets/esito/provincia-aperti.webp" width="412" height="915" loading="lazy" decoding="async" alt="Interpelli aperti a Torino con un esempio di sostegno alla primaria, quattro giorni per candidarsi e link all’atto della scuola.">
-            <figcaption class="albo-caption">Interpelli per provincia · Esempio con dati dimostrativi</figcaption>
+            <img class="albo-photo albo-photo-provincia" src="/Cattedra/assets/esito/provincia-aperti.webp" width="412" height="915" loading="lazy" decoding="async" alt="Pagina di Torino: sulla lavagna quanti interpelli sono aperti, sotto il registro dei primi in scadenza con giorno, scuola, classe e ore.">
+            <figcaption class="albo-caption">Gli interpelli aperti in una provincia, dal primo che scade</figcaption>
           </figure>
           <figure>
-            <img class="albo-photo" src="/Cattedra/assets/esito/voce-punteggio.webp" width="412" height="595" loading="lazy" decoding="async" alt="Voce A.1 del diploma tecnico con 15,50 punti, voto 83/110, sette scatti e fonte nell’Allegato A6, pagina 1.">
+            <img class="albo-photo" src="/Cattedra/assets/esito/voce-punteggio.webp" width="412" height="595" loading="lazy" decoding="async" alt="Voce A.1, diploma di istituto tecnico: 15,50 punti con voto 83 su 110, il conto degli scatti e la fonte, Allegato A6 pagina 1.">
             <figcaption class="albo-caption">Le voci del punteggio e la fonte</figcaption>
           </figure>
           <figure>
-            <img class="albo-photo" src="/Cattedra/assets/esito/avvisi-email-attivazione.webp" width="412" height="287" loading="lazy" decoding="async" alt="Richiesta di avvisi email ADEE a Torino, con link di conferma valido 48 ore e possibilità di riprovare dopo un’ora.">
+            <img class="albo-photo" src="/Cattedra/assets/esito/avvisi-email-attivazione.webp" width="412" height="287" loading="lazy" decoding="async" alt="Avvisi via email per la classe e le province scelte: il link di conferma vale 48 ore e si può richiedere dopo un’ora.">
             <figcaption class="albo-caption">Puoi ricevere via email i nuovi interpelli per la tua provincia e classe di concorso. <a class="testo" href="https://cattedra.pages.dev/interpelli?utm_source=sito&amp;utm_medium=anteprima&amp;utm_campaign=cattedra">Attiva gli avvisi nell’app</a></figcaption>
           </figure>
         </div>
       <figure class="app-preview">
-        <video id="anteprima-video" muted playsinline controls preload="none" loading="lazy" width="390" height="844" poster="/Cattedra/media/posters/preview-cattedra.avif" aria-label="Cattedra in uso: consultazione di interpelli e nomine">
+        <video id="anteprima-video" muted playsinline controls preload="none" loading="lazy" width="390" height="844" poster="/Cattedra/media/posters/preview-cattedra.avif" aria-label="Cattedra in uso: gli interpelli del giorno, un filtro, un avviso aperto e il punteggio">
           <source src="/Cattedra/media/previews/preview-cattedra.mp4" type="video/mp4">
         </video>
-        <figcaption><h3>Cattedra in uso: consultazione di interpelli e nomine</h3><time datetime="PT10.5S">0:11</time></figcaption>
+        <figcaption><h3>Cattedra in uso: dagli interpelli al punteggio</h3><time datetime="PT10.5S">0:11</time></figcaption>
       </figure>
     </section>
     <section class="wrap strumenti" id="strumenti" aria-labelledby="titolo-strumenti">
@@ -283,7 +283,7 @@
     </section>
     <section class="banda" aria-labelledby="titolo-dentro"><div class="wrap dentro">
         <h2 id="titolo-dentro">Guarda dentro l’app</h2>
-        <div class="phone"><img id="schermata" src="/Cattedra/assets/app/interpelli.webp" sizes="(max-width: 760px) 190px, 270px" width="720" height="1558" loading="lazy" decoding="async" alt="Schermata Interpelli: il conteggio degli avvisi in tutta Italia, i filtri e il primo avviso in elenco."></div>
+        <div class="phone"><img id="schermata" src="/Cattedra/assets/app/interpelli.webp" sizes="(max-width: 760px) 190px, 270px" width="720" height="1558" loading="lazy" decoding="async" alt="Schermata Interpelli: sulla lavagna quanti avvisi ci sono per la tua classe, sotto i filtri e il registro in ordine di scadenza."></div>
         <div class="screen-picker" hidden><div role="group" aria-labelledby="titolo-dentro">
           <button type="button" data-screen="oggi" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#home"/></svg><span><strong>Oggi</strong> <span>Scegli la provincia e vedi gli interpelli aperti.</span></span></button>
           <button type="button" data-screen="interpelli" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="/Cattedra/assets/segni.svg#work"/></svg><span><strong>Interpelli</strong> <span>Gli avvisi delle scuole, con filtri per provincia e classe.</span></span></button>
@@ -363,11 +363,11 @@
     const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
 
     const schermate = {
-      oggi: 'Schermata Oggi di Cattedra: la scelta della provincia e i pulsanti «Calcola punteggio» e «Cerca interpelli».',
-      interpelli: 'Schermata Interpelli: il conteggio degli avvisi in tutta Italia, i filtri e il primo avviso in elenco.',
-      graduatorie: 'Schermata Graduatorie, scheda Nomine: i filtri per provincia e classe di concorso.',
-      punteggio: 'Schermata Punteggio, primo passo del calcolo: la scelta della classe di concorso.',
-      scadenze: 'Schermata Scadenze: la prossima tappa con l’atto di riferimento e la mobilità segnata come «Data attesa».'
+      oggi: 'Schermata Oggi: sulla lavagna il primo interpello che chiude, sotto il registro degli avvisi per la tua classe.',
+      interpelli: 'Schermata Interpelli: sulla lavagna quanti avvisi ci sono per la tua classe, sotto i filtri e il registro in ordine di scadenza.',
+      graduatorie: 'Schermata Graduatorie, scheda Nomine: quante nomine sono state lette per la classe e la provincia, anno per anno.',
+      punteggio: 'Schermata Punteggio: la somma dei titoli scritta sulla lavagna e, sotto, che cosa puoi aggiungere.',
+      scadenze: 'Schermata Scadenze: la prossima data con l’atto di riferimento e i mesi in ordine, con le date attese segnate.'
     }
     const schermata = document.getElementById('schermata')
     const formatiOggi = '/Cattedra/assets/app/oggi-360.webp 360w, /Cattedra/assets/app/oggi.webp 720w'
