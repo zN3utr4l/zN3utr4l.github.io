@@ -410,13 +410,13 @@ test('il service worker conserva gli script degli strumenti e ignora l’àncora
 
 // Voci di menu copiate da lib/l10n/app_<lingua>.arb dell’app, e data di ogni informativa.
 const INFORMATIVE = {
-  it: ['Statistiche del sito', '22 dicembre 2026', 'Principale', 'Altro → Impostazioni → Segnalazioni di errore', 'Importo pedaggi da Autostrade', 'Impostazioni → Viaggi'],
-  en: ['Website statistics', '22 December 2026', 'Main', 'More → Settings → Error reports', 'Toll amounts from Autostrade', 'Settings → Trips'],
-  de: ['Website-Statistiken', '22. Dezember 2026', 'Hauptnavigation', 'Mehr → Einstellungen → Fehlerberichte', 'Mautbeträge von Autostrade', 'Einstellungen → Fahrten'],
-  es: ['Estadísticas del sitio', '22 de diciembre de 2026', 'Principal', 'Más → Ajustes → Informes de errores', 'Importes de peajes de Autostrade', 'Ajustes → Viajes'],
-  fr: ['Statistiques du site', '22 décembre 2026', 'Principale', 'Plus → Réglages → Rapports d’erreur<', 'Montants des péages via Autostrade', 'Réglages → Trajets'],
-  nl: ['Websitestatistieken', '22 december 2026', 'Hoofdnavigatie', 'Meer → Instellingen → Foutmeldingen', 'Tolbedragen van Autostrade', 'Instellingen → Ritten'],
-  pt: ['Estatísticas do site', '22 de dezembro de 2026', 'Principal', 'Mais → Definições → Relatórios de erros', 'Valores de portagens da Autostrade', 'Definições → Viagens'],
+  it: ['Statistiche del sito', '24 dicembre 2026', 'Principale', 'Altro → Impostazioni → Segnalazioni di errore', 'Importo pedaggi da Autostrade', 'Impostazioni → Viaggi'],
+  en: ['Website statistics', '24 December 2026', 'Main', 'More → Settings → Error reports', 'Toll amounts from Autostrade', 'Settings → Trips'],
+  de: ['Website-Statistiken', '24. Dezember 2026', 'Hauptnavigation', 'Mehr → Einstellungen → Fehlerberichte', 'Mautbeträge von Autostrade', 'Einstellungen → Fahrten'],
+  es: ['Estadísticas del sitio', '24 de diciembre de 2026', 'Principal', 'Más → Ajustes → Informes de errores', 'Importes de peajes de Autostrade', 'Ajustes → Viajes'],
+  fr: ['Statistiques du site', '24 décembre 2026', 'Principale', 'Plus → Réglages → Rapports d’erreur<', 'Montants des péages via Autostrade', 'Réglages → Trajets'],
+  nl: ['Websitestatistieken', '24 december 2026', 'Hoofdnavigatie', 'Meer → Instellingen → Foutmeldingen', 'Tolbedragen van Autostrade', 'Instellingen → Ritten'],
+  pt: ['Estatísticas do site', '24 de dezembro de 2026', 'Principal', 'Mais → Definições → Relatórios de erros', 'Valores de portagens da Autostrade', 'Definições → Viagens'],
 }
 const informativa = lingua => 'Carburo/privacy' + (lingua === 'it' ? '' : '-' + lingua) + '.html'
 
