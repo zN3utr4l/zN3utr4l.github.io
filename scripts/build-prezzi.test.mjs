@@ -108,17 +108,19 @@ test('rifiuta un CSV con la sola intestazione', () => {
   )
 })
 
-test('scarta le righe con prezzo non numerico o a zero', () => {
+test('scarta le righe con prezzo mancante o a zero', () => {
   const d = parseMediaRegionale([
     'Aggiornamento 28-08-2026',
     'REGIONE;TIPOLOGIA;EROGAZIONE;PREZZO MEDIO',
     'Lazio;Benzina;SELF;n.d.',
+    'Lazio;Metano;SERVITO;',
     'Lazio;Gasolio;SELF;0',
     'Lazio;GPL;SERVITO;0.733'
   ].join('\n'))
 
   assert.equal(d.prezzo('Lazio', 'Benzina', 'SELF'), null)
   assert.equal(d.prezzo('Lazio', 'Gasolio', 'SELF'), null)
+  assert.equal(d.prezzo('Lazio', 'Metano', 'SERVITO'), null)
   assert.equal(d.prezzo('Lazio', 'GPL', 'SERVITO'), 0.733)
 })
 
@@ -200,4 +202,49 @@ test('il rendering rifiuta un dataset senza data valida', () => {
   for (const data of [null, new Date('non valida')]) {
     assert.throws(() => renderPagina({ ...parseMediaRegionale(CSV), data }), /data.*valida/i)
   }
+})
+
+test('rifiuta un prezzo non numerico di un carburante noto', () => {
+  for (const prezzo of ['1,709', '1.709 €', '0.7.69']) {
+    assert.throws(() => parseMediaRegionale(CSV.replace('0.769', prezzo)), /non numerico: Abruzzo GPL SERVITO/)
+  }
+})
+
+test('non pubblica se una regione perde benzina o gasolio self', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'carburo-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = ['index.html', 'lombardia/index.html', 'sitemap.xml', 'medie.json']
+  const leggi = () => Promise.all(file.map(nome => readFile(join(dir, nome), 'utf8')))
+  await scriviPrezzi(CSV, dir)
+  const pubblicato = await leggi()
+  const nuovo = CSV.replace('28-08', '29-08')
+  for (const tipo of ['Benzina', 'Gasolio']) {
+    const riga = new RegExp('Lombardia;' + tipo + ';SELF;[\\d.]+')
+    for (const sostituto of ['', 'Lombardia;' + tipo + ';SELF;', 'Lombardia;' + tipo + ';SELF;0', 'Lombardia;' + tipo + ';SERVITO;2.200']) {
+      await assert.rejects(scriviPrezzi(nuovo.replace(riga, sostituto), dir), new RegExp('mancante: Lombardia ' + tipo))
+      assert.deepEqual(await leggi(), pubblicato)
+    }
+  }
+})
+
+test('accetta una regione che quel carburante non l’ha mai avuto', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'carburo-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const senza = CSV.replace(/Lombardia;Gasolio;SELF;[\d.]+/, '')
+  await scriviPrezzi(senza, dir)
+  await scriviPrezzi(senza.replace('28-08', '29-08'), dir)
+  const dati = JSON.parse(await readFile(join(dir, 'medie.json'), 'utf8'))
+  assert.equal(dati.data, '2026-08-29')
+  assert.equal(dati.regioni.Lombardia.Gasolio, null)
+})
+
+test('il totale per 40 unità corrisponde al prezzo stampato', () => {
+  // La media di 2,016 e 2,009 e un prezzo a quattro decimali: entrambi si arrotondano in pagina.
+  const pagina = renderPagina(parseMediaRegionale(CSV.replace('2.009', '2.0094')), 'Lombardia')
+  const numero = testo => Number(testo.replace(',', '.'))
+  const [, prezzo] = pagina.match(/Benzina self<\/dt><dd>(\d,\d{3})/)
+  const [, totale] = pagina.match(/<strong>([\d,]+)/)
+  const [, media, totaleMedia] = pagina.match(/\((\d,\d{3}) €\/L\) dà ([\d,]+)/)
+  assert.equal(numero(totale).toFixed(2), (40 * numero(prezzo)).toFixed(2))
+  assert.equal(numero(totaleMedia).toFixed(2), (40 * numero(media)).toFixed(2))
 })
