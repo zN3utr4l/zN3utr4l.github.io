@@ -24,6 +24,9 @@ that owns it — the generator, the workflow, or the legal page itself.
 | [`.well-known/assetlinks.json`](.well-known/assetlinks.json) | Android App Links trust contract for `io.github.zn3utr4l.carburo` and `io.github.zn3utr4l.pumplog`. |
 | [`scripts/build-prezzi.mjs`](scripts/build-prezzi.mjs) | Sole owner of `Carburo/prezzi/**`, tested by [`build-prezzi.test.mjs`](scripts/build-prezzi.test.mjs). |
 | [`.github/workflows/prezzi.yml`](.github/workflows/prezzi.yml) | Parser tests on push/PR to main affecting scripts or this workflow. |
+| [`404.html`](404.html) | Self-contained not-found page for the whole site, `/portfolio/` included. |
+| `social/` | Promo Studio [privacy](social/privacy.html) and [terms](social/terms.html), with their own `style.css`. |
+| [`.github/workflows/sito.yml`](.github/workflows/sito.yml) | All `scripts/*.test.mjs` on push/PR to main. |
 | `.nojekyll` | Serves the tree as it is, without Jekyll. |
 
 `Carburo/index.html` is the Carburo App Link landing. It reads `friend` from
@@ -46,8 +49,9 @@ node scripts/build-prezzi.mjs
 
 The first is the routine check and the only one: Node 26, no install step. The
 second is a networked, mutating regeneration command, not a test — it fetches
-the MIMIT CSV and rewrites `Carburo/prezzi/index.html`. Run it only when you
-mean to regenerate the page, never as verification.
+the MIMIT CSV and rewrites `Carburo/prezzi/`: the national page `index.html`, the
+regional pages, `medie.json` and `sitemap.xml`. Run it only when you mean to
+regenerate them, never as verification.
 
 ## Always preserve
 

@@ -25,6 +25,9 @@ const FONTE = 'https://www.mimit.gov.it/it/prezzo-medio-carburanti'
 const PLAY = 'https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo'
 // Due giorni tollerano il normale intervallo fra le pubblicazioni giornaliere.
 const SOGLIA_DATI_OBSOLETI_MS = 2 * 24 * 60 * 60 * 1000
+// Fuori da questo intervallo (€/L, €/kg per il metano) il file è guasto.
+const PREZZO_MINIMO = 0.3
+const PREZZO_MASSIMO = 5
 
 const MESI = [
   'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
@@ -68,7 +71,10 @@ export function parseMediaRegionale(csv) {
     const [regione, tipo, erogazione, prezzo] = riga.split(';').map((c) => (c ?? '').trim())
     const valore = Number(prezzo)
     if (!regione || !COLONNE.some(c => c.tipo === tipo && c.erogazione === erogazione)
-      || !Number.isFinite(valore) || valore <= 0) continue
+      || !Number.isFinite(valore) || valore === 0) continue
+    if (valore < PREZZO_MINIMO || valore > PREZZO_MASSIMO) {
+      throw new Error(`Prezzo fuori intervallo: ${regione} ${tipo} ${erogazione} ${prezzo}`)
+    }
     prezzi.set(`${regione}|${tipo}|${erogazione}`, valore)
   }
   if (prezzi.size === 0) throw new Error('CSV senza nessun prezzo valido')
@@ -224,27 +230,32 @@ ${corpo}
 export async function scriviPrezzi(csv, dir = OUT) {
   const dataset = parseMediaRegionale(csv)
   const data = dataset.data.toISOString().slice(0, 10)
+  const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+  if (data > oggi) throw new Error(`Data del CSV futura: ${data}`)
+  const pubblicato = await readFile(join(dir, 'medie.json'), 'utf8').catch(e => {
+    if (e.code !== 'ENOENT') throw e
+  })
+  if (pubblicato && data < JSON.parse(pubblicato).data) {
+    throw new Error(`Data del CSV ${data} precedente a quella pubblicata`)
+  }
   const pagine = new Map()
-  const date = new Map([['', data]])
+  const percorsi = new Set([''])
   const regioni = Object.create(null)
   for (const regione of dataset.regioni) {
     const file = join(slug(regione), 'index.html')
     if (pagine.has(file)) throw new Error('Percorso regione duplicato')
     pagine.set(file, renderPagina(dataset, regione))
-    date.set(slug(regione) + '/', data)
+    percorsi.add(slug(regione) + '/')
     regioni[regione] = Object.fromEntries(['Benzina', 'Gasolio'].map(tipo => [tipo, dataset.prezzo(regione, tipo, 'SELF')]))
   }
-  // Una rilevazione parziale conserva le schede precedenti con la loro data.
+  // Ogni scheda già pubblicata deve essere nel CSV: una rilevazione parziale non esce.
   await mkdir(dir, { recursive: true })
   for await (const file of glob('*/index.html', { cwd: dir })) {
     const nome = basename(dirname(file))
-    if (date.has(nome + '/') || !/^[a-z0-9-]+$/.test(nome)) continue
-    const scheda = await readFile(join(dir, file), 'utf8')
-    const ultima = scheda.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/)
-    if (ultima) date.set(nome + '/', ultima[1])
+    if (!percorsi.has(nome + '/') && /^[a-z0-9-]+$/.test(nome)) throw new Error(`Territorio mancante nel CSV: ${nome}`)
   }
-  const voci = [...date].sort(([a], [b]) => a.localeCompare(b, 'it')).map(([path, ultima]) =>
-    `  <url><loc>${BASE}prezzi/${path}</loc><lastmod>${ultima}</lastmod></url>`)
+  const voci = [...percorsi].sort((a, b) => a.localeCompare(b, 'it')).map(path =>
+    `  <url><loc>${BASE}prezzi/${path}</loc><lastmod>${data}</lastmod></url>`)
   pagine.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + voci.join('\n') + '\n</urlset>\n')
   pagine.set('medie.json', JSON.stringify({ data, regioni }) + '\n')

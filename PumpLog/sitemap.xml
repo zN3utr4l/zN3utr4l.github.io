@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zn3utr4l.github.io/PumpLog/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <video:video>
       <video:thumbnail_loc>https://zn3utr4l.github.io/PumpLog/media/posters/preview-pumplog.avif</video:thumbnail_loc>
       <video:title>PumpLog in uso: registrazione di un allenamento</video:title>
@@ -28,15 +28,31 @@
       <video:publication_date>2026-11-27T04:45:14Z</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/strumenti/calcolo-massimale/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/strumenti/timer-recupero/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/diario-palestra/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/creare-scheda-palestra/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/scheda-palestra-3-giorni/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/progressi-palestra/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/sovraccarico-progressivo/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/privacy.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/community-terms.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/community-rules.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://zn3utr4l.github.io/PumpLog/delete-account.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/strumenti/calcolo-massimale/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/strumenti/timer-recupero/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/diario-palestra/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/creare-scheda-palestra/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/scheda-palestra-3-giorni/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/progressi-palestra/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/guide/sovraccarico-progressivo/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/privacy.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/community-terms.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/community-rules.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://zn3utr4l.github.io/PumpLog/delete-account.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://zn3utr4l.github.io/PumpLog/en/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://zn3utr4l.github.io/PumpLog/en/community-terms.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://zn3utr4l.github.io/PumpLog/en/community-rules.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://zn3utr4l.github.io/PumpLog/en/delete-account.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
 </urlset>

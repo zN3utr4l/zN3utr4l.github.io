@@ -1,6 +1,7 @@
 (() => {
-  const code = (new URLSearchParams(location.search).get('friend') || '').trim();
-  if (!/^[0-9a-f]{16}$/i.test(code)) return;
+  const codes = new URLSearchParams(location.search).getAll('friend');
+  const code = (codes[0] || '').trim();
+  if (codes.length !== 1 || !/^[0-9a-f]{16}$/i.test(code)) return;
 
   document.getElementById('friend-code').textContent = code.toLowerCase();
   document.getElementById('friend-notice').hidden = false;

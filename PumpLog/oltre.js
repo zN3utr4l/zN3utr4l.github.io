@@ -1,0 +1,53 @@
+// Le scene accanto a «Porta il tuo storico, allenati con chi vuoi»: disegnate con i pezzi della landing, senza immagini.
+// La prima è già scritta in index.html; le altre arrivano quando ci si avvicina.
+var Oltre = (() => {
+  const testo = (x, y, t, classe = '', altro = '') => `<text x="${x}" y="${y}" class="${classe}"${altro}>${t}</text>`
+  const fine = ' text-anchor="end"', centro = ' text-anchor="middle"'
+  const lastra = (x, y, w, h, classe = 'c-fondo', r = 22) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${classe}"/>`
+  const gruppo = (classe, i, contenuto) => `<g class="${classe}" style="--i:${i}">${contenuto}</g>`
+  const icona = (nome, x, y, lato = 28) => `<svg x="${x}" y="${y}" width="${lato}" height="${lato}" class="icona c-segno"><use href="#i-${nome}"/></svg>`
+  const linea = (d, classe = '') => `<path d="${d}" class="tratto ${classe}" pathLength="1"/>`
+  /** Il petto che si riempie dal basso: `livello` va da 0 a 1. */
+  const petto = (x, y, lato, livello, classe = '') => `<svg x="${x}" y="${y}" width="${lato}" height="${lato}" viewBox="22 22 56 56"><use class="corpo-base" href="#corpo-a"/><g clip-path="url(#petto)"><g class="livello ${classe}" style="--su:${(16 * (1 - livello)).toFixed(1)}px"><rect class="c-lavoro" x="22" y="41.5" width="56" height="16"/><rect fill="url(#fibre)" x="22" y="41.5" width="56" height="16"/></g></g><use class="corpo-ombra" href="#corpo-a"/></svg>`
+  const barra = (x, y, w, kg) => `<svg x="${x}" y="${y}" width="${w}" height="${Math.round(w * .43)}" viewBox="0 0 330 142">${Prova.disegna('bil', kg, Prova.perLato('bil', kg)).replace(' id="carico"', '')}</svg>`
+  const volto = (x, y, lettera, acceso) => `<circle cx="${x}" cy="${y}" r="24" class="${acceso ? 'c-lavoro' : 'c-alto'}"/>${testo(x, y + 8, lettera, acceso ? 'forte su-lavoro' : 'forte', centro)}`
+
+  const foglio = (x, nome, gira, i) => `<g transform="rotate(${gira} ${x + 70} 80)">${gruppo('scende', i, `<path d="M${x + 12} 18h92l36 36v86a12 12 0 0 1-12 12H${x + 12}a12 12 0 0 1-12-12V30a12 12 0 0 1 12-12z" class="c-alto"/><path d="M${x + 104} 18v24a12 12 0 0 0 12 12h24z" class="c-fondo"/>${testo(x + 16, 84, nome, 'forte')}<path d="M${x + 16} 106h92M${x + 16} 124h64" class="filo"/>`)}</g>`
+  const riga = (i, attrezzo, data, nome, serie) => gruppo('cade', i, `${lastra(28, 236 + i * 58, 504, 50, 'c-piano', 14)}${icona(attrezzo, 42, 247 + i * 58)}${testo(84, 268 + i * 58, nome, 'forte')}${testo(516, 268 + i * 58, serie, 'numero', fine)}${testo(330, 268 + i * 58, data, 'piano', centro)}`)
+
+  const telefono = (x, chi, kg, rip, i, classe) => gruppo(classe, 0, `${lastra(x, 96, 236, 366, 'c-bordo', 34)}${lastra(x + 7, 103, 222, 352, 'c-piano', 28)}${testo(x + 118, 142, chi, 'piano', centro)}${testo(x + 24, 184, 'Panca piana', 'forte')}${testo(x + 24, 212, 'Serie 2 di 3', 'piano')}<svg x="${x + 7}" y="222" width="222" height="104" viewBox="0 0 222 104">${barra(0, 4, 222, kg)}</svg>${testo(x + 24, 372, `${Prova.it(kg)} × ${rip}`, 'numero medio')}${gruppo('spunta-dopo', i, `<circle cx="${x + 196}" cy="364" r="17" class="c-ok"/><path d="M${x + 188} 364l6 6 11-12" class="segno-ok"/>`)}${lastra(x + 24, 400, 188, 34, 'c-alto', 10)}${testo(x + 118, 424, 'Recupero 2:00', 'piccolo', centro)}`)
+
+  const settimana = (y, chi, giorni, primo) => `${testo(28, y, chi, 'forte')}${testo(28, y + 74, giorni.length, `numero gigante${primo ? ' lavoro' : ''}`)}${[...'LMMGVSD'].map((g, i) => `${giorni.includes(i) ? gruppo('spunta', i + (primo ? 0 : 3), `<circle cx="${150 + i * 62}" cy="${y + 42}" r="22" class="${primo ? 'c-lavoro' : 'c-secondo'}"/>`) : `<circle cx="${150 + i * 62}" cy="${y + 42}" r="21" class="c-vuoto"/>`}${testo(150 + i * 62, y + 49, g, giorni.includes(i) && primo ? 'piccolo su-lavoro' : 'piccolo', centro)}`).join('')}`
+  const posto = (i, nome, valore, largo, tu) => `${testo(28, 374 + i * 44, i + 1, tu ? 'numero lavoro' : 'numero piano')}${testo(62, 374 + i * 44, nome, tu ? 'forte' : '')}${lastra(190, 360 + i * 44, 290, 14, 'c-alto', 7)}<rect x="190" y="${360 + i * 44}" width="${largo}" height="14" rx="7" class="${tu ? 'c-lavoro' : 'c-secondo'} allunga" style="--i:${i}"/>${testo(532, 374 + i * 44, valore, 'numero', fine)}`
+
+  const passi = [46, 71, 58, 88, 64, 100, 79]
+  const SCENE = {
+    importa: ['Le serie esportate da Hevy, Strong e FitNotes entrano nel diario di PumpLog, riga per riga.', `${foglio(42, 'Hevy', -5, 0)}${foglio(210, 'Strong', 0, 1)}${foglio(378, 'FitNotes', 5, 2)}${lastra(12, 184, 536, 286)}${testo(28, 218, 'Il tuo diario', 'forte')}${riga(3, 'zavorra', '14 nov', 'Trazioni', '+7,5 × 7')}${riga(2, 'macchina', '16 nov', 'Pushdown', '35 × 11')}${riga(1, 'manubri', '16 nov', 'Lento avanti', '20 × 9')}${riga(0, 'bilanciere', '18 nov', 'Panca piana', '100 × 6')}`],
+    trainer: ['La vista del personal trainer: gli atleti in alto, la curva di Marta nello squat e il messaggio con la scheda assegnata.', `${['M', 'L', 'S', 'D'].map((l, i) => gruppo('spunta', i, volto(52 + i * 62, 44, l, !i))).join('')}${testo(532, 52, '4 atleti su 5', 'piano', fine)}${lastra(12, 88, 536, 262)}${testo(32, 128, 'Marta, squat', 'forte')}${testo(32, 182, '84', 'numero gigante')}${testo(104, 182, 'kg di massimale stimato', 'piano')}<path d="M12 306C70 306 80 288 130 288S200 262 250 262 320 238 370 238 440 204 508 204V350H34a22 22 0 0 1-22-22z" class="sotto-curva appare" style="--i:5"/>${linea('M12 306C70 306 80 288 130 288S200 262 250 262 320 238 370 238 440 204 508 204', 'curva-scena')}${gruppo('spunta', 8, '<circle cx="508" cy="204" r="11" class="punto-vuoto"/>')}${gruppo('sale', 7, `<path d="M150 366h376a22 22 0 0 1 22 22v60a22 22 0 0 1-22 22H150a22 22 0 0 1-22-22v-60a22 22 0 0 1 22-22z" class="c-lavoro"/>${testo(150, 408, 'Bene così. Sabato prova 72,5 × 5.', 'su-lavoro')}${testo(150, 442, 'Scheda assegnata: Full body', 'forte su-lavoro')}`)}`],
+    coppia: ['Due telefoni con la stessa seduta, aperta con un codice: stesso esercizio e stessa serie, ognuno con i suoi pesi.', `${telefono(24, 'Tu', 102.5, 6, 0, 'da-sinistra')}${telefono(300, 'Marta', 45, 8, 3, 'da-destra')}${gruppo('sale', 4, `${lastra(150, 18, 260, 58, 'c-alto', 16)}${testo(170, 54, 'Codice', 'piano')}${testo(392, 56, 'K7M2QX', 'numero medio', fine)}`)}`],
+    sfida: ['Una sfida di costanza: quattro allenamenti a tre in una settimana. Sotto, i punti della settimana nella lega.', `${testo(28, 36, 'Costanza: vince chi si allena di più', 'piano')}${settimana(82, 'Tu', [0, 2, 4, 5], true)}${settimana(196, 'Marco', [1, 3, 5], false)}<path d="M12 298H548" class="filo"/>${testo(28, 334, 'Lega: punti della settimana', 'piano')}${posto(0, 'Marta', '850', 290, false)}${posto(1, 'Tu', '690', 235, true)}${posto(2, 'Marco', '530', 181, false)}`],
+    schermo: ['Lo schermo bloccato con la notifica del recupero: il petto si riempie mentre il tempo scorre. Accanto, il widget con l’allenamento di oggi.', `${gruppo('sale', 0, `${lastra(12, 8, 306, 464, 'c-bordo', 40)}${lastra(20, 16, 290, 448, 'c-fondo', 33)}${testo(165, 108, '18:42', 'numero ora', centro)}${testo(165, 142, 'martedì 22 dicembre', 'piano', centro)}`)}${gruppo('sale', 2, `${lastra(32, 196, 266, 196, 'c-alto')}${petto(46, 212, 96, .62, 'scorre')}${testo(158, 240, 'Recupero', 'piano')}${testo(156, 292, '0:34', 'numero gigante', ' data-tempo')}${testo(48, 344, 'Poi 102,5 × 6', 'forte')}${testo(48, 374, 'Panca piana, serie 3', 'piano')}`)}${gruppo('sale', 4, `${lastra(338, 118, 210, 250)}<svg x="410" y="126" width="136" height="180" viewBox="20 0 62 82"><use class="corpo-base" href="#corpo-a"/><g clip-path="url(#petto)"><rect class="c-lavoro" x="20" y="30" width="62" height="30"/></g><use class="corpo-ombra" href="#corpo-a"/></svg>${testo(358, 156, 'Oggi', 'piano')}${testo(356, 194, 'Push', 'numero grande')}${lastra(354, 306, 178, 46, 'c-lavoro', 14)}${testo(443, 337, 'Inizia', 'forte su-lavoro', centro)}`)}`],
+    salute: ['I valori letti da Health Connect: battito, passi della settimana, calorie attive e peso.', `${gruppo('spunta', 0, '<path d="M96 158C46 122 22 94 22 62a37 37 0 0 1 74-12 37 37 0 0 1 74 12c0 32-24 60-74 96z" class="c-lavoro"/>')}${linea('M12 96H62l14-30 24 62 18-44 10 12H548', 'battito')}${testo(400, 66, '118', 'numero gigante', centro)}${testo(452, 66, 'al minuto', 'piano')}${testo(28, 218, '8.420', 'numero grande')}${testo(136, 218, 'passi oggi', 'piano')}${passi.map((v, i) => `<rect x="${28 + i * 73}" y="${400 - v * 1.5}" width="58" height="${v * 1.5}" rx="10" class="${i === 6 ? 'c-lavoro' : 'c-alto'} cresce" style="--i:${i}"/>`).join('')}<path d="M12 416H548" class="filo"/>${testo(28, 456, '512', 'numero medio')}${testo(82, 456, 'kcal attive', 'piano')}${testo(532, 456, 'kg', 'piano', fine)}${testo(500, 456, '78,4', 'numero medio', fine)}`],
+    copia: ['Il diario salvato in un file dentro Download, cartella PumpLog, con il backup automatico acceso.', `<path d="M70 210a20 20 0 0 1 20-20h120l28 32h232a20 20 0 0 1 20 20v120H70z" class="c-alto"/>${gruppo('cade', 1, `<path d="M180 40h146l58 58v220H180a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z" class="c-foglio"/><path d="M326 40v42a16 16 0 0 0 16 16h42z" class="c-alto"/>${petto(190, 66, 88, 1)}${testo(188, 190, '312 allenamenti', 'forte')}${testo(188, 220, 'JSON, 1,8 MB', 'piano')}`)}<path d="M54 262a20 20 0 0 1 20-20h412a20 20 0 0 1 20 21l-9 106a20 20 0 0 1-20 18H83a20 20 0 0 1-20-18z" class="c-secondo-pieno"/>${testo(280, 306, 'Download/PumpLog', 'forte', centro)}${testo(280, 340, 'pumplog-backup-2026-12-22', 'piano', centro)}${gruppo('spunta', 5, '<circle cx="470" cy="248" r="24" class="c-ok"/><path d="M459 248l8 8 15-17" class="segno-ok"/>')}${testo(28, 448, 'Backup automatico', 'forte')}${lastra(466, 424, 66, 36, 'c-lavoro', 18)}<circle cx="514" cy="442" r="13" class="c-pomello da-spento"/>`]
+  }
+  const disegna = nome => `<svg viewBox="0 0 560 480" aria-hidden="true" focusable="false">${SCENE[nome][1]}</svg>`
+  return { SCENE, disegna }
+})()
+
+if (typeof document !== 'undefined') {
+  for (const scena of document.querySelectorAll('[data-scena]:empty')) scena.innerHTML = Oltre.disegna(scena.dataset.scena)
+  // Il tempo della notifica scorre per sei secondi, insieme al muscolo, e si ferma lì.
+  let orologio
+  document.getElementById('oltre-lista').addEventListener('scena', ({ target }) => {
+    clearInterval(orologio)
+    const tempo = target.querySelector('[data-tempo]')
+    if (!tempo) return
+    let secondi = 34
+    tempo.textContent = '0:34'
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    orologio = setInterval(() => {
+      tempo.textContent = '0:' + --secondi
+      if (secondi === 28) clearInterval(orologio)
+    }, 1000)
+  })
+}

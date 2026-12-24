@@ -2,7 +2,7 @@ const cacheName = 'carburo-strumenti-v1'
 const root = new URL('../', self.location.href)
 const files = [
   'strumenti/costo-carburante-viaggio/', 'strumenti/convertitore-consumi/',
-  'strumenti/calcoli.js', 'style.css', 'assets/inter.woff2', 'assets/fredoka.woff2', 'assets/carburo.png'
+  'strumenti/calcoli.js', 'assets/numeri.js', 'style.css', 'assets/inter.woff2', 'assets/fredoka.woff2', 'assets/carburo.png'
 ].map(path => new URL(path, root).href)
 const medie = new URL('prezzi/medie.json', root).href
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -20,6 +20,7 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   url.search = ''
+  url.hash = ''
   if (event.request.method !== 'GET' || (!files.includes(url.href) && url.href !== medie)) return
   event.respondWith((async () => {
     const cache = await caches.open(cacheName)

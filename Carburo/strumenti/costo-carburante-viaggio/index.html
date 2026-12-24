@@ -20,6 +20,7 @@
   <link rel="icon" href="/Carburo/assets/carburo.png">
   <link rel="stylesheet" href="/Carburo/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Carburo","item":"https://zn3utr4l.github.io/Carburo/"},{"@type":"ListItem","position":2,"name":"Costo carburante viaggio","item":"https://zn3utr4l.github.io/Carburo/strumenti/costo-carburante-viaggio/"}]}</script>
+  <script defer src="/Carburo/assets/numeri.js"></script>
   <script defer src="../calcoli.js"></script>
   <script defer src="/PumpLog/statistiche.js"></script>
   <script defer src="/Carburo/assets/pagina.js"></script>
@@ -49,7 +50,7 @@
       </div>
       <label class="check"><input type="checkbox" name="ritorno"> Includi il ritorno sulla stessa distanza</label>
     </form>
-    <div class="estimate"><h2>Stima per il carburante</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p></div></div>
+    <div class="estimate"><h2>Stima per il carburante</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p></div><div class="taniche" id="taniche" aria-hidden="true"></div></div>
   </div>
   <noscript><p>Attiva JavaScript per aggiornare il risultato. La formula qui sotto permette anche il calcolo a mano.</p></noscript>
   <aside class="install-note" aria-label="Carburo per Android">
@@ -59,7 +60,7 @@
   <section class="prose tool-note"><h2>Come si calcola la spesa</h2>
   <p>Moltiplica i chilometri per il consumo in L/100 km e dividi per 100. Se conosci invece i km/L, dividi la distanza per quel valore. In entrambi i casi moltiplica i litri ottenuti per il prezzo al litro.</p>
   <p>Per esempio, 300 km a 6 L/100 km richiedono 18 litri. Moltiplica 18 per il prezzo esposto alla pompa per stimare la spesa in euro. Per andata e ritorno sulla stessa strada, distanza e spesa raddoppiano. Pedaggi, parcheggi e manutenzione restano voci separate.</p>
-  <p>Il prezzo proposto viene dalle <a href="/Carburo/prezzi/">medie stradali MIMIT</a>. La selezione iniziale è Lombardia, modificabile senza condividere la posizione. Se manca un dato per la data corrente in Italia, inserisci il prezzo manualmente.</p>
+  <p>Il prezzo proposto viene dalle <a href="/Carburo/prezzi/">medie stradali MIMIT</a>. La selezione iniziale è Lombardia, modificabile senza condividere la posizione. La proposta è l’ultima media rilevata, di al massimo due giorni prima, con la sua data: se manca, inserisci il prezzo manualmente.</p>
   <p><a href="/Carburo/guide/consumo-auto/">Misura il consumo della tua auto tra due pieni</a>.</p>
   </section>
 </main>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — PumpLog</title>
+  <meta name="description" content="How PumpLog handles your local training diary, backups, crash reports and optional data sharing.">
+  <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef0f1" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://zn3utr4l.github.io/PumpLog/en/privacy.html">
+  <link rel="alternate" hreflang="it" href="https://zn3utr4l.github.io/PumpLog/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://zn3utr4l.github.io/PumpLog/en/privacy.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="PumpLog">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy — PumpLog">
+  <meta property="og:description" content="How PumpLog handles your local training diary, backups, crash reports and optional data sharing.">
+  <meta property="og:url" content="https://zn3utr4l.github.io/PumpLog/en/privacy.html">
+  <meta property="og:image" content="https://zn3utr4l.github.io/PumpLog/assets/condividi/privacy.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Privacy · PumpLog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy — PumpLog">
+  <meta name="twitter:description" content="How PumpLog handles your local training diary, backups, crash reports and optional data sharing.">
+  <meta name="twitter:image" content="https://zn3utr4l.github.io/PumpLog/assets/condividi/privacy.png">
+  <meta name="twitter:image:alt" content="Privacy">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PumpLog",
+          "item": "https://zn3utr4l.github.io/PumpLog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://zn3utr4l.github.io/PumpLog/en/privacy.html"
+        }
+      ]
+    }
+  ]
+}</script>
+  <script defer src="/PumpLog/statistiche.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="wordmark" href="../" aria-label="PumpLog home"><img src="../assets/icon.png" srcset="../assets/icon-96.png 96w, ../assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" aria-hidden="true" width="40" height="40">PumpLog</a>
+    <nav aria-label="Main"><a href="../#app">The app</a><a href="../#strumenti">Tools</a><a href="../#guide">Guides</a></nav>
+    <a class="store-nav" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dprivacy">Google Play <span aria-hidden="true">↗</span></a>
+  </div></header>
+<main class="legal" id="contenuto"><p class="kicker">PRIVACY NOTICE</p><h1>Your data.<br><span>Your choices.</span></h1><p class="updated">Last updated: 22 December 2026 · Data controller: Giuseppe Chirico (zN3utr4l)</p><p><a href="../privacy.html" hreflang="it" lang="it">Italiano</a></p><article>
+<p class="callout"><strong>In brief:</strong> your training diary stays on your device. The app sends data when you choose to use Challenges, the weekly league, a personal trainer link, partner workouts or notifications. Error reports are the exception: they are on by default and you can turn them off. If you use Android backup, the system may include a copy of your diary.</p>
+<h2>Local data</h2><p>Training plans, exercises, workouts, sets, weights, reps, RIR, records, body measurements, goals and settings are stored on your device. The app automatically makes an internal recovery copy. When automatic backup is on, it also saves periodic backups to <code>Download/PumpLog</code> or a folder you choose. To turn off periodic backups, go to <em>You → Data and backup</em>.</p>
+      <h2>Device backup</h2><p>The <strong>internal copy</strong> is a JSON file of your diary in the app’s private folder. PumpLog can offer to restore it after reinstallation. <strong>Android backup</strong> may include this file, including body measurements and weights imported from Health Connect. Android can upload it to your Google account backup or transfer it to another device. PumpLog accesses the restored copy on your phone. You can turn off backup in <em>Android Settings → System → Backup</em>. <strong>The app database (IndexedDB) and images are excluded.</strong></p>
+<h2>Profile and Challenges</h2><p>For social features, PumpLog processes an account ID, nickname, terms version and acceptance date, challenge titles and codes, memberships, scores, reactions and reports. If you link Google, it also processes that identity. Other participants in the same challenge see nicknames, the title, scores and reactions. They also see the daily breakdown behind the score: date, set count and, where the challenge uses it, weight multiplied by reps.</p>
+<h2>Sign in with Google</h2><p>Google sign-in is optional. It happens when you choose <em>Link Google</em> or recover a profile with Google. Google gives PumpLog your Google account ID, email address, name and profile picture URL. Supabase stores these as your account identity. They are used only to maintain and recover your PumpLog profile across devices. They are never shown to other users, sold, shared or used for advertising. You can revoke access from your Google account’s <a href="https://myaccount.google.com/connections">third-party connections page</a> and delete your data by following the <a href="delete-account.html">account deletion instructions</a>. Data from Google APIs is handled under the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.</p>
+<h2>Personal trainer and partner</h2><p>When you link a personal trainer (PT) using their code, PumpLog sends workout summaries for the past 30 days and future workouts. These include the name, date, duration, exercises with sets, reps, loads and RIR (reps in reserve), training plan targets, notes and cardio. Your PT sees workouts while the link is active. Recorded body weights are sent and made visible to your PT if you enable measurement sharing. PumpLog also stores your chat messages with the PT and the plans they assign. If you use PT mode to train someone, you see the same data about your clients under the same conditions. When you redeem a promo code in PT mode, the server records the redeemed code, your account, the date and the slots granted.</p>
+<p>A Train Together session contains the workout name and the exercises with their targets, without loads. Your partner can join with the code you share within 48 hours of creation if the session is still open. The server deletes the session 30 days after those 48 hours end.</p>
+<h2>Weekly league (optional)</h2><p>The league is <strong>off by default</strong>. You can opt in from <em>Games → League</em> after seeing what data is sent. Supabase processes your account ID, nickname, join date, league, weekly group, points and when you earned them. For each workout finished after joining, the app sends a workout ID, finish time, the number of completed working sets, how many contained a record, and whether you defeated the monthly boss. The server calculates the points (up to 500 per day, plus 300 once a month for defeating the boss) and ignores duplicate submissions. <strong>The league does not receive weights, exercises, training plans, workout names or notes, or body measurements.</strong></p><p>Only participants in your group can see your nickname, league and points for the current and previous weeks. The week runs from Monday at 00:00 to Sunday at 21:00, Rome time. You can leave the league in the app at any time. Your membership, leaderboard entries and points history are deleted from the server. If you rejoin, you start from zero. The same data is deleted if you delete your profile. Your on-device diary is unaffected.</p>
+<h2>Service providers</h2><ul><li><strong>Supabase</strong> handles authentication, profiles, challenges, the weekly league, scores, reactions, reports, personal trainer links and shared data, chat and partner sessions. Row-level security policies restrict access to authorized users.</li><li><strong>Firebase Cloud Messaging</strong> delivers push notifications for challenges and chat. The device token is created and stored only after you enable notifications and is deleted when you delete your account. Firebase may process a Firebase Installation ID, push token and technical app and device data as described in its documentation.</li><li><strong>Google Play</strong> provides the optional rating and review prompt.</li><li><strong>Sentry</strong> handles app error reports on infrastructure in the European Union. See the section below.</li></ul>
+<h2>Health Connect</h2><p>If you give permission, PumpLog reads only the data you authorize: steps, distance, active calories, heart rate and weight. It uses this data to show an overview and, at your request, import weight into your local measurements. Imported weight may be included in Android backup or sent to your personal trainer if you enable measurement sharing. PumpLog does not write data to Health Connect. You can revoke access in Android settings.</p>
+<h2>In-app reviews</h2><p>After a meaningful milestone or several completed workouts, PumpLog may ask Google Play to show its official review prompt. Google Play decides whether to show it and handles the rating, any review text and your Play account under its own terms. PumpLog stores only a local record that the prompt was requested so it does not repeat the request. It does not select users based on positive feedback.</p>
+<h2>Error reports</h2><p>When PumpLog encounters an error, it sends a technical report to <a href="https://sentry.io/privacy/">Sentry</a> (Functional Software, Inc., acting as a data processor on infrastructure in the European Union) so the developer can fix the problem without you having to contact support. Reports include the error type, message and stack trace, PumpLog version, device model, Android version, and <strong>the steps leading up to the error</strong>: your section of the app and technical results of network requests. Addresses are reduced to the section alone (for example, <code>/workout</code>), with invitation codes and IDs removed. App logs are excluded.</p>
+<p>Reports exclude workouts, sets, weights, body measurements, notes, messages with your personal trainer, nicknames, email addresses, IP addresses, session tokens and the contents of fields you fill in. PumpLog does not record your screen or collect app usage or performance data outside the error. It uses no advertising identifiers or profiling.</p>
+<p>Reporting is on by default. You can turn it off at any time under <em>You → Settings → Privacy and support → Error reports</em>. The legal basis is the legitimate interest in keeping the app secure and working (Article 6(1)(f) GDPR). You can exercise your right to object using the same switch. Sentry retains events for up to 90 days and does not use them for other purposes.</p>
+<h2>Purposes and legal basis</h2><p>We use the data to provide the diary, sync requested features and manage Challenges, notifications, security, reports and support. Social features rely on your request and acceptance of the <a href="community-terms.html">Community Terms</a>. Security and abuse prevention rely on legitimate interest.</p>
+<h2>Security and retention</h2><p>Communications with Supabase and Firebase use TLS. Data inside the app is kept until you delete it or uninstall the app. Your profile and online data are kept while you use the service or until you ask us to delete them. When you delete a workout from the diary, its shared summary is removed when the app syncs. Ending the link removes the PT’s access. The server removes moderation reports 90 days after closure during its daily cleanup.</p>
+<h2>Deletion</h2><p>You can delete local data in the app or by uninstalling it. To delete your profile and associated online data (challenges, PT links and shared data, chat, partner sessions, push tokens, promo code redemptions, league membership and points), go to <strong>You → Delete account</strong> and confirm, or follow the <a href="delete-account.html">account deletion instructions</a>. Delete any data already exported or shared outside the app at its destination.</p>
+<h2>Children and content</h2><p>PumpLog is not designed specifically for children. The <a href="community-rules.html">content rules</a> apply in Challenges, where you can report content.</p>
+<h2>Site statistics</h2>
+<p>We count page views by day, excluding reloads and visits from browser history. For each event, we record the source category or UTM source and, when present, the UTM medium and campaign. We also count Google Play link clicks and their placement, the first play for each video with controls, the first use of a tool on a page, and the type of app-opening notice. We do not collect full referring addresses, invitation codes or values entered in the tools.</p>
+<p>Statistics use no cookies or browser storage and record no IP addresses, browser details (user agents), device fingerprints or identifiers for people or devices. The events do not identify visitors. Cloudflare Workers Analytics Engine keeps them for three months. The site honors Global Privacy Control and Do Not Track.</p>
+<h2>Contact</h2><p>Data controller and developer: <strong>Giuseppe Chirico (zN3utr4l)</strong>. Email: <a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Privacy">giuseppe.chirico.gc1@gmail.com</a>.</p>
+</article></main>
+<footer class="footer"><div class="wrap footer-inner">
+    <div><a class="wordmark" href="../"><img src="../assets/icon.png" srcset="../assets/icon-96.png 96w, ../assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" aria-hidden="true" width="40" height="40" loading="lazy">PumpLog</a><p>An app by Giuseppe Chirico.</p></div>
+    <nav aria-label="Information and support"><a href="./privacy.html">Privacy</a><a href="./community-terms.html">Community Terms</a><a href="./community-rules.html">Community Rules</a><a href="./delete-account.html">Delete account</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BPumpLog%5D%20Support">Support</a></nav>
+    <p class="credit">Google Play is a trademark of Google LLC.</p>
+  </div></footer>
+</body></html>

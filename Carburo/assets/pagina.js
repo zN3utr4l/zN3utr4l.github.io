@@ -1,19 +1,4 @@
-// Schermate: il cambio fatto da garage.js passa in una view transition, dove il browser la offre.
-const selettore = document.querySelector('.screen-picker')
-const schermata = document.querySelector('#anteprima img')
 const movimentoRidotto = matchMedia('(prefers-reduced-motion: reduce)')
-let ripetuto = false
-selettore?.addEventListener('click', event => {
-  const button = event.target.closest('[data-screen]')
-  if (!button || ripetuto || movimentoRidotto.matches || !document.startViewTransition) return
-  event.stopPropagation()
-  document.startViewTransition(async () => {
-    ripetuto = true
-    button.click()
-    ripetuto = false
-    try { await schermata.decode() } catch { /* l'immagine compare appena pronta */ }
-  })
-}, true)
 
 const visualizzatore = document.querySelector('.capture-viewer')
 if (typeof visualizzatore?.showModal === 'function') {
@@ -21,8 +6,8 @@ if (typeof visualizzatore?.showModal === 'function') {
   const foto = cornice.querySelector('img')
   const originale = visualizzatore.querySelector('input')
   let apertura
-  document.querySelector('.atlas').addEventListener('click', event => {
-    const link = event.target.closest('.map-shot')
+  document.getElementById('contenuto').addEventListener('click', event => {
+    const link = event.target.closest('.schermo')
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const cattura = link.querySelector('img')
     foto.width = cattura.getAttribute('width')
@@ -30,7 +15,7 @@ if (typeof visualizzatore?.showModal === 'function') {
     foto.alt = cattura.alt
     foto.src = link.href
     originale.checked = false
-    visualizzatore.querySelector('h3').textContent = link.closest('figure').querySelector('h3').textContent
+    visualizzatore.querySelector('h3').textContent = link.dataset.titolo
     apertura = link
     visualizzatore.showModal()
     cornice.scrollTop = 0
@@ -43,16 +28,27 @@ if (typeof visualizzatore?.showModal === 'function') {
 if (!CSS.supports('animation-timeline: scroll(root block)')) {
   const barra = document.body
   const pagina = document.scrollingElement
+  const tratti = document.querySelectorAll('.tappa .tratto, .receipt-section .tratto, .video-section .tratto')
+  const partenza = document.querySelector('.partenza'), arriva = document.querySelector('.arriva')
   let fotogramma
+  const limita = valore => Math.min(1, Math.max(0, valore))
   function aggiornaStrada() {
     if (fotogramma) return
     fotogramma = requestAnimationFrame(() => {
       fotogramma = 0
       const percorso = pagina.scrollHeight - pagina.clientHeight
-      const avanzamento = percorso > 0 ? Math.min(1, Math.max(0, pagina.scrollTop / percorso)) : 0
-      barra.style.setProperty('--avanzamento', avanzamento)
+      barra.style.setProperty('--avanzamento', percorso > 0 ? limita(pagina.scrollTop / percorso) : 0)
+      if (!arriva) return
+      // Gli stessi intervalli di style.css, --margine compreso.
+      const alta = innerHeight, margine = Number(getComputedStyle(barra).getPropertyValue('--margine'))
+      partenza.style.setProperty('--strada', limita(pagina.scrollTop / (alta * .9)))
+      arriva.style.setProperty('--strada', limita(1 - (percorso - pagina.scrollTop) / (alta * .65)))
+      for (const { tratto, top, height } of [...tratti].map(tratto => ({ tratto, top: tratto.getBoundingClientRect().top, height: tratto.offsetHeight }))) {
+        tratto.style.setProperty('--strada', limita(((alta - top) / (alta + height) + margine) / (1 + 2 * margine)))
+      }
     })
   }
+  barra.classList.add('in-viaggio')
   addEventListener('scroll', aggiornaStrada, { passive: true })
   addEventListener('resize', aggiornaStrada)
   if ('ResizeObserver' in window) new ResizeObserver(aggiornaStrada).observe(document.body)
@@ -63,12 +59,7 @@ if (!CSS.supports('animation-timeline: scroll(root block)')) {
 const scontrino = document.getElementById('scontrino')
 const contachilometri = document.getElementById('esempio-km')
 function numero(name) {
-  let text = scontrino.elements[name].value.replace(/\s/g, '')
-  // «1.200» e «1.200,5» usano il punto per le migliaia; «6.5» resta un decimale.
-  if (/^[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(text)) text = text.replaceAll('.', '')
-  if (!/^(\d+([.,]\d*)?|[.,]\d+)(e[+-]?\d+)?$/i.test(text)) return null
-  const value = Number(text.replace(',', '.'))
-  return Number.isFinite(value) && value > 0 ? value : null
+  return leggiNumero(scontrino.elements[name].value, name === 'km')
 }
 function scrivi(id, value, unit, digits) {
   document.getElementById(id).textContent = value === null ? '—'
@@ -76,8 +67,8 @@ function scrivi(id, value, unit, digits) {
 }
 function aggiornaScontrino() {
   const litri = numero('litri'), euro = numero('euro'), km = numero('km')
-  const distanza = km === null ? '—' : String(km).replace('.', ',')
-  scontrino.elements.km.setAttribute('aria-invalid', String(km === null))
+  const distanza = Number.isNaN(km) ? '—' : String(km).replace('.', ',')
+  scontrino.elements.km.setAttribute('aria-invalid', String(Number.isNaN(km)))
   if (contachilometri.textContent !== distanza) {
     contachilometri.textContent = distanza
     contachilometri.classList.toggle('cifre-lunghe', distanza.length > 10)
@@ -96,4 +87,20 @@ if (scontrino) {
   scontrino.addEventListener('submit', event => event.preventDefault())
   for (const campo of scontrino.querySelectorAll('input')) campo.readOnly = false
   aggiornaScontrino()
+}
+
+// Il bottone di Google Play si sposta di poco verso il puntatore, solo dove c'è un mouse.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  for (const bottone of document.querySelectorAll('.badge')) {
+    bottone.addEventListener('pointermove', event => {
+      if (movimentoRidotto.matches) return
+      const area = bottone.getBoundingClientRect()
+      bottone.style.setProperty('--mx', ((event.clientX - area.x) / area.width - .5) * 12 + 'px')
+      bottone.style.setProperty('--my', ((event.clientY - area.y) / area.height - .5) * 8 + 'px')
+    })
+    bottone.addEventListener('pointerleave', () => {
+      bottone.style.removeProperty('--mx')
+      bottone.style.removeProperty('--my')
+    })
+  }
 }

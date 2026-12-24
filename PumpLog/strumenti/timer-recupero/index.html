@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Timer recupero palestra tra le serie | PumpLog</title>
   <meta name="description" content="Imposta la pausa tra le serie. Avvia, sospendi e riprendi il timer palestra gratuito. Puoi riaprire il timer anche offline dopo la prima visita.">
-  <meta name="theme-color" content="#1a1410">
+  <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef0f1" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://zn3utr4l.github.io/PumpLog/strumenti/timer-recupero/">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="PumpLog">
@@ -25,6 +26,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
   <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,9 +57,9 @@
   ]
 }</script>
   <script defer src="/PumpLog/statistiche.js"></script>
-  <script defer src="/PumpLog/lettura.js"></script>
+  <noscript><style>.scelta, .avvisi, .tool-buttons { display: none; }</style></noscript>
 </head>
-<body class="diario strumento">
+<body class="strumento"><!-- disegni --><svg class="scorta" width="0" height="0" aria-hidden="true"><defs><linearGradient id="ombra" x2="1" y2="1"><stop class="luce"/><stop class="nulla" offset=".5"/><stop class="buio" offset="1"/></linearGradient><pattern id="fibre" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><path d="M0 .35h2.2" stroke="#000" stroke-opacity=".28" stroke-width=".5"/></pattern><g id="corpo-a"><path id="petto-1" class="m m-chest primario" d="M52.6 42.7q-.9 1.1-1.2 5.7-.2 4.5 .2 5.9 .5 1.3 2.9 2.2 2.3 1 3.7 1 1.3 .1 4.7-.8 3.3-.8 4.3-1.6 1-.9 2-3.7 1-2.7 .5-3.9-.5-1.1-3.4-3-2.9-2-4.4-2.4-1.5-.5-5-.5-3.4 0-4.3 1.1z"/><path id="petto-2" class="m m-chest primario" d="M30.5 46.9q-.4 1.1 .1 4.1 .6 3.1 1.4 4 .9 .9 4.1 1.7 3.2 .9 4.6 .8 1.3 0 3.8-1 2.5-.9 3-2.2 .6-1.3 .5-5.7-.2-4.5-1-5.5-.9-1.1-4.3-1.1-3.5 0-5 .4-1.4 .4-4 1.9-2.7 1.5-3.2 2.6z"/><path class="m m-obliques" d="M68.3 63.3q.1-1-.3-3.1-.5-2.1-1.2-2.4-.8-.3-3.7 .6-3 .8-3.5 1.4-.6 .5-.2 2 .4 1.6 .5 3.5 .2 1.9 .3 8.4 .1 6.5 .6 7.7 .5 1.1 2.3-.4 1.8-1.5 2.3-2.6 .4-1.1 .7-4.1 .3-3.1 .5-4.3 .3-1.2 1-3.5 .6-2.2 .7-3.2z"/><path class="m m-obliques" d="M34.2 78.3q-.5-1-.7-3.2-.3-2.2-.5-3.4-.3-1.2-1-4.1-.7-3-.7-4.1-.1-1.2 .3-3.3 .4-2.1 1.2-2.4 .8-.3 3.7 .4 2.9 .7 3.5 1.1 .6 .5 0 1.9-.6 1.4-.7 3.4-.1 1.9-.1 8.9 0 6.9-.4 8.1-.5 1.2-2.3-.6-1.8-1.8-2.3-2.7z"/><path class="m m-abs" d="M56 59.4q.6 .6 1.1 2.2 .6 1.7 .8 3.2 .1 1.5 .3 6.2 .1 4.7 .1 7 .1 2.3 .1 7.3 0 5-.2 6.6-.2 1.7-.9 3.6-.6 2-.9 2.9-.3 .9-.7 2.8-.4 2-.8 2.7-.4 .8-1.6 2-1.3 1.3-1.6-.3-.3-1.6-.5-9.5-.1-7.9-.2-11.1 0-3.3-.2-9.1-.1-5.8-.1-8 0-2.2 .1-5.7 .2-3.4 .6-4.1 .5-.6 2.3 .1 1.8 .7 2.3 1.2z"/><path class="m m-abs" d="M43.9 59.1q.6-.6 2.2-1.1 1.7-.6 2.1 .1 .4 .7 .6 4.1 .1 3.5 .1 5.7 0 2.2-.1 8-.2 5.8-.2 9-.1 3.2-.2 11-.2 7.8-.5 9.3-.3 1.6-1.6 .3-1.2-1.2-1.8-2.5-.6-1.3-1.8-5.4-1.3-4.2-1.6-6.2-.3-2.1-.3-6.5 0-4.4 0-6.6 .1-2.2 .2-6.9 .2-4.7 .4-6.3 .2-1.5 1-3.5 .9-1.9 1.5-2.5z"/><path class="m m-biceps" d="M17.1 67.4q-.2 1.3 .2 2.4 .5 1.1 1 .9 .4-.1 2.1-1.9 1.7-1.8 2.6-3.2 .8-1.4 2.9-5.6 2.1-4.2 2.5-5.5 .4-1.3 0-2.9-.4-1.5-1.1-1.3-.7 .1-3.2 2.4-2.5 2.2-3.4 3.7-.9 1.5-2.1 5.6-1.3 4.2-1.5 5.4z"/><path class="m m-biceps" d="M71.9 50.3q-.7-.1-1.1 1.7-.4 1.8 0 3.2 .4 1.3 2.5 5.2 2 3.9 3 5.3 .9 1.3 2.7 3.3 1.8 1.9 2.3 2.2 .5 .2 .9-.8 .5-1 .2-2.3-.2-1.3-1.6-5.9-1.4-4.5-2.3-6.1-.9-1.6-3.4-3.7-2.5-2-3.2-2.1z"/><path class="m m-triceps" d="M69.9 56.9q-.5-.4-.5 1.7 0 2.1 .5 3.4 .5 1.4 2.8 5.1 2.2 3.8 2.8 4.5 .7 .7 1.2-.2 .6-.8 .6-1.2-.1-.5-.8-1.4-.7-1-1.3-2.2-.7-1.1-2.8-5.2-2-4-2.5-4.5z"/><path class="m m-triceps" d="M23.1 68.6q.5-1.4 3-6.2 2.5-4.7 3.1-5.4 .6-.6 .6 1.2 0 1.8-.6 3.2-.5 1.4-2.9 5.5-2.3 4.2-2.9 4.9-.6 .7-.7-.6-.2-1.2 .4-2.6z"/><path class="m m-neck" d="M55.3 25q-.6 .2-2.2 3.6-1.7 3.3-2.1 4.5-.4 1.3-.4 3.2 0 2 .9 2.5 .9 .5 4.6 .8 3.8 .3 5.4 .7 1.6 .5 4.6 2.1 3.1 1.7 3.7 1.5 .6-.3 .2-3.1-.4-2.8-1-3.5-.6-.8-2.7-1.4-2.1-.5-2.9-1-.9-.5-2.6-2-1.6-1.6-2.3-2.5-.6-.9-1.6-3.3-.9-2.3-1.6-2.1z"/><path class="m m-neck" d="M29.8 43.9q-.6-.2-.2-2.9 .4-2.6 1-3.4 .6-.8 2.7-1.5 2-.7 2.9-1.2 .9-.6 2.6-2.2 1.6-1.7 2.3-2.6 .6-.8 1.8-2.8 1.1-1.9 1.7-1.6 .6 .3 2.1 3.5 1.6 3.2 1.9 4.4 .3 1.1 .2 2.9-.2 1.8-1 2.3-.9 .4-4.5 .6-3.6 .1-5.2 .6-1.6 .4-4.6 2.2-3.1 1.8-3.7 1.7z"/><path class="m m-front-deltoids" d="M77.9 52.2q.7 0 1.1-1.8 .4-1.8 .5-2.7 0-1-.1-3.2-.2-2.2-.4-3-.3-.8-1.4-1.9-1.2-1.1-1.8-1.5-.7-.4-2.3-1-1.7-.5-2-.1-.3 .4 .1 2.6 .4 2.2 .5 3.1 0 .9-.3 2.4-.2 1.5 .2 2.3 .5 .9 2.9 2.8 2.4 1.9 3 2z"/><path class="m m-front-deltoids" d="M27.5 47.5q-.4 .8-2.8 2.7-2.4 1.9-3 2-.7 0-1.1-1.8-.4-1.8-.5-2.8 0-1 .1-3.3 .1-2.4 .5-3.2 .4-.9 1.7-2.1 1.4-1.3 2.1-1.6 .6-.3 2-.3 1.4 0 1.6 .5 .2 .5-.3 2.6-.6 2.1-.6 2.9-.1 .8 .4 2.2 .4 1.4-.1 2.2z"/></g><clipPath id="petto"><use href="#petto-1"/><use href="#petto-2"/></clipPath></defs></svg><!-- /disegni -->
   <a class="skip" href="#contenuto">Vai al contenuto</a>
   <header class="mast"><div class="wrap mast-inner">
     <a class="wordmark" href="../../" aria-label="PumpLog, pagina iniziale"><img src="../../assets/icon.png" srcset="../../assets/icon-96.png 96w, ../../assets/apple-touch-icon.png 180w" sizes="(max-width: 720px) 34px, 40px" alt="" aria-hidden="true" width="40" height="40">PumpLog</a>
@@ -70,11 +72,13 @@
     <p class="intro">Imposta la pausa e avvia il timer alla fine della serie.</p>
     <div class="tool-box timer-box">
       <section class="tool-controls" aria-labelledby="pausa"><h2 id="pausa">La tua pausa</h2>
+        <div class="scelta" role="group" aria-label="Pause pronte"><button type="button" data-pausa="60" aria-pressed="false" aria-label="1 minuto">1:00</button><button type="button" data-pausa="90" aria-pressed="true" aria-label="1 minuto e 30 secondi">1:30</button><button type="button" data-pausa="120" aria-pressed="false" aria-label="2 minuti">2:00</button><button type="button" data-pausa="180" aria-pressed="false" aria-label="3 minuti">3:00</button></div>
         <div class="fields"><label for="durata">Durata (secondi)<input id="durata" type="number" inputmode="numeric" min="1" max="3600" step="1" value="90" required aria-describedby="durata-aiuto"></label></div>
         <p class="help" id="durata-aiuto">Da 1 a 3.600 secondi.</p>
+        <div class="avvisi" role="group" aria-label="Avviso di fine pausa"><label><input type="checkbox" id="suono" checked>Suona alla fine</label><label id="vibra-riga" hidden><input type="checkbox" id="vibra" checked>Vibra alla fine</label></div>
         <div class="tool-buttons"><button class="button" type="button" id="avvia">Avvia timer</button><button class="button outline" type="button" id="azzera" disabled>Ripristina</button></div>
       </section>
-      <div class="tool-result"><strong>Tempo rimanente</strong><div class="readout" role="timer" aria-label="Tempo rimanente" aria-live="off" id="orologio">01:30</div><p role="status" id="stato">Pronto a partire.</p></div>
+      <div class="tool-result"><svg class="muscolo" viewBox="22 28 56 40" aria-hidden="true"><use class="corpo-base" href="#corpo-a"/><g clip-path="url(#petto)"><g class="livello" id="livello"><rect class="c-lavoro" x="22" y="41.5" width="56" height="16"/><rect fill="url(#fibre)" x="22" y="41.5" width="56" height="16"/></g></g><use class="corpo-ombra" href="#corpo-a"/></svg><strong>Tempo rimanente</strong><div class="readout" role="timer" aria-label="Tempo rimanente" aria-live="off" id="orologio">01:30</div><p role="status" id="stato">Pronto a partire.</p></div>
     </div>
     <noscript><p class="note">Per usare lo strumento attiva JavaScript nel browser.</p></noscript>
     <p class="offline-state" id="offline-state"></p>
@@ -82,7 +86,7 @@
       <article class="prose"><section><h2>Come tenere il tempo tra le serie</h2><p>Per ripetere una pausa annotata nel diario, copia la durata in secondi. Per esempio, con un recupero segnato di 1 minuto e 30 secondi inserisci 90 e premi <strong>Avvia timer</strong>. Puoi mettere in pausa e riprendere dallo stesso punto. <strong>Ripristina</strong> torna alla durata impostata.</p>
         <p>Alla scadenza il display mostra 00:00 e compare «Recupero terminato». Tieni aperta la pagina. Se passi a un’altra scheda, il display recupera il tempo trascorso quando torni. Chiudendo o ricaricando la pagina si azzera il conto.</p></section>
         <section><h2>Porta il recupero nel diario</h2><p>Il tempo impostato descrive la pausa prevista. Se l’attrezzo era occupato e la pausa è durata di più, annota il tempo effettivo nella seduta. Alla prossima visita potrai rileggere peso, ripetizioni e recupero insieme.</p>
-        <p>Il timer web avvisa a schermo. Nell’app PumpLog il recupero fa parte della seduta e può avvisarti anche con una notifica. <a href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dstrumento%26utm_campaign%3Dtimer-recupero">Funzioni del timer nella scheda ufficiale di PumpLog</a>.</p></section></article>
+        <p>Il timer web avvisa a schermo e, se il telefono lo permette, con un suono o una vibrazione. Nell’app PumpLog il recupero fa parte della seduta e può avvisarti anche con una notifica. <a href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dstrumento%26utm_campaign%3Dtimer-recupero">Funzioni del timer nella scheda ufficiale di PumpLog</a>.</p></section></article>
       <aside class="rail"><h2>Continua con il diario</h2><a href="../../guide/diario-palestra/">Annotare il recupero nel diario</a><a href="../../guide/creare-scheda-palestra/">Preparare una scheda</a></aside>
     </div>
     <aside class="app-cta"><div><h2>Porta il diario in palestra.</h2><p>Nell’app puoi associare il recupero all’esercizio, registrare la serie e ricevere l’avviso di fine pausa.</p></div><a class="button" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.pumplog&amp;referrer=utm_source%3Dsito%26utm_medium%3Dstrumento%26utm_campaign%3Dtimer-recupero">PumpLog su Google Play <span aria-hidden="true">↗</span></a></aside>
@@ -101,10 +105,22 @@
     let residuo = 0
     let scadenza = 0
     let intervallo
+    let audio
+    const pause = document.querySelectorAll('[data-pausa]')
+    document.getElementById('vibra-riga').hidden = !navigator.vibrate
 
+    // Il muscolo si riempie dal basso con il tempo vero: vuoto alla partenza, pieno alla scadenza.
+    const livello = document.getElementById('livello')
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)')
     function mostraTempo(ms) {
       const secondi = Math.ceil(ms / 1000)
       orologio.textContent = String(Math.floor(secondi / 60)).padStart(2, '0') + ':' + String(secondi % 60).padStart(2, '0')
+      const totale = durata.valueAsNumber * 1000
+      const manca = totale > 0 ? Math.min(1, (fermo.matches ? secondi * 1000 : ms) / totale) : 1
+      livello.style.transform = `translateY(${(16 * manca).toFixed(2)}px)`
+      const ultimi = scadenza > 0 && secondi <= 10
+      if (ultimi && !orologio.classList.contains('ultimi')) stato.textContent = 'Ultimi secondi: preparati alla serie.'
+      orologio.classList.toggle('ultimi', ultimi)
     }
     function prepara() {
       clearInterval(intervallo)
@@ -115,6 +131,10 @@
       residuo = valida ? secondi * 1000 : 0
       mostraTempo(residuo)
       durata.setAttribute('aria-invalid', String(!valida))
+      for (const pausa of pause) {
+        pausa.disabled = false
+        pausa.setAttribute('aria-pressed', String(Number(pausa.dataset.pausa) === secondi))
+      }
       avvia.disabled = !valida
       azzera.disabled = true
       avvia.textContent = 'Avvia timer'
@@ -130,6 +150,29 @@
         durata.disabled = false
         avvia.textContent = 'Riavvia timer'
         stato.textContent = 'Recupero terminato.'
+        for (const pausa of pause) pausa.disabled = false
+        avvisa()
+      }
+    }
+    // Il browser concede l’audio solo dopo un tocco: si apre all’avvio e suona alla scadenza.
+    function preparaAudio() {
+      if (!document.getElementById('suono').checked || !window.AudioContext) return
+      audio ??= new AudioContext()
+      audio.resume().catch(() => {})
+    }
+    function avvisa() {
+      if (navigator.vibrate && document.getElementById('vibra').checked) navigator.vibrate([250, 120, 250, 120, 400])
+      if (!audio || !document.getElementById('suono').checked) return
+      for (const attesa of [0, .3, .6]) {
+        const nota = audio.createOscillator()
+        const volume = audio.createGain()
+        const inizio = audio.currentTime + attesa
+        nota.frequency.value = 880
+        volume.gain.setValueAtTime(.25, inizio)
+        volume.gain.exponentialRampToValueAtTime(.001, inizio + .22)
+        nota.connect(volume).connect(audio.destination)
+        nota.start(inizio)
+        nota.stop(inizio + .24)
       }
     }
     avvia.addEventListener('click', () => {
@@ -144,7 +187,9 @@
       }
       if (!residuo) prepara()
       if (!residuo) return
+      preparaAudio()
       durata.disabled = true
+      for (const pausa of pause) pausa.disabled = true
       azzera.disabled = false
       scadenza = Date.now() + residuo
       avvia.textContent = 'Pausa'
@@ -152,6 +197,12 @@
       intervallo = setInterval(aggiornaTempo, 200)
     })
     azzera.addEventListener('click', prepara)
+    for (const pausa of pause) {
+      pausa.addEventListener('click', () => {
+        durata.value = pausa.dataset.pausa
+        prepara()
+      })
+    }
     durata.addEventListener('input', prepara)
     document.addEventListener('visibilitychange', aggiornaTempo)
     prepara()

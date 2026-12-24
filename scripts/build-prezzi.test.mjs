@@ -45,10 +45,32 @@ test('genera uno snapshot e conserva i file quando il CSV è invalido', async (t
     assert.equal(await readFile(join(dir, 'sitemap.xml'), 'utf8'), mappa)
   }
   assert.deepEqual((await readdir(dir)).sort(), ['abruzzo', 'index.html', 'lombardia', 'medie.json', 'sitemap.xml'])
-  await scriviPrezzi(CSV.replace('28-08', '29-08').replace(/^Lombardia;.*$/gm, ''), dir)
+  await scriviPrezzi(CSV.replace('28-08', '29-08'), dir)
   const successiva = await readFile(join(dir, 'sitemap.xml'), 'utf8')
-  assert.equal((successiva.match(/<lastmod>2026-08-29<\/lastmod>/g) ?? []).length, 2)
-  assert.match(successiva, /lombardia\/<\/loc><lastmod>2026-08-28<\/lastmod>/)
+  assert.equal((successiva.match(/<lastmod>2026-08-29<\/lastmod>/g) ?? []).length, 3)
+})
+
+test('non pubblica prezzi impossibili, date future o precedenti, né territori mancanti', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'carburo-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = ['index.html', 'lombardia/index.html', 'sitemap.xml', 'medie.json']
+  const leggi = () => Promise.all(file.map(nome => readFile(join(dir, nome), 'utf8')))
+  await scriviPrezzi(CSV, dir)
+  const pubblicato = await leggi()
+  const nuovo = CSV.replace('28-08', '29-08')
+  const casi = [
+    ...['1862', '21.27', '0.187', '5.001', '0.299', '-2.009'].map(p => [nuovo.replace('2.009', p), /fuori intervallo/]),
+    [CSV.replace('2026', '2062'), /futura/],
+    [CSV.replace('28-08', '27-08'), /precedente/],
+    [nuovo.replace(/^Lombardia;.*$/gm, ''), /mancant/],
+  ]
+  for (const [csv, errore] of casi) {
+    await assert.rejects(scriviPrezzi(csv, dir), errore)
+    assert.deepEqual(await leggi(), pubblicato)
+  }
+  assert.deepEqual((await readdir(dir)).sort(), ['abruzzo', 'index.html', 'lombardia', 'medie.json', 'sitemap.xml'])
+  // La stessa data si può rigenerare; gli estremi dell'intervallo sono validi.
+  await scriviPrezzi(CSV.replace('2.009', '5').replace('0.769', '0.30'), dir)
 })
 
 test('collega le medie alla mappa e al diario, con una campagna per pagina', () => {

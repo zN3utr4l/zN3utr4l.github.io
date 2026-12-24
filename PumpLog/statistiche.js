@@ -70,7 +70,7 @@
     else registra('video', id)
   }
 
-  for (const detail of ['join', 'partner', 'friend', 'auth']) {
+  for (const detail of ['join', 'partner', 'friend', 'pt', 'auth']) {
     if (document.querySelector('#' + detail + '-notice:not([hidden])')) registra('app-link', detail)
   }
 
