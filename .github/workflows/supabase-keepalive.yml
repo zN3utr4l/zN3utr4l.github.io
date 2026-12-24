@@ -1,14 +1,15 @@
 name: Supabase keep-alive
 
 # Il free tier di Supabase mette in pausa un progetto dopo ~7 giorni di totale
-# inattività. Ogni 3 giorni il controllo PumpLog legge il database via PostgREST;
-# quello Carburo verifica che il progetto risponda e che la chiave sia valida.
+# inattività del database. Ogni giorno i due controlli interrogano il database via
+# PostgREST. Le tabelle di Carburo non sono aperte alla chiave pubblica: lì la
+# risposta attesa è il rifiuto di Postgres (42501), che arriva dal database.
 # Vive qui e non nei repo delle app: questo repo è pubblico, quindi i runner
 # GitHub-hosted sono gratuiti; sui repo privati il job era bloccato dal billing.
 
 on:
   schedule:
-    - cron: '0 6 */3 * *'   # ogni 3 giorni alle 06:00 UTC
+    - cron: '0 6 * * *'   # ogni giorno alle 06:00 UTC
   workflow_dispatch:
 
 permissions: {}
@@ -23,10 +24,12 @@ jobs:
         include:
           - app: PUMPLOG
             path: /rest/v1/profiles?select=id&limit=1
+            schema: public
             shape: array
           - app: CARBURO
-            path: /auth/v1/health
-            shape: health
+            path: /rest/v1/participants?select=nickname&limit=1
+            schema: leaderboard
+            shape: denied
     defaults:
       run:
         shell: bash
@@ -36,6 +39,7 @@ jobs:
           SUPABASE_URL: ${{ secrets[format('{0}_SUPABASE_URL', matrix.app)] }}
           SUPABASE_KEY: ${{ secrets[format('{0}_SUPABASE_PUBLISHABLE_KEY', matrix.app)] }}
           SUPABASE_PATH: ${{ matrix.path }}
+          SUPABASE_SCHEMA: ${{ matrix.schema }}
           SUPABASE_SHAPE: ${{ matrix.shape }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
@@ -47,19 +51,20 @@ jobs:
           fi
           body=$(mktemp)
           trap 'rm -f "$body"' EXIT
-          code=$(curl -sS --max-time 30 -o "$body" -w "%{http_code}" \
-            "$origin$SUPABASE_PATH" -H "apikey: $SUPABASE_KEY") || code=000
+          code=$(curl -sS --max-time 30 --retry 4 --retry-all-errors --retry-delay 15 -o "$body" -w "%{http_code}" \
+            "$origin$SUPABASE_PATH" -H "apikey: $SUPABASE_KEY" -H "Accept-Profile: $SUPABASE_SCHEMA") || code=000
           echo "Supabase check responded: $code"
-          case "$code" in
-            2[0-9][0-9]) ;;
-            401|403) echo "Supabase: chiave o permessi rifiutati ($code)"; exit 1 ;;
-            000) echo "Supabase irraggiungibile"; exit 1 ;;
+          case "$SUPABASE_SHAPE:$code" in
+            array:2[0-9][0-9]) ;;
+            denied:401|denied:403) ;;
+            *:401|*:403) echo "Supabase: chiave o permessi rifiutati ($code)"; exit 1 ;;
+            *:000) echo "Supabase irraggiungibile"; exit 1 ;;
             *) echo "Risposta Supabase non riuscita: $code"; exit 1 ;;
           esac
-          # Un 2xx non basta: il corpo deve essere quello atteso (mai stampato).
+          # Il codice HTTP non basta: il corpo deve essere quello atteso (mai stampato).
           node -e '
             const d = JSON.parse(require("fs").readFileSync(0, "utf8"))
             const ok = process.env.SUPABASE_SHAPE === "array" ? Array.isArray(d)
-              : d !== null && !Array.isArray(d) && typeof d === "object" && ("version" in d || "name" in d)
+              : d?.code === "42501"
             process.exit(ok ? 0 : 1)
           ' < "$body" 2>/dev/null || { echo "Risposta Supabase con forma inattesa"; exit 1; }

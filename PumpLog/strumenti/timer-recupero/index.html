@@ -160,6 +160,7 @@
       audio ??= new AudioContext()
       audio.resume().catch(() => {})
     }
+    document.getElementById('suono').addEventListener('change', preparaAudio)
     function avvisa() {
       if (navigator.vibrate && document.getElementById('vibra').checked) navigator.vibrate([250, 120, 250, 120, 400])
       if (!audio || !document.getElementById('suono').checked) return
