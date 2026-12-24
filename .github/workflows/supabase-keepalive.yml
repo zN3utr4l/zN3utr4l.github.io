@@ -2,8 +2,8 @@ name: Supabase keep-alive
 
 # Il free tier di Supabase mette in pausa un progetto dopo ~7 giorni di totale
 # inattività del database. Ogni giorno i due controlli interrogano il database via
-# PostgREST. Le tabelle di Carburo non sono aperte alla chiave pubblica: lì la
-# risposta attesa è il rifiuto di Postgres (42501), che arriva dal database.
+# PostgREST. Senza un account la chiave pubblica non legge niente: la risposta attesa
+# è il rifiuto di Postgres (42501), che arriva dal database.
 # Vive qui e non nei repo delle app: questo repo è pubblico, quindi i runner
 # GitHub-hosted sono gratuiti; sui repo privati il job era bloccato dal billing.
 
@@ -24,12 +24,8 @@ jobs:
         include:
           - app: PUMPLOG
             path: /rest/v1/profiles?select=id&limit=1
-            schema: public
-            shape: array
           - app: CARBURO
-            path: /rest/v1/participants?select=nickname&limit=1
-            schema: leaderboard
-            shape: denied
+            path: /rest/v1/rpc/leaderboard_board
     defaults:
       run:
         shell: bash
@@ -39,8 +35,6 @@ jobs:
           SUPABASE_URL: ${{ secrets[format('{0}_SUPABASE_URL', matrix.app)] }}
           SUPABASE_KEY: ${{ secrets[format('{0}_SUPABASE_PUBLISHABLE_KEY', matrix.app)] }}
           SUPABASE_PATH: ${{ matrix.path }}
-          SUPABASE_SCHEMA: ${{ matrix.schema }}
-          SUPABASE_SHAPE: ${{ matrix.shape }}
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
             echo "Secret ${{ matrix.app }}_SUPABASE_URL / ${{ matrix.app }}_SUPABASE_PUBLISHABLE_KEY mancanti"; exit 1
@@ -52,19 +46,15 @@ jobs:
           body=$(mktemp)
           trap 'rm -f "$body"' EXIT
           code=$(curl -sS --max-time 30 --retry 4 --retry-all-errors --retry-delay 15 -o "$body" -w "%{http_code}" \
-            "$origin$SUPABASE_PATH" -H "apikey: $SUPABASE_KEY" -H "Accept-Profile: $SUPABASE_SCHEMA") || code=000
+            "$origin$SUPABASE_PATH" -H "apikey: $SUPABASE_KEY") || code=000
           echo "Supabase check responded: $code"
-          case "$SUPABASE_SHAPE:$code" in
-            array:2[0-9][0-9]) ;;
-            denied:401|denied:403) ;;
-            *:401|*:403) echo "Supabase: chiave o permessi rifiutati ($code)"; exit 1 ;;
-            *:000) echo "Supabase irraggiungibile"; exit 1 ;;
+          case "$code" in
+            401|403) ;;
+            000) echo "Supabase irraggiungibile"; exit 1 ;;
             *) echo "Risposta Supabase non riuscita: $code"; exit 1 ;;
           esac
-          # Il codice HTTP non basta: il corpo deve essere quello atteso (mai stampato).
+          # Una chiave sbagliata dà lo stesso 401: solo il database risponde 42501 (corpo mai stampato).
           node -e '
             const d = JSON.parse(require("fs").readFileSync(0, "utf8"))
-            const ok = process.env.SUPABASE_SHAPE === "array" ? Array.isArray(d)
-              : d?.code === "42501"
-            process.exit(ok ? 0 : 1)
+            process.exit(d?.code === "42501" ? 0 : 1)
           ' < "$body" 2>/dev/null || { echo "Risposta Supabase con forma inattesa"; exit 1; }
