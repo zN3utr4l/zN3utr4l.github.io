@@ -68,10 +68,14 @@ export function parseMediaRegionale(csv) {
 
   const prezzi = new Map()
   for (const riga of righe.slice(intestazione + 1)) {
-    const [regione, tipo, erogazione, prezzo] = riga.split(';').map((c) => (c ?? '').trim())
+    const [regione, tipo, erogazione, prezzo = ''] = riga.split(';').map((c) => (c ?? '').trim())
     const valore = Number(prezzo)
-    if (!regione || !COLONNE.some(c => c.tipo === tipo && c.erogazione === erogazione)
-      || !Number.isFinite(valore) || valore === 0) continue
+    if (!regione || !COLONNE.some(c => c.tipo === tipo && c.erogazione === erogazione)) continue
+    // Una cifra scritta in un altro formato ferma tutto; «n.d.» è solo un prezzo che manca.
+    if (!Number.isFinite(valore) && /\d/.test(prezzo)) {
+      throw new Error(`Prezzo non numerico: ${regione} ${tipo} ${erogazione} ${prezzo}`)
+    }
+    if (!Number.isFinite(valore) || valore === 0) continue
     if (valore < PREZZO_MINIMO || valore > PREZZO_MASSIMO) {
       throw new Error(`Prezzo fuori intervallo: ${regione} ${tipo} ${erogazione} ${prezzo}`)
     }
@@ -139,7 +143,8 @@ export function renderPagina(dataset, regione) {
   const valore = regione ? dataset.prezzo(regione, carburante.tipo, carburante.erogazione) : null
   const confronto = media(dataset, carburante.tipo, carburante.erogazione)
   const quantita = carburante.tipo === 'Metano' ? 'kg' : 'L'
-  const euro = v => v.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' })
+  // Il totale parte dal prezzo a tre decimali, quello stampato accanto.
+  const euro40 = v => (40 * Number(v.toFixed(3))).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' })
   const self = colonne.filter(c => c.erogazione === 'SELF')
   const app = `<aside class="install-note" aria-label="Carburo per Android">
       <div><strong>Quanto costa il pieno al tuo distributore?</strong>
@@ -152,8 +157,8 @@ export function renderPagina(dataset, regione) {
     ${app}
     <h2>Quanto costano 40 ${quantita}?</h2>
     <p>Al prezzo medio di ${nome(carburante).toLowerCase()} rilevato per ${escape(area)}, 40 ${quantita} costano
-      <strong>${euro(40 * valore)}</strong>. Per la stessa quantità, la media semplice dei prezzi delle aree disponibili
-      (${fmt(confronto)} ${unita(carburante)}) dà ${euro(40 * confronto)}. Il totale alla pompa dipende dal prezzo esposto.</p>
+      <strong>${euro40(valore)}</strong>. Per la stessa quantità, la media semplice dei prezzi delle aree disponibili
+      (${fmt(confronto)} ${unita(carburante)}) dà ${euro40(confronto)}. Il totale alla pompa dipende dal prezzo esposto.</p>
     <p><a class="action" href="/Carburo/strumenti/costo-carburante-viaggio/?regione=${encodeURIComponent(regione)}">Calcola il costo del viaggio</a></p>` : `
 ${self.length ? `    <section class="media-aree"><h2>Media semplice delle aree disponibili</h2>
       <dl class="quotazioni">${self.map(c => '<div><dt>' + nome(c) + '</dt><dd>' +
@@ -253,6 +258,14 @@ export async function scriviPrezzi(csv, dir = OUT) {
   for await (const file of glob('*/index.html', { cwd: dir })) {
     const nome = basename(dirname(file))
     if (!percorsi.has(nome + '/') && /^[a-z0-9-]+$/.test(nome)) throw new Error(`Territorio mancante nel CSV: ${nome}`)
+  }
+  // Né può perdere benzina o gasolio self che una regione aveva nell'ultima pubblicata.
+  for (const [regione, prima] of Object.entries(pubblicato ? JSON.parse(pubblicato).regioni : {})) {
+    for (const [tipo, prezzo] of Object.entries(prima)) {
+      if (prezzo != null && dataset.prezzo(regione, tipo, 'SELF') == null) {
+        throw new Error(`Prezzo self mancante: ${regione} ${tipo}`)
+      }
+    }
   }
   const voci = [...percorsi].sort((a, b) => a.localeCompare(b, 'it')).map(path =>
     `  <url><loc>${BASE}prezzi/${path}</loc><lastmod>${data}</lastmod></url>`)
