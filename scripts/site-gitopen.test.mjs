@@ -8,7 +8,8 @@ import {
 } from '../GitOpen/esempi.js'
 
 const root = new URL('../', import.meta.url)
-const read = path => readFileSync(new URL(path, root), 'utf8')
+// A Windows checkout may have CRLF line ends.
+const read = path => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n')
 const html = read('GitOpen/index.html')
 const page = 'https://zn3utr4l.github.io/GitOpen/'
 const releases = 'https://github.com/samuu98/GitOpen/releases/latest'
