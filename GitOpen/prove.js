@@ -325,7 +325,7 @@ const undoKey = e => e.key.toLowerCase() === 'z' && !e.shiftKey && (e.ctrlKey ||
 /* ---------- 3. A conflict ---------- */
 {
   const root = $('#join'), net = $('.net', root), code = $('.result .code', root), knot = $('.knot', root)
-  const order = $('[data-order]', root), next = $('[data-next]', root), says = $('[data-says]', root), swap = $('[data-swap]', root)
+  const order = $('[data-order]', root), next = $('[data-next]', root), says = $('[data-says]', root)
   const stacked = matchMedia('(max-width: 860px)')
   let kept = [], finished = false
 
@@ -347,8 +347,7 @@ const undoKey = e => e.key.toLowerCase() === 'z' && !e.shiftKey && (e.ctrlKey ||
       b.textContent = on ? 'Kept' : 'Keep this'
     }
     code.innerHTML = resultHTML(kept)
-    order.textContent = kept.length === 2 ? 'Both kept, in this order' : kept.length ? `Only ${SIDES[kept[0]].n}` : 'Nothing chosen yet'
-    swap.style.visibility = kept.length === 2 ? '' : 'hidden'
+    order.textContent = kept.length === 2 ? 'Both kept, in the order you chose' : kept.length ? `Only ${SIDES[kept[0]].n}` : 'Nothing chosen yet'
     knot.classList.toggle('set', kept.length > 0)
     knot.classList.toggle('end', finished)
     next.disabled = !kept.length
@@ -367,13 +366,6 @@ const undoKey = e => e.key.toLowerCase() === 'z' && !e.shiftKey && (e.ctrlKey ||
     const el = $(`[data-from=${id}]`, code)
     fly(el, $('.add', half).getBoundingClientRect(), el.getBoundingClientRect())
     hold(el)
-  })
-  swap.addEventListener('click', () => {
-    const top = id => $(`[data-from=${id}]`, code).getBoundingClientRect().top, before = kept.map(id => [id, top(id)])
-    kept.reverse()
-    finished = false
-    render()
-    for (const [id, was] of before) slideFrom($(`[data-from=${id}]`, code), was - top(id))
   })
   next.addEventListener('click', () => {
     if (finished) kept = []

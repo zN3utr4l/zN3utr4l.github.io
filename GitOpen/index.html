@@ -38,7 +38,7 @@
     "image": "https://zn3utr4l.github.io/GitOpen/assets/social.png",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux",
-    "softwareVersion": "1.14.1",
+    "softwareVersion": "1.16.0",
     "downloadUrl": "https://github.com/samuu98/GitOpen/releases/latest",
     "releaseNotes": "https://github.com/samuu98/GitOpen/blob/main/CHANGELOG.md",
     "license": "https://opensource.org/license/mit",
@@ -137,7 +137,7 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <div class="half on" data-side="main" style="--c:var(--l0)"><div class="head"><span class="sign" style="--c:var(--l0)" data-b="main">main</span><span>Tomas, 2 h ago</span><button type="button" class="btn js-only" aria-pressed="true">Kept</button></div><div class="code"><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-s="+">export const toKmh = v => v * 3.6</div></div></div>
     <div class="result">
       <i class="knot" aria-hidden="true"></i>
-      <div class="head"><h3>src/units.ts</h3><span data-order>Both kept, in this order</span><button type="button" class="btn js-only" data-swap>Swap</button></div>
+      <div class="head"><h3>src/units.ts</h3><span data-order>Both kept, in the order you chose</span></div>
       <div class="code"><div class="l" data-s=" ">import type { Unit } from './types'</div><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-from="mine" data-s="+">export const toKnots = v => v * 1.94</div><div class="l add" data-from="main" data-s="+">export const toKmh = v => v * 3.6</div></div>
       <div class="do"><span aria-live="polite" data-says>Conflict 1 of 1, solved</span><button type="button" class="btn main js-only" data-next>Continue the rebase</button></div>
     </div>
@@ -189,7 +189,7 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <h3>On Windows</h3>
     <p><strong>The installer is not signed yet.</strong> So the first time you open it, Windows does not know who made it, and SmartScreen stops it with a blue window.</p>
     <ol>
-      <li>Open the file you downloaded, <span class="file">GitOpen-Setup-1.14.1.exe</span> or newer.</li>
+      <li>Open the file you downloaded, <span class="file">GitOpen-Setup-1.16.0.exe</span> or newer.</li>
       <li>When you read “Windows protected your PC”, press <strong>More info</strong>.</li>
       <li>Check the file name, then press <strong>Run anyway</strong>.</li>
     </ol>
@@ -199,7 +199,7 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <div class="screen">
       <b>Windows protected your PC</b>
       <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
-      <p>App: GitOpen-Setup-1.14.1.exe<br>Publisher: Unknown publisher</p>
+      <p>App: GitOpen-Setup-1.16.0.exe<br>Publisher: Unknown publisher</p>
       <p class="fake"><span>Run anyway</span><span>Don’t run</span></p>
     </div>
     <figcaption>A drawing of the warning, as it looks after you press More info.</figcaption>
@@ -215,12 +215,12 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
 <section class="new" id="new" aria-labelledby="new-title">
   <h2 id="new-title">What’s new</h2>
   <ol>
-    <li><h3><span class="sign">v1.14.1</span></h3><time datetime="2026-09-25">25 September 2026</time>
-      <p>Deleting a branch after removing its worktree says up front whether it was merged, the way Git itself judges it. Adding a worktree when the view cannot refresh shows one message, with Retry. Double-clicking a tag no longer starts a second checkout.</p></li>
-    <li><h3><span class="sign">v1.14.0</span></h3><time datetime="2026-09-24">24 September 2026</time>
-      <p>Delete several branches at once, and a branch’s worktree with it. The graph shows the bounds of a bisect. New tags start from the Tags header.</p></li>
-    <li><h3><span class="sign">v1.13.0</span></h3><time datetime="2026-09-23">23 September 2026</time>
-      <p>A guided bisect that finds the commit where a problem began. Stash only the lines you choose. Commit templates.</p></li>
+    <li><h3><span class="sign">v1.16.0</span></h3><time datetime="2026-12-26">26 December 2026</time>
+      <p>A new look, with the history drawn as a line map. See a merge or a rebase before it happens, undo any action, take single lines into the next commit, stack branches, and answer pull request comments on their lines.</p></li>
+    <li><h3><span class="sign">v1.15.1</span></h3><time datetime="2026-12-24">24 December 2026</time>
+      <p>A rebase on Windows no longer stops halfway because GitOpen is open.</p></li>
+    <li><h3><span class="sign">v1.15.0</span></h3><time datetime="2026-12-24">24 December 2026</time>
+      <p>Restore points before anything that can lose work. A force push shows what it replaces. Saved accounts reach only their own server.</p></li>
   </ol>
   <p><a href="https://github.com/samuu98/GitOpen/blob/main/CHANGELOG.md">Read the whole changelog</a></p>
 </section>
