@@ -164,3 +164,12 @@ test('Le pagine di Promo Studio hanno foglio, canonical e anteprima propri e si 
     assert.doesNotMatch(html, /PumpLog\/|Carburo\/|Cattedra\//, name)
   }
 })
+
+// Le schede del portfolio, generate altrove, usano le immagini delle landing: qui si vede se una viene rinominata.
+test('Le anteprime delle pagine di portfolio/ esistono', () => {
+  const pages = readdirSync(new URL('portfolio/', root), { recursive: true }).filter(file => file.endsWith('.html'))
+  const images = new Set(pages.flatMap(file =>
+    [...readFileSync(new URL('portfolio/' + file.replaceAll('\\', '/'), root), 'utf8').matchAll(/<meta property="og:image" content="([^"]+)">/g)].map(([, src]) => src)))
+  assert.ok(images.size > 1)
+  for (const src of images) assert.ok(statSync(new URL(src.replace(origin + '/', ''), root)).isFile(), src)
+})

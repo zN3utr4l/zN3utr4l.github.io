@@ -26,6 +26,8 @@ that owns it — the generator, the workflow, or the legal page itself.
 | [`.github/workflows/prezzi.yml`](.github/workflows/prezzi.yml) | Parser tests on push/PR to main affecting scripts or this workflow. |
 | [`404.html`](404.html) | Self-contained not-found page for the whole site, `/portfolio/` included. |
 | `social/` | Promo Studio [privacy](social/privacy.html) and [terms](social/terms.html), with their own `style.css`. |
+| `portfolio/` | Generated: the built site of a separate private repository, whose deploy replaces the whole folder. Never edit it here: the next deploy deletes the change. |
+| [`mascotte.js`](mascotte.js), [`mascotte.css`](mascotte.css), [`sitemap.xml`](sitemap.xml) | Shared by the site: the mascots of the landings, and the sitemap of the root and the app landings. |
 | [`.github/workflows/sito.yml`](.github/workflows/sito.yml) | All `scripts/*.test.mjs` on push/PR to main. |
 | `.nojekyll` | Serves the tree as it is, without Jekyll. |
 
@@ -77,7 +79,9 @@ regenerate them, never as verification.
   App Links or external providers, correct the matching page in the same change
   and update its visible last-updated date: `Carburo/privacy.html`,
   `PumpLog/privacy.html`, `PumpLog/community-terms.html`,
-  `PumpLog/community-rules.html`, `PumpLog/delete-account.html`.
+  `PumpLog/community-rules.html`, `PumpLog/delete-account.html`,
+  `Cattedra/privacy.html`, `social/privacy.html`, `social/terms.html`, and the
+  translations beside `Carburo/privacy.html`.
 - No dependency, bundler or extra generator: static HTML/CSS needs none, and a
   package tree here would be maintenance without a user.
 
@@ -101,10 +105,10 @@ regenerate them, never as verification.
   as `zN3utr4l`. Before a push, check that `gh api user --jq .login` prints
   `zN3utr4l`: the gh wrapper picks the account by folder, while `gh auth switch`
   changes it globally.
-- The one direct push to `main` is automated: Carburo's private CI
-  commits and pushes its own `chore(prezzi): …` commit with a deploy key.
-  Leave that exception alone, `git fetch` and start from the fetched state, and
-  never force-push over it.
+- Two direct pushes to `main` are automated, each with its own deploy key:
+  Carburo's private CI (`chore(prezzi): …`) and the deploy of `portfolio/`
+  (`deploy: portfolio …`). Leave those exceptions alone, `git fetch` and start from the fetched state, and
+  never force-push over them.
 - `CLAUDE.md` is canonical and `AGENTS.md` is its byte-identical copy. This
   repository has no hook to mirror them: every change to this file must update
   both copies, byte for byte, in the same commit.

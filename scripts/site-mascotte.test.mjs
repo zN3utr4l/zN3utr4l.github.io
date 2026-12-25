@@ -75,6 +75,7 @@ function ambiente({ ridotto = false, scrollY = 0, storage = { getItem: () => nul
   const doc = {
     hidden: false, body: { append() {} },
     createElement: () => creati.shift(),
+    activeElement: chiudi,
     querySelector: () => null, querySelectorAll: () => [],
     addEventListener(tipo, fn, { signal } = {}) {
       if (tipo !== 'visibilitychange') return
@@ -163,6 +164,40 @@ test('nascondere la mascotte mantiene il punto di lettura', () => {
   ctx.Mascotte.dock(host, 'Ghisa')
   chiudi.listeners.click()
   assert.equal(host.focusOpts?.preventScroll, true)
+})
+
+test('se la chiude la pagina, il focus resta dove stava', () => {
+  const { ctx, host, chiudi, doc } = ambiente({ scrollY: 1900 })
+  const link = { focus() { this.spostato = true } }
+  doc.activeElement = link
+  doc.querySelectorAll = () => [link]
+  ctx.Mascotte.dock(host, 'Fibbia')
+  chiudi.listeners.click()
+  assert.equal(host.focusOpts, undefined)
+  assert.equal(link.spostato, undefined)
+})
+
+test('i gesti girano in ordine e con il movimento ridotto la mascotte sta ferma', () => {
+  for (const ridotto of [false, true]) {
+    const { ctx, host, doc, disegna, visibilita } = ambiente({ ridotto })
+    const script = {}, campioni = []
+    doc.createElement = () => script
+    doc.createElementNS = () => ({ setAttribute() {} })
+    doc.head = { append() {} }
+    host.replaceChildren = () => {}
+    ctx.performance = { now: () => 0 }
+    const rig = { kind: 'fibbia', anims: { wave: { dur: 1 }, cheer: { dur: 1 } }, sample: gesto => gesto, render: gesto => campioni.push(gesto) }
+    ctx.Mascotte.anima(host, 'rig.js', () => rig, ['wave', 'cheer'])
+    script.onload()
+    assert.equal(host.disabled, ridotto)
+    for (let i = 0; i < 3; i++) { host.listeners.click(); disegna() }
+    assert.deepEqual(campioni, ridotto ? ['idle'] : ['idle', 'wave', 'cheer', 'wave'])
+    visibilita(true)
+    const fermi = campioni.length
+    disegna()
+    assert.equal(campioni.at(-1), 'idle')
+    assert.equal(campioni.length, fermi)
+  }
 })
 
 test('× nasconde la mascotte solo fino al reload: nessun flag scritto, flag vecchio ignorato', () => {
