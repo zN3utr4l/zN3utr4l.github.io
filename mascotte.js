@@ -152,6 +152,8 @@
       document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : prossimo(), { signal })
 
       chiudi.addEventListener('click', () => {
+        // Se la chiude la pagina (finestra ristretta), chi usa la tastiera resta dov’è.
+        const avevaFocus = [host, chiudi].includes(document.activeElement)
         fine.abort()
         cancelAnimationFrame(frame)
         osserva.disconnect()
@@ -162,6 +164,7 @@
         slot.append(host)
         ancora.remove()
         chiudi.remove()
+        if (!avevaFocus) return
         const r = slot.getBoundingClientRect()
         if (!host.disabled && r.bottom > 0 && r.top < innerHeight) return host.focus({ preventScroll: true })
         // Lo slot è lontano: il focus resta dove si sta leggendo, sul titolo o link visibile più in alto.
