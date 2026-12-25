@@ -60,9 +60,10 @@ test('Le pagine legali hanno date, ancore e collegamenti bilingui', () => {
     const en = read('PumpLog/en/' + file)
     const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id)
     assert.deepEqual(ids(en), ids(it), file)
+    const day = file === 'delete-account.html' ? 22 : 24
     for (const [html, lang, other, prefix, date] of [
-      [it, 'it', 'en', 'en/', '22 dicembre 2026'],
-      [en, 'en', 'it', '../', '22 December 2026']
+      [it, 'it', 'en', 'en/', `${day} dicembre 2026`],
+      [en, 'en', 'it', '../', `${day} December 2026`]
     ]) {
       assert.ok(html.includes(`<html lang="${lang}">`), file)
       assert.match(html, new RegExp(`<p class="updated">[^<]*${date}`), file)
@@ -335,6 +336,37 @@ test('La cache degli strumenti include le risorse e riapre le pagine con paramet
   for (const [, asset] of read('PumpLog/style.css').matchAll(/url\("([^"]+\.woff2)"\)/g)) {
     assert.ok(files.has(new URL('../' + asset, scope).href), asset)
   }
+})
+
+test('La sitemap descrive i video come i dati strutturati della pagina', () => {
+  const graph = JSON.parse(read('PumpLog/index.html').match(/id="dati-video">([\s\S]*?)<\/script>/)[1])['@graph']
+  const page = graph.filter(item => item['@type'] === 'VideoObject').map(video => [
+    video.contentUrl, video.name, video.description, video.uploadDate, Math.floor(Number(video.duration.match(/^PT([\d.]+)S$/)[1]))
+  ])
+  const home = read('PumpLog/sitemap.xml').match(/<url>([\s\S]*?)<\/url>/)[1]
+  const field = (video, name) => video.match(new RegExp('<video:' + name + '>(.*?)</video:' + name + '>'))[1].replaceAll('&apos;', "'")
+  const map = [...home.matchAll(/<video:video>([\s\S]*?)<\/video:video>/g)].map(([, video]) => [
+    field(video, 'content_loc'), field(video, 'title'), field(video, 'description'), field(video, 'publication_date'), Number(field(video, 'duration'))
+  ])
+  assert.deepEqual(map.sort(), page.sort())
+})
+
+test('La cache nuova degli strumenti cancella quelle vecchie e nessun’altra', async () => {
+  const worker = read('PumpLog/strumenti/offline-worker.js')
+  const current = worker.match(/const cacheName = '([^']+)'/)[1]
+  const handlers = new Map()
+  const deleted = []
+  runInNewContext(worker, {
+    URL, self: {
+      registration: { scope: site + '/PumpLog/strumenti/' }, clients: { claim: async () => {} },
+      addEventListener: (type, handler) => handlers.set(type, handler)
+    },
+    caches: { keys: async () => ['pumplog-strumenti-v1', current, 'altra-app-v1'], delete: async name => deleted.push(name) }
+  })
+  let pending
+  handlers.get('activate')({ waitUntil: promise => { pending = promise } })
+  await pending
+  assert.deepEqual(deleted, ['pumplog-strumenti-v1'])
 })
 
 test('Il kill-switch PWA coincide con la versione pubblicata', () => {

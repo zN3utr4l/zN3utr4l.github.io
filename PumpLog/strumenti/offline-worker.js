@@ -12,7 +12,11 @@ self.addEventListener('install', event => {
 })
 
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim())
+  event.waitUntil((async () => {
+    const vecchie = (await caches.keys()).filter(name => name.startsWith('pumplog-strumenti-') && name !== cacheName)
+    await Promise.all(vecchie.map(name => caches.delete(name)))
+    await self.clients.claim()
+  })())
 })
 
 self.addEventListener('fetch', event => {
