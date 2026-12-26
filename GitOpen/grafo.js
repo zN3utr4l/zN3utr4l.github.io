@@ -3,8 +3,6 @@
    the functions that return markup also run in Node, where the test compares
    them with the still image written in index.html. */
 
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-
 const settle = t => 1 - (1 - t) ** 4
 const round = n => Math.round(n * 10) / 10
 export const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
@@ -52,16 +50,17 @@ export function layout(rows, size, { across = false, open, gap = 0, ghosts = [] 
   rows.forEach((c, k) => to.set(c.i, across
     ? { x: size.x0 + (rows.length - 1 - k) * size.dx, y: size.top + c.l * size.h, o: 1, g: +ghosts.includes(c.i) }
     : { x: size.x0 + c.l * size.dx, y: size.top + size.h * (k + .5) + (after >= 0 && k > after ? gap : 0), o: 1, g: +ghosts.includes(c.i) }))
-  return to
+  const height = size.top + rows.length * size.h + (after >= 0 ? gap : 0)
+  return { stops: to, height }
 }
 
-export const still = (rows, size, view) => paint(rows, layout(rows, size, view), size, view?.across)
+export const still = (rows, size, view) => paint(rows, layout(rows, size, view).stops, size, view?.across)
 
 /* Holds the position of every stop. Each change starts from where things are,
    so a new action never waits for the previous one and never jumps back. */
 export class Graph {
-  constructor(root, { size, across = false, enter = 'above', body, onframe }) {
-    Object.assign(this, { root, size, across, enter, body, onframe })
+  constructor(root, { size, across = false, body, onframe }) {
+    Object.assign(this, { size, across, body, onframe })
     this.svg = root.querySelector('.net')
     this.list = root.querySelector('.rows')
     this.now = new Map()
@@ -72,51 +71,44 @@ export class Graph {
     new ResizeObserver(([entry]) => {
       if (Math.abs(entry.contentRect.width - width) < 1) return
       width = entry.contentRect.width
-      if (this.rows) this.show(this.rows, this.view, true)
+      if (this.rows) this.show(this.rows, this.view)
     }).observe(root)
   }
 
-  show(rows, view = {}, instant = false) {
+  show(rows, view = {}, motion = false) {
     cancelAnimationFrame(this.frame)
-    const size = this.size(), to = layout(rows, size, { ...view, across: this.across }), first = !this.now.size
+    const size = this.size(), { stops: to, height } = layout(rows, size, { ...view, across: this.across })
+    const animate = motion && this.now.size
     const ids = new Set(rows.map(c => c.i)), before = this.drawn || []
     const leaving = before.filter(c => !ids.has(c.i))
-    const parent = new Map([...rows, ...before].map(c => [c.i, c.p[0]]))
-    const outside = (c, at) => {
-      let id = c.p[0]
-      while (id && !ids.has(id)) id = parent.get(id)
-      const near = this.enter === 'parent' && to.get(id)
-      return near ? { ...near, o: 0, g: at.g } : { ...at, y: at.y - (this.across ? 0 : size.h), o: 0 }
-    }
-    for (const c of leaving) to.set(c.i, outside(c, this.now.get(c.i)))
-    for (const c of rows) if (!this.now.has(c.i)) this.now.set(c.i, first ? to.get(c.i) : outside(c, to.get(c.i)))
+    const outside = at => ({ ...at, y: at.y - (this.across ? 0 : size.h), o: 0 })
+    for (const c of leaving) to.set(c.i, outside(this.now.get(c.i)))
+    for (const c of rows) if (!this.now.has(c.i)) this.now.set(c.i, animate ? outside(to.get(c.i)) : to.get(c.i))
     Object.assign(this, { rows, view, drawn: [...rows, ...leaving] })
     this.fill(rows, view)
 
     const start = new Map([...this.now].map(([id, p]) => [id, { ...p }])), T = performance.now()
-    return new Promise(done => {
-      const step = n => {
-        const t = instant || first || calm() ? 1 : Math.min(1, Math.max(0, n - T) / 460), q = settle(t)
-        for (const c of this.drawn) {
-          const a = start.get(c.i), b = to.get(c.i), p = {}
-          for (const k of ['x', 'y', 'o', 'g']) p[k] = a[k] + (b[k] - a[k]) * q
-          this.now.set(c.i, p)
-        }
-        if (t === 1) {
-          for (const c of leaving) {
-            this.now.delete(c.i)
-            this.items.get(c.i)?.remove()
-            this.items.delete(c.i)
-            this.html.delete(c.i)
-          }
-          this.drawn = rows
-        }
-        this.draw(size)
-        if (t < 1) this.frame = requestAnimationFrame(step)
-        else done()
+    const step = n => {
+      const t = animate ? Math.min(1, Math.max(0, n - T) / 460) : 1, q = settle(t)
+      for (const c of this.drawn) {
+        const a = start.get(c.i), b = to.get(c.i), p = {}
+        for (const k of ['x', 'y', 'o', 'g']) p[k] = a[k] + (b[k] - a[k]) * q
+        this.now.set(c.i, p)
       }
-      step(T)
-    })
+      if (t === 1) {
+        for (const c of leaving) {
+          this.now.delete(c.i)
+          this.items.get(c.i)?.remove()
+          this.items.delete(c.i)
+          this.html.delete(c.i)
+        }
+        this.drawn = rows
+      }
+      this.draw(size)
+      this.onframe?.(this.now, size, height)
+      this.frame = t < 1 ? requestAnimationFrame(step) : 0
+    }
+    step(T)
   }
 
   fill(rows, view) {
@@ -147,19 +139,5 @@ export class Graph {
       li.style.transform = this.across ? `translate(${round(p.x)}px,${round(p.y)}px)` : `translateY(${round(p.y - size.h / 2)}px)`
       li.style.opacity = p.o < 1 ? round(p.o) : ''
     }
-    this.onframe?.(this.now, size)
   }
-}
-
-/* Something that goes from one place to another: a line into the commit, a side into the result. */
-export function fly(el, from, to) {
-  if (calm()) return
-  const copy = document.createElement('div')
-  copy.className = 'fly code'
-  copy.setAttribute('aria-hidden', 'true')
-  copy.append(el.cloneNode(true))
-  Object.assign(copy.style, { left: from.left + 'px', top: from.top + 'px', width: Math.min(from.width, to.width) + 'px' })
-  document.body.append(copy)
-  copy.animate([{ transform: 'none' }, { transform: `translate(${to.left - from.left}px,${to.top - from.top}px)` }],
-    { duration: 380, easing: 'cubic-bezier(.3,.7,.2,1)' }).finished.finally(() => copy.remove())
 }

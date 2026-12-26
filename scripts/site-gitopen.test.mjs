@@ -97,11 +97,18 @@ test('le linee partono e arrivano sulle fermate, tratteggiate solo finché è un
     assert.ok(d.startsWith('M10 20') && d.endsWith('94 220'), d)
   }
   assert.equal(link([10, 20], [10, 220], false, 36), 'M10 20L10 220')
-  const rows = merged(), dashed = view => (paint(rows, layout(rows, SIZES.wide, view), SIZES.wide).match(/stroke-dasharray/g) || []).length
+  const rows = merged(), dashed = view => (paint(rows, layout(rows, SIZES.wide, view).stops, SIZES.wide).match(/stroke-dasharray/g) || []).length
   assert.equal(dashed({ ghosts: ['z'] }), 3)
   assert.equal(dashed({}), 0)
   const open = layout(HISTORY, SIZES.wide, { open: 'c', gap: 100 }), closed = layout(HISTORY, SIZES.wide)
-  assert.deepEqual(HISTORY.map(c => open.get(c.i).y - closed.get(c.i).y), HISTORY.map((c, k) => k > 2 ? 100 : 0))
+  assert.deepEqual(HISTORY.map(c => open.stops.get(c.i).y - closed.stops.get(c.i).y), HISTORY.map((c, k) => k > 2 ? 100 : 0))
+  for (const size of [SIZES.wide, SIZES.small]) {
+    const last = HISTORY.at(-1).i
+    const normal = layout(HISTORY, size)
+    const expanded = layout(HISTORY, size, { open: last, gap: 100 })
+    assert.deepEqual(expanded.stops, normal.stops)
+    assert.equal(expanded.height - normal.height, 100)
+  }
 })
 
 test('ogni versione del file si chiude e cambia rispetto alla precedente', () => {
