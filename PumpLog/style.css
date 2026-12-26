@@ -383,6 +383,7 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .faq details[open] summary::after { background-size: 100% 2.5px, 2.5px 0; }
 .faq summary:hover { color: var(--accent); }
 .faq details p { padding: 0 2rem 1.25rem 0; color: var(--muted); }
+.faq details :is(ul, ol) { margin: 0; padding: 0 2rem 1.25rem 1.25rem; color: var(--muted); }
 .faq-actions { padding-top: 1rem; }
 .faq-actions .text-link { display: inline-flex; align-items: center; min-height: 48px; }
 
@@ -403,11 +404,13 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .install-bar img { border-radius: 10px; }
 .install-bar p { flex: 1; color: var(--muted); font-size: .8125rem; line-height: 1.25; }
 .install-bar b { display: block; color: var(--text); font-size: 1rem; }
+.install-bar button { flex: none; width: 48px; height: 48px; margin-left: -.25rem; border: 0; border-radius: 14px; background: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
 
 .footer { border-top: 1px solid var(--line); }
 .footer-inner { display: grid; gap: 1.25rem; padding-block: 2.5rem; }
 .footer p { color: var(--muted); font-size: .9rem; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.footer nav a { overflow-wrap: anywhere; }
 .footer nav a, .back-top { display: inline-flex; align-items: center; gap: .4rem; min-height: 48px; font-size: .95rem; text-decoration: none; }
 .footer a:hover, .back-top { color: var(--accent); }
 .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -431,7 +434,7 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .fields input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
 .scelta { display: flex; gap: 4px; margin-top: 1rem; padding: 4px; border-radius: 14px; background: var(--bg); }
 .scelta button { flex: 1; min-height: 48px; padding: 0 .5rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-.scelta button:hover:not(:disabled) { color: var(--text); }
+.scelta button:hover:not(:disabled):not([aria-pressed="true"]) { color: var(--text); }
 .scelta button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .scelta button:disabled { opacity: .55; }
 .help { margin-top: .85rem; color: var(--muted); font-size: .95rem; }
@@ -446,7 +449,7 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .tool-result p { color: var(--muted); }
 .percentuali { width: 100%; border-collapse: collapse; margin-top: 1rem; font-variant-numeric: tabular-nums; }
 .percentuali caption { padding-bottom: .5rem; text-align: left; font-weight: 600; }
-.percentuali .tocca { display: block; width: auto; color: var(--muted); font-size: .95rem; font-weight: 400; }
+.percentuali :is(.tocca, .tipiche) { display: block; width: auto; color: var(--muted); font-size: .95rem; font-weight: 400; }
 .percentuali :is(th, td) { padding: .5rem 0; border-top: 1px solid var(--edge); text-align: right; font-weight: 400; }
 .percentuali tr > :first-child { width: 52%; text-align: left; color: var(--muted); }
 .percentuali tbody th { padding: 0; }
@@ -466,7 +469,9 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .tool-result .muscolo { width: 100%; margin-bottom: 1.25rem; }
 .tool-result .livello { transition: transform .2s linear; }
 .readout.ultimi { color: var(--accent); }
-.percentuali td:nth-child(2) { font-weight: 680; font-size: 1.125rem; }
+.percentuali td:nth-child(2) { font-weight: 680; font-size: 1.125rem; white-space: nowrap; }
+.percentuali tr > :last-child { padding-left: .5rem; }
+.percentuali td small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.2; }
 .percentuali thead th { border-top: 0; padding-top: 0; color: var(--muted); font-size: .875rem; }
 .offline-state { margin-top: .85rem; color: var(--muted); font-size: .95rem; }
 .offline-state:empty { display: none; }
@@ -486,6 +491,8 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .prose li + li { margin-top: .5rem; }
 .prose li::marker { color: var(--accent); }
 .prose a, .legal article a, .legal > p a { color: var(--accent); }
+.prose table.giorno :is(th, td):not(:first-child) { padding-left: .6rem; white-space: nowrap; }
+.prose table.giorno small { color: var(--muted); font-weight: 400; }
 .prose table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .prose caption { padding-bottom: .6rem; text-align: left; font-weight: 680; }
 .prose :is(th, td) { padding: .65rem .6rem .65rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }

@@ -29,12 +29,12 @@
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
-  <nav aria-label="Principale"><a href="/Carburo/#mappa-prezzi">Mappa prezzi</a><a href="/Carburo/prezzi/">Medie regionali</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/strumenti/">Strumenti</a><a href="/Carburo/guide/">Guide</a></nav>
 </header>
 <main class="tool-page wrap" id="contenuto">
-  <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/#strumenti">Strumenti</a><span>/</span><span aria-current="page">Costo carburante viaggio</span></nav>
+  <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/strumenti/">Strumenti</a><span>/</span><span aria-current="page">Costo carburante viaggio</span></nav>
   <h1>Quanto costa il tuo viaggio?</h1>
-  <p class="lead">Calcola gratis i litri e la spesa per il tragitto. Usa la media regionale della benzina o del gasolio self, oppure il prezzo del tuo distributore.</p>
+  <p class="lead">Calcola gratis i litri e la spesa per il tragitto. Usa la media regionale della benzina o del gasolio self, oppure il prezzo del tuo distributore, anche per il GPL. Poi dividi la spesa tra chi viaggia.</p>
   <div class="ticket">
     <form id="calcolatore" aria-label="Costo carburante viaggio">
       <label>Distanza di sola andata (km)<input name="km" inputmode="decimal" value="300" autocomplete="off"></label>
@@ -43,14 +43,15 @@
         <label>Unità<select name="unita"><option value="l100">L/100 km</option><option value="kml">km/L</option></select></label>
       </div>
       <div class="fields"><label>Regione / provincia<select name="regione"><option value="">Prezzo manuale</option></select></label>
-      <label>Carburante self<select name="carburante"><option>Benzina</option><option>Gasolio</option></select></label></div>
+      <label>Carburante<select name="carburante"><option>Benzina</option><option>Gasolio</option><option>GPL</option></select></label></div>
       <div>
         <label>Prezzo al litro (€)<input name="prezzo" inputmode="decimal" aria-describedby="fonte-prezzo" autocomplete="off"></label>
         <p class="fine" id="fonte-prezzo">Inserisci il prezzo esposto alla pompa.</p>
       </div>
       <label class="check"><input type="checkbox" name="ritorno"> Includi il ritorno sulla stessa distanza</label>
+      <label>In quanti siete<input name="persone" inputmode="numeric" value="1" autocomplete="off"></label>
     </form>
-    <div class="estimate"><h2>Stima per il carburante</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p></div><div class="taniche" id="taniche" aria-hidden="true"></div></div>
+    <div class="estimate"><h2>Stima per il carburante</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p class="a-testa" id="a-testa"></p><p id="dettaglio"></p></div></div>
   </div>
   <noscript><p>Attiva JavaScript per aggiornare il risultato. La formula qui sotto permette anche il calcolo a mano.</p></noscript>
   <aside class="install-note" aria-label="Carburo per Android">
@@ -59,12 +60,13 @@
   </aside>
   <section class="prose tool-note"><h2>Come si calcola la spesa</h2>
   <p>Moltiplica i chilometri per il consumo in L/100 km e dividi per 100. Se conosci invece i km/L, dividi la distanza per quel valore. In entrambi i casi moltiplica i litri ottenuti per il prezzo al litro.</p>
-  <p>Per esempio, 300 km a 6 L/100 km richiedono 18 litri. Moltiplica 18 per il prezzo esposto alla pompa per stimare la spesa in euro. Per andata e ritorno sulla stessa strada, distanza e spesa raddoppiano. Pedaggi, parcheggi e manutenzione restano voci separate.</p>
-  <p>Il prezzo proposto viene dalle <a href="/Carburo/prezzi/">medie stradali MIMIT</a>. La selezione iniziale è Lombardia, modificabile senza condividere la posizione. La proposta è l’ultima media rilevata, di al massimo due giorni prima, con la sua data: se manca, inserisci il prezzo manualmente.</p>
+  <p>Per esempio, 300 km a 6 L/100 km richiedono 18 litri. Moltiplica 18 per il prezzo esposto alla pompa per stimare la spesa in euro. Per andata e ritorno sulla stessa strada, distanza e spesa raddoppiano. La quota a testa è la spesa divisa per le persone in auto. Pedaggi, parcheggi e manutenzione restano voci separate.</p>
+  <p>Il prezzo proposto viene dalle <a href="/Carburo/prezzi/">medie stradali MIMIT</a>. La selezione iniziale è Lombardia, modificabile senza condividere la posizione. La proposta è l’ultima media rilevata, di al massimo due giorni prima, con la sua data: se manca, inserisci il prezzo manualmente. Per il GPL il prezzo lo scrivi sempre tu.</p>
+  <p>Vuoi capire quale carburante conviene in un anno? Usa il <a href="/Carburo/strumenti/confronto-carburanti/">confronto tra benzina, diesel e GPL</a>.</p>
   <p><a href="/Carburo/guide/consumo-auto/">Misura il consumo della tua auto tra due pieni</a>.</p>
   </section>
 </main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
-  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+  <span>Di Giuseppe Chirico</span><span class="recapito">giuseppe.chirico.gc1@gmail.com</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
 </body>
 </html>

@@ -168,7 +168,7 @@ test('nascondere la mascotte mantiene il punto di lettura', () => {
 
 test('se la chiude la pagina, il focus resta dove stava', () => {
   const { ctx, host, chiudi, doc } = ambiente({ scrollY: 1900 })
-  const link = { focus() { this.spostato = true } }
+  const link = { focus() { this.spostato = true }, matches: () => false, getBoundingClientRect: () => ({ width: 0 }) }
   doc.activeElement = link
   doc.querySelectorAll = () => [link]
   ctx.Mascotte.dock(host, 'Fibbia')

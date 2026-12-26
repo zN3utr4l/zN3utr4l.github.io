@@ -49,8 +49,7 @@ var Prova = (() => {
   }
 
   /** Il peso che segue: la piastra dopo nelle macchine, altrimenti 2,5 kg in più (weightIncrement e roundToIncrement). */
-  function aumento(tipo) {
-    const { kg } = ESERCIZI[tipo]
+  function aumento(tipo, kg = ESERCIZI[tipo].kg) {
     return tipo === 'cav' ? scala(kg).find(p => p.k > kg).k : Math.round((kg + 2.5) / 2.5) * 2.5
   }
 
@@ -64,9 +63,9 @@ var Prova = (() => {
     const carico = Math.max(0, ...serie.map(s => s.kg))
     const stesso = uguali(carico, e.kg)
     if (!carico || (e.corpo && !stesso)) return null
-    if (!stesso) return { kg: carico, perche: `La scheda diceva ${it(e.kg)} kg: ora segue il peso che hai usato davvero.` }
     const oltre = serie.find(s => s.rip > e.max)
-    if (oltre) return { kg: aumento(tipo), perche: `${oltre.rip} ripetizioni su ${e.max} previste: l’app propone l’aumento, tu confermi.` }
+    if (!stesso) return { kg: carico, perche: `La scheda diceva ${it(e.kg)} kg: ora segue i ${it(carico)} kg che hai usato. Se a ${it(carico)} kg superi ${oltre ? 'ancora ' : ''}${e.max} ripetizioni, l’app propone ${it(aumento(tipo, carico))} kg.` }
+    if (oltre) return { kg: aumento(tipo), perche: `${oltre.rip} ripetizioni su ${e.max} previste: il peso sale a ${it(aumento(tipo))} kg. L’app lo propone, tu confermi.` }
     return { kg: e.kg, perche: `Stesso peso. Quando superi ${e.max} ripetizioni, l’app propone ${it(aumento(tipo))} kg.` }
   }
 
@@ -314,7 +313,7 @@ if (typeof document !== 'undefined' && document.getElementById('prova')) {
     const nuovoPeso = s.kg + (tipo === 'bil' ? 2 * k : k)
     if (tipo === 'bil' && s.kg < 20) return carica(20 + 2 * k)
     if (nuovoPeso > 500) return
-    carica(nuovoPeso, [...s.dischi, k])
+    carica(nuovoPeso, [...s.dischi, k].sort((a, b) => b - a))
   }
   function togli(i) {
     const k = s.dischi[i]
@@ -339,8 +338,11 @@ if (typeof document !== 'undefined' && document.getElementById('prova')) {
       : s.fatte.length ? `Registrato: ${Prova.serie(tipo, s.fatte.at(-1).kg, s.fatte.at(-1).rip)}. Lo ritrovi qui la prossima volta.`
         : 'Registra la serie: qui leggi da che peso riparti.'
     $('annuncio').textContent = serie ? `Serie ${s.fatte.length} registrata: ${Prova.serie(tipo, serie.kg, serie.rip)}.${serie.record.length ? ` Record: ${serie.record.join(' e ')}.` : ''} ${dopo ? `La prossima volta ${it(dopo.kg)} kg. ` : ''}${$('prossima-perche').textContent}` : ''
-    if (dopo) for (const b of document.querySelectorAll('[data-riparti]')) b.textContent = (tipo === 'cor' ? '+' : '') + it(dopo.kg)
-    if (dopo) $('riparti-esercizio').textContent = ESERCIZI[tipo].nome
+    // La chiusura segue il peso del visitatore anche dove la scheda non ha una regola (corpo libero).
+    const riparti = dopo ? dopo.kg : Math.max(0, ...s.fatte.map(f => f.kg))
+    if (!riparti) return
+    for (const b of document.querySelectorAll('[data-riparti]')) b.textContent = (tipo === 'cor' ? '+' : '') + it(riparti)
+    $('riparti-esercizio').textContent = ESERCIZI[tipo].nome
   }
 
   function scegli(quale) {
