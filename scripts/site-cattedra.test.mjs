@@ -266,7 +266,8 @@ test('le guide aprono con titolo e risposta sulla lavagna, indice e fonti a righ
 test('la privacy dichiara l’elenco chiesto all’apertura della pagina', () => {
   const html = read('Cattedra/privacy.html')
   assert.match(html, /Quando apri la pagina iniziale, il browser chiede a cattedra\.pages\.dev l’elenco pubblico degli avvisi[^<]+indirizzo IP[^<]+non la provincia che hai scelto/)
-  assert.match(html, /Solo quando scegli una materia chiede anche l’elenco pubblico degli avvisi per materia/)
+  assert.match(html, /Quando scegli una provincia o una materia chiede anche l’elenco pubblico degli avvisi per materia/)
+  assert.match(html, /ricorda la provincia che hai scelto[^<]+sul tuo dispositivo/)
 })
 
 test('video, sitemap, sottotitoli e saluto fanno riferimento ai file locali', () => {
@@ -329,4 +330,29 @@ test('una visita e i clic primario e centrale alla PWA conservano pagina e posiz
     ['cattedra', page, 'visita', undefined], ['cattedra', page, 'clic-app', 'invito'],
     ['cattedra', page, 'clic-app', 'invito'],
   ])
+})
+
+test('in alto si legge che non è del Ministero, da dove vengono gli avvisi, come segnalare e chi c’è dietro', () => {
+  const html = read('Cattedra/index.html')
+  const fiducia = html.match(/<section class="fiducia[^"]*"[^>]*>([\s\S]*?)<\/section>/)
+  assert.ok(fiducia && fiducia.index < html.indexOf('<section id="punteggio"'))
+  assert.match(fiducia[1], /Non è del Ministero/)
+  assert.match(fiducia[1], /albi online delle scuole[\s\S]*uffici scolastici[\s\S]*48 ore/)
+  assert.match(fiducia[1], /<a [^>]*href="mailto:cattedra\.app@gmail\.com[^"]*"[^>]*>Segnala un errore<\/a>[\s\S]*cattedra\.app@gmail\.com/)
+  assert.match(fiducia[1], /Giuseppe Chirico[\s\S]*href="https:\/\/cattedra\.pages\.dev\/chi-siamo\?/)
+  for (const file of files()) {
+    for (const [, address] of read(file).matchAll(/mailto:([^"?]+)/g)) assert.equal(address, 'cattedra.app@gmail.com', file)
+    assert.doesNotMatch(read(file), /giuseppe\.chirico\.gc1/, file)
+  }
+})
+
+test('le guide dicono subito se le prove si sono tenute, se la Carta spetta ai supplenti e come va il sostegno', () => {
+  const guida = slug => read(`Cattedra/guide/${slug}/index.html`)
+  // La risposta è il primo paragrafo dell'articolo, prima di ogni sezione.
+  const primo = html => html.match(/<article[^>]*>\s*<p class="lead">([\s\S]*?)<\/p>/)[1]
+  assert.match(primo(guida('convocazione-concorso')), /prove scritte[\s\S]*9 ottobre 2025[\s\S]*non ha potuto verificare/)
+  assert.match(primo(guida('carta-docente')), /supplenti[\s\S]*31 agosto[\s\S]*30 giugno/)
+  assert.match(guida('interpelli-scuola'), /<h2[^>]*>[^<]*sostegno[^<]*<\/h2>/i)
+  const esempio = guida('interpelli-scuola').match(/<section class="tool guide-example"[\s\S]*?<\/section>/)[0]
+  assert.match(esempio, /Varese|Milano|Torino|Roma|Napoli|Palermo|Bari/)
 })

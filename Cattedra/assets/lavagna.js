@@ -78,12 +78,30 @@
     if (!Array.isArray(voce?.next) || !Number.isSafeInteger(voce.open) || voce.open < 0) return null
     const prossimi = voce.next
       .filter(avviso => typeof avviso?.deadline === 'string' && !Number.isNaN(Date.parse(avviso.deadline)))
-      .map(({ deadline, hours, place, code }) => ({ chiude: Date.parse(deadline),
+      .map(({ deadline, hours, place, code, id }) => ({ chiude: Date.parse(deadline), id: /^[a-f0-9]{20}$/.test(id) ? id : null,
         ore: Number.isFinite(hours) && hours > 0 ? hours : null, luogo: comune(testo(place)), classe: testo(code) }))
     const aperti = prossimi.filter(({ chiude, classe }) => chiude > adesso && (!gruppo || materia.get(classe) === gruppo)).sort((a, b) => a.chiude - b.chiude)
     const quanti = Math.max(aperti.length, voce.open - (prossimi.length - aperti.length))
-    return { quanti, righe: aperti.slice(0, 3) }
+    return { quanti, righe: aperti.slice(0, 3), aperti }
   }
+
+  // L'indice porta solo gli avvisi verificati: i più vicini stanno anche negli elenchi per materia. Lo stesso
+  // avviso compare in più elenchi: si tiene tante volte quante ne ha l'elenco che lo ripete di più.
+  function urgenti(fonti) {
+    const unite = new Map()
+    for (const righe of fonti) {
+      const viste = new Map()
+      for (const riga of righe) {
+        const chiave = uguali(riga)
+        const volta = viste.get(chiave) ?? 0
+        viste.set(chiave, volta + 1)
+        if (!unite.has(chiave)) unite.set(chiave, [])
+        if (volta === unite.get(chiave).length) unite.get(chiave).push(riga)
+      }
+    }
+    return [...unite.values()].flat().sort((a, b) => a.chiude - b.chiude).slice(0, 3)
+  }
+  const uguali = ({ chiude, ore, luogo }) => [chiude, ore, luogo?.toLowerCase()].join('|')
 
   // Il conto di tutta Italia e le province con più interpelli. Se manca anche una sola voce il totale non è vero: null.
   function nazione(indice, adesso) {
@@ -111,7 +129,7 @@
     }
   }
 
-  let memoria, bacheca, indiceLetto, nazionale, lettoAlle
+  let memoria, bacheca, indiceLetto, bachecaLetta, nazionale, lettoAlle
   function leggiIndice() {
     return memoria ??= leggiFeed('index').then(indice => {
       if (!indice) memoria = null
@@ -128,6 +146,7 @@
   function leggiBacheca() {
     return bacheca ??= leggiFeed('bacheca').then(letta => {
       if (!letta) bacheca = null
+      bachecaLetta = letta
       return letta
     })
   }
@@ -163,7 +182,10 @@
     return fila
   }
 
-  function riga({ chiude, ore, luogo, classe }, adesso) {
+  const APP = 'https://cattedra.pages.dev'
+  const UTM = '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
+
+  function riga({ chiude, ore, luogo, classe, id }, adesso, sigla) {
     const quante = ore && `${ore.toLocaleString('it-IT')} ${ore === 1 ? 'ora' : 'ore'}`
     const cosa = quante && luogo ? `${quante} a ${luogo}`
       : quante ? `${quante}, comune non indicato`
@@ -176,7 +198,12 @@
       dettagli.append(etichetta)
     }
     dettagli.append(caselle(ore, classe))
-    voce.append(elemento('strong', 'quando', scadenza(chiude, adesso)), elemento('span', 'cosa', cosa), dettagli)
+    const apri = elemento('a', 'apri-avviso')
+    // Le sole pagine pubbliche leggibili da qui non sempre dicono l'identificativo: senza, l'elenco della classe.
+    apri.href = id ? `${APP}/avvisi/${sigla}-${id}${UTM}`
+      : `${APP}/interpelli${UTM}&provincia=${sigla}&classe=${classe ? encodeURIComponent(classe) : 'TUTTE'}`
+    apri.append(elemento('strong', 'quando', scadenza(chiude, adesso)), elemento('span', 'cosa', cosa), dettagli)
+    voce.append(apri)
     return voce
   }
 
@@ -189,16 +216,11 @@
     const elenco = elemento('ul', 'province')
     elenco.append(...prime.map(({ sigla, posti }) => {
       const voce = elemento('li', '')
-      const tasto = elemento('button', '')
-      tasto.type = 'button'
+      const tasto = elemento('a', '')
+      tasto.href = `${APP}/provincia/${sigla}${UTM}`
       tasto.append(elemento('strong', '', numero(posti.quanti)), elemento('span', 'sr-only', ` interpelli aperti ${dove(sigla)}`),
         elemento('span', 'provincia', nomeDi(sigla)), segno('chevron'))
       tasto.children[2].setAttribute('aria-hidden', 'true')
-      tasto.addEventListener('click', ({ detail }) => {
-        provincia.value = sigla
-        if (!detail) provincia.focus({ preventScroll: true })
-        cambiaProvincia()
-      })
       voce.append(tasto)
       return voce
     }))
@@ -206,14 +228,19 @@
     italia.hidden = false
   }
 
-  function risposta(indice, sigla, luogo, gruppo, adesso) {
+  function risposta(indice, sigla, luogo, gruppo, descrizione, adesso) {
+    // «Di lettere, a Milano, …»: la frase dice che cosa è stato cercato.
+    const materiaDetta = !gruppo ? '' : /^(sul |in |all’|alla |come )/.test(descrizione)
+      ? descrizione[0].toUpperCase() + descrizione.slice(1) : `Di ${descrizione}`
+    if (gruppo && !sigla) return [elemento('p', 'frase', `${materiaDetta}: scegli la provincia e qui scrivo gli interpelli aperti.`)]
+    const prima = materiaDetta && `${materiaDetta}, ${luogo}, `
     const voce = indice?.provinces.find(una => una?.province === sigla)
     const gruppi = voce?.groups
     // Nella bacheca compaiono solo le materie che hanno almeno un avviso.
     const dati = !gruppo ? voce : gruppi && typeof gruppi === 'object' ? (Object.hasOwn(gruppi, gruppo) ? gruppi[gruppo] : { open: 0, next: [] }) : null
     const letti = leggiVoce(dati, adesso, gruppo)
     if (!letti || (letti.quanti && !letti.righe.length)) {
-      if (letti) return [elemento('p', 'frase', `${conta(letti.quanti)} ${luogo}. Nell’app trovi le scadenze e l’avviso di ogni scuola.`)]
+      if (letti) return [elemento('p', 'frase', `${prima ? prima + conta(letti.quanti) : `${conta(letti.quanti)} ${luogo}`}. Nell’app trovi le scadenze e l’avviso di ogni scuola.`)]
       if (!gruppo) return [elemento('p', 'frase', `Gli interpelli aperti ${luogo} li trovi nell’app, con la scadenza e l’avviso della scuola.`)]
       const frase = elemento('p', 'frase', 'Adesso non riesco a leggere gli avvisi per materia. ')
       const link = elemento('a', 'testo', sigla ? `Apri gli interpelli ${luogo}` : 'Apri gli interpelli')
@@ -221,11 +248,20 @@
       frase.append(link)
       return [frase]
     }
-    const { quanti, righe } = letti
-    if (!quanti) return [elemento('p', 'frase', `Adesso non vedo interpelli aperti ${luogo}.`)]
+    const { quanti } = letti
+    if (!quanti) {
+      const { institutions, hostsOk } = indiceLetto?.provinces.find(una => una?.province === sigla) ?? {}
+      const lette = Number.isSafeInteger(hostsOk) && Number.isSafeInteger(institutions) && institutions > 0
+        ? ` Leggo ${numero(hostsOk)} scuole su ${numero(institutions)}.` : ''
+      return [elemento('p', 'frase', (prima ? `${prima}adesso non vedo interpelli aperti.` : `Adesso non vedo interpelli aperti ${luogo}.`) + lette)]
+    }
+    const materie = !gruppo && bachecaLetta?.provinces.find(una => una?.province === sigla)?.groups
+    const righe = materie
+      ? urgenti([letti, ...Object.values(materie).map(una => leggiVoce(una, adesso))].map(una => una?.aperti ?? []))
+      : letti.righe
     const elenco = elemento('ul', 'posti')
-    elenco.append(...righe.map(una => riga(una, adesso)))
-    const conto = elemento('p', 'conto', `${conta(quanti)} ${luogo}`)
+    elenco.append(...righe.map(una => riga(una, adesso, sigla)))
+    const conto = elemento('p', 'conto', prima ? prima + conta(quanti) : `${conta(quanti)} ${luogo}`)
     return [elenco, conto]
   }
 
@@ -299,10 +335,29 @@
   const DAVANTI = { AO: 'in', OG: 'in', OT: 'in', VS: 'nel', CI: 'nel', VB: 'nel' }
   const dove = sigla => sigla ? `${DAVANTI[sigla] ?? (/^A/.test(nomeDi(sigla)) ? 'ad' : 'a')} ${nomeDi(sigla)}` : 'nella tua provincia'
 
-  function segnaProvincia(sigla, luogo) {
-    vai.href = sigla
-      ? `https://cattedra.pages.dev/provincia/${sigla}?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra`
-      : prima.href
+  const porte = [...document.querySelectorAll('a[href^="https://cattedra.pages.dev/"]')]
+    .filter(porta => porta !== vai).map(porta => [porta, porta.href])
+
+  // Ogni pulsante che apre l'app porta la scelta. L'app legge una classe sola: un gruppo di più classi non passa.
+  function porta(sigla, gruppo) {
+    const classe = gruppo && !MATERIE[gruppo].includes(' ') ? MATERIE[gruppo] : null
+    for (const [collegamento, originale] of porte) {
+      const url = new URL(originale)
+      if (sigla) {
+        if (url.pathname === '/') url.pathname = '/interpelli'
+        url.searchParams.set('provincia', sigla)
+      }
+      if (classe) url.searchParams.set('classe', classe)
+      else if (sigla && url.pathname === '/interpelli') url.searchParams.set('classe', 'TUTTE')
+      collegamento.href = url.href
+    }
+    return classe
+  }
+
+  function segnaProvincia(sigla, luogo, gruppo) {
+    const classe = porta(sigla, gruppo)
+    vai.href = !sigla ? prima.href : classe ? `${APP}/interpelli${UTM}&provincia=${sigla}&classe=${classe}`
+      : `${APP}/provincia/${sigla}${UTM}`
     vai.setAttribute('aria-label', sigla ? `${vai.textContent} ${luogo}` : vai.textContent)
     const parola = sigla ? luogo.split(' ')[0] : 'in'
     if (preposizione.textContent !== parola) preposizione.textContent = parola
@@ -313,7 +368,6 @@
 
   // Il contatore nazionale è indipendente; solo l'ultima scelta può scrivere nella risposta.
   let turno = 0
-  let provinciaScelta = false
   let scrittaPer
   async function scegli() {
     const mio = ++turno
@@ -323,16 +377,16 @@
     const descrizione = sceltaMateria.selectedOptions[0].textContent
     if (nomeMateria.textContent !== descrizione) nomeMateria.textContent = descrizione
     const luogo = dove(sigla)
-    segnaProvincia(sigla, luogo)
+    segnaProvincia(sigla, luogo, gruppo)
 
     if (!sigla && !gruppo) {
       lavagna.replaceChildren(...prima.lavagna)
       scrittaPer = undefined
       return
     }
-    const lettura = gruppo ? leggiBacheca() : leggiIndice()
+    const lettura = gruppo ? leggiBacheca() : Promise.all([leggiIndice(), leggiBacheca()]).then(([indice]) => indice)
     const conserva = (scrittaPer === gruppo || (!gruppo && scrittaPer === undefined)) && !!indiceLetto
-    if (!conserva && (gruppo || !indiceLetto)) {
+    if (!conserva && (gruppo || !indiceLetto || !bachecaLetta)) {
       lavagna.replaceChildren(elemento('p', 'frase', `Leggo gli interpelli aperti ${luogo}…`))
     }
     const indice = await lettura
@@ -341,7 +395,7 @@
       await new Promise(fine => setTimeout(fine, 0))
     }
     if (mio !== turno) return
-    const nodi = risposta(indice, sigla, luogo, gruppo, Date.now())
+    const nodi = risposta(indice, sigla, luogo, gruppo, descrizione, Date.now())
     scrittaPer = gruppo
     scrivi(nodi, conserva)
     if (movimenti.length && sigla) movimenti.push(cerchio.animate(
@@ -349,12 +403,16 @@
       { duration: 650, easing: 'ease-out' }))
   }
 
-  function cambiaProvincia() {
-    provinciaScelta = true
+  // La provincia scelta resta sul dispositivo; senza memoria la pagina riparte senza provincia.
+  const MEMORIA = 'cattedra-provincia'
+  provincia.addEventListener('change', () => {
+    try {
+      if (provincia.value) localStorage.setItem(MEMORIA, provincia.value)
+      else localStorage.removeItem(MEMORIA)
+    } catch { /* memoria bloccata */ }
     annuncia()
     scegli()
-  }
-  provincia.addEventListener('change', cambiaProvincia)
+  })
   sceltaMateria.addEventListener('change', () => {
     annuncia()
     scegli()
@@ -371,13 +429,13 @@
   })
 
   async function apri() {
-    if (provincia.value) provinciaScelta = true
+    try {
+      const salvata = localStorage.getItem(MEMORIA)
+      if (!provincia.value && opzione(salvata)) provincia.value = salvata
+    } catch { /* memoria bloccata */ }
     const lettura = leggiIndice()
     if (!turno && (provincia.value || sceltaMateria.value)) scegli()
     await lettura
-    if (provinciaScelta || !nazionale?.prime.length) return
-    provincia.value = nazionale.prime[0].sigla
-    scegli()
   }
   requestAnimationFrame(() => setTimeout(apri))
 }

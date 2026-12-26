@@ -17,7 +17,6 @@
   const sezione = document.getElementById('punteggio')
   const tratto = sezione.querySelector('.conto-scroll')
   const lavagna = sezione.querySelector('.lavagna-gps')
-  const righe = [...sezione.querySelectorAll('.addendi > div')]
   const linea = sezione.querySelector('.riga-gps path')
   const esito = sezione.querySelector('.esito-gps')
   const totale = document.getElementById('totale-gps').querySelector('svg')
@@ -40,7 +39,7 @@
     path.style.strokeDashoffset = String(1 - frazione)
   }
 
-  // Lo scorrimento controlla la scrittura anche tornando indietro. A pagina ferma non gira nulla.
+  // Voci e totale restano sempre scritti: lo scorrimento traccia solo la riga e muove il gesso.
   const supportaScorrimento = CSS.supports('animation-timeline: scroll()')
   const iniziali = [...totale.children]
   let visibile = false, esitoVisibile = false, usato = false, frame = 0, corsa = 0, progresso
@@ -53,12 +52,7 @@
     const punta = attiva && avanzamento
       ? posizione(attiva, attiva.getTotalLength(), avanzamento, esito.getBoundingClientRect())
       : ''
-    righe.forEach((riga, i) => {
-      const pr = limita(frazione * 8 - i)
-      riga.style.clipPath = pr === 1 ? '' : `inset(0 ${100 - pr * 100}% 0 0)`
-    })
     incisione(linea, limita(frazione * 8 - 4))
-    iniziali.forEach((path, i) => incisione(path, limita(passo - i)))
     if (punta) gesso.style.transform = punta
     gesso.style.opacity = punta ? '1' : ''
   }

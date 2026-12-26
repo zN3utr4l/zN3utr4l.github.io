@@ -173,17 +173,18 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 .totale { color: var(--chalk); font: 700 1.5rem/1.15 var(--display); letter-spacing: -.01em; }
 .province { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .3rem; padding: 0; list-style: none; }
 .province li { border-bottom: 1px solid #cfdccb3d; }
-.province button { display: flex; align-items: center; gap: .45rem; width: 100%; min-height: 3rem; padding: 0; border: 0; background: none; color: var(--chalk); font: 700 1.15rem/1.1 var(--display); text-align: start; cursor: pointer; }
+.province a { text-decoration: none; display: flex; align-items: center; gap: .45rem; width: 100%; min-height: 3rem; padding: 0; border: 0; background: none; color: var(--chalk); font: 700 1.15rem/1.1 var(--display); text-align: start; cursor: pointer; }
 .province strong { color: var(--chalk-gold); font-variant-numeric: tabular-nums; }
 .province .ic { width: 14px; height: 14px; stroke-width: 2.2; }
-.province button:hover .provincia { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.province a:hover .provincia { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .lead { max-width: 34em; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.5; }
 #punteggio { scroll-margin-top: calc(var(--chalk-rail) - 28px); }
 .hero .lead { margin-top: clamp(12px, 2svh, 20px); }
 .frase, .conto { position: relative; color: var(--chalk); font: 700 1.35rem/1.2 var(--display); letter-spacing: -.01em; }
 .frase a { color: var(--chalk-gold); }
 .posti { padding: 0; list-style: none; }
-.posti li { position: relative; display: grid; grid-template-columns: minmax(9.5rem, 38%) minmax(0, 1fr) auto; align-items: baseline; gap: .8rem; padding-block: .35rem; }
+.posti li { position: relative; }
+.posti a { min-height: 44px; color: inherit; text-decoration: none; display: grid; grid-template-columns: minmax(9.5rem, 38%) minmax(0, 1fr) auto; align-items: baseline; gap: .8rem; padding-block: .35rem; }
 .quando, .cosa { font: 700 clamp(1.15rem, 1.9vw, 1.69rem)/1.12 var(--display); letter-spacing: -.005em; }
 .quando { color: var(--chalk-gold); font-variant-numeric: tabular-nums; }
 .cosa { color: var(--chalk); overflow-wrap: anywhere; }
@@ -246,6 +247,10 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 /* Il registro: colonna del segno, margine rosso, contenuto. Le righe non sono schede. */
 .strap { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 1.5rem; padding: 1.1rem 0; list-style: none; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 550; line-height: 1.35; }
 .strap li { display: flex; align-items: center; gap: .5rem; min-height: 40px; }
+.fiducia { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.fiducia h2 { font-size: 1.35rem; color: var(--ink); }
+.fiducia p { max-width: 62ch; margin-top: .5rem; }
+.fiducia a { display: inline-flex; align-items: center; min-height: 44px; }
 .strap .ic { width: 22px; height: 22px; color: var(--action); }
 .register { padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .register > li { position: relative; display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); }
@@ -379,7 +384,8 @@ article section:target > h2 { text-decoration: underline var(--margin-ink); text
   .js .board h1 { min-height: 4.4em; }
   .hero .board .wrap { padding-bottom: 68px; }
   .js .risposta { min-height: 13.5rem; }
-  .posti li { grid-template-columns: 5.85rem minmax(0, 1fr); align-items: start; gap: .25rem .7rem; border-bottom: 1px solid #cfdccb3d; }
+  .posti li { border-bottom: 1px solid #cfdccb3d; }
+  .posti a { grid-template-columns: 5.85rem minmax(0, 1fr); align-items: start; gap: .25rem .7rem; }
   .quando { grid-row: span 2; }
   .dettagli { grid-column: 2; }
   .caselle { display: flex; flex-wrap: wrap; }
@@ -409,7 +415,7 @@ article section:target > h2 { text-decoration: underline var(--margin-ink); text
   .strap li { min-height: 36px; }
   .hero .board .wrap { padding-top: 94px; }
   .scelta { min-height: 48px; }
-  .posti li { padding-block: .35rem; }
+  .posti a { padding-block: .35rem; }
   .totale { font-size: 1.4rem; }
   .caselle { gap: 1.4px; }
   .caselle i { flex-basis: 5px; }
