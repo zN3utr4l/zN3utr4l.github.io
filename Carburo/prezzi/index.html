@@ -20,12 +20,13 @@
   <link rel="stylesheet" href="/Carburo/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"Prezzi benzina e gasolio per regione","description":"Medie stradali MIMIT del 26 dicembre 2026 per Italia. Confronta i prezzi e calcola la spesa per il pieno.","temporalCoverage":"2026-12-26","dateModified":"2026-12-26","isBasedOn":"https://www.mimit.gov.it/images/stories/carburanti/MediaRegionaleStradale.csv","spatialCoverage":"Italia","creator":{"@type":"GovernmentOrganization","name":"MIMIT"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Carburo","item":"https://zn3utr4l.github.io/Carburo/"},{"@type":"ListItem","position":2,"name":"Prezzi","item":"https://zn3utr4l.github.io/Carburo/prezzi/"}]}]}</script>
   <script defer src="/PumpLog/statistiche.js"></script>
+  <script defer src="/Carburo/assets/tabella.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
-  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/strumenti/">Strumenti</a><a href="/Carburo/guide/">Guide</a></nav>
 </header>
 <main id="contenuto" class="wrap bollettino">
   <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span>Prezzi</nav>
@@ -37,6 +38,7 @@
     <section class="media-aree"><h2>Media semplice delle aree disponibili</h2>
       <dl class="quotazioni"><div><dt>Benzina self</dt><dd>1,870 <small>€/L</small></dd></div><div><dt>Gasolio self</dt><dd>2,128 <small>€/L</small></dd></div></dl>
       <p class="fine">Ogni regione o provincia autonoma con un prezzo disponibile ha lo stesso peso.</p></section>
+    <p>La mappa dei distributori vicini è dentro l’app Carburo. Per il prezzo di un singolo distributore cerca sull’<a href="https://carburanti.mise.gov.it/ospzSearch/home">Osservaprezzi del Ministero</a>.</p>
     <aside class="install-note" aria-label="Carburo per Android">
       <div><strong>Quanto costa il pieno al tuo distributore?</strong>
       <p>Confronta i prezzi dei singoli impianti sulla mappa di Carburo. Dopo la sosta, registra il pieno per misurare consumi e spesa.</p></div>
@@ -75,6 +77,6 @@
   </article>
 </main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
-  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+  <span>Di Giuseppe Chirico</span><span class="recapito">giuseppe.chirico.gc1@gmail.com</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
 </body>
 </html>
