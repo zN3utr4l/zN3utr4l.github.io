@@ -7,12 +7,13 @@ if (typeof visualizzatore?.showModal === 'function') {
   const originale = visualizzatore.querySelector('input')
   let apertura
   document.getElementById('contenuto').addEventListener('click', event => {
-    const link = event.target.closest('.schermo')
+    const link = event.target.closest('a[data-titolo]')
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    // Un link di solo testo porta con sé misure e descrizione dell'immagine.
     const cattura = link.querySelector('img')
-    foto.width = cattura.getAttribute('width')
-    foto.height = cattura.getAttribute('height')
-    foto.alt = cattura.alt
+    foto.width = cattura?.getAttribute('width') ?? link.dataset.larghezza
+    foto.height = cattura?.getAttribute('height') ?? link.dataset.altezza
+    foto.alt = cattura?.alt ?? link.dataset.descrizione
     foto.src = link.href
     originale.checked = false
     visualizzatore.querySelector('h3').textContent = link.dataset.titolo
@@ -28,7 +29,7 @@ if (typeof visualizzatore?.showModal === 'function') {
 if (!CSS.supports('animation-timeline: scroll(root block)')) {
   const barra = document.body
   const pagina = document.scrollingElement
-  const tratti = document.querySelectorAll('.tappa .tratto, .receipt-section .tratto, .video-section .tratto')
+  const tratti = document.querySelectorAll('.tappa .tratto, .video-section .tratto')
   const partenza = document.querySelector('.partenza'), arriva = document.querySelector('.arriva')
   let fotogramma
   const limita = valore => Math.min(1, Math.max(0, valore))
@@ -55,20 +56,39 @@ if (!CSS.supports('animation-timeline: scroll(root block)')) {
   aggiornaStrada()
 }
 
-// Scontrino: da litri, importo e chilometri a km/L, L/100 km e costo al chilometro.
+// Scontrino: da litri, importo e chilometri a L/100 km, km/L, prezzo al litro e costo al chilometro.
+// Finché tutti i campi sono vuoti mostra il conto dei segnaposto, detto esempio.
 const scontrino = document.getElementById('scontrino')
 const contachilometri = document.getElementById('esempio-km')
-function numero(name) {
-  return leggiNumero(scontrino.elements[name].value, name === 'km')
+const ESEMPIO = { litri: '42', euro: '80,22', km: '630', dichiarato: '5,5' }
+const MEMORIA = 'carburo-scontrino'
+function scrivi(id, value, unit, minimo, massimo = 2) {
+  document.getElementById(id).textContent = Number.isFinite(value)
+    ? value.toLocaleString('it-IT', { minimumFractionDigits: minimo, maximumFractionDigits: massimo }) + ' ' + unit : '—'
 }
-function scrivi(id, value, unit, digits) {
-  document.getElementById(id).textContent = value === null ? '—'
-    : value.toLocaleString('it-IT', { minimumFractionDigits: digits, maximumFractionDigits: 2 }) + ' ' + unit
+function scriviFrase(id, frase) {
+  const riga = document.getElementById(id)
+  riga.textContent = frase
+  riga.hidden = !frase
+}
+function confrontaDichiarato(l100, dichiarato, scritto) {
+  if (!scritto) return ''
+  if (!consumoPlausibile(dichiarato)) return 'Controlla il consumo dichiarato: di solito sta tra 2 e 40 L/100 km.'
+  if (!consumoPlausibile(l100)) return ''
+  const scarto = Math.round((l100 / dichiarato - 1) * 100)
+  if (!scarto) return 'Pari al dichiarato.'
+  return Math.abs(scarto) + '% in ' + (scarto > 0 ? 'più' : 'meno') + ' del dichiarato.'
 }
 function aggiornaScontrino() {
-  const litri = numero('litri'), euro = numero('euro'), km = numero('km')
+  const campi = scontrino.elements
+  const esempio = Object.keys(ESEMPIO).every(nome => !campi[nome].value.trim())
+  const valori = {}
+  for (const nome of Object.keys(ESEMPIO)) {
+    valori[nome] = leggiNumero(esempio ? ESEMPIO[nome] : campi[nome].value, nome === 'km')
+    campi[nome].setAttribute('aria-invalid', String(Boolean(campi[nome].value.trim()) && Number.isNaN(valori[nome])))
+  }
+  const { litri, euro, km, dichiarato } = valori
   const distanza = Number.isNaN(km) ? '—' : String(km).replace('.', ',')
-  scontrino.elements.km.setAttribute('aria-invalid', String(Number.isNaN(km)))
   if (contachilometri.textContent !== distanza) {
     contachilometri.textContent = distanza
     contachilometri.classList.toggle('cifre-lunghe', distanza.length > 10)
@@ -78,15 +98,41 @@ function aggiornaScontrino() {
         { duration: 260, easing: 'cubic-bezier(.16, 1, .3, 1)' })
     }
   }
-  scrivi('esempio-kml', litri && km ? km / litri : null, 'km/L', 0)
-  scrivi('esempio-l100', litri && km ? litri / km * 100 : null, 'L', 0)
-  scrivi('esempio-eurkm', euro && km ? euro / km : null, '€', 2)
+  const l100 = litri * 100 / km
+  const strano = Number.isFinite(l100) && !consumoPlausibile(l100)
+  scriviFrase('esempio-nota', esempio ? 'Esempio con 42 litri, 80,22 € e 630 km'
+    : Number.isFinite(l100) ? 'Con i tuoi numeri' : 'Scrivi litri e chilometri per il consumo')
+  scrivi('esempio-l100', strano ? NaN : l100, 'L/100 km', 0)
+  scrivi('esempio-kml', strano ? NaN : km / litri, 'km/L', 0)
+  scrivi('esempio-litro', euro / litri, '€/L', 3, 3)
+  scrivi('esempio-eurkm', strano ? NaN : euro / km, '€', 2)
+  scriviFrase('esempio-dichiarato', confrontaDichiarato(l100, dichiarato, esempio || campi.dichiarato.value.trim()))
+  scriviFrase('esempio-avviso', strano ? 'Controlla litri e chilometri: così verrebbero '
+    + l100.toLocaleString('it-IT', { maximumFractionDigits: 2 }) + ' L/100 km. Un’auto sta di solito tra 2 e 40.' : '')
+}
+// I numeri scritti valgono per la home e per la guida, finché la scheda resta aperta.
+function riprendiScontrino() {
+  try {
+    const salvati = JSON.parse(sessionStorage.getItem(MEMORIA)) ?? {}
+    for (const nome of Object.keys(ESEMPIO)) {
+      if (typeof salvati[nome] === 'string') scontrino.elements[nome].value = salvati[nome]
+    }
+  } catch { /* Senza memoria il calcolatore parte vuoto. */ }
+  aggiornaScontrino()
 }
 if (scontrino) {
-  scontrino.addEventListener('input', aggiornaScontrino)
+  scontrino.addEventListener('input', () => {
+    aggiornaScontrino()
+    try {
+      sessionStorage.setItem(MEMORIA, JSON.stringify(Object.fromEntries(
+        Object.keys(ESEMPIO).map(nome => [nome, scontrino.elements[nome].value]))))
+    } catch { /* La memoria può essere negata: il conto resta sulla pagina. */ }
+  })
   scontrino.addEventListener('submit', event => event.preventDefault())
   for (const campo of scontrino.querySelectorAll('input')) campo.readOnly = false
-  aggiornaScontrino()
+  riprendiScontrino()
+  // Tornando indietro il browser può ridare la pagina com'era, con i numeri di prima.
+  addEventListener('pageshow', event => { if (event.persisted) riprendiScontrino() })
 }
 
 // Il bottone di Google Play si sposta di poco verso il puntatore, solo dove c'è un mouse.

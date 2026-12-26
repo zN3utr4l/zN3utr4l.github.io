@@ -3,8 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Il convertitore condiviso registra ../sw.js rispetto alla pagina. -->
-  <base href="/Carburo/strumenti/convertitore-consumi/">
   <meta name="theme-color" content="#00443f">
   <title>Come calcolare il consumo auto in km/L e L/100 km</title>
   <meta name="description" content="Misura i consumi tra due pieni, includi i rabbocchi e converti da km/L a L/100 km. Un esempio con 42 litri e 630 chilometri.">
@@ -23,19 +21,17 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Carburo","item":"https://zn3utr4l.github.io/Carburo/"},{"@type":"ListItem","position":2,"name":"Consumo pieno a pieno","item":"https://zn3utr4l.github.io/Carburo/guide/consumo-auto/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Misurare il consumo tra due pieni","step":[{"@type":"HowToStep","name":"Apri l’intervallo","text":"Fai un pieno e annota il contachilometri."},{"@type":"HowToStep","name":"Segna ogni sosta","text":"Conserva i litri dei rifornimenti intermedi."},{"@type":"HowToStep","name":"Chiudi al pieno successivo","text":"Calcola la distanza e somma i litri successivi al primo pieno, incluso il pieno finale."}]}</script>
   <script defer src="/Carburo/assets/numeri.js"></script>
-  <script defer src="/Carburo/strumenti/calcoli.js"></script>
-  <script defer src="/Carburo/guide/consumo-auto/consumo.js"></script>
   <script defer src="/PumpLog/statistiche.js"></script>
   <script defer src="/Carburo/assets/pagina.js"></script>
 </head>
 <body class="itinerario">
-<a class="skip" href="/Carburo/guide/consumo-auto/#contenuto">Vai al contenuto</a>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
-  <nav aria-label="Principale"><a href="/Carburo/#mappa-prezzi">Mappa prezzi</a><a href="/Carburo/prezzi/">Medie regionali</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/strumenti/">Strumenti</a><a href="/Carburo/guide/">Guide</a></nav>
 </header>
 <main id="contenuto" class="reading">
-  <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/#guide">Guide</a><span>/</span><span aria-current="page">Consumo pieno a pieno</span></nav>
+  <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/guide/">Guide</a><span>/</span><span aria-current="page">Consumo pieno a pieno</span></nav>
   <h1>Come calcolare il consumo auto in km/L e L/100 km</h1>
   <p class="lead">Per sapere quanto consuma la tua auto servono due letture del contachilometri e i litri necessari per riportare il serbatoio allo stesso livello.</p>
 <article class="prose">
@@ -46,24 +42,26 @@
 <div class="example"><h2>Un esempio con 630 km</h2>
 <p>Parti a 24.000 km con il serbatoio pieno. Lungo il percorso aggiungi 12 L. A 24.630 km fai nuovamente il pieno con altri 30 L. Hai percorso 630 km e utilizzato 42 L.</p>
 <p><strong>630 ÷ 42 = 15 km/L.</strong> Con un litro percorri in media 15 km. Per ottenere i litri ogni 100 km, calcola 42 ÷ 630 × 100: il risultato è circa <strong>6,67 L/100 km</strong>.</p></div>
-<section class="ticket consumo-ticket" aria-labelledby="titolo-calcolo">
-  <form id="calcolatore" aria-labelledby="titolo-calcolo">
-    <h2 id="titolo-calcolo">Calcola il consumo</h2>
-    <div class="fields">
-      <label>Litri totali<input name="litri" inputmode="decimal" value="42" autocomplete="off"></label>
-      <label>Chilometri percorsi<input name="distanza" inputmode="decimal" value="630" autocomplete="off"></label>
-    </div>
-    <input type="hidden" name="consumo">
-    <input type="hidden" name="unita" value="kml">
-  </form>
-  <div class="estimate"><h2>Consumo medio</h2>
-    <div aria-live="polite" aria-atomic="true">
-      <output id="km-l" aria-label="Chilometri al litro"></output>
-      <output id="risultato" aria-label="Litri per 100 chilometri"></output>
-      <p id="dettaglio" hidden></p>
-    </div>
-  </div>
-</section>
+<h2>Calcola il tuo consumo</h2>
+<div class="scontrino-wrap"><form class="scontrino" id="scontrino" aria-label="Dal pieno al costo al chilometro">
+      <p class="scontrino-head">Dal pieno al chilometro</p>
+      <label>Litri riforniti<input name="litri" inputmode="decimal" placeholder="42" autocomplete="off" readonly></label>
+      <label>Importo pagato (€)<input name="euro" inputmode="decimal" placeholder="80,22" autocomplete="off" readonly></label>
+      <label>Chilometri percorsi<input name="km" inputmode="decimal" placeholder="630" autocomplete="off" readonly></label>
+      <label><span>Consumo dichiarato <small>L/100 km, facoltativo</small></span><input name="dichiarato" inputmode="decimal" placeholder="5,5" autocomplete="off" readonly></label>
+      <p class="contachilometri" aria-hidden="true">
+        <span class="contachilometri-titolo">Parziale</span>
+        <span class="contachilometri-rullo"><span id="esempio-km">630</span><small>km</small></span>
+      </p>
+      <div class="conto" aria-live="polite" aria-atomic="true">
+        <p class="conto-nota" id="esempio-nota">Esempio con 42 litri, 80,22 € e 630 km</p>
+        <dl><div class="primo"><dt>Consumo</dt><dd><output id="esempio-l100">6,67 L/100 km</output></dd></div><div><dt>Con un litro</dt><dd><output id="esempio-kml">15 km/L</output></dd></div><div><dt>Prezzo al litro</dt><dd><output id="esempio-litro">1,910 €/L</output></dd></div><div class="totale"><dt>Costo al chilometro</dt><dd><output id="esempio-eurkm">0,13 €</output></dd></div></dl>
+        <p class="conto-frase" id="esempio-dichiarato">21% in più del dichiarato.</p>
+        <p class="conto-avviso" id="esempio-avviso" hidden></p>
+      </div>
+      <p class="fine">Consumare più del dichiarato è normale: in media il 23,7% in più per la benzina e il 18,1% per il diesel, nella <a href="https://climate.ec.europa.eu/news-other-reads/news/first-commission-report-real-world-co2-emissions-cars-and-vans-using-data-board-fuel-consumption-2024-03-18_en">misura della Commissione europea</a> sulle auto del 2021.</p>
+      <p class="fine">Solo carburante: pedaggi, manutenzione e costi fissi sono voci a parte.</p>
+    </form></div>
 <h2>Quando manca uno scontrino</h2>
 <p>Se salti una sosta, il totale dei litri risulta incompleto e il consumo sembra migliore di quello reale. Riparti dal prossimo pieno documentato. Un singolo rifornimento parziale, preso da solo, non dice quanto carburante avevi nel serbatoio prima e dopo.</p>
 <p>Per una media su più intervalli, somma tutti i chilometri e tutti i litri, poi dividi una sola volta. In questo modo un tratto di 80 km pesa meno di uno di 600 km. Per cambiare unità usa il <a href="/Carburo/strumenti/convertitore-consumi/">convertitore km/L e L/100 km</a>.</p>
@@ -73,6 +71,6 @@
   <aside class="next-stop" aria-label="Strumento collegato e assistenza"><a href="/Carburo/strumenti/convertitore-consumi/"><span>Strumento collegato</span><strong>Convertitore consumi</strong><small>Passa da km/L a L/100 km</small></a><p><strong>Serve una mano?</strong> Per un dubbio sulla guida o sull’app scrivi a <a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">giuseppe.chirico.gc1@gmail.com</a>: risponde chi sviluppa Carburo.</p></aside>
 </main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
-  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+  <span>Di Giuseppe Chirico</span><span class="recapito">giuseppe.chirico.gc1@gmail.com</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
 </body>
 </html>
