@@ -87,7 +87,6 @@ function aggiornaConfronto() {
 
 form.addEventListener('submit', event => event.preventDefault())
 form.addEventListener('input', aggiorna)
-campi.ritorno?.addEventListener('change', () => campi.ritorno.classList.add('mosso'))
 aggiorna()
 
 async function leggiMedie() {
@@ -118,6 +117,7 @@ async function caricaMedie() {
   regione.value = Object.hasOwn(regioni, richiesta) ? richiesta : 'Lombardia'
   function scegliPrezzo() {
     if (aMano) return aggiorna()
+    campi.prezzo.removeAttribute('aria-invalid')
     const prezzo = regioni[regione.value]?.[campi.carburante.value]
     if (campi.carburante.value === 'GPL') {
       campi.prezzo.value = ''
