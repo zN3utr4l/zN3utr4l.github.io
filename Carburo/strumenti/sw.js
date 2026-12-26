@@ -1,7 +1,7 @@
-const cacheName = 'carburo-strumenti-v1'
+const cacheName = 'carburo-strumenti-v2'
 const root = new URL('../', self.location.href)
 const files = [
-  'strumenti/costo-carburante-viaggio/', 'strumenti/convertitore-consumi/',
+  'strumenti/', 'strumenti/costo-carburante-viaggio/', 'strumenti/convertitore-consumi/', 'strumenti/confronto-carburanti/',
   'strumenti/calcoli.js', 'assets/numeri.js', 'style.css', 'assets/inter.woff2', 'assets/fredoka.woff2', 'assets/carburo.png'
 ].map(path => new URL(path, root).href)
 const medie = new URL('prezzi/medie.json', root).href

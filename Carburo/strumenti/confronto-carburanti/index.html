@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto }</style>
+  <meta name="theme-color" content="#00443f">
+  <title>Benzina, diesel o GPL: quale conviene in un anno</title>
+  <meta name="description" content="Confronta la spesa di un anno per benzina, diesel e GPL con i tuoi chilometri e consumi. Calcola quando si ripaga un impianto o un’auto più cara.">
+  <link rel="canonical" href="https://zn3utr4l.github.io/Carburo/strumenti/confronto-carburanti/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zn3utr4l.github.io/Carburo/strumenti/confronto-carburanti/">
+  <meta property="og:title" content="Benzina, diesel o GPL: quale conviene in un anno">
+  <meta property="og:description" content="Confronta la spesa di un anno per benzina, diesel e GPL con i tuoi chilometri e consumi. Calcola quando si ripaga un impianto o un’auto più cara.">
+  <meta property="og:image" content="https://zn3utr4l.github.io/Carburo/assets/social/confronto-carburanti.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zn3utr4l.github.io/Carburo/assets/social/confronto-carburanti.jpg">
+  <link rel="icon" href="/Carburo/assets/carburo.png">
+  <link rel="stylesheet" href="/Carburo/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Carburo","item":"https://zn3utr4l.github.io/Carburo/"},{"@type":"ListItem","position":2,"name":"Confronto carburanti","item":"https://zn3utr4l.github.io/Carburo/strumenti/confronto-carburanti/"}]}</script>
+  <script defer src="/Carburo/assets/numeri.js"></script>
+  <script defer src="../calcoli.js"></script>
+  <script defer src="/PumpLog/statistiche.js"></script>
+  <script defer src="/Carburo/assets/pagina.js"></script>
+</head>
+<body class="itinerario">
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="wrap nav">
+  <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/strumenti/">Strumenti</a><a href="/Carburo/guide/">Guide</a></nav>
+</header>
+<main class="tool-page wrap" id="contenuto">
+  <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span><a href="/Carburo/strumenti/">Strumenti</a><span>/</span><span aria-current="page">Confronto carburanti</span></nav>
+  <h1>Benzina, diesel o GPL?</h1>
+  <p class="lead">Scrivi quanti chilometri fai in un anno e quanto consuma ogni auto che stai valutando. Vedi la spesa di un anno per ciascun carburante.</p>
+  <div class="ticket">
+    <form id="calcolatore" aria-label="Confronto tra benzina, diesel e GPL">
+      <label>Chilometri in un anno<input name="km" inputmode="decimal" value="15.000" autocomplete="off"></label>
+      <fieldset><legend>Benzina</legend><div class="fields">
+        <label>Consumo (L/100 km)<input name="consumo-benzina" inputmode="decimal" value="6,5" autocomplete="off"></label>
+        <label>Prezzo al litro (€)<input name="prezzo-benzina" inputmode="decimal" placeholder="es. 1,80" aria-describedby="fonte-prezzo" autocomplete="off"></label>
+      </div></fieldset>
+      <fieldset><legend>Diesel</legend><div class="fields">
+        <label>Consumo (L/100 km)<input name="consumo-gasolio" inputmode="decimal" value="5,5" autocomplete="off"></label>
+        <label>Prezzo al litro (€)<input name="prezzo-gasolio" inputmode="decimal" placeholder="es. 1,80" aria-describedby="fonte-prezzo" autocomplete="off"></label>
+      </div></fieldset>
+      <fieldset><legend>GPL</legend><div class="fields">
+        <label>Consumo (L/100 km)<input name="consumo-gpl" inputmode="decimal" value="8,5" autocomplete="off"></label>
+        <label>Prezzo al litro (€)<input name="prezzo-gpl" inputmode="decimal" placeholder="es. 0,80" aria-describedby="fonte-prezzo" autocomplete="off"></label>
+      </div></fieldset>
+      <p class="fine">Chilometri e consumi sono un esempio: metti i tuoi.</p>
+      <p class="fine" id="fonte-prezzo">Scrivi i prezzi che vedi alla pompa.</p>
+      <fieldset><legend>Spesa in più rispetto alla benzina <small>facoltativa</small></legend><div class="fields">
+        <label>Quanto in più (€)<input name="extra" inputmode="decimal" placeholder="es. 1500" autocomplete="off"></label>
+        <label>Per quale auto<select name="extra-per"><option value="gpl">GPL</option><option value="gasolio">Diesel</option></select></label>
+      </div></fieldset>
+    </form>
+    <div class="estimate"><h2>Il meno caro da usare</h2><div aria-live="polite" aria-atomic="true"><output id="risultato">—</output><p id="dettaglio"></p>
+      <dl class="anni"><div><dt>Benzina, un anno</dt><dd id="anno-benzina">—</dd></div><div><dt>Diesel, un anno</dt><dd id="anno-gasolio">—</dd></div><div><dt>GPL, un anno</dt><dd id="anno-gpl">—</dd></div></dl>
+      <p id="rientro"></p></div></div>
+  </div>
+  <noscript><p>Attiva JavaScript per aggiornare il risultato. La formula qui sotto permette anche il calcolo a mano.</p></noscript>
+  <aside class="install-note" aria-label="Carburo per Android">
+    <div><strong>Hai più di un veicolo?</strong><p>In Carburo ogni veicolo ha il suo diario: dopo qualche pieno confronti consumi e spese veri, non stimati.</p></div>
+    <a class="app-link" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dstrumento%26utm_campaign%3Dconfronto-carburanti">Tieni il diario con Carburo per Android</a>
+  </aside>
+  <section class="prose tool-note"><h2>Come si fa il conto</h2>
+  <p>Per ogni carburante moltiplica i chilometri per i litri ogni 100 km, dividi per 100 e moltiplica per il prezzo al litro. Con 15.000 km e 6 L/100 km servono 900 litri.</p>
+  <p>Un litro di GPL e un litro di benzina non fanno la stessa strada: confronta la spesa, non i litri. Se non conosci il consumo, <a href="/Carburo/guide/consumo-auto/">misuralo tra due pieni</a>.</p>
+  <p>La spesa in più è quello che paghi oltre alla versione a benzina, per esempio l’impianto GPL. Il conto la divide per il risparmio su ogni chilometro.</p>
+  <h2>Che cosa resta fuori</h2>
+  <p>Bollo, manutenzione, assicurazione e valore dell’usato non sono nel conto e cambiano da un’auto all’altra. Manca anche la benzina che un’auto a GPL può usare per avviarsi.</p>
+  <p>I prezzi di benzina e diesel vengono dalle <a href="/Carburo/prezzi/">medie stradali MIMIT</a>: ogni regione o provincia autonoma ha lo stesso peso. Il prezzo del GPL lo scrivi tu; le medie per regione sono nella stessa pagina.</p>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
+  <span>Di Giuseppe Chirico</span><span class="recapito">giuseppe.chirico.gc1@gmail.com</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+</body>
+</html>

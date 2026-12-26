@@ -78,7 +78,7 @@ test('collega le medie alla mappa e al diario, con una campagna per pagina', () 
   for (const [regione, campagna] of [[undefined, 'prezzi'], ['Lombardia', 'lombardia']]) {
     const pagina = renderPagina(dataset, regione)
     assert.deepEqual([...pagina.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => src),
-      ['/PumpLog/statistiche.js'])
+      regione ? ['/PumpLog/statistiche.js'] : ['/PumpLog/statistiche.js', '/Carburo/assets/tabella.js'])
     assert.match(pagina, new RegExp('utm_medium%3Dprezzi%26utm_campaign%3D' + campagna + '"'))
     assert.match(pagina, /registra il (?:pieno|rifornimento)/i)
     assert.ok(pagina.indexOf('class="app-link"') < pagina.indexOf(regione ? 'Quanto costano 40' : 'class="prices-scroll"'))
@@ -158,6 +158,23 @@ test('le virgolette nei nomi non rompono l’HTML', () => {
 
   assert.doesNotMatch(html, /Valle d<script>/)
   assert.match(html, /Valle d&lt;script&gt;/)
+})
+
+test('ogni scheda dice il posto in classifica, l’indice manda alla ricerca del Ministero', () => {
+  const dataset = parseMediaRegionale(CSV + ['Lazio;Benzina;SELF;2.010', 'Molise;Benzina;SELF;2.010', 'Umbria;Gasolio;SELF;2.200'].join('\r\n'))
+  const posto = regione => renderPagina(dataset, regione).match(/<p class="posto">([\s\S]*?)<\/p>/)[1]
+  assert.match(posto('Lombardia'), /<strong>la più economica su 4<\/strong> per la benzina/)
+  assert.match(posto('Lazio'), /<strong>la 2ª più economica su 4<\/strong> per la benzina \(a pari prezzo con altre\)/)
+  assert.match(posto('Abruzzo'), /<strong>la più cara su 4<\/strong> per la benzina e <strong>la 2ª più economica su 3<\/strong> per il gasolio/)
+  assert.doesNotMatch(posto('Umbria'), /benzina/)
+  const indice = renderPagina(dataset)
+  assert.doesNotMatch(indice, /class="posto"/)
+  assert.ok(indice.includes('href="https://carburanti.mise.gov.it/ospzSearch/home"'))
+  assert.doesNotMatch(renderPagina(parseMediaRegionale('Aggiornamento 28-08-2026\nREGIONE;T;E;P\nLazio;Benzina;SELF;2.0'), 'Lazio'), /class="posto"/)
+  for (const pagina of [indice, renderPagina(dataset, 'Lazio')]) {
+    assert.ok(pagina.includes('<nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/strumenti/">Strumenti</a><a href="/Carburo/guide/">Guide</a></nav>'))
+    assert.ok(pagina.includes('<span class="recapito">giuseppe.chirico.gc1@gmail.com</span>'))
+  }
 })
 
 test('i dati freschi riportano la data senza avvisi', (t) => {

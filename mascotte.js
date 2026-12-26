@@ -69,7 +69,7 @@
       const { signal } = fine
       let frame = 0, timer
       const barra = document.querySelector('.install-bar')
-      const testo = 'main :is(h2,h3,p,figcaption,dt,dd), footer p'
+      const testo = 'main :is(h1,h2,h3,p,li,label,output,time,figcaption,dt,dd), footer :is(p,span)'
       const ostacoli = document.querySelectorAll(testo + ', main a[href], main button, input, select, summary, video[controls], footer a')
       // Misura le singole righe solo quando il paragrafo entra nell'angolo.
       const compatta = 48
@@ -93,6 +93,18 @@
         }
         return y
       }
+      // In volo tra lo slot e l'angolo non può spostarsi: se passerebbe su un testo o un comando, sparisce.
+      function sopraContenuto(left, top, width, height) {
+        const tocca = r => r.width && r.right > left && r.left < left + width && r.bottom > top && r.top < top + height
+        for (const el of ostacoli) {
+          if (!tocca(el.getBoundingClientRect())) continue
+          if (!el.matches(testo)) return true
+          const righe = document.createRange()
+          righe.selectNodeContents(el)
+          if ([...righe.getClientRects()].some(tocca)) return true
+        }
+        return false
+      }
       function aggiorna() {
         frame = 0
         const r = slot.getBoundingClientRect()
@@ -110,11 +122,12 @@
           y = spazio(a)
         }
         const occupato = a.top - y > margine
-        host.hidden = occupato
+        const scala = lerp(1, a.width / r.width, p), x = lerp(r.left, a.left, p), alto = lerp(r.top, y, p)
+        host.hidden = occupato || (p > 0 && p < .98 && sopraContenuto(x, alto, r.width * scala, r.height * scala))
         host.style.pointerEvents = p > 0 && p < .98 ? 'none' : ''
         host.style.width = r.width + 'px'
         host.style.height = r.height + 'px'
-        host.style.transform = `translate(${lerp(r.left, a.left, p)}px,${lerp(r.top, y, p)}px) scale(${lerp(1, a.width / r.width, p)})`
+        host.style.transform = `translate(${x}px,${alto}px) scale(${scala})`
         chiudi.hidden = occupato || p < .98
         chiudi.style.transform = `translate(${bordoChiudi(a)}px,${y - 25}px)`
       }

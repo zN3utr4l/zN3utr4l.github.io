@@ -9,3 +9,22 @@ function leggiNumero(testo, distanza) {
   const valore = Number(numero.replace(',', '.'))
   return Number.isFinite(valore) && valore > 0 ? valore : NaN
 }
+
+// Fuori da qui un'auto non ci sta: di solito è una cifra di troppo o i chilometri sbagliati.
+const CONSUMO_MINIMO = 2, CONSUMO_MASSIMO = 40
+function consumoPlausibile(l100) {
+  return l100 >= CONSUMO_MINIMO && l100 <= CONSUMO_MASSIMO
+}
+
+// Chi entra in un campo numerico sostituisce quello che c'è. Il tocco, dopo il focus, rimetterebbe il cursore
+// in mezzo al numero: per il solo clic che dà il focus la selezione si ripete.
+let campoAppenaPreso
+document.addEventListener('focusin', ({ target }) => {
+  if (!target.matches('input[inputmode]')) return
+  campoAppenaPreso = target
+  target.select()
+})
+document.addEventListener('click', ({ target }) => {
+  if (target === campoAppenaPreso && target.selectionStart === target.selectionEnd) target.select()
+  campoAppenaPreso = null
+})

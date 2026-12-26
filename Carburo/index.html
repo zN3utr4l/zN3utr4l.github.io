@@ -105,29 +105,53 @@
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav" id="inizio">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
-  <nav aria-label="Principale"><a href="#mappa-prezzi">Mappa prezzi</a><a href="/Carburo/prezzi/">Medie regionali</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/strumenti/">Strumenti</a><a href="/Carburo/guide/">Guide</a></nav>
 </header>
 <main id="contenuto">
   <section class="partenza" aria-labelledby="titolo">
     <div class="wrap hero-copy">
       <h1 id="titolo">Quanto ti costa guidare?</h1>
-      <p class="lead">Registra rifornimenti e spese auto, misura i consumi tra due pieni e confronta i prezzi della benzina in zona.</p>
+      <p class="lead">L’app Android per i rifornimenti e le spese di tutti i tuoi veicoli: benzina, diesel, GPL o elettrici. Misura i consumi tra due pieni e confronta i prezzi in zona.</p>
       <div id="friend-notice" hidden>Codice amico <strong id="friend-code"></strong> pronto. Apri Carburo per aggiungerlo alle classifiche.</div>
       <div class="hero-actions"><a class="badge" href="https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo&amp;referrer=utm_source%3Dsito%26utm_medium%3Dlanding%26utm_campaign%3Dhero"><img src="/Carburo/assets/google-play-it.png" width="194" height="75" alt="Disponibile su Google Play"></a><span hidden><a id="open-app" class="action">Apri nell’app</a></span><a class="calc-link" href="#calcola">Calcola il tuo consumo <i class="go down" aria-hidden="true"></i></a></div>
-      <ul class="proof" role="list" aria-label="In breve"><li>Gratis</li><li>Senza pubblicità</li><li>Diario offline</li><li>Senza account</li></ul>
+      <ul class="proof" role="list" aria-label="In breve"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Senza pubblicità</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Diario offline</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Senza account</li></ul>
     </div>
     <div class="panorama">
       <div class="pista" aria-hidden="true"><svg class="alba" viewBox="0 0 1440 560" focusable="false"><circle class="sole" cx="930" cy="282" r="70" fill="var(--sole)"/><path d="M0 266c190-116 380-96 580-36s370 12 540-62 220-24 320 12v380H0z" fill="var(--colle-1)"/><path d="M0 350c230-122 410-62 620-12s410-98 820-24v246H0z" fill="var(--colle-2)"/><path d="M0 430c240-90 460-60 700-20s460 30 740-54v204H0z" fill="var(--colle-3)"/><use href="#cipressi" transform="translate(1120 402) scale(1.2)"/><use href="#cipressi" transform="translate(560 420) scale(0.8)"/><use href="#casa" transform="translate(880 412) scale(0.9)"/><use href="#cipressi" transform="translate(200 424) scale(1.1)"/><use href="#casa" transform="translate(300 414) scale(0.8)"/><g transform="translate(0 300)"><use href="#strada"/></g></svg><svg class="auto via" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
       <div class="mascotte-slot saluta-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Goccio, la mascotte di Carburo" title="Saluta Goccio" disabled><video muted playsinline preload="none" poster="assets/goccio.png" width="288" height="360" aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="assets/saluto.webm" type="video/webm"></video></button></div>
     </div>
   </section>
+  <section class="receipt-section" id="calcola" aria-labelledby="titolo-calcola"><div class="wrap">
+    <div class="receipt-copy"><h2 id="titolo-calcola">Fai la prova con l’ultimo scontrino.</h2>
+      <p>Scrivi litri, importo e chilometri fatti dal pieno precedente. Il conto si fa qui.</p>
+    </div>
+    <div class="scontrino-wrap"><form class="scontrino" id="scontrino" aria-label="Dal pieno al costo al chilometro">
+      <p class="scontrino-head">Dal pieno al chilometro</p>
+      <label>Litri riforniti<input name="litri" inputmode="decimal" placeholder="42" autocomplete="off" readonly></label>
+      <label>Importo pagato (€)<input name="euro" inputmode="decimal" placeholder="80,22" autocomplete="off" readonly></label>
+      <label>Chilometri percorsi<input name="km" inputmode="decimal" placeholder="630" autocomplete="off" readonly></label>
+      <label><span>Consumo dichiarato <small>L/100 km, facoltativo</small></span><input name="dichiarato" inputmode="decimal" placeholder="5,5" autocomplete="off" readonly></label>
+      <p class="contachilometri" aria-hidden="true">
+        <span class="contachilometri-titolo">Parziale</span>
+        <span class="contachilometri-rullo"><span id="esempio-km">630</span><small>km</small></span>
+      </p>
+      <div class="conto" aria-live="polite" aria-atomic="true">
+        <p class="conto-nota" id="esempio-nota">Esempio con 42 litri, 80,22 € e 630 km</p>
+        <dl><div class="primo"><dt>Consumo</dt><dd><output id="esempio-l100">6,67 L/100 km</output></dd></div><div><dt>Con un litro</dt><dd><output id="esempio-kml">15 km/L</output></dd></div><div><dt>Prezzo al litro</dt><dd><output id="esempio-litro">1,910 €/L</output></dd></div><div class="totale"><dt>Costo al chilometro</dt><dd><output id="esempio-eurkm">0,13 €</output></dd></div></dl>
+        <p class="conto-frase" id="esempio-dichiarato">21% in più del dichiarato.</p>
+        <p class="conto-avviso" id="esempio-avviso" hidden></p>
+      </div>
+      <p class="fine">Consumare più del dichiarato è normale: in media il 23,7% in più per la benzina e il 18,1% per il diesel, nella <a href="https://climate.ec.europa.eu/news-other-reads/news/first-commission-report-real-world-co2-emissions-cars-and-vans-using-data-board-fuel-consumption-2024-03-18_en">misura della Commissione europea</a> sulle auto del 2021.</p>
+      <p class="fine">Solo carburante: pedaggi, manutenzione e costi fissi sono voci a parte.</p>
+    </form></div>
+    <ul class="receipt-links"><li><a href="guide/consumo-auto/">Come si misura tra due pieni <i class="go" aria-hidden="true"></i></a></li><li><a href="guide/consumare-meno/">Come consumare meno <i class="go" aria-hidden="true"></i></a></li></ul>
+  </div></section>
   <section class="tappa pieno" id="come-funziona" aria-labelledby="titolo-pieno"><div class="wrap">
       <div class="racconto"><p class="segnale"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7zM14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Il pieno</p><h2 id="titolo-pieno">Il diario comincia al distributore.</h2>
         <p>Fotografa lo scontrino o il display della pompa e Carburo compila importo, litri, prezzo e data; se preferisci, li scrivi tu.</p></div>
       <figure class="dallo-scontrino">
         <div class="foglietto"><p><b>Benzina self</b></p><p>33,10 L <span>1,769 €/L</span></p><p>17/12/2026 <span>58,55 €</span></p></div>
         <a class="schermo" id="anteprima" href="assets/garage.png" data-titolo="Il pieno nel diario"><picture><source type="image/webp" srcset="assets/garage-270.webp 270w, assets/garage-540.webp 540w" sizes="260px"><img src="assets/garage.png" width="540" height="960" alt="Movimenti disposti lungo una strada, mese per mese, tra cui il pieno di 33,1 litri del 17 dicembre da 58,55 euro" loading="lazy" decoding="async"></picture><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
-        <figcaption>Lo scontrino di esempio e la sua riga tra i movimenti.</figcaption>
       </figure>
     </div>
     <div class="tratto torna" style="--dopo:var(--tarda)" aria-hidden="true">
@@ -150,7 +174,8 @@
   <section class="tappa prezzi" id="mappa-prezzi" aria-labelledby="titolo-mappa"><div class="wrap">
     <div class="racconto">
       <h2 id="titolo-mappa">La prossima sosta, sulla mappa</h2>
-      <p>Confronta i prezzi dei distributori vicini in Carburo, sulla mappa o in elenco.</p>
+      <p>La mappa dei distributori vicini è dentro l’app, insieme all’elenco con prezzi e distanze.</p>
+      <p>Ti serve un prezzo adesso? Cercalo sull’<a href="https://carburanti.mise.gov.it/ospzSearch/home">Osservaprezzi del Ministero</a>.</p>
       <p class="map-note">Milano e Bologna sono due esempi indipendenti con prezzi dimostrativi.</p>
     </div>
       <figure class="atlas-phone">
@@ -162,7 +187,7 @@
         <a class="schermo" href="assets/prezzi-android-auto.webp" data-titolo="Su Android Auto"><img src="assets/prezzi-android-auto.webp" width="800" height="480" alt="Schermata dell’emulatore Android Auto: in elenco 1,769 €/L a 15,2 km e 1,779 €/L a 15,8 km, accanto la mappa dei distributori intorno a Imola" loading="lazy" decoding="async"><span>Ingrandisci <i class="zoom-mark" aria-hidden="true"></i></span></a>
       </figure>
     <div class="map-links">
-      <a href="assets/mappa.png">Apri la schermata dell’elenco <i class="go" aria-hidden="true"></i></a>
+      <a href="assets/mappa.png" data-titolo="L’elenco dei distributori" data-larghezza="540" data-altezza="960" data-descrizione="Elenco dei prezzi vicini in Carburo: un distributore di Milano a 1,729 euro al litro e, sotto, i distributori preferiti">Apri la schermata dell’elenco <i class="go" aria-hidden="true"></i></a>
       <a href="guide/prezzi-benzina-vicino/">Come confrontare i prezzi <i class="go" aria-hidden="true"></i></a>
     </div>
     <p class="medie"><strong>Prezzi alla pompa</strong> <span>Medie regionali ufficiali MIMIT</span> <a href="prezzi/">Scegli la tua regione <i class="go" aria-hidden="true"></i></a></p>
@@ -208,30 +233,8 @@
         <ul role="list"><li style="--parte:70"><b>Carburante</b> 1.319,75 €</li><li style="--parte:22"><b>Assicurazione</b> 412,00 €</li><li style="--parte:8"><b>Tagliando</b> 149,00 €</li><li style="--parte:1"><b>Parcheggio</b> 10,50 €</li></ul>
       </figure>
     </div>
-    <div class="tratto" style="--dopo:var(--tramonto)" aria-hidden="true">
-      <div class="pista"><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-b"/><use href="#cipressi" transform="translate(520 128) scale(1)"/><use href="#cipressi" transform="translate(980 146) scale(0.8)"/><use href="#casa" transform="translate(1160 134) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
-    </div>
-  </section>
-  <section class="receipt-section" id="calcola" aria-labelledby="titolo-calcola"><div class="wrap">
-    <div class="receipt-copy"><h2 id="titolo-calcola">Fai la prova con l’ultimo scontrino.</h2>
-      <p>L’esempio riprende i 630 km tra i due pieni. Inserisci i tuoi dati. Carburo fa il conto a ogni pieno e conserva lo storico.</p>
-    </div>
-    <div class="scontrino-wrap"><form class="scontrino" id="scontrino" aria-label="Esempio: dal pieno al costo al chilometro">
-      <p class="scontrino-head">Dal pieno al chilometro</p>
-      <label>Litri riforniti<input name="litri" inputmode="decimal" value="42" autocomplete="off" readonly></label>
-      <label>Importo pagato (€)<input name="euro" inputmode="decimal" value="80,22" autocomplete="off" readonly></label>
-      <label>Chilometri percorsi<input name="km" inputmode="decimal" value="630" autocomplete="off" readonly></label>
-      <p class="contachilometri" aria-hidden="true">
-        <span class="contachilometri-titolo">Parziale</span>
-        <span class="contachilometri-rullo"><span id="esempio-km">630</span><small>km</small></span>
-      </p>
-      <dl aria-live="polite" aria-atomic="true"><div><dt>Consumo</dt><dd><output id="esempio-kml">15 km/L</output></dd></div><div><dt>Ogni 100 km</dt><dd><output id="esempio-l100">6,67 L</output></dd></div><div class="totale"><dt>Costo al chilometro</dt><dd><output id="esempio-eurkm">0,13 €</output></dd></div></dl>
-      <p class="fine">Solo carburante: pedaggi, manutenzione e costi fissi sono voci a parte.</p>
-    </form></div>
-    <ul class="receipt-links"><li><a href="strumenti/convertitore-consumi/">Converti km/L e L/100 km <i class="go" aria-hidden="true"></i></a></li><li><a href="strumenti/costo-carburante-viaggio/">Calcola il costo di un viaggio <i class="go" aria-hidden="true"></i></a></li><li><a href="guide/consumo-auto/">Come si misura tra due pieni <i class="go" aria-hidden="true"></i></a></li></ul>
-  </div>
-    <div class="tratto torna" style="--dopo:var(--crepuscolo)" aria-hidden="true">
-      <div class="pista"><svg class="sole-basso" viewBox="0 0 260 260" focusable="false"><circle cx="130" cy="130" r="128" fill="var(--sole)"/></svg><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-a"/><use href="#cipressi" transform="translate(480 146) scale(1)"/><use href="#paese" transform="translate(700 142) scale(0.9)"/><use href="#cipressi" transform="translate(1200 128) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
+    <div class="tratto" style="--dopo:var(--crepuscolo)" aria-hidden="true">
+      <div class="pista"><svg class="sole-basso" viewBox="0 0 260 260" focusable="false"><circle cx="130" cy="130" r="128" fill="var(--sole)"/></svg><svg viewBox="0 0 1440 260" focusable="false"><use href="#monti-b"/><use href="#cipressi" transform="translate(520 128) scale(1)"/><use href="#cipressi" transform="translate(980 146) scale(0.8)"/><use href="#casa" transform="translate(1160 134) scale(1)"/><use href="#strada"/></svg><svg class="auto guida" viewBox="0 0 74 34" aria-hidden="true" focusable="false"><use href="#auto"/></svg></div>
     </div>
   </section>
   <section class="video-section" aria-labelledby="titolo-video"><div class="wrap">
@@ -289,9 +292,11 @@
   <div class="notte">
   <section class="tool-section wrap" id="strumenti">
     <h2>Fai due conti prima di partire.</h2>
-    <div class="tool-links"><a href="strumenti/costo-carburante-viaggio/"><span class="unit">€/viaggio</span><div><h3>Costo del viaggio</h3><p>Da distanza e consumo alla spesa per il carburante.</p><span class="link-mark">Calcola la spesa <i class="go" aria-hidden="true"></i></span></div></a>
+    <div class="tool-links"><a href="strumenti/confronto-carburanti/"><span class="unit">€/anno</span><div><h3>Benzina, diesel o GPL</h3><p>Quanto spendi in un anno con i tuoi chilometri.</p><span class="link-mark">Confronta i carburanti <i class="go" aria-hidden="true"></i></span></div></a>
+    <a href="strumenti/costo-carburante-viaggio/"><span class="unit">€/viaggio</span><div><h3>Costo del viaggio</h3><p>La spesa per un tragitto, anche divisa tra chi viaggia.</p><span class="link-mark">Calcola la spesa <i class="go" aria-hidden="true"></i></span></div></a>
     <a href="strumenti/convertitore-consumi/"><span class="unit">km/L</span><div><h3>Convertitore consumi</h3><p>Passa da km per litro a litri per 100 km e viceversa.</p><span class="link-mark">Converti il consumo <i class="go" aria-hidden="true"></i></span></div></a></div></section>
-  <section class="wrap guide-list" id="guide"><div class="guide-cover"><h2>Il taccuino dell’automobilista.</h2></div><ul><li><a href="guide/consumo-auto/">Consumo pieno a pieno <i class="go" aria-hidden="true"></i></a></li>
+  <section class="wrap guide-list" id="guide"><div class="guide-cover"><h2>Guide: il taccuino dell’automobilista.</h2></div><ul><li><a href="guide/consumare-meno/">Consumare meno <i class="go" aria-hidden="true"></i></a></li>
+<li><a href="guide/consumo-auto/">Consumo pieno a pieno <i class="go" aria-hidden="true"></i></a></li>
 <li><a href="guide/costo-auto-km/">Il costo di ogni chilometro <i class="go" aria-hidden="true"></i></a></li>
 <li><a href="guide/spese-auto/">Il diario delle spese auto <i class="go" aria-hidden="true"></i></a></li>
 <li><a href="guide/prezzi-benzina-vicino/">Scegliere il distributore <i class="go" aria-hidden="true"></i></a></li>
@@ -299,8 +304,11 @@
 <li><a href="guide/consumi-auto-elettrica/">Consumi e costi di ricarica <i class="go" aria-hidden="true"></i></a></li></ul></section>
   <section class="faq wrap"><h2>Domande frequenti</h2><div><details><summary>Serve un account per usare Carburo?</summary><p>Puoi registrare rifornimenti, ricariche e spese senza creare un account. Il diario è salvato sul telefono. Le classifiche e le altre funzioni online sono descritte nell’informativa privacy.</p></details>
 <details><summary>Quando compare il consumo reale?</summary><p>Per un veicolo a carburante, annota due pieni completi con il contachilometri e registra anche i rifornimenti intermedi. Carburo usa i litri e la distanza del periodo per calcolare il consumo.</p></details>
-<details><summary>Posso tenere più veicoli nello stesso diario?</summary><p>Sì. Nel garage puoi aggiungere auto, moto e veicoli elettrici e registrare i movimenti per il veicolo che hai selezionato.</p></details>
+<details><summary>Posso tenere più veicoli nello stesso diario?</summary><p>Sì. Nel garage puoi aggiungere auto, moto, furgoni e veicoli elettrici e registrare i movimenti per il veicolo che hai selezionato.</p></details>
+<details><summary>C’è per iPhone?</summary><p>No, l’app è solo per Android. I <a href="strumenti/">calcolatori</a> di questo sito funzionano nel browser, anche su iPhone e sul computer.</p></details>
+<details><summary>Che cosa posso dare al commercialista?</summary><p>Un riepilogo annuale in PDF per ogni veicolo, il CSV dei rifornimenti, quello delle spese e quello dei chilometri di lavoro. L’IVA non è separata: gli importi sono quelli che hai pagato.</p></details>
 <details><summary>Come porto via i miei dati?</summary><p>Puoi esportare rifornimenti e spese in CSV oppure salvare un backup JSON del diario. Le foto di veicoli, ricevute e documenti richiedono una copia separata.</p></details>
+<details><summary>Come cancello i miei dati?</summary><p>Il diario è sul telefono e lo cancelli da lì. Per la classifica e gli altri dati online segui la pagina <a href="delete-account.html">Cancellazione dati</a>.</p></details>
   <p><a href="privacy.html">Leggi l’informativa privacy</a></p></div></section>
   </div>
   <section class="arrivo" aria-labelledby="titolo-arrivo">
@@ -319,7 +327,7 @@
     </dialog>
 </main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
-  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav>
+  <span>Di Giuseppe Chirico</span><span class="recapito">giuseppe.chirico.gc1@gmail.com</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav>
   <a class="back-to-start" href="#inizio">Torna all’inizio <i class="go" aria-hidden="true"></i></a>
   <p class="fine trademark">Google Play e il logo di Google Play sono marchi di Google LLC.</p></footer>
   <script>
