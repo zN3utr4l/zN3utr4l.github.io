@@ -259,7 +259,7 @@ const NUMERI = [
 ]
 const OGGI = '2026-12-22T10:00:00Z'
 const due = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
-const valuta = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
+const valuta = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' })
 
 function elemento(value = '', name = '') {
   const ascolti = {}

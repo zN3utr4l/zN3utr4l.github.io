@@ -2,8 +2,8 @@ const form = document.getElementById('calcolatore')
 const campi = form.elements
 const risultato = document.getElementById('risultato')
 const dettaglio = document.getElementById('dettaglio')
-const decimali = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
-const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
+const decimali = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2, useGrouping: 'always' })
+const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' })
 
 function positivo(input) {
   return leggiNumero(input.value, input.name === 'km' || input.name === 'distanza')
