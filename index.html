@@ -1,5 +1,5 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111513"><title>zN3utr4l — app utili, dati tuoi</title>
-<meta name="description" content="PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di zN3utr4l.">
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111513"><title>Giuseppe Chirico — app utili, dati tuoi</title>
+<meta name="description" content="PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di Giuseppe Chirico.">
 <link rel="canonical" href="https://zn3utr4l.github.io/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
@@ -7,14 +7,14 @@
 <meta property="og:url" content="https://zn3utr4l.github.io/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="App utili. Dati tuoi.">
-<meta property="og:description" content="PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di zN3utr4l.">
+<meta property="og:description" content="PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di Giuseppe Chirico.">
 <meta property="og:image" content="https://zn3utr4l.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="App utili. Dati tuoi. Le icone di PumpLog, Carburo e Cattedra.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="App utili. Dati tuoi.">
-<meta name="twitter:description" content="PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di zN3utr4l.">
+<meta name="twitter:description" content="PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di Giuseppe Chirico.">
 <meta name="twitter:image" content="https://zn3utr4l.github.io/og.png">
 <meta name="twitter:image:alt" content="App utili. Dati tuoi. Le icone di PumpLog, Carburo e Cattedra.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"App utili. Dati tuoi.","url":"https://zn3utr4l.github.io/","inLanguage":"it"}</script>
@@ -52,6 +52,7 @@ header {
 h1, h2, p { margin: 0; }
 h1 { font: 800 clamp(2.85rem, 8vw, 6rem)/.93 var(--display); letter-spacing: -.04em; overflow-wrap: anywhere; }
 header p { max-width: 34ch; color: #e0d4bc; font-size: clamp(1rem, 2vw, 1.2rem); }
+.who a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 1.25rem; color: var(--paper); font-weight: 600; text-underline-offset: .2em; }
 .project {
   display: grid; grid-template-columns: minmax(0, 1fr) min(29vw, 14rem) auto;
   grid-template-areas: "title art arrow" "copy art arrow";
@@ -98,23 +99,12 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
 <body>
   <header>
     <h1>Giuseppe<br>Chirico</h1>
-    <p>Sviluppo app per Android e per il web, dedicate all’auto, alla palestra e alla scuola.</p>
+    <div class="who">
+      <p>Sviluppo app per Android e per il web, dedicate all’auto, alla palestra e alla scuola. Di lavoro scrivo software, a Bologna.</p>
+      <p><a href="/portfolio/it/#brief">Chi sono</a> <a href="/portfolio/#brief" lang="en" hreflang="en">About me, in English</a></p>
+    </div>
   </header>
   <main>
-      <a class="project carburo" href="Carburo/">
-        <h2>Carburo</h2>
-        <p>Controlla i consumi, le spese e le scadenze dell’auto.</p>
-        <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
-          <circle cx="181" cy="27" r="20" fill="#db643b"/>
-          <path d="M5 69 44 31q9-8 22-3l47 28 37-19q10-5 24 2l60 34v13H5Z" fill="#9db49a"/>
-          <path d="M5 74q50-21 88-10t59-7q33-12 82 14v20H5Z" fill="#467e6d"/>
-          <g>
-            <path d="M130 53c16 7-35 11-27 21 5 6 35 9 23 16-6 4-24 8-53 13h109c14-7 11-13-5-19-9-4-29-8-30-13s21-11-8-18Z" fill="#24453d"/>
-            <path d="M129 50c15 7-37 12-29 22 5 6 35 9 23 16-6 4-24 9-53 14h109c14-7 11-14-5-20-9-4-29-8-30-13s22-12-7-19Z" fill="#172f2b" stroke="#f6dfb3" stroke-width="1.5"/>
-            <path d="M133 51c18 8-20 13-9 22 6 6 42 13 32 19q-5 4-21 9" fill="none" stroke="#f6dfb3" stroke-width="2" stroke-dasharray="7 5"/>
-          </g>
-        </svg>
-      </a>
       <a class="project pump" href="PumpLog/">
         <h2>PumpLog</h2>
         <p>Registra le serie in palestra, segui i progressi e sfida il tuo gruppo.</p>
@@ -129,6 +119,20 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
             <path d="m43 27 11-6h9l10 9m109-3 11-6h9l10 9" fill="none" stroke="#f89551" stroke-width="3"/>
             <path d="m60 43 7 4v17l-7 4-7-4V47Zm139 0 7 4v17l-7 4-7-4V47Z" fill="#643627"/>
             <path d="M52 82h15m124 0h15" stroke="#e8824f" stroke-width="2"/>
+          </g>
+        </svg>
+      </a>
+      <a class="project carburo" href="Carburo/">
+        <h2>Carburo</h2>
+        <p>Controlla i consumi, le spese e le scadenze dell’auto.</p>
+        <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
+          <circle cx="181" cy="27" r="20" fill="#db643b"/>
+          <path d="M5 69 44 31q9-8 22-3l47 28 37-19q10-5 24 2l60 34v13H5Z" fill="#9db49a"/>
+          <path d="M5 74q50-21 88-10t59-7q33-12 82 14v20H5Z" fill="#467e6d"/>
+          <g>
+            <path d="M130 53c16 7-35 11-27 21 5 6 35 9 23 16-6 4-24 8-53 13h109c14-7 11-13-5-19-9-4-29-8-30-13s21-11-8-18Z" fill="#24453d"/>
+            <path d="M129 50c15 7-37 12-29 22 5 6 35 9 23 16-6 4-24 9-53 14h109c14-7 11-14-5-20-9-4-29-8-30-13s22-12-7-19Z" fill="#172f2b" stroke="#f6dfb3" stroke-width="1.5"/>
+            <path d="M133 51c18 8-20 13-9 22 6 6 42 13 32 19q-5 4-21 9" fill="none" stroke="#f6dfb3" stroke-width="2" stroke-dasharray="7 5"/>
           </g>
         </svg>
       </a>
@@ -151,9 +155,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
           </g>
         </svg>
       </a>
-      <a class="project portfolio" href="/portfolio/">
+      <a class="project portfolio" href="/portfolio/it/">
         <h2>Portfolio</h2>
-        <p>Il mio percorso da sviluppatore e i progetti a cui ho lavorato.</p>
+        <p>Chi sono, i lavori che ho fatto e come contattarmi.</p>
         <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
           <circle cx="173" cy="30" r="23" fill="#d2a574"/>
           <path d="M12 83h216v12H12Z" fill="#a89386"/>
@@ -170,13 +174,14 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
         <h2 id="entry-title">Strumenti gratuiti</h2>
         <ul>
           <li><a href="Carburo/strumenti/costo-carburante-viaggio/">Calcola il costo del carburante per un viaggio</a></li>
-          <li><a href="PumpLog/strumenti/calcolo-massimale/">Calcola il massimale 1RM</a></li>
-          <li><a href="Cattedra/guide/punteggio-gps/">Come si calcola il punteggio GPS</a></li>
+          <li><a href="PumpLog/strumenti/calcolo-massimale/">Calcola il massimale in palestra (1RM)</a></li>
+          <li><a href="Cattedra/guide/punteggio-gps/">Come si calcola il punteggio GPS per le supplenze</a></li>
         </ul>
       </nav>
   </main>
   <footer>
-    <a href="mailto:giuseppe.chirico.gc1@gmail.com">Contatti</a>
+    <a href="mailto:giuseppe.chirico.gc1@gmail.com">giuseppe.chirico.gc1@gmail.com</a>
+    <a href="/portfolio/it/#contact">Altri contatti</a>
     <a href="https://github.com/zN3utr4l">GitHub</a>
   </footer>
 </body>

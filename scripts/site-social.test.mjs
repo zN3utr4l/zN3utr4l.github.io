@@ -49,7 +49,7 @@ test('La radice dichiara icone, URL canonico e anteprima social 1200 × 630', ()
   const head = html.match(/<head>([\s\S]*?)<\/head>/)[1]
   const meta = Object.fromEntries([...head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)">/g)]
     .map(([, key, value]) => [key, value]))
-  const description = "PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di zN3utr4l."
+  const description = "PumpLog per l'allenamento, Carburo per consumi e spese auto e Cattedra per interpelli e punteggio GPS. App di Giuseppe Chirico."
 
   assert.ok(head.includes('<link rel="canonical" href="' + origin + '/">'))
   for (const path of ['favicon.svg', 'favicon.ico']) {
@@ -120,7 +120,7 @@ test('La sitemap radice elenca home e landing delle tre app una volta, e la home
 
   const html = readFileSync(new URL('index.html', root), 'utf8')
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'))
-  for (const dir of ['Carburo/', 'PumpLog/', 'Cattedra/', '/portfolio/']) assert.ok(main.includes('href="' + dir + '"'), dir)
+  for (const dir of ['Carburo/', 'PumpLog/', 'Cattedra/', '/portfolio/it/']) assert.ok(main.includes('href="' + dir + '"'), dir)
   const targets = ['Carburo/strumenti/costo-carburante-viaggio/', 'PumpLog/strumenti/calcolo-massimale/', 'Cattedra/guide/punteggio-gps/']
   const section = main.match(/<nav class="entry"[\s\S]*?<\/nav>/)?.[0] ?? ''
   assert.deepEqual([...section.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href), targets)
@@ -134,16 +134,15 @@ test('La sitemap radice elenca home e landing delle tre app una volta, e la home
   }
 })
 
-test('404.html è italiana, autonoma, non indicizzata e porta alle quattro sezioni', () => {
+test('404.html è in italiano e in inglese, autonoma, non indicizzata e porta alle quattro sezioni', () => {
   const html = readFileSync(new URL('404.html', root), 'utf8')
   assert.match(html, /<html lang="it">/)
-  assert.match(html, /<title>Pagina non trovata<\/title>/)
+  assert.match(html, /<title>Pagina non trovata · Page not found<\/title>/)
   assert.match(html, /<meta name="robots" content="noindex">/)
-  assert.match(html, /<style>[\s\S]*prefers-color-scheme:\s*dark[\s\S]*<\/style>/)
   assert.doesNotMatch(html, /<script|<img|<link[^>]*rel="stylesheet"|@import|url\(/)
   assert.deepEqual([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href),
-    ['/', '/Carburo/', '/PumpLog/', '/Cattedra/', '/portfolio/', '/portfolio/'])
-  assert.match(html, /<p lang="en">[^<]*<a href="\/portfolio\/">/)
+    ['/', '/portfolio/it/', '/PumpLog/', '/Carburo/', '/Cattedra/', '/portfolio/', '/portfolio/#brief', '/portfolio/#contact'])
+  assert.match(html, /<section lang="en">\s*<h1>Page not found<\/h1>/)
 })
 
 test('Le pagine di Promo Studio hanno foglio, canonical e anteprima propri e si collegano tra loro', () => {
