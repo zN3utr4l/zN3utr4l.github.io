@@ -337,7 +337,7 @@ test('in alto si legge che non è del Ministero, da dove vengono gli avvisi, com
   const fiducia = html.match(/<section class="fiducia[^"]*"[^>]*>([\s\S]*?)<\/section>/)
   assert.ok(fiducia && fiducia.index < html.indexOf('<section id="punteggio"'))
   assert.match(fiducia[1], /Non è del Ministero/)
-  assert.match(fiducia[1], /albi online delle scuole[\s\S]*uffici scolastici[\s\S]*48 ore/)
+  assert.match(fiducia[1], /albi online delle scuole[\s\S]*uffici scolastici[\s\S]*quante scuole mancano/)
   assert.match(fiducia[1], /<a [^>]*href="mailto:cattedra\.app@gmail\.com[^"]*"[^>]*>Segnala un errore<\/a>[\s\S]*cattedra\.app@gmail\.com/)
   assert.match(fiducia[1], /Giuseppe Chirico[\s\S]*href="https:\/\/cattedra\.pages\.dev\/chi-siamo\?/)
   for (const file of files()) {
