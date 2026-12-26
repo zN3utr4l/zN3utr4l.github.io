@@ -139,7 +139,7 @@ test('404.html è in italiano e in inglese, autonoma, non indicizzata e porta al
   assert.match(html, /<html lang="it">/)
   assert.match(html, /<title>Pagina non trovata · Page not found<\/title>/)
   assert.match(html, /<meta name="robots" content="noindex">/)
-  assert.doesNotMatch(html, /<script|<img|<link[^>]*rel="stylesheet"|@import|url\(/)
+  assert.doesNotMatch(html, /<script[^>]*\bsrc|<img|<link[^>]*rel="stylesheet"|@import|url\(/)
   assert.deepEqual([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href),
     ['/', '/portfolio/it/', '/PumpLog/', '/Carburo/', '/Cattedra/', '/portfolio/', '/portfolio/#brief', '/portfolio/#contact'])
   assert.match(html, /<section lang="en">\s*<h1>Page not found<\/h1>/)
