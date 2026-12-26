@@ -182,7 +182,6 @@
           <div id="lavagna">
             <p class="frase con-js">Scegli materia e provincia: qui scrivo gli interpelli aperti.</p>
           </div>
-          <span id="cancellino" class="cancellino" aria-hidden="true"></span>
         </div>
         <div class="italia" id="italia" hidden></div>
         <div class="mascotte-slot fibbia-slot"><button id="saluta" class="mascotte" type="button" aria-label="Saluta Fibbia, la mascotte di Cattedra" title="Saluta Fibbia" disabled><img src="/Cattedra/assets/fibbia.svg" width="288" height="360" alt="" aria-hidden="true"></button></div>
@@ -226,7 +225,6 @@
                 <path data-cifra="44-0" transform="translate(148 3)" pathLength="1" d="M20 6C8 6 5 22 5 38S9 70 20 70 35 54 35 38 32 6 20 6"/>
                 <path data-cifra="0-0" transform="translate(192 3)" pathLength="1" d="M20 6C8 6 5 22 5 38S9 70 20 70 35 54 35 38 32 6 20 6"/>
               </svg></output>
-              <span class="cancellino" aria-hidden="true"></span>
               <span class="gessetto-gps" aria-hidden="true"></span>
             </div>
             <div class="aggiunte">
@@ -353,7 +351,7 @@
       <div>
         <h2 id="titolo-chiusura"><span class="gesso">Si apre dal browser: non c’è niente da installare.</span></h2>
         <p>Funziona sul telefono e sul computer. Se vuoi, puoi aggiungerla alla schermata Home.</p>
-        <a class="button gold" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=chiusura&amp;utm_campaign=cattedra">Apri Cattedra</a>
+        <a class="button gold" href="https://cattedra.pages.dev/?utm_source=sito&amp;utm_medium=chiusura&amp;utm_campaign=cattedra"><span id="apri-finale">Apri Cattedra</span></a>
       </div>
     </div></section>
   </main>
@@ -366,7 +364,6 @@
   </div></footer>
   <script src="/mascotte.js"></script>
   <script>
-    const ridotto = matchMedia('(prefers-reduced-motion: reduce)')
 
     const schermate = {
       oggi: 'Schermata Oggi: sulla lavagna il primo interpello che chiude, sotto il registro degli avvisi per la tua classe.',
@@ -375,32 +372,28 @@
       punteggio: 'Schermata Punteggio: la somma dei titoli scritta sulla lavagna e, sotto, che cosa puoi aggiungere.',
       scadenze: 'Schermata Scadenze: la prossima data con l’atto di riferimento e i mesi in ordine, con le date attese segnate.'
     }
-    const schermata = document.getElementById('schermata')
+    let schermata = document.getElementById('schermata')
     const formatiOggi = '/Cattedra/assets/app/oggi-360.webp 360w, /Cattedra/assets/app/oggi.webp 720w'
     const pulsanti = document.querySelectorAll('[data-screen]')
     pulsanti[0]?.closest('.screen-picker').removeAttribute('hidden')
+    let richiesta
     for (const pulsante of pulsanti) {
       pulsante.addEventListener('click', async () => {
-        const alt = schermate[pulsante.dataset.screen]
-        const src = '/Cattedra/assets/app/' + pulsante.dataset.screen + '.webp'
-        const srcset = pulsante.dataset.screen === 'oggi' ? formatiOggi : ''
-        function cambia() {
-          schermata.srcset = srcset
-          schermata.src = src
-          schermata.alt = alt
-          for (const altro of pulsanti) altro.setAttribute('aria-pressed', String(altro === pulsante))
-        }
-        if (ridotto.matches || !document.startViewTransition) return cambia()
-        // La schermata si carica prima della transizione, così non entra vuota.
-        const pronta = new Image()
+        const nome = pulsante.dataset.screen
+        const pronta = new Image(Number(schermata.getAttribute('width')), Number(schermata.getAttribute('height')))
+        richiesta = pronta
         pronta.sizes = schermata.sizes
-        pronta.srcset = srcset
-        pronta.src = src
-        await pronta.decode().catch(() => {})
-        const radice = document.documentElement
-        radice.classList.add('cambio')
-        document.startViewTransition(() => { cambia(); return schermata.decode().catch(() => {}) })
-          .finished.finally(() => radice.classList.remove('cambio'))
+        pronta.srcset = nome === 'oggi' ? formatiOggi : ''
+        pronta.src = '/Cattedra/assets/app/' + nome + '.webp'
+        try {
+          await pronta.decode()
+        } catch { return }
+        if (richiesta !== pronta) return
+        pronta.id = schermata.id
+        pronta.alt = schermate[nome]
+        schermata.replaceWith(pronta)
+        schermata = pronta
+        for (const altro of pulsanti) altro.setAttribute('aria-pressed', String(altro === pulsante))
       })
     }
 

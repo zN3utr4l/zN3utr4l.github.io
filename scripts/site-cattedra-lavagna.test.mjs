@@ -27,6 +27,7 @@ class Nodo {
   append(...nodi) { this.figli.push(...nodi) }
   prepend(...nodi) { this.figli.unshift(...nodi) }
   replaceChildren(...nodi) { this.testo = ''; this.figli = nodi }
+  isEqualNode(nodo) { return JSON.stringify(this) === JSON.stringify(nodo) }
   setAttribute(nome, valore) { this.attributi[nome] = valore }
   getAttribute(nome) { return this.attributi[nome] ?? null }
   removeAttribute(nome) { delete this.attributi[nome] }
@@ -40,7 +41,7 @@ class Nodo {
 
 function apri(rispondi, ora = adesso, { salvata, senzaMemoria } = {}) {
   const nodi = Object.fromEntries(['provincia', 'nome-provincia', 'preposizione', 'cerchio', 'lavagna', 'italia', 'vai-provincia',
-    'materia', 'nome-materia', 'cancellino']
+    'materia', 'nome-materia', 'apri-finale']
     .map(id => [id, new Nodo(id)]))
   let cambia
   Object.assign(nodi.provincia, { value: '', addEventListener: (_, azione) => { cambia = azione } })
@@ -54,7 +55,10 @@ function apri(rispondi, ora = adesso, { salvata, senzaMemoria } = {}) {
   const richieste = []
   const collegamento = href => Object.assign(new Nodo('a'), { href })
   const collegamenti = [collegamento('https://cattedra.pages.dev/?utm_source=sito&utm_medium=testata&utm_campaign=cattedra'),
-    collegamento('https://cattedra.pages.dev/punteggio?utm_source=sito&utm_medium=anteprima&utm_campaign=cattedra')]
+    collegamento('https://cattedra.pages.dev/punteggio?utm_source=sito&utm_medium=anteprima&utm_campaign=cattedra'),
+    collegamento('https://cattedra.pages.dev/?utm_source=sito&utm_medium=chiusura&utm_campaign=cattedra')]
+  collegamenti[2].append(nodi['apri-finale'])
+  nodi['apri-finale'].textContent = 'Apri Cattedra'
   const memoria = new Map(salvata ? [['cattedra-provincia', salvata]] : [])
   let orologio = 0, sveglie = [], scarto = 0
   runInNewContext(script, {
@@ -332,7 +336,8 @@ test('bacheca assente, scaduta nelle righe, di altra versione o in timeout', asy
     p.scegli('MI')
     await p.passa(4000)
     assert.match(p.scritto, messaggio)
-    assert.equal(p.nodi['vai-provincia'].href, pagina('MI'))
+    assert.equal(p.nodi['vai-provincia'].href, interpelli + '&provincia=MI&classe=' +
+      'A011,A012,A013,A022,A023,A070,A071,A072,A073,A074,A075,A077,A078,A079,A080,A081,A082,A083,A084,A085,AM12,AM70,AM71,AS12,AS70,AS71,AT23')
     assert.equal(p.nodi.lavagna.tutti('quando').length, 0)
     p.materia('maths')
     await p.passa(0)
@@ -340,7 +345,7 @@ test('bacheca assente, scaduta nelle righe, di altra versione o in timeout', asy
   }
 })
 
-test('il totale combina e annulla le tre aggiunte senza sostituire le cifre immutate', () => {
+for (const matches of [true, false]) test('il totale cambia subito senza sostituire le cifre immutate, movimento ridotto ' + matches, () => {
   const html = readFileSync(new URL('../Cattedra/index.html', import.meta.url), 'utf8')
   const score = readFileSync(new URL('../Cattedra/assets/punteggio.js', import.meta.url), 'utf8')
   const punti = new Nodo('span', html.match(/id="punti-gps">([^<]+)</)[1])
@@ -360,9 +365,10 @@ test('il totale combina e annulla le tre aggiunte senza sostituire le cifre immu
   const nodi = { 'totale-gps': { querySelector: () => totale }, 'punti-gps': punti, punteggio: sezione }
   runInNewContext(score, {
     Intl, document: { getElementById: id => nodi[id], createElementNS: () => path() },
-    CSS: { supports: () => false }, matchMedia: () => ({ matches: true, addEventListener() {} }),
+    CSS: { supports: () => false }, matchMedia: () => ({ matches, addEventListener() {} }),
     addEventListener() {}, location: { hash: '' },
-    IntersectionObserver: class { observe() {} }, cancelAnimationFrame() {},
+    IntersectionObserver: class { constructor(cb) { this.cb = cb } observe() { this.cb([{ isIntersecting: true }]) } },
+    cancelAnimationFrame() {}, setTimeout() { throw new Error('spunta rimandata') },
   })
   assert.ok(voci.every(voce => !voce.disabled))
   for (const [voce, atteso] of [[0,69], [1,71], [2,74], [0,62], [1,60], [2,57]]) {
@@ -381,6 +387,7 @@ test('la scelta ripristinata dal browser si scrive da sola, con una sola lettura
   await p.passa(0)
   await p.passa(240)
   assert.match(p.scritto, /900 interpelli aperti a Roma$/)
+  assert.equal(p.nodi.cerchio.classList.contains('evidenzia'), false)
   assert.equal(indici(p), 1)
 })
 
@@ -426,6 +433,195 @@ test('la risposta d’esempio non si annuncia: la lavagna parla solo dopo una sc
 })
 
 const soloBacheca = (indice, bacheca) => (si, _, url) => (url.endsWith('index.json') ? elenco(indice) : elenco(bacheca))(si)
+const vicino = { ...avviso('2026-12-23T09:00:00Z'), id: 'e133cede4a0d4c023de7' }
+
+test('il primo avviso reale si apre senza attribuire una provincia a chi arriva', async () => {
+  const p = apri(elenco([{ province: 'RM', open: 1, undated: 0, next: [{ ...vicino, deadline: '2026-12-25T09:00:00Z' }] },
+    { province: 'MI', open: 1, undated: 0, next: [vicino] }]))
+  await p.passa(0)
+  assert.equal(p.nodi.provincia.value, '')
+  assert.match(p.scritto, /Milano/)
+  assert.equal(p.nodi.lavagna.tutti('apri-avviso')[0].href, 'https://cattedra.pages.dev/avvisi/MI-' + vicino.id + '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra')
+  assert.equal(p.richieste.length, 1)
+  p.scegli('RM')
+  await p.passa(0)
+  assert.doesNotMatch(p.scritto, /Milano/)
+})
+
+test('la prima vista mostra le due scadenze della provincia più urgente, senza righe di altre province', async () => {
+  const p = apri(elenco([{ province: 'MI', open: 2, undated: 0, next: [vicino, { ...vicino, id: '00000000000000000001' }] },
+    { province: 'RM', open: 1, undated: 1, next: [{ ...vicino, deadline: '2026-12-24T11:00:00Z' }] }]))
+  await p.passa(0)
+  assert.deepEqual(p.nodi.lavagna.tutti('apri-avviso').map(a => new URL(a.href).pathname),
+    ['/avvisi/MI-' + vicino.id, '/avvisi/MI-00000000000000000001'])
+})
+
+test('un avviso parziale resta da verificare per materia anche se l’indice arriva dopo', async () => {
+  let arriva
+  const p = apri((si, _, url) => {
+    if (url.endsWith('index.json')) arriva = () => elenco([{ province: 'MI', open: 1, next: [{ ...vicino, verified: false }] }])(si)
+    else elenco([{ province: 'MI', groups: { letters: { open: 1, next: [vicino] } } }])(si)
+  })
+  p.scegli('MI')
+  p.materia('letters')
+  await p.passa(0)
+  const riga = p.nodi.lavagna.tutti('apri-avviso')[0]
+  arriva()
+  await p.passa(0)
+  assert.equal(p.nodi.lavagna.tutti('apri-avviso')[0], riga)
+  assert.match(riga.textContent, /Da verificare/)
+  p.materia('')
+  p.materia('letters')
+  assert.match(p.scritto, /Da verificare/)
+})
+
+test('la bacheca tardiva non sostituisce un collegamento già leggibile se i dati coincidono', async () => {
+  let arriva
+  const p = apri((si, _, url) => {
+    if (url.endsWith('index.json')) elenco([{ province: 'MI', open: 1, next: [vicino] }])(si)
+    else arriva = () => elenco([{ province: 'MI', groups: { letters: { open: 1, next: [vicino] } } }])(si)
+  })
+  p.scegli('MI')
+  await p.passa(0)
+  const prima = p.nodi.lavagna.tutti('apri-avviso')[0]
+  arriva()
+  await p.passa(0)
+  assert.equal(p.nodi.lavagna.tutti('apri-avviso')[0], prima)
+})
+
+test('aperti e senza scadenza restano distinti, anche senza aperti e nella somma nazionale', async () => {
+  const p = await risposta([{ province: 'MI', open: 3, undated: 4, next: [{ ...vicino, verified: false }] },
+    { province: 'RM', open: 0, undated: 1, next: [] }])
+  assert.match(p.scritto, /3 aperti.*4 senza scadenza indicata/)
+  assert.match(p.nodi.lavagna.tutti('apri-avviso')[0].textContent, /Da verificare/)
+  assert.match(p.nodi.italia.textContent, /3 aperti.*5 senza scadenza indicata/)
+  p.scegli('RM')
+  await p.passa(0)
+  assert.match(p.scritto, /0 aperti.*1 senza scadenza indicata/)
+  const solo = await risposta([{ province: 'MI', open: 0, undated: 2, next: [] }])
+  assert.match(solo.nodi.italia.textContent, /0 aperti.*2 senza scadenza indicata/)
+  for (const undated of [undefined, -1, 0.5, '4']) {
+    const vecchio = await risposta([{ province: 'MI', open: 1, next: [vicino], undated }, { province: 'RM', open: 2, undated: 1, next: [] }])
+    assert.doesNotMatch(vecchio.scritto + vecchio.nodi.italia.textContent, /senza scadenza indicata/)
+  }
+})
+
+test('un avviso per identificativo, anche con lo stesso comune e la stessa scadenza o con dati diversi', async () => {
+  const altro = { ...vicino, id: 'bd98f3b9159c1b3f9732' }
+  const p = await risposta(soloBacheca([{ province: 'MI', open: 2, next: [vicino] }], [{ province: 'MI', groups: {
+    letters: { open: 2, next: [altro, { ...vicino, hours: 9 }] }
+  } }]))
+  assert.deepEqual(p.nodi.lavagna.tutti('apri-avviso').map(a => new URL(a.href).pathname),
+    [vicino, altro].map(n => '/avvisi/MI-' + n.id))
+  const misto = await risposta(soloBacheca([{ province: 'MI', open: 1, next: [avviso(vicino.deadline)] }],
+    [{ province: 'MI', groups: { letters: { open: 1, next: [vicino] } } }]))
+  assert.deepEqual(misto.nodi.lavagna.tutti('apri-avviso').map(a => new URL(a.href).pathname), ['/avvisi/MI-' + vicino.id])
+})
+
+test('la riga per materia usa il suo avviso, un identificativo non testuale apre la classe', async () => {
+  const p = apri(soloBacheca([], [{ province: 'MI', groups: { letters: { open: 2,
+    next: [vicino, { ...vicino, id: [vicino.id] }] } } }]))
+  p.materia('letters')
+  p.scegli('MI')
+  await p.passa(0)
+  const [prima, seconda] = p.nodi.lavagna.tutti('apri-avviso')
+  assert.equal(new URL(prima.href).pathname, '/avvisi/MI-' + vicino.id)
+  assert.equal(seconda.href, interpelli + '&provincia=MI&classe=A022')
+})
+
+test('tutte le classi e la provincia arrivano subito ai pulsanti e al testo finale', async () => {
+  const p = apri(() => {})
+  p.materia('maths')
+  const finale = p.collegamenti[2]
+  assert.equal(finale.textContent, 'Apri Cattedra')
+  assert.equal(new URL(p.nodi['vai-provincia'].href).searchParams.get('classe'), 'A026,A027,A028,A047')
+  p.scegli('MI')
+  assert.equal(finale.textContent, 'Apri gli interpelli di Milano')
+  for (const a of [...p.collegamenti, p.nodi['vai-provincia']]) {
+    const url = new URL(a.href)
+    assert.equal(url.searchParams.get('provincia'), 'MI')
+    assert.deepEqual(url.searchParams.getAll('classe'), ['A026,A027,A028,A047'])
+  }
+  assert.equal(new URL(finale.href).pathname, '/interpelli')
+  assert.equal(new URL(finale.href).searchParams.get('utm_medium'), 'chiusura')
+  p.scegli('AO')
+  assert.equal(finale.textContent, "Apri gli interpelli in Valle d'Aosta")
+  p.scegli('')
+  assert.equal(finale.textContent, 'Apri Cattedra')
+  assert.equal(new URL(finale.href).searchParams.has('provincia'), false)
+})
+
+test('l’indice pronto si legge subito anche se la bacheca tarda, senza riscrivere la scelta seguente', async () => {
+  let arriva
+  const p = apri((si, _, url) => {
+    if (url.endsWith('index.json')) elenco([{ province: 'MI', open: 1, next: [vicino] }])(si)
+    else arriva = () => elenco([{ province: 'MI', groups: {} }])(si)
+  })
+  await p.passa(0)
+  p.scegli('MI')
+  await p.passa(0)
+  assert.match(p.scritto, /Rozzano/)
+  p.scegli('RM')
+  arriva()
+  await p.passa(0)
+  assert.doesNotMatch(p.scritto, /Rozzano/)
+})
+
+test('solo la prima risposta con avvisi accende il cerchio, al cambio i dati in memoria sono immediati', async () => {
+  const p = apri(soloBacheca([{ province: 'MI', open: 1, next: [vicino] }, { province: 'RM', open: 1, next: [{ ...vicino, place: 'Roma' }] }], []))
+  await p.passa(0)
+  p.scegli('BA')
+  await p.passa(0)
+  assert.equal(p.nodi.cerchio.classList.contains('evidenzia'), false)
+  p.scegli('MI')
+  assert.match(p.scritto, /Rozzano/)
+  assert.equal(p.nodi.cerchio.classList.contains('evidenzia'), true)
+  p.scegli('RM')
+  assert.match(p.scritto, /ore a Roma/)
+  assert.equal(p.nodi.cerchio.classList.contains('evidenzia'), false)
+})
+
+test('solo l’ultima schermata decodificata può sostituire quella visibile, anche dopo un errore', async () => {
+  const html = readFileSync(new URL('../Cattedra/index.html', import.meta.url), 'utf8')
+  const codice = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, s]) => s.includes('data-screen'))[1]
+  class Immagine {
+    constructor(width, height) { Object.assign(this, { width, height }) }
+    getAttribute(nome) { return String(this[nome]) }
+    decode() { return new Promise((ok, no) => attese.push({ ok, no, immagine: this })) }
+    replaceWith(altra) { schermata = altra }
+  }
+  let schermata = Object.assign(new Immagine(720, 1558), { id: 'schermata', src: 'interpelli.webp' })
+  const pulsanti = ['oggi', 'punteggio'].map(screen => Object.assign(new Nodo('button'), {
+    dataset: { screen }, closest: () => new Nodo('div')
+  }))
+  const attese = []
+  runInNewContext(codice, {
+    matchMedia: () => ({ matches: true }),
+    document: { getElementById: () => schermata, querySelectorAll: () => pulsanti },
+    Image: Immagine
+  })
+  const prima = pulsanti[0].premi(), ultima = pulsanti[1].premi()
+  assert.equal(schermata.src, 'interpelli.webp')
+  attese[1].ok()
+  await ultima
+  attese[0].ok()
+  await prima
+  assert.equal(schermata, attese[1].immagine)
+  assert.deepEqual([schermata.id, schermata.width, schermata.height], ['schermata', 720, 1558])
+  assert.equal(schermata.src, '/Cattedra/assets/app/punteggio.webp')
+  assert.equal(pulsanti[1].getAttribute('aria-pressed'), 'true')
+  const errore = pulsanti[0].premi()
+  attese[2].no(new Error('immagine assente'))
+  await errore
+  assert.equal(schermata.src, '/Cattedra/assets/app/punteggio.webp')
+  assert.match(schermata.alt, /Punteggio/)
+  const oggi = pulsanti[0].premi()
+  attese[3].ok()
+  await oggi
+  assert.equal(schermata, attese[3].immagine)
+  assert.match(schermata.srcset, /oggi-360\.webp 360w/)
+})
+
 const va = [{ province: 'VA', open: 3, institutions: 103, hostsOk: 84, next: [avviso('2026-12-30T22:59:00Z', 24, 'BUSTO ARSIZIO', 'ADEE')] }]
 const vaBacheca = [{ province: 'VA', groups: {
   primary: { open: 1, next: [avviso('2026-12-22T22:59:59.999Z', 24, 'CUVEGLIO', 'EEEE')] },
