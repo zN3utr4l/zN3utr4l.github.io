@@ -16,6 +16,26 @@ function consumoPlausibile(l100) {
   return l100 >= CONSUMO_MINIMO && l100 <= CONSUMO_MASSIMO
 }
 
+// Durante la scrittura anche un valore impossibile può essere solo l'inizio di un numero.
+document.addEventListener('focusout', ({ target: campo }) => {
+  if (!campo.matches('input[inputmode]') || !campo.value.trim()) return
+  const nome = campo.name
+  const valore = leggiNumero(campo.value, nome === 'km')
+  const consumo = nome === 'dichiarato' || nome.startsWith('consumo-')
+  const pieno = campo.form?.id === 'scontrino' && (nome === 'litri' || nome === 'km')
+  if (Number.isNaN(valore) || (consumo && !consumoPlausibile(valore))
+    || (nome === 'persone' && !Number.isInteger(valore))
+    || (pieno && !document.getElementById('esempio-avviso').hidden)) campo.setAttribute('aria-invalid', 'true')
+})
+document.addEventListener('input', ({ target: campo }) => {
+  if (!campo.matches('input[inputmode]')) return
+  campo.removeAttribute('aria-invalid')
+  if (campo.form?.id === 'scontrino' && (campo.name === 'litri' || campo.name === 'km')) {
+    const altro = campo.form.elements[campo.name === 'litri' ? 'km' : 'litri']
+    if (Number.isFinite(leggiNumero(altro.value, altro.name === 'km'))) altro.removeAttribute('aria-invalid')
+  }
+})
+
 // Chi entra in un campo numerico sostituisce quello che c'è. Il tocco, dopo il focus, rimetterebbe il cursore
 // in mezzo al numero: per il solo clic che dà il focus la selezione si ripete.
 let campoAppenaPreso
