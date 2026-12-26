@@ -22,6 +22,7 @@ const CSV_URL = 'https://www.mimit.gov.it/images/stories/carburanti/MediaRegiona
 const OUT = 'Carburo/prezzi'
 const BASE = 'https://zn3utr4l.github.io/Carburo/'
 const FONTE = 'https://www.mimit.gov.it/it/prezzo-medio-carburanti'
+const OSSERVAPREZZI = 'https://carburanti.mise.gov.it/ospzSearch/home'
 const PLAY = 'https://play.google.com/store/apps/details?id=io.github.zn3utr4l.carburo'
 // Due giorni tollerano il normale intervallo fra le pubblicazioni giornaliere.
 const SOGLIA_DATI_OBSOLETI_MS = 2 * 24 * 60 * 60 * 1000
@@ -109,6 +110,20 @@ function media(dataset, tipo, erogazione) {
   return valori.reduce((a, b) => a + b, 0) / valori.length
 }
 
+/** Il posto di una regione tra quelle che hanno il prezzo, dalla più economica. */
+function classifica(dataset, regione, { tipo, erogazione }) {
+  // Si confrontano le tre cifre stampate, così il posto torna con la tabella.
+  const prezzo = r => dataset.prezzo(r, tipo, erogazione)?.toFixed(3)
+  const mio = prezzo(regione)
+  const altri = dataset.regioni.filter(r => r !== regione).map(prezzo).filter(v => v != null)
+  if (mio == null || altri.length === 0) return null
+  const prima = altri.filter(v => Number(v) < Number(mio)).length
+  const pari = altri.includes(mio)
+  const posto = prima === 0 ? 'la più economica' : prima === altri.length ? 'la più cara' : 'la ' + (prima + 1) + 'ª più economica'
+  return '<strong>' + posto + ' su ' + (altri.length + 1) + '</strong> per ' + (tipo === 'Benzina' ? 'la benzina' : 'il gasolio')
+    + (pari ? ' (a pari prezzo con altre)' : '')
+}
+
 function slug(regione) {
   const id = regione.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -146,6 +161,8 @@ export function renderPagina(dataset, regione) {
   // Il totale parte dal prezzo a tre decimali, quello stampato accanto.
   const euro40 = v => (40 * Number(v.toFixed(3))).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' })
   const self = colonne.filter(c => c.erogazione === 'SELF')
+  const posti = regione ? self.map(c => classifica(dataset, regione, c)).filter(Boolean) : []
+  const ricerca = `<p>La mappa dei distributori vicini è dentro l’app Carburo. Per il prezzo di un singolo distributore cerca sull’<a href="${OSSERVAPREZZI}">Osservaprezzi del Ministero</a>.</p>`
   const app = `<aside class="install-note" aria-label="Carburo per Android">
       <div><strong>Quanto costa il pieno al tuo distributore?</strong>
       <p>Confronta i prezzi dei singoli impianti sulla mappa di Carburo. Dopo la sosta, registra il pieno per misurare consumi e spesa.</p></div>
@@ -153,7 +170,8 @@ export function renderPagina(dataset, regione) {
   const corpo = regione ? `
     <dl class="quotazioni">${colonne.map(c =>
       '<div><dt>' + nome(c) + '</dt><dd>' + fmt(dataset.prezzo(regione, c.tipo, c.erogazione))
-        + ' <small>' + unita(c) + '</small></dd></div>').join('')}</dl>
+        + ' <small>' + unita(c) + '</small></dd></div>').join('')}</dl>${posti.length ? `
+    <p class="posto">Tra regioni e province autonome ${escape(area)} è ${posti.join(' e ')}. <a href="../">Vedi la tabella</a>.</p>` : ''}
     ${app}
     <h2>Quanto costano 40 ${quantita}?</h2>
     <p>Al prezzo medio di ${nome(carburante).toLowerCase()} rilevato per ${escape(area)}, 40 ${quantita} costano
@@ -164,6 +182,7 @@ ${self.length ? `    <section class="media-aree"><h2>Media semplice delle aree d
       <dl class="quotazioni">${self.map(c => '<div><dt>' + nome(c) + '</dt><dd>' +
         fmt(media(dataset, c.tipo, c.erogazione)) + ' <small>€/L</small></dd></div>').join('')}</dl>
       <p class="fine">Ogni regione o provincia autonoma con un prezzo disponibile ha lo stesso peso.</p></section>` : ''}
+    ${ricerca}
     ${app}
     <div class="prices-scroll" tabindex="0" role="region" aria-label="Tabella scorrevole dei prezzi">
       <table class="prices"><caption>Prezzi medi sulla rete stradale per regione e provincia autonoma</caption>
@@ -204,13 +223,13 @@ ${self.length ? `    <section class="media-aree"><h2>Media semplice delle aree d
   <link rel="icon" href="/Carburo/assets/carburo.png">
   <link rel="stylesheet" href="/Carburo/style.css">
   <script type="application/ld+json">${JSON.stringify(dati).replaceAll('<', '\\u003c')}</script>
-  <script defer src="/PumpLog/statistiche.js"></script>
+  <script defer src="/PumpLog/statistiche.js"></script>${regione ? '' : '\n  <script defer src="/Carburo/assets/tabella.js"></script>'}
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="wrap nav">
   <a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="38" height="38" alt="" aria-hidden="true">Carburo</a>
-  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/#strumenti">Strumenti</a><a href="/Carburo/#guide">Guide</a></nav>
+  <nav aria-label="Principale"><a href="/Carburo/prezzi/">Prezzi</a><a href="/Carburo/strumenti/">Strumenti</a><a href="/Carburo/guide/">Guide</a></nav>
 </header>
 <main id="contenuto" class="wrap bollettino">
   <nav class="crumb" aria-label="Percorso"><a href="/Carburo/">Carburo</a><span>/</span>${regione ? '<a href="../">Prezzi</a><span>/</span>' + escape(area) : 'Prezzi'}</nav>
@@ -226,7 +245,7 @@ ${corpo}
   </article>
 </main>
 <footer class="wrap"><a class="brand" href="/Carburo/"><img src="/Carburo/assets/carburo.png" width="30" height="30" alt="" aria-hidden="true" loading="lazy">Carburo</a>
-  <span>Di Giuseppe Chirico</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
+  <span>Di Giuseppe Chirico</span><span class="recapito">giuseppe.chirico.gc1@gmail.com</span><nav aria-label="Assistenza"><a href="/Carburo/privacy.html">Privacy</a><a href="/Carburo/delete-account.html">Cancellazione dati</a><a href="mailto:giuseppe.chirico.gc1@gmail.com?subject=%5BCarburo%5D">Contatti</a></nav></footer>
 </body>
 </html>
 `
