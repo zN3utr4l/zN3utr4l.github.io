@@ -135,6 +135,20 @@ test('La scheda su tre giorni collega il PDF di esempio e il programma completo'
   const program = JSON.parse(read(dir + name + '.json'))
   assert.deepEqual(program.days.map(day => day.label), ['A', 'B', 'C'])
   assert.ok(program.days.every(day => day.groups.length >= 4))
+  const tables = [...html.matchAll(/<table class="giorno">[\s\S]*?<\/table>/g)].map(([table]) =>
+    [...table.matchAll(/<tr><th scope="row">(.*?)<br><small>.*?<\/small><\/th><td>(.*?)<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map(match => match.slice(1)))
+  assert.deepEqual(tables, program.days.map(day => day.groups.flatMap(group => group.items.map(item => [
+    item.exerciseName, String(item.targetSets), `${item.targetRepsMin}-${item.targetRepsMax}`,
+    [Math.floor(group.restSec / 60) + ' min', group.restSec % 60 ? group.restSec % 60 + ' s' : ''].join(' ').trim()
+  ]))))
+})
+
+test('Ogni piede PumpLog scrive per esteso l’indirizzo dell’assistenza', () => {
+  for (const path of pages) {
+    const footer = read(path).match(/<footer[\s\S]*?<\/footer>/)?.[0]
+    if (!footer?.includes('mailto:')) continue
+    assert.match(footer, />(?:Assistenza|Support): [\w.]+@gmail\.com<\/a>/, path)
+  }
 })
 
 test('Le cinque schermate della landing sono descritte e i loro AVIF a 486 restano sotto 40 kB', () => {
@@ -411,6 +425,13 @@ test('La prossima volta segue le regole dell’app e tace dove non ne hanno una'
     ['man', [[20, 11]], 22.5], ['cav', [[35, 13]], 40], ['cav', [[37, 13]], 37],
     ['cor', [[10, 8]], 10], ['cor', [[10, 9]], 12.5], ['cor', [[15, 9]], null], ['cor', [[0, 20]], null], ['bil', [[0, 6]], null]
   ]) assert.equal(prossima(tipo, serie.map(([kg, rip]) => ({ kg, rip })))?.kg ?? null, kg, tipo + ' ' + JSON.stringify(serie))
+})
+
+test('Dopo un peso diverso dalla scheda la prova dice quando si sale', () => {
+  const { prossima } = prova()
+  assert.match(prossima('bil', [{ kg: 30, rip: 8 }]).perche, /superi ancora 6 ripetizioni, l’app propone 32,5 kg/)
+  assert.match(prossima('bil', [{ kg: 30, rip: 5 }]).perche, /superi 6 ripetizioni, l’app propone 32,5 kg/)
+  assert.match(prossima('bil', [{ kg: 102.5, rip: 8 }]).perche, /il peso sale a 105 kg/)
 })
 
 test('I record contano tutte le serie precedenti e la stima si ferma a 12 ripetizioni', () => {
