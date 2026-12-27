@@ -93,6 +93,15 @@ function animate(ms, signal, draw) {
 
   function idle(message = '', motion = false) {
     trial.reset()
+    untouched(message, motion)
+  }
+  function resume(message) {
+    trial.cancel()
+    if (trial.state === 'idle') return untouched(message)
+    showResult()
+    say(says, message)
+  }
+  function untouched(message = '', motion = false) {
     renderConflict()
     handoff = false
     close()
@@ -101,6 +110,11 @@ function animate(ms, signal, draw) {
     foot(FROM, 1, '3 commits to push', 3)
     say(says, message)
     if (!lifted) graph.show(trial.rows, { sel: 'b' }, motion)
+  }
+
+  function hold() {
+    trial.hold()
+    untouched()
   }
 
   function preview(next, motion = false) {
@@ -127,22 +141,22 @@ function animate(ms, signal, draw) {
     showResult(motion)
   }
   function showResult(motion = false) {
-    const stopped = trial.state === 'rebase', merge = trial.merged
+    const stopped = trial.state === 'rebase', merge = trial.merged, ready = stopped && trial.kept.length > 0
     handoff = false
     close()
     show(card, false)
     graph.show(trial.rows, { ghosts: stopped ? ['b', 'c'] : [], sel: stopped ? 'c' : merge ? 'z' : 'b' }, motion)
     history.scrollTop = 0
-    if (stopped) foot(FROM, 1, 'Rebasing, 1 conflict to solve', 3, true)
+    if (stopped) foot(FROM, 1, ready ? 'Rebasing, ready to continue' : 'Rebasing, 1 conflict to solve', 3, true)
     else if (merge) foot(TO, 0, '4 commits to push', 4)
     else foot(FROM, 1, '3 commits to push', 3)
-    const text = stopped ? 'Stopped at a conflict in src/units.ts' : merge ? 'Merged feature/wind-rose into main' : 'Rebase finished, 3 commits moved onto main'
+    const text = ready ? 'The conflict in src/units.ts is solved' : stopped ? 'Stopped at a conflict in src/units.ts' : merge ? 'Merged feature/wind-rose into main' : 'Rebase finished, 3 commits moved onto main'
     $('[data-done]', toast).textContent = text
     solve.hidden = merge
-    solve.hash = trial.finished ? 'result' : 'conflict'
-    solve.textContent = trial.finished ? 'View result' : 'Solve it'
+    solve.hash = trial.finished || ready ? 'result' : 'conflict'
+    solve.textContent = trial.finished ? 'View result' : ready ? 'Continue' : 'Solve it'
     show(toast, true)
-    if (!playback) say(says, stopped ? `${text}. Solve it below or undo.` : `${text}. Undo puts everything back.`)
+    if (!playback) say(says, ready ? '' : stopped ? 'The rebase is waiting. Solve the conflict below or undo.' : `${text}. Undo puts everything back.`)
     renderConflict()
   }
 
@@ -247,10 +261,16 @@ function animate(ms, signal, draw) {
     drop()
     if (restore) graph.show(HISTORY, { sel: 'b' })
   }
+  function abandon() {
+    const moved = lifted
+    dragged = true
+    endDrag()
+    if (moved) resume('')
+  }
   reduced.addEventListener('change', e => {
     if (!e.matches) return
     takeOver()
-    if (press) { dragged = true; endDrag() }
+    if (press) abandon()
   })
   box.addEventListener('pointerdown', e => {
     if (e.button || press) return
@@ -268,7 +288,7 @@ function animate(ms, signal, draw) {
       root.classList.add('dragging')
       lift()
       // Leave main under the pointer until the drop, even after a rebase.
-      if (trial.state !== 'idle' || trial.kept.length) idle()
+      if (trial.state !== 'idle' || trial.kept.length) hold()
     }
     if (!lifted) return
     const b = box.getBoundingClientRect()
@@ -283,7 +303,7 @@ function animate(ms, signal, draw) {
     }
     endDrag()
     if (landed && wasLifted?.hot) { preview('merge'); reveal(card) }
-    else if (wasLifted) say(says, 'Not there. Drop it on the green sign, main.')
+    else if (wasLifted) resume('Not there. Drop it on the green sign, main.')
   }
   document.addEventListener('pointerup', release(true))
   document.addEventListener('pointercancel', release(false))
@@ -295,7 +315,7 @@ function animate(ms, signal, draw) {
     if (e.target.closest('.card, .toast, .open')) return
     if (e.target.closest('.sign')?.dataset.b === FROM) {
       endDrag()
-      if (trial.state !== 'idle' || trial.kept.length) idle()
+      if (trial.state !== 'idle' || trial.kept.length) hold()
       preview('merge')
       reveal(card)
       $('input:checked', card).focus({ preventScroll: true })
@@ -313,7 +333,7 @@ function animate(ms, signal, draw) {
     toggle(row.dataset.i)
     if (hadFocus) $('.msg', row).focus({ preventScroll: true })
   })
-  const back = message => { idle(message); reveal(branch()); branch().focus({ preventScroll: true }) }
+  const back = (put, message) => { put(message); reveal(branch()); branch().focus({ preventScroll: true }) }
   const UNDONE = 'Undone. Every commit is back where it was.', CANCELLED = 'Cancelled. Nothing was changed.'
   card.addEventListener('change', e => { if (e.target.name === 'mode') preview(e.target.value) })
   card.addEventListener('submit', e => {
@@ -324,17 +344,17 @@ function animate(ms, signal, draw) {
     action.focus({ preventScroll: true })
   })
   solve.addEventListener('click', () => {
-    const action = trial.finished ? $('#join [data-next]') : $('#join .half .btn')
+    const action = trial.kept.length ? $('#join [data-next]') : $('#join .half .btn')
     requestAnimationFrame(() => action.focus({ preventScroll: true }))
   })
-  $('[data-cancel]', card).addEventListener('click', () => back(CANCELLED))
-  undo.addEventListener('click', () => back(UNDONE))
+  $('[data-cancel]', card).addEventListener('click', () => back(resume, CANCELLED))
+  undo.addEventListener('click', () => back(idle, UNDONE))
   document.addEventListener('keydown', e => {
     const inside = root.contains(e.target)
-    if (inside && undoKey(e) && !toast.inert) { e.preventDefault(); back(UNDONE) }
+    if (inside && undoKey(e) && !toast.inert) { e.preventDefault(); back(idle, UNDONE) }
     if (e.key !== 'Escape') return
-    if (press) { dragged = true; endDrag() }
-    else if (inside && trial.state === 'preview') back(CANCELLED)
+    if (press) abandon()
+    else if (inside && trial.state === 'preview') back(resume, CANCELLED)
     else if (inside && opened) toggle(opened)
   })
 
@@ -462,9 +482,8 @@ function setupConflict(trial, showResult) {
   root.addEventListener('click', e => {
     const half = e.target.closest('.half .btn')?.closest('.half')
     if (!half) return
-    const reopen = trial.finished
     trial.keep(half.dataset.side)
-    if (reopen) showResult()
+    if (trial.state === 'rebase') showResult()
     else render()
   })
   function focusFirst() {

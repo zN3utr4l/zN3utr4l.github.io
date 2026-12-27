@@ -75,14 +75,26 @@ export function moved(started, finished = false) {
 export class BranchDemo {
   state = 'idle'
   kept = []
+  before = null
 
   reset() {
-    this.state = 'idle'
-    this.kept = []
+    this.confirm('idle')
   }
   confirm(mode) {
     this.state = mode
     this.kept = []
+    this.before = null
+  }
+  /* A preview starts from the untouched history. Cancelling it brings back what was there. */
+  hold() {
+    if (!this.before || this.kept.length) this.before = { state: this.state === 'preview' ? 'idle' : this.state, kept: this.kept }
+    this.state = 'idle'
+    this.kept = []
+  }
+  cancel() {
+    if (this.before && !this.kept.length) Object.assign(this, this.before)
+    else this.state = 'idle'
+    this.before = null
   }
   keep(id) {
     if (this.merged) return
@@ -97,7 +109,8 @@ export class BranchDemo {
   get finished() { return this.state === 'finished' }
   get rows() {
     if (this.merged) return merged(true)
-    if (this.state === 'rebase' || this.finished) return moved(true, this.finished)
+    if (this.finished) return moved(true, true)
+    if (this.state === 'rebase') return this.kept.length ? swap(moved(true), 'c', { t: 'solved' }) : moved(true)
     return HISTORY
   }
 }

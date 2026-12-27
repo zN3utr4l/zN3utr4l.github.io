@@ -171,6 +171,33 @@ test('un merge pulito resta tale finché si sceglie esplicitamente il rebase', (
   assert.deepEqual(trial.kept, ['mine'])
 })
 
+test('annullare una seconda anteprima lascia il risultato com’era', () => {
+  for (const [prepare, state, kept] of [
+    [t => t.confirm('merge'), 'merge', []],
+    [t => { t.confirm('rebase'); t.keep('main') }, 'rebase', ['main']],
+    [t => { t.confirm('rebase'); t.keep('main'); t.keep('mine'); t.continue() }, 'finished', ['main', 'mine']],
+    [t => t.keep('mine'), 'idle', ['mine']],
+  ]) {
+    const trial = new BranchDemo()
+    prepare(trial)
+    const rows = trial.rows
+    trial.hold()
+    assert.deepEqual([trial.rows, trial.kept], [HISTORY, []])
+    trial.state = 'preview'
+    trial.hold()
+    trial.state = 'preview'
+    trial.cancel()
+    assert.deepEqual([trial.state, trial.kept, trial.rows], [state, kept, rows])
+  }
+  const trial = new BranchDemo()
+  trial.confirm('merge')
+  trial.hold()
+  trial.confirm('rebase')
+  trial.reset()
+  trial.cancel()
+  assert.equal(trial.state, 'idle')
+})
+
 test('Play riparte dalla prima versione anche dopo uno stop', async () => {
   const seen = []
   const put = n => seen.push(n)
