@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import { SIZES, layout, link, paint, still } from '../GitOpen/grafo.js'
 import {
-  FILM, HISTORY, START, TIDES, VERSIONS, chainHTML, filmHTML, merged, moved, restore, resultHTML, rowsHTML, sheetHTML,
+  BranchDemo, FILM, HISTORY, START, TIDES, VERSIONS, chainHTML, filmHTML, merged, moved, playAll, restore, resultHTML, rowsHTML, sheetHTML,
   sidesHTML, takenHTML, versionsHTML, whoHTML,
 } from '../GitOpen/esempi.js'
 
@@ -34,8 +34,23 @@ test('titolo, descrizione, anteprima e dati strutturati descrivono la stessa pag
   assert.equal(app.url, page)
   assert.equal(app.offers.price, '0')
   assert.equal(app.downloadUrl, releases)
-  assert.equal('v' + app.softwareVersion, html.match(/class="sign">(v[\d.]+)</)[1])
   assert.ok(read('GitOpen/sitemap.xml').includes(`<loc>${page}</loc>`))
+})
+
+test('metadati, file di installazione e verifica indicano la prima versione delle novità', () => {
+  const version = html.split('<section class="new"')[1].match(/>v([\d.]+)</)[1]
+  assert.equal(html.match(/"softwareVersion": "([^"]+)"/)[1], version)
+  const installers = [...html.matchAll(/GitOpen-Setup-([^<\s]+)\.exe/g)]
+  assert.ok(installers.length)
+  for (const [, v] of installers) assert.equal(v, version)
+  assert.equal(html.match(/gh attestation verify GitOpen-Setup-(\S+)\.exe/)[1], version)
+  assert.equal(html.match(/sudo apt install \.\/gitopen_(\S+)_amd64\.deb/)[1], version)
+})
+
+test('il conflitto segue il grafo ed è la prima tappa della navigazione', () => {
+  const sections = [...html.matchAll(/<section\b[^>]*>/g)].map(([tag]) => attrs(tag)['aria-labelledby'])
+  assert.deepEqual(sections, ['hero', 'conflict', 'undo', 'lines', 'time', 'rest', 'download', 'install', 'new'].map(id => id + '-title'))
+  assert.equal(html.match(/<nav\b[^>]*>\s*<a href="([^"]+)"/)[1], '#conflict')
 })
 
 test('collegamenti e risorse locali esistono e la pagina non carica nulla da altri siti', () => {
@@ -59,7 +74,7 @@ test('senza JavaScript si scarica per i due sistemi e si legge come installare',
   const links = [...html.matchAll(/<a\b[^>]*data-file="(\w+)"[^>]*>/g)]
   assert.deepEqual(links.map(([, kind]) => kind), ['mine', 'other', 'windows', 'linux'])
   for (const [tag] of links) assert.equal(attrs(tag).href, releases)
-  for (const words of ['not signed yet', 'Windows protected your PC', 'More info', 'Run anyway', 'sudo apt install ./gitopen_*_amd64.deb']) assert.ok(html.includes(words), words)
+  for (const words of ['not signed yet', 'Windows protected your PC', 'More info', 'Run anyway', 'sudo apt install ./gitopen_']) assert.ok(html.includes(words), words)
 })
 
 test('l’immagine ferma nell’HTML è quella che disegna il grafo', () => {
@@ -89,6 +104,54 @@ test('merge e rebase mostrano i commit giusti, nell’ordine giusto', () => {
     assert.equal(rows.filter(c => c.h).length, rows === TIDES ? 0 : 1)
     rows.forEach((c, k) => c.p.forEach(id => { const at = rows.findIndex(r => r.i === id); assert.ok(at < 0 || at > k, `${c.i} sopra ${id}`) }))
   }
+})
+
+test('grafo e conflitto condividono fine, riavvio e annullamento del rebase', () => {
+  const trial = new BranchDemo()
+  trial.confirm('rebase')
+  const stopped = trial.rows
+  assert.deepEqual(stopped.slice(0, 3).map(c => c.t), ['waiting', 'conflict', 'now'])
+  trial.keep('main')
+  trial.keep('mine')
+  trial.continue()
+  assert.deepEqual(trial.kept, ['main', 'mine'])
+  assert.ok(trial.finished)
+  assert.deepEqual(trial.rows.slice(0, 4).map(c => c.i), ['b', 'c', 'f', 'a'])
+  assert.ok(trial.rows.slice(0, 3).every(c => c.t === 'now' && c.s))
+  assert.ok(trial.rows[0].h)
+  trial.continue()
+  assert.deepEqual(trial.rows, stopped)
+  assert.deepEqual(trial.kept, [])
+  assert.ok(!trial.finished)
+  trial.keep('mine')
+  trial.continue()
+  trial.reset()
+  assert.deepEqual(trial.rows, HISTORY)
+  assert.deepEqual(trial.kept, [])
+  assert.ok(!trial.finished)
+})
+
+test('si può risolvere anche partendo dal conflitto', () => {
+  const trial = new BranchDemo()
+  trial.keep('mine')
+  trial.continue()
+  assert.ok(trial.finished)
+  assert.equal(trial.rows[0].i, 'b')
+  assert.equal(trial.rows[2].p[0], 'a')
+  trial.confirm('merge')
+  assert.deepEqual(trial.rows, merged(true))
+  assert.deepEqual(trial.kept, [])
+  assert.ok(!trial.finished)
+})
+
+test('Play riparte dalla prima versione anche dopo uno stop', async () => {
+  const seen = []
+  const put = n => seen.push(n)
+  await playAll(put, async n => { put(n); return n < 2 })
+  assert.deepEqual(seen, [0, 1, 2])
+  seen.length = 0
+  await playAll(put, async n => { put(n); return true })
+  assert.deepEqual(seen, VERSIONS.map((_, n) => n))
 })
 
 test('le linee partono e arrivano sulle fermate, tratteggiate solo finché è un’anteprima', () => {

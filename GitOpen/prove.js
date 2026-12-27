@@ -3,7 +3,7 @@
 
 import { Graph, SIZES, link } from './grafo.js'
 import {
-  CHAIN, FILM, HISTORY, SIDES, START, TIDES, VERSIONS, isNew, label, line, lines, merged, moved,
+  BranchDemo, CHAIN, FILM, HISTORY, SIDES, START, TIDES, VERSIONS, isNew, label, line, lines, merged, moved, playAll,
   resultHTML, restore, rowBody, sheetHTML, takenHTML, whoHTML,
 } from './esempi.js'
 
@@ -48,7 +48,10 @@ function animate(ms, signal, draw) {
   const history = $('.history', box)
   const tether = $('.tether path', root), says = $('.hero [data-says]')
   const FROM = 'feature/wind-rose', TO = 'main'
-  const YOUR_TURN = 'Your turn. Drag the blue sign onto main.'
+  const YOUR_TURN = says.textContent
+  const trial = new BranchDemo()
+  const renderConflict = setupConflict(trial, showResult)
+  const solve = $('[data-solve]', toast), undo = $('[data-undo]', toast)
   const graph = new Graph(history, { size: () => phone.matches ? SIZES.small : SIZES.wide, body: rowBody, onframe: unfold })
   const HOW = {
     merge: { title: 'Merge into main', what: 'Adds 1 commit, keeps the 3 you made', expect: 'No conflicts expected', go: 'Merge', ghosts: ['z'], rows: merged,
@@ -58,7 +61,7 @@ function animate(ms, signal, draw) {
       cmd: `git rebase ${TO}`,
       said: 'The dashed stops are your 3 commits, moved on top of main. One of them will need you. Nothing has changed yet.' },
   }
-  let state = 'idle', mode = 'merge', opened = null, lifted = null, playback = null, handoff = false
+  let mode = 'merge', opened = null, lifted = null, playback = null, handoff = false
 
   const branch = () => $(`.rows [data-b="${FROM}"]`, box)
   const target = () => $(`.rows [data-b="${TO}"]`, box)
@@ -79,18 +82,19 @@ function animate(ms, signal, draw) {
   }
 
   function idle(message, motion = false) {
-    state = 'idle'
+    trial.reset()
+    renderConflict()
     handoff = false
     close()
     show(card, false)
     show(toast, false)
     foot(FROM, 1, '3 commits to push', 3)
     if (message) say(says, message)
-    graph.show(HISTORY, { sel: 'b' }, motion)
+    if (!lifted) graph.show(trial.rows, { sel: 'b' }, motion)
   }
 
   function preview(next, motion = false) {
-    state = 'preview'
+    trial.state = 'preview'
     handoff = false
     mode = next
     close()
@@ -103,24 +107,33 @@ function animate(ms, signal, draw) {
     $('[data-go]', card).textContent = how.go
     $(`[value=${mode}]`, card).checked = true
     show(card, true)
-    say(says, how.said)
+    if (!playback) say(says, how.said)
     graph.show(how.rows(), { ghosts: how.ghosts, sel: how.ghosts[0] }, motion)
     history.scrollTop = 0
   }
 
   function confirm(motion = false) {
-    state = 'done'
+    trial.confirm(mode)
+    showResult(motion)
+  }
+  function showResult(motion = false) {
+    const stopped = trial.state === 'rebase', merge = trial.state === 'merge'
     handoff = false
+    close()
     show(card, false)
-    const rebase = mode === 'rebase'
-    graph.show(HOW[mode].rows(true), { ghosts: rebase ? ['b', 'c'] : [], sel: rebase ? 'c' : 'z' }, motion)
-    if (rebase) foot(FROM, 1, 'Rebasing, 1 conflict to solve', 3, true)
-    else foot(TO, 0, '4 commits to push', 4)
-    const text = rebase ? 'Stopped at a conflict in src/units.ts' : 'Merged feature/wind-rose into main'
+    graph.show(trial.rows, { ghosts: stopped ? ['b', 'c'] : [], sel: stopped ? 'c' : merge ? 'z' : 'b' }, motion)
+    history.scrollTop = 0
+    if (stopped) foot(FROM, 1, 'Rebasing, 1 conflict to solve', 3, true)
+    else if (merge) foot(TO, 0, '4 commits to push', 4)
+    else foot(FROM, 1, '3 commits to push', 3)
+    const text = stopped ? 'Stopped at a conflict in src/units.ts' : merge ? 'Merged feature/wind-rose into main' : 'Rebase finished, 3 commits moved onto main'
     $('[data-done]', toast).textContent = text
-    $('[data-solve]', toast).hidden = !rebase
+    solve.hidden = merge
+    solve.hash = trial.finished ? 'result' : 'conflict'
+    solve.textContent = trial.finished ? 'View result' : 'Solve it'
     show(toast, true)
-    say(says, rebase ? `${text}, as expected. Solve it further down, or press Undo.` : `${text}. Undo puts everything back.`)
+    if (!playback) say(says, stopped ? `${text}. Solve it below or undo.` : `${text}. Undo puts everything back.`)
+    renderConflict()
   }
 
   /* A commit opens inside the line: the rows below make room and the lines stretch. */
@@ -199,7 +212,7 @@ function animate(ms, signal, draw) {
   /* Keep the control under the visitor's hand until it receives its gesture.
      Reading the rest of the page does not count, Escape does from anywhere. */
   function takeOver(e) {
-    if (e && !root.contains(e.target) && !(playback && e.key === 'Escape')) return
+    if (e && !root.contains(e.target) && !$('#join').contains(e.target) && !(playback && e.key === 'Escape')) return
     touched = true
     for (const kind of gestures) document.removeEventListener(kind, takeOver, true)
     observer?.disconnect()
@@ -208,8 +221,8 @@ function animate(ms, signal, draw) {
     playback.abort()
     playback = null
     drop()
-    handoff = state !== 'idle' && history.contains(e?.target ?? null)
-    if (state !== 'idle' && !handoff && !e?.target?.closest?.('#try :is(.card, .toast)')) idle(YOUR_TURN)
+    handoff = trial.state !== 'idle' && history.contains(e?.target ?? null)
+    if (trial.state !== 'idle' && !handoff && !e?.target?.closest?.('#try :is(.card, .toast)')) idle(YOUR_TURN)
     else graph.show(graph.rows, graph.view)
   }
   for (const kind of gestures) document.addEventListener(kind, takeOver, { capture: true, passive: true })
@@ -220,7 +233,9 @@ function animate(ms, signal, draw) {
     press = null
     if (id !== undefined && box.hasPointerCapture(id)) box.releasePointerCapture(id)
     root.classList.remove('dragging')
+    const restore = lifted && graph.rows !== HISTORY
     drop()
+    if (restore) graph.show(HISTORY, { sel: 'b' })
   }
   reduced.addEventListener('change', e => {
     if (!e.matches) return
@@ -230,7 +245,7 @@ function animate(ms, signal, draw) {
   box.addEventListener('pointerdown', e => {
     if (e.button || press) return
     dragged = false
-    if ((state !== 'idle' && !handoff) || e.target.closest('.sign')?.dataset.b !== FROM) return
+    if (e.target.closest('.sign')?.dataset.b !== FROM) return
     const s = spot(branch()), b = box.getBoundingClientRect()
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: e.clientX - b.left - s.x, dy: e.clientY - b.top - s.y }
   })
@@ -239,10 +254,11 @@ function animate(ms, signal, draw) {
     if (!dragged) {
       if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < 4) return
       dragged = true
-      if (state !== 'idle') idle(YOUR_TURN)
       box.setPointerCapture(e.pointerId)
       root.classList.add('dragging')
       lift()
+      // Leave main under the pointer until the drop, even after a rebase.
+      if (trial.state !== 'idle' || trial.kept.length) idle(YOUR_TURN)
     }
     if (!lifted) return
     const b = box.getBoundingClientRect()
@@ -266,15 +282,16 @@ function animate(ms, signal, draw) {
 
   box.addEventListener('click', e => {
     if (dragged && e.detail) { dragged = false; return }
-    if ((state !== 'idle' && !handoff) || e.target.closest('.card, .toast, .open')) return
+    if (e.target.closest('.card, .toast, .open')) return
     if (e.target.closest('.sign')?.dataset.b === FROM) {
       endDrag()
-      if (state === 'done') idle()
+      if (trial.state !== 'idle' || trial.kept.length) idle()
       preview('merge')
       reveal(card)
       $('input:checked', card).focus({ preventScroll: true })
       return
     }
+    if (trial.state !== 'idle' && !handoff) return
     const row = e.target.closest('.row')
     if (!row || !HISTORY.some(c => c.i === row.dataset.i)) {
       if (handoff) idle(YOUR_TURN)
@@ -282,22 +299,32 @@ function animate(ms, signal, draw) {
     }
     const msg = $('.msg', row), hadFocus = document.activeElement === msg
     endDrag()
-    if (state !== 'idle') idle(YOUR_TURN)
+    if (trial.state !== 'idle') idle(YOUR_TURN)
     toggle(row.dataset.i)
     if (hadFocus) $('.msg', row).focus({ preventScroll: true })
   })
   const back = message => { idle(message); reveal(branch()); branch().focus({ preventScroll: true }) }
   const UNDONE = 'Undone. Every commit is back where it was.', CANCELLED = 'Cancelled. Nothing was changed.'
   card.addEventListener('change', e => { if (e.target.name === 'mode') preview(e.target.value) })
-  card.addEventListener('submit', e => { e.preventDefault(); confirm(); $('[data-undo]', toast).focus({ preventScroll: true }) })
+  card.addEventListener('submit', e => {
+    e.preventDefault()
+    confirm()
+    const action = solve.hidden ? undo : solve
+    reveal(action)
+    action.focus({ preventScroll: true })
+  })
+  solve.addEventListener('click', () => {
+    const action = trial.finished ? $('#join [data-next]') : $('#join .half .btn')
+    requestAnimationFrame(() => action.focus({ preventScroll: true }))
+  })
   $('[data-cancel]', card).addEventListener('click', () => back(CANCELLED))
-  $('[data-undo]', toast).addEventListener('click', () => back(UNDONE))
+  undo.addEventListener('click', () => back(UNDONE))
   document.addEventListener('keydown', e => {
     const inside = root.contains(e.target)
-    if (inside && undoKey(e) && state === 'done') { e.preventDefault(); back(UNDONE) }
+    if (inside && undoKey(e) && !toast.inert) { e.preventDefault(); back(UNDONE) }
     if (e.key !== 'Escape') return
     if (press) { dragged = true; endDrag() }
-    else if (inside && state === 'preview') back(CANCELLED)
+    else if (inside && trial.state === 'preview') back(CANCELLED)
     else if (inside && opened) toggle(opened)
   })
 
@@ -381,12 +408,11 @@ function animate(ms, signal, draw) {
   render()
 }
 
-/* ---------- 3. A conflict ---------- */
-{
+/* ---------- The conflict in the opening rebase ---------- */
+function setupConflict(trial, showResult) {
   const root = $('#join'), net = $('.net', root), code = $('.result .code', root), knot = $('.knot', root)
   const order = $('[data-order]', root), next = $('[data-next]', root), says = $('[data-says]', root)
   const stacked = matchMedia('(max-width: 860px)')
-  let kept = [], finished = false
 
   function wires() {
     const at = root.getBoundingClientRect(), k = knot.getBoundingClientRect(), end = [k.left - at.left + k.width / 2, k.top - at.top + k.height / 2]
@@ -395,10 +421,11 @@ function animate(ms, signal, draw) {
       const d = stacked.matches
         ? `M${h.left - at.left} ${top + 28}H${end[0] + (n ? 6 : -6)}V${end[1]}`
         : link([h.left - at.left + h.width / 2, top + h.height], end, false, 96)
-      return `<path d="${d}" stroke="var(--l${s.c})" stroke-width="6" stroke-linejoin="round"${kept.includes(id) ? '' : ' stroke-dasharray="7 8" opacity=".6"'}/>`
+      return `<path d="${d}" stroke="var(--l${s.c})" stroke-width="6" stroke-linejoin="round"${trial.kept.includes(id) ? '' : ' stroke-dasharray="7 8" opacity=".6"'}/>`
     }).join('')
   }
   function render() {
+    const { kept, finished } = trial
     for (const id of Object.keys(SIDES)) {
       const half = $(`[data-side=${id}]`, root), on = kept.includes(id), b = $('.btn', half)
       half.classList.toggle('on', on)
@@ -406,7 +433,7 @@ function animate(ms, signal, draw) {
       b.textContent = on ? 'Kept' : 'Keep this'
     }
     code.innerHTML = resultHTML(kept)
-    order.textContent = kept.length === 2 ? 'Both kept, in the order you chose' : kept.length ? `Only ${SIDES[kept[0]].n}` : 'Nothing chosen yet'
+    order.textContent = kept.length === 2 ? 'In your order' : kept.length ? `Only ${SIDES[kept[0]].n}` : 'Nothing chosen yet'
     knot.classList.toggle('set', kept.length > 0)
     knot.classList.toggle('end', finished)
     next.disabled = !kept.length
@@ -417,18 +444,17 @@ function animate(ms, signal, draw) {
   root.addEventListener('click', e => {
     const half = e.target.closest('.half .btn')?.closest('.half')
     if (!half) return
-    const id = half.dataset.side, on = !kept.includes(id)
-    finished = false
-    kept = on ? [...kept, id] : kept.filter(k => k !== id)
-    render()
+    const reopen = trial.finished
+    trial.keep(half.dataset.side)
+    if (reopen) showResult()
+    else render()
   })
   next.addEventListener('click', () => {
-    if (finished) kept = []
-    finished = !finished
-    render()
+    trial.continue()
+    showResult()
   })
   new ResizeObserver(wires).observe(root)
-  render()
+  return render
 }
 
 /* ---------- 4. The time cursor ---------- */
@@ -480,10 +506,7 @@ function animate(ms, signal, draw) {
       return animate(ms, signal, t => put(from + (to - from) * (1 - (1 - t) ** 3), !reduced.matches))
     }
     play.textContent = 'Stop'
-    if (at > last - .5 && !await slide(0, 300)) return
-    while (!signal.aborted && at < last) {
-      if (!await wait(560, signal) || !await slide(Math.round(at) + 1, 520)) return
-    }
+    await playAll(put, async n => await wait(560, signal) && slide(n, 520))
     if (!signal.aborted) stop(Math.round(at))
   }
   const under = e => { const s = size(); return clamp((e.clientX - track.getBoundingClientRect().left - s.x0) / s.dx, 0, last) }
