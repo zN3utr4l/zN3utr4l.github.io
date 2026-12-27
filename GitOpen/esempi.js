@@ -62,11 +62,57 @@ export function merged(done) {
 }
 
 /* What a rebase would leave: the same three commits, on top of main, still in their colour. */
-export function moved(done) {
-  const parent = { b: 'c', c: 'f', f: 'a' }, sha = { f: 'a7c30de' }
+export function moved(started, finished = false) {
+  const parent = { b: 'c', c: 'f', f: 'a' }, sha = { b: '93bf2e1', c: 'c3845fa', f: 'a7c30de' }
   const mine = ['b', 'c', 'f'].map(id => ({ ...HISTORY.find(c => c.i === id), l: 0, c: 1, p: [parent[id]],
-    h: done ? +(id === 'f') : +(id === 'b'), t: !done ? 'preview' : id === 'f' ? 'now' : id === 'c' ? 'conflict' : 'waiting', s: done ? sha[id] || '' : '' }))
+    h: +(id === (started && !finished ? 'f' : 'b')),
+    t: !started ? 'preview' : finished || id === 'f' ? 'now' : id === 'c' ? 'conflict' : 'waiting',
+    s: started && (finished || id === 'f') ? sha[id] : '' }))
   return [...mine, ...HISTORY.filter(c => !parent[c.i])]
+}
+
+/* The branch and the two sides of the conflict belong to the same operation. */
+export class BranchDemo {
+  state = 'idle'
+  kept = []
+  before = null
+
+  reset() {
+    this.confirm('idle')
+  }
+  confirm(mode) {
+    this.state = mode
+    this.kept = []
+    this.before = null
+  }
+  /* A preview starts from the untouched history. Cancelling it brings back what was there. */
+  hold() {
+    if (!this.before || this.kept.length) this.before = { state: this.state === 'preview' ? 'idle' : this.state, kept: this.kept }
+    this.state = 'idle'
+    this.kept = []
+  }
+  cancel() {
+    if (this.before && !this.kept.length) Object.assign(this, this.before)
+    else this.state = 'idle'
+    this.before = null
+  }
+  keep(id) {
+    if (this.merged) return
+    if (this.finished) this.state = 'rebase'
+    this.kept = this.kept.includes(id) ? this.kept.filter(k => k !== id) : [...this.kept, id]
+  }
+  continue() {
+    if (this.finished) this.confirm('rebase')
+    else if (this.kept.length) this.state = 'finished'
+  }
+  get merged() { return this.state === 'merge' }
+  get finished() { return this.state === 'finished' }
+  get rows() {
+    if (this.merged) return merged(true)
+    if (this.finished) return moved(true, true)
+    if (this.state === 'rebase') return this.kept.length ? swap(moved(true), 'c', { t: 'solved' }) : moved(true)
+    return HISTORY
+  }
 }
 
 /* ---------- Lines into the commit ---------- */
@@ -139,6 +185,10 @@ export const VERSIONS = [
   { i: '4', m: 'Leave calm samples out', w: 'T', t: '20 Dec', s: 'c93a51e' },
   { i: '5', m: 'Report how often it is calm', w: 'N', t: '22 Dec', s: '07d4e8b' },
 ].map((v, k) => ({ ...v, l: 0, c: 1, p: [String(k - 1)] }))
+export async function playAll(put, advance) {
+  put(0)
+  for (let n = 1; n < VERSIONS.length; n++) if (!await advance(n)) return
+}
 /* Each line lives from one version up to, not including, another. */
 export const FILM = [
   ['export function windRose(samples) {', 0, 9],

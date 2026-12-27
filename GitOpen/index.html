@@ -38,7 +38,7 @@
     "image": "https://zn3utr4l.github.io/GitOpen/assets/social.png",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux",
-    "softwareVersion": "1.16.0",
+    "softwareVersion": "1.17.0",
     "downloadUrl": "https://github.com/samuu98/GitOpen/releases/latest",
     "releaseNotes": "https://github.com/samuu98/GitOpen/blob/main/CHANGELOG.md",
     "license": "https://opensource.org/license/mit",
@@ -69,7 +69,7 @@
 <header class="top">
   <a class="brand" href="./" aria-label="GitOpen, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>GitOpen</a>
   <nav aria-label="Page">
-    <a href="#lines">What it does</a>
+    <a href="#conflict">What it does</a>
     <a href="#install">Install</a>
     <a href="#new">What’s new</a>
     <a href="https://github.com/samuu98/GitOpen">Source code</a>
@@ -81,22 +81,27 @@
   <div class="intro">
     <h1 id="hero-title">See the merge before you make it</h1>
     <div>
-      <p>GitOpen is a free, open source Git client. Drag the blue branch onto main and look at what would happen.</p>
+      <p>GitOpen is a free, open source Git client for Windows and Linux.</p>
       <div class="actions">
         <a class="get" data-file="mine" href="https://github.com/samuu98/GitOpen/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg><span class="for-windows">Download for Windows</span><span class="for-linux">Download for Linux</span></a>
         <a class="also" data-file="other" href="https://github.com/samuu98/GitOpen/releases/latest"><span class="for-windows">or the .deb for Linux</span><span class="for-linux">or the Windows installer</span></a>
       </div>
+      <p class="requirements for-windows">Not signed yet, so Windows warns you. Needs Git for Windows, no administrator.</p>
+      <p class="requirements for-linux">Debian and Ubuntu, 64‑bit. Git installs automatically.</p>
     </div>
   </div>
 
+  <p class="invite js-only">Try this sample repository. Click <span>feature/wind-rose</span>, or drag it onto main.</p>
   <div class="window" id="try" role="group" aria-label="GitOpen, a working model of its History screen">
-    <div class="bar" aria-hidden="true"><svg class="mark"><use href="#mark"/></svg><b>meridian</b><span class="path">D:\work\meridian</span><span class="search"><svg><use href="#find"/></svg>Search 1,284 commits</span><span class="btn pull"><svg><use href="#down"/></svg>Pull</span><span class="btn main push"><svg><use href="#up"/></svg>Push <span data-count>3</span></span><span class="frame"><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg><svg viewBox="0 0 10 10"><path d="M1 1h8v8H1z"/></svg><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8"/></svg></span></div>
+    <div class="bar" aria-hidden="true"><svg class="mark"><use href="#mark"/></svg><b>meridian</b><span class="path">D:\work\meridian</span><span class="search"><svg><use href="#find"/></svg>Search 1,284 commits</span><span class="pull"><svg><use href="#down"/></svg>Pull</span><span class="push"><svg><use href="#up"/></svg>Push <span data-count>3</span></span><span class="frame"><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg><svg viewBox="0 0 10 10"><path d="M1 1h8v8H1z"/></svg><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8"/></svg></span></div>
     <div class="rail" aria-hidden="true"><span class="on"><svg><use href="#mark"/></svg></span><span><svg><use href="#edit"/></svg><em>7</em></span><span><svg><use href="#pull"/></svg><em>2</em></span><span><svg><use href="#box"/></svg><em>2</em></span><span><svg><use href="#clock"/></svg></span><span class="end"><svg><use href="#gear"/></svg></span></div>
     <div class="graph">
+      <div class="history">
       <svg class="net" aria-hidden="true"><g class="at-wide"><g fill="none" stroke-width="4"><path d="M160 492L160 1392" stroke="var(--l3)"/><path d="M34 450L34 1350" stroke="var(--l0)"/><path d="M160 408L160 492" stroke="var(--l3)"/><path d="M34 366C34 391.9 160 373.9 160 402L160 408" stroke="var(--l3)"/><path d="M34 366L34 450" stroke="var(--l0)"/><path d="M118 324L118 330C118 358.1 34 340.1 34 366" stroke="var(--l2)"/><path d="M34 282L34 366" stroke="var(--l0)"/><path d="M76 240L76 246C76 274.1 34 256.1 34 282" stroke="var(--l1)"/><path d="M118 198L118 324" stroke="var(--l2)"/><path d="M34 156C34 181.9 118 163.9 118 192L118 198" stroke="var(--l2)"/><path d="M34 156L34 282" stroke="var(--l0)"/><path d="M76 114L76 240" stroke="var(--l1)"/><path d="M76 72L76 114" stroke="var(--l1)"/><path d="M34 30L34 156" stroke="var(--l0)"/></g><g fill="var(--stop, var(--g0))"><circle cx="34" cy="30" r="6.5" stroke="var(--l0)" stroke-width="3.5"/><circle cx="76" cy="72" r="9" stroke="var(--l1)" stroke-width="5"/><circle cx="76" cy="114" r="6.5" stroke="var(--l1)" stroke-width="3.5"/><circle cx="34" cy="156" r="6.5" stroke="var(--l0)" stroke-width="3.5"/><circle cx="118" cy="198" r="6.5" stroke="var(--l2)" stroke-width="3.5"/><circle cx="76" cy="240" r="6.5" stroke="var(--l1)" stroke-width="3.5"/><circle cx="34" cy="282" r="6.5" stroke="var(--l0)" stroke-width="3.5"/><circle cx="118" cy="324" r="6.5" stroke="var(--l2)" stroke-width="3.5"/><circle cx="34" cy="366" r="6.5" stroke="var(--l0)" stroke-width="3.5"/><circle cx="160" cy="408" r="6.5" stroke="var(--l3)" stroke-width="3.5"/><circle cx="34" cy="450" r="6.5" stroke="var(--l0)" stroke-width="3.5"/><circle cx="160" cy="492" r="6.5" stroke="var(--l3)" stroke-width="3.5"/></g></g><g class="at-small"><g fill="none" stroke-width="4"><path d="M83 602L83 1502" stroke="var(--l3)"/><path d="M20 550L20 1450" stroke="var(--l0)"/><path d="M83 498L83 602" stroke="var(--l3)"/><path d="M20 446C20 474.8 83 454.8 83 486L83 498" stroke="var(--l3)"/><path d="M20 446L20 550" stroke="var(--l0)"/><path d="M62 394L62 406C62 437.2 20 417.2 20 446" stroke="var(--l2)"/><path d="M20 342L20 446" stroke="var(--l0)"/><path d="M41 290L41 302C41 333.2 20 313.2 20 342" stroke="var(--l1)"/><path d="M62 238L62 394" stroke="var(--l2)"/><path d="M20 186C20 214.8 62 194.8 62 226L62 238" stroke="var(--l2)"/><path d="M20 186L20 342" stroke="var(--l0)"/><path d="M41 134L41 290" stroke="var(--l1)"/><path d="M41 82L41 134" stroke="var(--l1)"/><path d="M20 30L20 186" stroke="var(--l0)"/></g><g fill="var(--stop, var(--g0))"><circle cx="20" cy="30" r="6" stroke="var(--l0)" stroke-width="3.5"/><circle cx="41" cy="82" r="8" stroke="var(--l1)" stroke-width="4.5"/><circle cx="41" cy="134" r="6" stroke="var(--l1)" stroke-width="3.5"/><circle cx="20" cy="186" r="6" stroke="var(--l0)" stroke-width="3.5"/><circle cx="62" cy="238" r="6" stroke="var(--l2)" stroke-width="3.5"/><circle cx="41" cy="290" r="6" stroke="var(--l1)" stroke-width="3.5"/><circle cx="20" cy="342" r="6" stroke="var(--l0)" stroke-width="3.5"/><circle cx="62" cy="394" r="6" stroke="var(--l2)" stroke-width="3.5"/><circle cx="20" cy="446" r="6" stroke="var(--l0)" stroke-width="3.5"/><circle cx="83" cy="498" r="6" stroke="var(--l3)" stroke-width="3.5"/><circle cx="20" cy="550" r="6" stroke="var(--l0)" stroke-width="3.5"/><circle cx="83" cy="602" r="6" stroke="var(--l3)" stroke-width="3.5"/></g></g></svg>
-      <svg class="tether" aria-hidden="true"><path/></svg>
       <ol class="rows" aria-label="Commits, newest first"><li class="row" data-i="a" style="--k:0"><span class="m"><span class="signs"><span class="sign" style="--c:var(--l0)" data-b="main">main</span><span class="sign o" style="--c:var(--l0)" data-b="origin/main">origin/main</span></span><button type="button" class="msg" aria-expanded="false">Show the station name<span class="more"> in the tab title</span></button></span><span class="who"><span class="av" style="background:#3b5fa8" aria-hidden="true">TR</span><span>Tomas</span></span><span class="sha">f20c1ab</span><span class="ago">2 h ago</span></li><li class="row sel" data-i="b" style="--k:1"><span class="m"><span class="signs"><button type="button" class="sign" style="--c:var(--l1)" data-b="feature/wind-rose" aria-label="feature/wind-rose: merge or move it onto main">feature/wind-rose</button></span><button type="button" class="msg" aria-expanded="false">Draw the wind rose<span class="more"> from hourly averages</span></button></span><span class="who"><span class="av" style="background:#8a5a12" aria-hidden="true">NL</span><span>Nora</span></span><span class="sha">9d41e07</span><span class="ago">3 h ago</span></li><li class="row" data-i="c" style="--k:2"><span class="m"><button type="button" class="msg" aria-expanded="false">Group wind samples by sector</button></span><span class="who"><span class="av" style="background:#8a5a12" aria-hidden="true">NL</span><span>Nora</span></span><span class="sha">51be2c9</span><span class="ago">5 h ago</span></li><li class="row" data-i="d" style="--k:3"><span class="m"><button type="button" class="msg" aria-expanded="false">Merge fix/timezone-drift</button></span><span class="who"><span class="av" style="background:#a3417f" aria-hidden="true">IM</span><span>Ines</span></span><span class="sha">c07a83d</span><span class="ago">yesterday</span></li><li class="row" data-i="e" style="--k:4"><span class="m"><span class="signs"><span class="sign" style="--c:var(--l2)" data-b="fix/timezone-drift">fix/timezone-drift</span></span><button type="button" class="msg" aria-expanded="false">Read sunrise<span class="more"> in the station’s time zone</span></button></span><span class="who"><span class="av" style="background:#a3417f" aria-hidden="true">IM</span><span>Ines</span></span><span class="sha">2e95f1b</span><span class="ago">yesterday</span></li><li class="row" data-i="f" style="--k:5"><span class="m"><button type="button" class="msg" aria-expanded="false">Add the wind sensor<span class="more"> to the station model</span></button></span><span class="who"><span class="av" style="background:#8a5a12" aria-hidden="true">NL</span><span>Nora</span></span><span class="sha">e18d440</span><span class="ago">yesterday</span></li><li class="row" data-i="g" style="--k:6"><span class="m"><span class="signs"><span class="sign" style="--c:var(--l4)" data-b="v2.4.0">v2.4.0</span></span><button type="button" class="msg" aria-expanded="false">Release 2.4.0</button></span><span class="who"><span class="av" style="background:#0a6e5c" aria-hidden="true">KM</span><span>Kofi</span></span><span class="sha">70c2b6e</span><span class="ago">2 days ago</span></li><li class="row" data-i="h" style="--k:7"><span class="m"><button type="button" class="msg" aria-expanded="false">Reproduce the drift<span class="more"> with a failing test</span></button></span><span class="who"><span class="av" style="background:#a3417f" aria-hidden="true">IM</span><span>Ines</span></span><span class="sha">b3f7705</span><span class="ago">2 days ago</span></li><li class="row" data-i="i" style="--k:8"><span class="m"><button type="button" class="msg" aria-expanded="false">Merge feature/offline-cache</button></span><span class="who"><span class="av" style="background:#0a6e5c" aria-hidden="true">KM</span><span>Kofi</span></span><span class="sha">1d6a9f2</span><span class="ago">3 days ago</span></li><li class="row" data-i="j" style="--k:9"><span class="m"><button type="button" class="msg" aria-expanded="false">Keep readings<span class="more"> when the network drops</span></button></span><span class="who"><span class="av" style="background:#6a4fb0" aria-hidden="true">YA</span><span>Yuki</span></span><span class="sha">88e0c31</span><span class="ago">4 days ago</span></li><li class="row" data-i="k" style="--k:10"><span class="m"><button type="button" class="msg" aria-expanded="false">Speed up the map<span class="more"> when zoomed out</span></button></span><span class="who"><span class="av" style="background:#3b5fa8" aria-hidden="true">TR</span><span>Tomas</span></span><span class="sha">a54f0d8</span><span class="ago">4 days ago</span></li><li class="row" data-i="l" style="--k:11"><span class="m"><button type="button" class="msg" aria-expanded="false">Store readings in IndexedDB</button></span><span class="who"><span class="av" style="background:#6a4fb0" aria-hidden="true">YA</span><span>Yuki</span></span><span class="sha">6cb21e4</span><span class="ago">5 days ago</span></li></ol>
       <div class="open" hidden></div>
+      </div>
+      <svg class="tether" aria-hidden="true"><path/></svg>
       <form class="card" inert>
         <h2 tabindex="-1" data-title>Merge into main</h2>
         <p data-what>Adds 1 commit, keeps the 3 you made</p>
@@ -111,7 +116,34 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <div class="foot" aria-hidden="true"><b data-branch>feature/wind-rose</b><span data-pending>3 commits to push</span><span class="saved">Last fetch 2 min ago</span></div>
   </div>
   <noscript><p class="says">With JavaScript off this is a still picture. Everything else on the page reads the same.</p></noscript>
-  <p class="says js-only" aria-live="polite" data-says>A working model with an invented project. Nothing here touches a real repository.</p>
+  <p class="says js-only" aria-live="polite" data-says></p>
+</section>
+
+<section class="conflict" id="conflict" aria-labelledby="conflict-title">
+  <h2 id="conflict-title">Keep one side, or both</h2>
+  <p>In this example, a rebase stops where two people added a line in the same place. To keep both, choose them in the order you want.</p>
+  <div class="join" id="join">
+    <svg class="net" aria-hidden="true"></svg>
+    <div class="half on" data-side="mine" style="--c:var(--l1)"><div class="head"><span class="sign" style="--c:var(--l1)" data-b="feature/wind-rose">feature/wind-rose</span><span>Nora, 5 h ago</span><button type="button" class="btn js-only" aria-pressed="true">Kept</button></div><div class="code"><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-s="+">export const toKnots = v => v * 1.94</div></div></div>
+    <div class="half on" data-side="main" style="--c:var(--l0)"><div class="head"><span class="sign" style="--c:var(--l0)" data-b="main">main</span><span>Tomas, 2 h ago</span><button type="button" class="btn js-only" aria-pressed="true">Kept</button></div><div class="code"><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-s="+">export const toKmh = v => v * 3.6</div></div></div>
+    <div class="result" id="result">
+      <i class="knot" aria-hidden="true"></i>
+      <div class="head"><h3>src/units.ts</h3><span data-order>In your order</span></div>
+      <div class="code"><div class="l" data-s=" ">import type { Unit } from './types'</div><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-from="mine" data-s="+">export const toKnots = v => v * 1.94</div><div class="l add" data-from="main" data-s="+">export const toKmh = v => v * 3.6</div></div>
+      <div class="do"><span aria-live="polite" data-says>Conflict 1 of 1, solved</span><button type="button" class="btn main js-only" data-next>Continue the rebase</button><button type="button" class="btn main" data-rebase hidden>Try the rebase</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="undo" id="undo" aria-labelledby="undo-title">
+  <div class="words">
+    <h2 id="undo-title">Delete it, then change your mind</h2>
+    <p>Undo brings back even a branch you never merged or pushed.</p>
+    <div class="do js-only"><button type="button" class="btn danger" data-delete>Delete experiment/tides</button><button type="button" class="btn main" data-undo disabled>Undo</button></div>
+    <p class="says" aria-live="polite" data-says>Three commits by Yuki live only on this branch.</p>
+    <p class="small">Before anything that can lose work, GitOpen saves a restore point on your computer for 30 days. It never silently undoes what reached a server.</p>
+  </div>
+  <div class="map" id="map"><svg class="net" aria-hidden="true"><g class="at-wide"><g fill="none" stroke-width="8"><path d="M28 798L28 1698" stroke="var(--l0)"/><path d="M28 722L28 798" stroke="var(--l0)"/><path d="M28 646L28 722" stroke="var(--l0)"/><path d="M28 570L28 646" stroke="var(--l0)"/><path d="M28 494L28 570" stroke="var(--l0)"/><path d="M28 418L28 494" stroke="var(--l0)"/><path d="M28 342L28 418" stroke="var(--l0)"/><path d="M112 266L112 278C112 327.9 28 295.9 28 342" stroke="var(--l3)"/><path d="M28 190L28 342" stroke="var(--l0)"/><path d="M112 114L112 266" stroke="var(--l3)"/><path d="M112 38L112 114" stroke="var(--l3)"/></g><g fill="var(--stop, var(--g0))"><circle cx="112" cy="38" r="11" stroke="var(--l3)" stroke-width="6"/><circle cx="112" cy="114" r="11" stroke="var(--l3)" stroke-width="6"/><circle cx="28" cy="190" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="112" cy="266" r="11" stroke="var(--l3)" stroke-width="6"/><circle cx="28" cy="342" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="418" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="494" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="570" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="646" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="722" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="798" r="11" stroke="var(--l0)" stroke-width="6"/></g></g><g class="at-small"><g fill="none" stroke-width="7"><path d="M24 693L24 1593" stroke="var(--l0)"/><path d="M24 627L24 693" stroke="var(--l0)"/><path d="M24 561L24 627" stroke="var(--l0)"/><path d="M24 495L24 561" stroke="var(--l0)"/><path d="M24 429L24 495" stroke="var(--l0)"/><path d="M24 363L24 429" stroke="var(--l0)"/><path d="M24 297L24 363" stroke="var(--l0)"/><path d="M78 231L78 243C78 285.1 24 258.1 24 297" stroke="var(--l3)"/><path d="M24 165L24 297" stroke="var(--l0)"/><path d="M78 99L78 231" stroke="var(--l3)"/><path d="M78 33L78 99" stroke="var(--l3)"/></g><g fill="var(--stop, var(--g0))"><circle cx="78" cy="33" r="9.5" stroke="var(--l3)" stroke-width="5"/><circle cx="78" cy="99" r="9.5" stroke="var(--l3)" stroke-width="5"/><circle cx="24" cy="165" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="78" cy="231" r="9.5" stroke="var(--l3)" stroke-width="5"/><circle cx="24" cy="297" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="363" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="429" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="495" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="561" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="627" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="693" r="9.5" stroke="var(--l0)" stroke-width="5"/></g></g></svg><ol class="rows" aria-label="Commits, newest first"><li class="row" data-i="t3" style="--k:0"><span class="m"><span class="signs"><span class="sign" style="--c:var(--l3)" data-b="experiment/tides">experiment/tides</span></span><span class="msg">Warn before a spring tide</span></span></li><li class="row" data-i="t2" style="--k:1"><span class="m"><span class="msg">Draw the tide as a curve</span></span></li><li class="row" data-i="m1" style="--k:2"><span class="m"><span class="signs"><span class="sign" style="--c:var(--l0)" data-b="main">main</span></span><span class="msg">Show the station name</span></span></li><li class="row" data-i="t1" style="--k:3"><span class="m"><span class="msg">Read the tide tables</span></span></li><li class="row" data-i="m2" style="--k:4"><span class="m"><span class="msg">Merge fix/timezone-drift</span></span></li><li class="row" data-i="m3" style="--k:5"><span class="m"><span class="msg">Release 2.4.0</span></span></li><li class="row" data-i="m4" style="--k:6"><span class="m"><span class="msg">Merge feature/offline-cache</span></span></li><li class="row" data-i="m5" style="--k:7"><span class="m"><span class="msg">Speed up the map</span></span></li><li class="row" data-i="m6" style="--k:8"><span class="m"><span class="msg">Round the pressure</span></span></li><li class="row" data-i="m7" style="--k:9"><span class="m"><span class="msg">Update the station list</span></span></li><li class="row" data-i="m8" style="--k:10"><span class="m"><span class="msg">Load the map tiles last</span></span></li></ol></div>
 </section>
 
 <section class="lines" id="lines" aria-labelledby="lines-title">
@@ -121,26 +153,10 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
   </div>
   <div class="sheet" id="sheet"><h3>src/wind/rose.ts <span>5 lines changed</span></h3><div class="code"><div class="l" data-s=" ">export function windRose(samples) {</div><button type="button" class="l del" data-s="-" data-k="0-1" aria-pressed="true" aria-label="Removed: const n = new Array(8).fill(0)">  const n = new Array(8).fill(0)</button><button type="button" class="l add" data-s="+" data-k="0-2" aria-pressed="true" aria-label="Added: const n = new Array(16).fill(0)">  const n = new Array(16).fill(0)</button><div class="l" data-s=" ">  for (const s of samples) {</div><button type="button" class="l del" data-s="-" data-k="0-4" aria-pressed="false" aria-label="Removed: n[sector(s, 45)] += s.speed">    n[sector(s, 45)] += s.speed</button><button type="button" class="l add" data-s="+" data-k="0-5" aria-pressed="false" aria-label="Added: if (s.speed &lt; CALM) continue">    if (s.speed &lt; CALM) continue</button><button type="button" class="l add" data-s="+" data-k="0-6" aria-pressed="false" aria-label="Added: n[sector(s, 22.5)] += s.speed">    n[sector(s, 22.5)] += s.speed</button><div class="l" data-s=" ">  }</div><div class="l" data-s=" ">  return n</div><div class="l" data-s=" ">}</div></div><h3>src/units.ts <span>2 lines changed</span></h3><div class="code"><div class="l" data-s=" ">export const CALM = 0.5</div><button type="button" class="l add" data-s="+" data-k="1-1" aria-pressed="false" aria-label="Added: export const toKnots = v => v * 1.94">export const toKnots = v => v * 1.94</button><button type="button" class="l add" data-s="+" data-k="1-2" aria-pressed="false" aria-label="Added: console.log('debug units')">console.log('debug units')</button></div></div>
   <div class="commit" id="commit">
-    <h3>Count wind in sixteen sectors</h3>
+    <h3>Selected changes</h3>
     <div class="taken"><h4>src/wind/rose.ts</h4><div class="code"><div class="l del" data-k="0-1" data-s="-">  const n = new Array(8).fill(0)</div><div class="l add" data-k="0-2" data-s="+">  const n = new Array(16).fill(0)</div></div></div>
     <div class="do"><span data-count aria-live="polite">2 lines taken</span><button type="button" class="btn js-only" data-commit>Commit</button></div>
     <div class="chain"><svg class="net" aria-hidden="true"><g stroke-width="5"><line x1="0" y1="26" x2="50%" y2="26" stroke="var(--l1)"/><line x1="50%" y1="26" x2="83.33%" y2="26" stroke="var(--l1)" stroke-dasharray="6 7"/></g><g fill="var(--g0)" stroke-width="3.5"><circle cx="16.67%" cy="26" r="6.5" stroke="var(--l1)"/><circle cx="50%" cy="26" r="6.5" stroke="var(--l1)"/><circle cx="83.33%" cy="26" r="6.5" stroke="var(--l1)" stroke-dasharray="3 3"/></g></svg><ol class="rows" aria-label="Last commits on this branch, oldest first"><li class="row" data-i="c" style="--k:0"><span>Group wind samples</span></li><li class="row" data-i="b" style="--k:1"><span>Draw the wind rose</span></li><li class="row" data-i="new" style="--k:2"><span>This commit</span></li></ol></div>
-  </div>
-</section>
-
-<section class="conflict" id="conflict" aria-labelledby="conflict-title">
-  <h2 id="conflict-title">Keep one side, or both</h2>
-  <p>Two people added a line in the same place. Choose what stays, read the result, then go on.</p>
-  <div class="join" id="join">
-    <svg class="net" aria-hidden="true"></svg>
-    <div class="half on" data-side="mine" style="--c:var(--l1)"><div class="head"><span class="sign" style="--c:var(--l1)" data-b="feature/wind-rose">feature/wind-rose</span><span>Nora, 5 h ago</span><button type="button" class="btn js-only" aria-pressed="true">Kept</button></div><div class="code"><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-s="+">export const toKnots = v => v * 1.94</div></div></div>
-    <div class="half on" data-side="main" style="--c:var(--l0)"><div class="head"><span class="sign" style="--c:var(--l0)" data-b="main">main</span><span>Tomas, 2 h ago</span><button type="button" class="btn js-only" aria-pressed="true">Kept</button></div><div class="code"><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-s="+">export const toKmh = v => v * 3.6</div></div></div>
-    <div class="result">
-      <i class="knot" aria-hidden="true"></i>
-      <div class="head"><h3>src/units.ts</h3><span data-order>Both kept, in the order you chose</span></div>
-      <div class="code"><div class="l" data-s=" ">import type { Unit } from './types'</div><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-from="mine" data-s="+">export const toKnots = v => v * 1.94</div><div class="l add" data-from="main" data-s="+">export const toKmh = v => v * 3.6</div></div>
-      <div class="do"><span aria-live="polite" data-says>Conflict 1 of 1, solved</span><button type="button" class="btn main js-only" data-next>Continue the rebase</button></div>
-    </div>
   </div>
 </section>
 
@@ -157,28 +173,22 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <div class="cursor js-only" role="slider" tabindex="0" aria-label="Version of the file" aria-valuemin="1" aria-valuemax="6" aria-valuenow="4" aria-valuetext="Version 4 of 6"><i></i></div></div>
 </section>
 
-<section class="undo" id="undo" aria-labelledby="undo-title">
-  <div class="words">
-    <h2 id="undo-title">Delete it, then change your mind</h2>
-    <p>Before anything that can lose work, GitOpen keeps a copy of where you were. Undo brings it back, even a branch that was never merged or pushed.</p>
-    <div class="do js-only"><button type="button" class="btn danger" data-delete>Delete experiment/tides</button><button type="button" class="btn main" data-undo disabled>Undo</button></div>
-    <p class="says" aria-live="polite" data-says>Three commits by Yuki live only on this branch.</p>
-    <p class="small">Copies stay for 30 days, on your computer only. What is already on a server is never undone silently: GitOpen says so and offers the next step.</p>
-  </div>
-  <div class="map" id="map"><svg class="net" aria-hidden="true"><g class="at-wide"><g fill="none" stroke-width="8"><path d="M28 798L28 1698" stroke="var(--l0)"/><path d="M28 722L28 798" stroke="var(--l0)"/><path d="M28 646L28 722" stroke="var(--l0)"/><path d="M28 570L28 646" stroke="var(--l0)"/><path d="M28 494L28 570" stroke="var(--l0)"/><path d="M28 418L28 494" stroke="var(--l0)"/><path d="M28 342L28 418" stroke="var(--l0)"/><path d="M112 266L112 278C112 327.9 28 295.9 28 342" stroke="var(--l3)"/><path d="M28 190L28 342" stroke="var(--l0)"/><path d="M112 114L112 266" stroke="var(--l3)"/><path d="M112 38L112 114" stroke="var(--l3)"/></g><g fill="var(--stop, var(--g0))"><circle cx="112" cy="38" r="11" stroke="var(--l3)" stroke-width="6"/><circle cx="112" cy="114" r="11" stroke="var(--l3)" stroke-width="6"/><circle cx="28" cy="190" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="112" cy="266" r="11" stroke="var(--l3)" stroke-width="6"/><circle cx="28" cy="342" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="418" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="494" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="570" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="646" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="722" r="11" stroke="var(--l0)" stroke-width="6"/><circle cx="28" cy="798" r="11" stroke="var(--l0)" stroke-width="6"/></g></g><g class="at-small"><g fill="none" stroke-width="7"><path d="M24 693L24 1593" stroke="var(--l0)"/><path d="M24 627L24 693" stroke="var(--l0)"/><path d="M24 561L24 627" stroke="var(--l0)"/><path d="M24 495L24 561" stroke="var(--l0)"/><path d="M24 429L24 495" stroke="var(--l0)"/><path d="M24 363L24 429" stroke="var(--l0)"/><path d="M24 297L24 363" stroke="var(--l0)"/><path d="M78 231L78 243C78 285.1 24 258.1 24 297" stroke="var(--l3)"/><path d="M24 165L24 297" stroke="var(--l0)"/><path d="M78 99L78 231" stroke="var(--l3)"/><path d="M78 33L78 99" stroke="var(--l3)"/></g><g fill="var(--stop, var(--g0))"><circle cx="78" cy="33" r="9.5" stroke="var(--l3)" stroke-width="5"/><circle cx="78" cy="99" r="9.5" stroke="var(--l3)" stroke-width="5"/><circle cx="24" cy="165" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="78" cy="231" r="9.5" stroke="var(--l3)" stroke-width="5"/><circle cx="24" cy="297" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="363" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="429" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="495" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="561" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="627" r="9.5" stroke="var(--l0)" stroke-width="5"/><circle cx="24" cy="693" r="9.5" stroke="var(--l0)" stroke-width="5"/></g></g></svg><ol class="rows" aria-label="Commits, newest first"><li class="row" data-i="t3" style="--k:0"><span class="m"><span class="signs"><span class="sign" style="--c:var(--l3)" data-b="experiment/tides">experiment/tides</span></span><span class="msg">Warn before a spring tide</span></span></li><li class="row" data-i="t2" style="--k:1"><span class="m"><span class="msg">Draw the tide as a curve</span></span></li><li class="row" data-i="m1" style="--k:2"><span class="m"><span class="signs"><span class="sign" style="--c:var(--l0)" data-b="main">main</span></span><span class="msg">Show the station name</span></span></li><li class="row" data-i="t1" style="--k:3"><span class="m"><span class="msg">Read the tide tables</span></span></li><li class="row" data-i="m2" style="--k:4"><span class="m"><span class="msg">Merge fix/timezone-drift</span></span></li><li class="row" data-i="m3" style="--k:5"><span class="m"><span class="msg">Release 2.4.0</span></span></li><li class="row" data-i="m4" style="--k:6"><span class="m"><span class="msg">Merge feature/offline-cache</span></span></li><li class="row" data-i="m5" style="--k:7"><span class="m"><span class="msg">Speed up the map</span></span></li><li class="row" data-i="m6" style="--k:8"><span class="m"><span class="msg">Round the pressure</span></span></li><li class="row" data-i="m7" style="--k:9"><span class="m"><span class="msg">Update the station list</span></span></li><li class="row" data-i="m8" style="--k:10"><span class="m"><span class="msg">Load the map tiles last</span></span></li></ol></div>
-</section>
-
 <section class="rest" aria-labelledby="rest-title">
   <h2 id="rest-title">Also inside</h2>
-  <p>Interactive rebase, stashes of a few lines, worktrees, tags and Git LFS. Blame, image diffs and a guided bisect. Pull requests and workflow runs from GitHub. A command palette on Ctrl P, your own shortcuts, a light and a dark theme.</p>
-  <p class="small">GitOpen runs the Git already on your computer. Each action shows the command it ran, ready to copy.</p>
+  <p>GitOpen runs the Git already on your computer. Every action shows its command, ready to copy.</p>
+  <div>
+    <p><strong>Organise work</strong>Worktrees, tags, Git LFS</p>
+    <p><strong>Edit history</strong>Interactive rebase, line stashes</p>
+    <p><strong>Trace changes</strong>Blame, image diffs, guided bisect</p>
+    <p><strong>Review on GitHub</strong>Pull requests and workflow runs</p>
+  </div>
 </section>
 
 <section class="download" id="download" aria-labelledby="download-title">
   <h2 id="download-title">Get GitOpen</h2>
   <div class="two">
-    <a class="get windows" data-file="windows" href="https://github.com/samuu98/GitOpen/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg><span>Download for Windows<small>Installer, no administrator needed</small></span></a>
-    <a class="get linux" data-file="linux" href="https://github.com/samuu98/GitOpen/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg><span>Download for Linux<small>.deb for Debian and Ubuntu, 64-bit</small></span></a>
+    <a class="get windows" data-file="windows" href="https://github.com/samuu98/GitOpen/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg><span>Download for Windows<small>The installer is not signed yet, so Windows shows a warning. Requires Git for Windows. No administrator rights needed.</small></span></a>
+    <a class="get linux" data-file="linux" href="https://github.com/samuu98/GitOpen/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg><span>Download for Linux<small>.deb for Debian and Ubuntu, 64‑bit. Git installs automatically if needed.</small></span></a>
   </div>
   <p>Free, with the source open under the MIT licence. <span class="elsewhere">You seem to be on another system: GitOpen runs on Windows and Linux computers.</span></p>
 </section>
@@ -187,40 +197,57 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
   <h2 id="install-title">Install it</h2>
   <div class="on-windows">
     <h3>On Windows</h3>
-    <p><strong>The installer is not signed yet.</strong> So the first time you open it, Windows does not know who made it, and SmartScreen stops it with a blue window.</p>
+    <p>You need Windows 10 or 11 (64‑bit) and <a href="https://git-scm.com/downloads/win">Git for Windows</a>.</p>
     <ol>
-      <li>Open the file you downloaded, <span class="file">GitOpen-Setup-1.16.0.exe</span> or newer.</li>
+      <li><a href="#verify">Check the file</a> (optional), then open <span class="file">GitOpen-Setup-1.17.0.exe</span>.</li>
       <li>When you read “Windows protected your PC”, press <strong>More info</strong>.</li>
       <li>Check the file name, then press <strong>Run anyway</strong>.</li>
     </ol>
-    <p>You also need <a href="https://git-scm.com/downloads/win">Git for Windows</a>. Later versions of GitOpen arrive from Settings, Updates.</p>
+    <p>For updates, open Settings and choose Updates.</p>
   </div>
   <figure>
     <div class="screen">
       <b>Windows protected your PC</b>
       <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
-      <p>App: GitOpen-Setup-1.16.0.exe<br>Publisher: Unknown publisher</p>
+      <p>App: GitOpen-Setup-1.17.0.exe<br>Publisher: Unknown publisher</p>
       <p class="fake"><span>Run anyway</span><span>Don’t run</span></p>
     </div>
     <figcaption>A drawing of the warning, as it looks after you press More info.</figcaption>
   </figure>
   <div class="on-linux">
     <h3>On Debian and Ubuntu</h3>
-    <p>In the folder where you saved the file:</p>
-    <div class="cmd"><code>sudo apt install ./gitopen_*_amd64.deb</code><button type="button" data-copy aria-label="Copy the install command"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+    <p>Run this in the folder where you saved the 64‑bit package.</p>
+    <div class="cmd"><code>sudo apt install ./gitopen_1.17.0_amd64.deb</code><button type="button" data-copy aria-label="Copy the install command"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
     <p>It installs Git too if it is missing, and adds GitOpen to your applications and a <span class="file">gitopen</span> command.</p>
+  </div>
+  <div class="verify" id="verify">
+    <h3>How to check the file</h3>
+    <p>GitHub builds GitOpen from the public source. The <a href="https://github.com/samuu98/GitOpen/releases/latest">release page</a> lists the SHA-256 checksum. You can also verify the installer with GitHub’s own command-line tool. This step is optional.</p>
+    <div class="cmd"><code>gh attestation verify GitOpen-Setup-1.17.0.exe --repo samuu98/GitOpen</code><button type="button" data-copy aria-label="Copy the verification command"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+  </div>
+  <div>
+    <h3>How to remove it</h3>
+    <p>On Windows, open Settings, then Apps. Select GitOpen and choose Uninstall. Settings remain in <span class="file">%APPDATA%\GitOpen</span> until you delete that folder.</p>
+    <p>On Debian and Ubuntu, run <code>sudo apt remove gitopen</code>.</p>
+    <p>Removing GitOpen leaves your repositories untouched, including the restore points stored inside each one.</p>
+  </div>
+  <div>
+    <h3>What it sends</h3>
+    <p>GitOpen needs no account and sends no telemetry. It asks GitHub for new versions. For the pictures beside commits, it sends Gravatar a hash of the author’s email address. You can turn pictures off in Settings.</p>
   </div>
 </section>
 
 <section class="new" id="new" aria-labelledby="new-title">
   <h2 id="new-title">What’s new</h2>
   <ol>
+    <li><h3><span class="sign">v1.17.0</span></h3><time datetime="2026-12-27">27 December 2026</time>
+      <p>Files saved by another program show up while the window is open. Press <kbd>?</kbd> to see a shortcut for every daily action. Push, pull and stacks show what they’ll do before you confirm. Menus open where you click, with your most used actions first.</p></li>
     <li><h3><span class="sign">v1.16.0</span></h3><time datetime="2026-12-26">26 December 2026</time>
-      <p>A new look, with the history drawn as a line map. See a merge or a rebase before it happens, undo any action, take single lines into the next commit, stack branches, and answer pull request comments on their lines.</p></li>
+      <p>Stack branches, reply to pull request comments on the lines they refer to, and explore the new look.</p></li>
     <li><h3><span class="sign">v1.15.1</span></h3><time datetime="2026-12-24">24 December 2026</time>
       <p>A rebase on Windows no longer stops halfway because GitOpen is open.</p></li>
     <li><h3><span class="sign">v1.15.0</span></h3><time datetime="2026-12-24">24 December 2026</time>
-      <p>Restore points before anything that can lose work. A force push shows what it replaces. Saved accounts reach only their own server.</p></li>
+      <p>Restore points, force push previews and accounts tied to their server.</p></li>
   </ol>
   <p><a href="https://github.com/samuu98/GitOpen/blob/main/CHANGELOG.md">Read the whole changelog</a></p>
 </section>
