@@ -19,6 +19,16 @@ a { display: inline-flex; align-items: center; min-height: 48px; color: inherit;
 .primary { padding: .75rem 1.5rem; border-radius: 2rem; background: #e8ad67; color: #111513; text-decoration: none; }
 .primary:hover { background: #f4ecda; }
 a:focus-visible { outline: 3px solid #f4ecda; outline-offset: 3px; }
+/* Sotto /Cattedra/ la stessa pagina ha la lavagna e il marchio di Cattedra. */
+@font-face { font-family: "Cattedra Titoli"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("Liberation Sans Bold"), local("Roboto Bold"); font-weight: 700; size-adjust: 80%; }
+.cattedra { background: linear-gradient(#1e4d3b, #173d2f) fixed; color: #f6f2e4; border-top: 14px solid #f0aa52; }
+.cattedra h1, .cattedra .marchio { font-family: "Cattedra Titoli", sans-serif; font-weight: 700; letter-spacing: -.01em; }
+.cattedra .marchio { margin-bottom: 2rem; font-size: 1.75rem; text-decoration: none; }
+.cattedra p { color: #cfdccb; }
+.cattedra ul { align-items: center; }
+.cattedra .primary { border-radius: 10px; background: #ffc220; color: #14224a; }
+.cattedra .primary:hover { background: #ffd04f; }
+.cattedra a:focus-visible { outline-color: #ffc220; }
 </style>
 </head>
 <body>
@@ -64,7 +74,18 @@ a:focus-visible { outline: 3px solid #f4ecda; outline-offset: 3px; }
   const second = back ? home : it.querySelector('a[href="/portfolio/it/"]')
   first.className = 'primary'
   section.querySelector('ul').replaceChildren(first.parentElement, second.parentElement)
-  document.querySelector('main').replaceChildren(section)
+  const main = document.querySelector('main')
+  main.replaceChildren(section)
+  if (location.pathname.startsWith('/Cattedra/')) {
+    document.body.className = 'cattedra'
+    second.textContent = 'Apri gli interpelli'
+    second.href = 'https://cattedra.pages.dev/interpelli?utm_source=sito&utm_medium=testo&utm_campaign=cattedra'
+    const marchio = document.createElement('a')
+    marchio.className = 'marchio'
+    marchio.href = '/Cattedra/'
+    marchio.textContent = 'Cattedra'
+    main.prepend(marchio)
+  }
   document.title = section.querySelector('h1').textContent
 </script>
 </body>

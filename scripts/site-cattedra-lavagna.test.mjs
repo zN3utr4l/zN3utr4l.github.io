@@ -39,15 +39,15 @@ class Nodo {
   tutti(classe) { return this.figli.flatMap(figlio => [...(figlio.className.split(' ').includes(classe) ? [figlio] : []), ...figlio.tutti(classe)]) }
 }
 
-function apri(rispondi, ora = adesso, { salvata, senzaMemoria } = {}) {
+function apri(rispondi, ora = adesso, { salvata, senzaMemoria, rete = { onLine: true } } = {}) {
   const nodi = Object.fromEntries(['provincia', 'nome-provincia', 'preposizione', 'cerchio', 'lavagna', 'italia', 'vai-provincia',
-    'materia', 'nome-materia', 'apri-finale']
+    'materia', 'nome-materia', 'apri-finale', 'nota-materia']
     .map(id => [id, new Nodo(id)]))
   let cambia
   Object.assign(nodi.provincia, { value: '', addEventListener: (_, azione) => { cambia = azione } })
   nodi.provincia.options = Object.entries(nomi).map(([value, textContent]) => ({ value, textContent }))
   nodi['vai-provincia'].href = interpelli
-  nodi['vai-provincia'].textContent = 'Guarda tutti i interpelli aperti'
+  nodi['vai-provincia'].textContent = 'Guarda tutti gli interpelli aperti'
   nodi['nome-provincia'].textContent = 'una provincia'
   nodi['nome-materia'].textContent = 'qualsiasi materia'
   Object.assign(nodi.materia, { value: '', selectedOptions: [{ textContent: 'qualsiasi materia' }] })
@@ -62,7 +62,7 @@ function apri(rispondi, ora = adesso, { salvata, senzaMemoria } = {}) {
   const memoria = new Map(salvata ? [['cattedra-provincia', salvata]] : [])
   let orologio = 0, sveglie = [], scarto = 0
   runInNewContext(script, {
-    Intl, AbortController, URL,
+    Intl, AbortController, URL, navigator: rete,
     localStorage: { getItem: chiave => { if (senzaMemoria) throw new Error('bloccata'); return memoria.get(chiave) ?? null },
       setItem: (chiave, valore) => { if (senzaMemoria) throw new Error('bloccata'); memoria.set(chiave, valore) },
       removeItem: chiave => memoria.delete(chiave) },
@@ -117,7 +117,7 @@ test('scelta la provincia, tre righe nell’ordine di chiusura e il conto', asyn
     avviso('2026-12-22T12:00:00Z'), avviso('2026-12-29T09:00:00Z', 1, 'Pioltello', 'A021')] }]))
   p.scegli('MI')
   assert.equal(p.nodi['vai-provincia'].href, pagina('MI'))
-  assert.equal(p.nodi['vai-provincia'].attributi['aria-label'], 'Guarda tutti i interpelli aperti a Milano')
+  assert.equal(p.nodi['vai-provincia'].textContent, 'Apri gli interpelli di Milano')
   await p.passa(240)
   assert.deepEqual(p.nodi.lavagna.tutti('quando').map(n => n.textContent), ['entro oggi alle\u00a013', 'entro domani alle\u00a09:30', 'entro martedì\u00a029 alle\u00a010'])
   assert.deepEqual(p.nodi.lavagna.tutti('cosa').map(n => n.textContent), ['18 ore a Rozzano', '14 ore a Milano', '1 ora a Pioltello'])
@@ -155,7 +155,7 @@ test('ore, comune e classe mancanti si dichiarano o si tacciono', async () => {
     avviso('2026-12-23T10:00:00Z', 12, null), avviso('2026-12-23T11:00:00Z', null, null)] }], 'AO')
   assert.deepEqual(p.nodi.lavagna.tutti('cosa').map(n => n.textContent),
     ['Aosta, ore non indicate', '12 ore, comune non indicato', 'Ore e comune non indicati'])
-  assert.equal(p.nodi.lavagna.tutti('ignote').length, 2)
+  assert.equal(p.nodi.lavagna.tutti('caselle').length, 1, 'senza ore restano le parole')
   assert.equal(p.nodi.lavagna.tutti('classe').length, 2)
   assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, "3 interpelli aperti in Valle d'Aosta")
 })
@@ -407,7 +407,7 @@ test('un conto senza orari verificati si dice, e una materia che la bacheca non 
   p.scegli('AN')
   p.materia('music')
   await p.passa(240)
-  assert.equal(p.scritto, 'Di musica, ad Ancona, adesso non vedo interpelli aperti.')
+  assert.equal(p.scritto, 'Di musica, ad Ancona, adesso non vedo interpelli aperti.Apri gli interpelli di Ancona')
 })
 
 test('una scheda ripresa dopo ore rilegge l’elenco; dopo un minuto no', async () => {
@@ -436,24 +436,34 @@ const soloBacheca = (indice, bacheca) => (si, _, url) => (url.endsWith('index.js
 const vicino = { ...avviso('2026-12-23T09:00:00Z'), id: 'e133cede4a0d4c023de7' }
 
 test('il primo avviso reale si apre senza attribuire una provincia a chi arriva', async () => {
-  const p = apri(elenco([{ province: 'RM', open: 1, undated: 0, next: [{ ...vicino, deadline: '2026-12-25T09:00:00Z' }] },
+  const p = apri(elenco([{ province: 'RM', open: 1, undated: 0, next: [{ ...vicino, place: 'Roma', deadline: '2026-12-25T09:00:00Z' }] },
     { province: 'MI', open: 1, undated: 0, next: [vicino] }]))
   await p.passa(0)
   assert.equal(p.nodi.provincia.value, '')
-  assert.match(p.scritto, /Milano/)
+  assert.match(p.scritto, /^Le prime a chiudere in tutta Italia/)
   assert.equal(p.nodi.lavagna.tutti('apri-avviso')[0].href, 'https://cattedra.pages.dev/avvisi/MI-' + vicino.id + '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra')
   assert.equal(p.richieste.length, 1)
-  p.scegli('RM')
-  await p.passa(0)
-  assert.doesNotMatch(p.scritto, /Milano/)
 })
 
-test('la prima vista mostra le due scadenze della provincia più urgente, senza righe di altre province', async () => {
-  const p = apri(elenco([{ province: 'MI', open: 2, undated: 0, next: [vicino, { ...vicino, id: '00000000000000000001' }] },
-    { province: 'RM', open: 1, undated: 1, next: [{ ...vicino, deadline: '2026-12-24T11:00:00Z' }] }]))
+test('prima della scelta si vedono le prime due a chiudere in tutta Italia, ognuna con il suo collegamento', async () => {
+  const p = apri(elenco([{ province: 'MI', open: 2, undated: 0, next: [vicino, { ...vicino, id: '00000000000000000001', place: 'Assago', deadline: '2026-12-27T09:00:00Z' }] },
+    { province: 'RM', open: 1, undated: 1, next: [{ ...vicino, id: '00000000000000000002', deadline: '2026-12-24T11:00:00Z' }] }]))
   await p.passa(0)
   assert.deepEqual(p.nodi.lavagna.tutti('apri-avviso').map(a => new URL(a.href).pathname),
-    ['/avvisi/MI-' + vicino.id, '/avvisi/MI-00000000000000000001'])
+    ['/avvisi/MI-' + vicino.id, '/avvisi/RM-00000000000000000002'])
+})
+
+test('due avvisi uguali in tutto ciò che si vede sono una riga con il conto, che apre l’elenco della classe', async () => {
+  const gemelli = [{ province: 'MI', open: 2, next: [vicino, { ...vicino, id: '00000000000000000001' }] }]
+  const prima = apri(elenco(gemelli))
+  await prima.passa(0)
+  const scelta = await risposta(gemelli)
+  for (const p of [prima, scelta]) {
+    const righe = p.nodi.lavagna.tutti('apri-avviso')
+    assert.equal(righe.length, 1)
+    assert.match(righe[0].textContent, /2 avvisi/)
+    assert.equal(righe[0].href, interpelli + '&provincia=MI&classe=A022')
+  }
 })
 
 test('un avviso parziale resta da verificare per materia anche se l’indice arriva dopo', async () => {
@@ -492,22 +502,23 @@ test('la bacheca tardiva non sostituisce un collegamento già leggibile se i dat
 test('aperti e senza scadenza restano distinti, anche senza aperti e nella somma nazionale', async () => {
   const p = await risposta([{ province: 'MI', open: 3, undated: 4, next: [{ ...vicino, verified: false }] },
     { province: 'RM', open: 0, undated: 1, next: [] }])
-  assert.match(p.scritto, /3 aperti.*4 senza scadenza indicata/)
+  assert.match(p.scritto, /3 aperti · 4 usciti negli ultimi 7 giorni senza scadenza/)
+  assert.match(p.scritto, /Nell’app ci sono anche gli avvisi più vecchi da controllare\./)
   assert.match(p.nodi.lavagna.tutti('apri-avviso')[0].textContent, /Da verificare/)
-  assert.match(p.nodi.italia.textContent, /3 aperti.*5 senza scadenza indicata/)
+  assert.match(p.nodi.italia.textContent, /3 aperti · 5 usciti negli ultimi 7 giorni senza scadenza/)
   p.scegli('RM')
   await p.passa(0)
-  assert.match(p.scritto, /0 aperti.*1 senza scadenza indicata/)
+  assert.match(p.scritto, /0 aperti · 1 uscito negli ultimi 7 giorni senza scadenza/)
   const solo = await risposta([{ province: 'MI', open: 0, undated: 2, next: [] }])
-  assert.match(solo.nodi.italia.textContent, /0 aperti.*2 senza scadenza indicata/)
+  assert.match(solo.nodi.italia.textContent, /0 aperti · 2 usciti negli ultimi 7 giorni senza scadenza/)
   for (const undated of [undefined, -1, 0.5, '4']) {
     const vecchio = await risposta([{ province: 'MI', open: 1, next: [vicino], undated }, { province: 'RM', open: 2, undated: 1, next: [] }])
-    assert.doesNotMatch(vecchio.scritto + vecchio.nodi.italia.textContent, /senza scadenza indicata/)
+    assert.doesNotMatch(vecchio.scritto + vecchio.nodi.italia.textContent, /senza scadenza|più vecchi/)
   }
 })
 
 test('un avviso per identificativo, anche con lo stesso comune e la stessa scadenza o con dati diversi', async () => {
-  const altro = { ...vicino, id: 'bd98f3b9159c1b3f9732' }
+  const altro = { ...vicino, id: 'bd98f3b9159c1b3f9732', place: 'Assago' }
   const p = await risposta(soloBacheca([{ province: 'MI', open: 2, next: [vicino] }], [{ province: 'MI', groups: {
     letters: { open: 2, next: [altro, { ...vicino, hours: 9 }] }
   } }]))
@@ -520,7 +531,7 @@ test('un avviso per identificativo, anche con lo stesso comune e la stessa scade
 
 test('la riga per materia usa il suo avviso, un identificativo non testuale apre la classe', async () => {
   const p = apri(soloBacheca([], [{ province: 'MI', groups: { letters: { open: 2,
-    next: [vicino, { ...vicino, id: [vicino.id] }] } } }]))
+    next: [vicino, { ...vicino, id: [vicino.id], place: 'Segrate' }] } } }]))
   p.materia('letters')
   p.scegli('MI')
   await p.passa(0)
@@ -634,7 +645,8 @@ test('con «qualsiasi materia» si vedono i più urgenti di ogni materia, senza 
   p.scegli('VA')
   await p.passa(240)
   assert.deepEqual(p.nodi.lavagna.tutti('cosa').map(n => n.testo),
-    ['24 ore a Cuveglio', '24 ore a Busto Arsizio', '24 ore a Busto Arsizio'])
+    ['24 ore a Cuveglio', '24 ore a Busto Arsizio'])
+  assert.match(p.nodi.lavagna.tutti('apri-avviso')[1].textContent, /2 avvisi/)
   assert.equal(p.nodi.lavagna.tutti('conto')[0].textContent, '3 interpelli aperti a Varese')
 })
 
@@ -741,4 +753,62 @@ test('scorrendo, voci e cifre dell’esempio restano scritte: si disegna solo la
   assert.equal(linea.style.strokeDashoffset, '1', 'lo scorrimento è all’inizio')
   for (const riga of righe) assert.ok(!riga.style.clipPath)
   for (const cifra of cifre) assert.ok(!cifra.style.opacity && !cifra.style.strokeDashoffset)
+})
+
+test('il pulsante grande dice dove porta', async () => {
+  const p = apri(soloBacheca(va, vaBacheca))
+  const scritta = () => p.nodi['vai-provincia'].textContent
+  await p.passa(0)
+  assert.equal(scritta(), 'Guarda tutti gli interpelli aperti')
+  p.scegli('VA')
+  assert.equal(scritta(), 'Apri gli interpelli di Varese')
+  p.materia('maths')
+  assert.equal(scritta(), 'Apri matematica a Varese')
+  p.materia('support')
+  assert.equal(scritta(), 'Apri gli interpelli sul sostegno a Varese')
+  p.scegli('')
+  assert.equal(scritta(), 'Apri gli interpelli sul sostegno')
+  p.materia('letters')
+  assert.equal(scritta(), 'Apri gli interpelli di lettere')
+  p.materia('')
+  assert.equal(scritta(), 'Guarda tutti gli interpelli aperti')
+})
+
+test('una materia senza risultati offre l’elenco della sola provincia e le scuole lette', async () => {
+  const p = apri(soloBacheca([{ province: 'PV', open: 2, next: [], institutions: 52, hostsOk: 41 }], [{ province: 'PV', groups: {} }]))
+  p.scegli('PV')
+  p.materia('maths')
+  await p.passa(240)
+  assert.match(p.scritto, /Leggo 41 scuole su 52\./)
+  const link = p.nodi.lavagna.tutti('testo')[0]
+  assert.equal(link.textContent, 'Apri gli interpelli di Pavia')
+  assert.equal(link.href, pagina('PV'))
+})
+
+test('le scuole lette si dicono anche quando ci sono righe; senza rete i dati sono quelli già letti', async () => {
+  const rete = { onLine: true }
+  const p = apri(elenco([{ province: 'MI', open: 1, next: [vicino], institutions: 331, hostsOk: 226 }]), adesso, { rete })
+  p.scegli('MI')
+  await p.passa(240)
+  assert.match(p.scritto, /Leggo 226 scuole su 331\./)
+  assert.doesNotMatch(p.scritto, /Senza rete/)
+  rete.onLine = false
+  p.ritorna(3 * 36e5)
+  await p.passa(0)
+  assert.equal(indici(p), 1)
+  p.scegli('MI')
+  assert.match(p.scritto, /Senza rete: questi sono i dati già letti\./)
+})
+
+test('«lingue» dice quali comprende e la classe precisa si sceglie nell’app', () => {
+  const html = readFileSync(new URL('../Cattedra/index.html', import.meta.url), 'utf8')
+  assert.match(html, /<option value="languages">lingue \(inglese, francese, spagnolo…\)<\/option>/)
+  assert.match(html, /id="nota-materia">La classe precisa si sceglie nell’app\./)
+  const p = apri(() => {})
+  p.nodi.materia.value = 'languages'
+  p.nodi.materia.selectedOptions = [{ textContent: 'lingue (inglese, francese, spagnolo…)' }]
+  p.nodi.materia.premi()
+  assert.equal(p.nodi['nome-materia'].textContent, 'lingue')
+  assert.equal(p.nodi['nota-materia'].textContent, 'Lingue: inglese, francese, spagnolo… La classe precisa si sceglie nell’app.')
+  assert.equal(p.nodi['vai-provincia'].textContent, 'Apri gli interpelli di lingue')
 })

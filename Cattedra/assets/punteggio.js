@@ -18,42 +18,25 @@
   const tratto = sezione.querySelector('.conto-scroll')
   const lavagna = sezione.querySelector('.lavagna-gps')
   const linea = sezione.querySelector('.riga-gps path')
-  const esito = sezione.querySelector('.esito-gps')
   const totale = document.getElementById('totale-gps').querySelector('svg')
   const punti = document.getElementById('punti-gps')
-  const gesso = esito.querySelector('.gessetto-gps')
   const aggiunte = [...sezione.querySelectorAll('[data-punti]')]
   const formato = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2 })
   const base = Number(punti.textContent.split(',')[0])
   const limita = n => Math.max(0, Math.min(1, n))
-  const trasla = (x, y, angolo) => `translate(${x}px, ${y}px) rotate(${angolo}deg)`
-
-  function posizione(path, lunghezza, avanzamento, origine) {
-    const p = path.getPointAtLength(lunghezza * avanzamento).matrixTransform(path.getScreenCTM())
-    return trasla(p.x - origine.left - 4, p.y - origine.top, -38)
-  }
 
   function incisione(path, frazione) {
     path.style.opacity = frazione > 0 ? '' : '0'
     path.style.strokeDashoffset = String(1 - frazione)
   }
 
-  // Voci e totale restano sempre scritti: lo scorrimento traccia solo la riga e muove il gesso.
+  // Voci e totale restano sempre scritti: lo scorrimento traccia solo la riga.
   const supportaScorrimento = CSS.supports('animation-timeline: scroll()')
-  const iniziali = [...totale.children]
   let visibile = false, usato = false, frame = 0, corsa = 0, progresso
   function disegna(frazione) {
     if (frazione === progresso) return
     progresso = frazione
-    const passo = limita((frazione * 8 - 5) / 3) * iniziali.length
-    const attiva = iniziali[Math.floor(passo)]
-    const avanzamento = passo % 1
-    const punta = attiva && avanzamento
-      ? posizione(attiva, attiva.getTotalLength(), avanzamento, esito.getBoundingClientRect())
-      : ''
     incisione(linea, limita(frazione * 8 - 4))
-    if (punta) gesso.style.transform = punta
-    gesso.style.opacity = punta ? '1' : ''
   }
   function aggiorna() {
     frame = 0

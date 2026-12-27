@@ -152,7 +152,7 @@ test('il saluto è volontario e il rimando finale torna alla testata', () => {
   assert.match(html, /<header class="mast" id="inizio"/)
   assert.match(html, /<a class="back-top" href="#inizio">Torna in alto/)
   assert.match(html, /<button id="saluta"[^>]*\bdisabled\b/)
-  assert.match(html, /<div class="screen-picker" hidden>/)
+  assert.match(html, /<button type="button" data-screen="oggi" aria-pressed="false" disabled>/)
   assert.doesNotMatch(html, /<video\b[^>]*\bautoplay\b/)
 })
 
@@ -183,39 +183,28 @@ test('la landing mostra la schermata e collega gli strumenti alle rispettive vis
   assert.match(html, /data-screen="interpelli" aria-pressed="true"/)
   const screens = [...html.matchAll(/data-screen="([^"]+)"/g)].map(([, screen]) => screen)
   assert.deepEqual(screens, ['oggi', 'interpelli', 'graduatorie', 'punteggio', 'scadenze'])
+  assert.equal((html.match(/id="schermata"/g) ?? []).length, 1)
   for (const screen of screens) {
     const webp = readFileSync(new URL('Cattedra/assets/app/' + screen + '.webp', root))
     assert.equal(webp.toString('ascii', 8, 12), 'WEBP', screen)
   }
   const section = html.match(/<section\b[^>]*\bid="strumenti"[^>]*>([\s\S]*?)<\/section>/)?.[1]
   assert.ok(section)
-  const paths = [...section.matchAll(/<a\b[^>]*>/g)].map(([tag]) => {
+  const paths = [...section.matchAll(/<ul\b[\s\S]*?<\/ul>/g)].flatMap(([list]) => [...list.matchAll(/<a\b[^>]*>/g)]).map(([tag]) => {
     const url = new URL(attrs(tag).href)
     assert.equal(url.origin, app)
     assert.equal(url.searchParams.get('utm_medium'), 'strumenti')
     return url.pathname
   })
-  assert.deepEqual(paths.sort(), ['/punteggio', '/simulatore', '/interpelli', '/concorsi', '/scadenze',
+  assert.deepEqual(paths.sort(), ['/', '/graduatoria/soglie', '/punteggio', '/simulatore', '/interpelli', '/concorsi', '/scadenze',
     '/strumenti/stipendio', '/strumenti/cedolino', '/strumenti/carta-docente'].sort())
 })
 
-test('l’albo mostra tre catture con dimensioni, descrizioni e caricamento differito', () => {
+test('le funzioni si raccontano una volta, e gli avvisi si attivano dal loro riquadro', () => {
   const html = read('Cattedra/index.html')
-  const albo = html.match(/<section class="wrap albo"[^>]*>([\s\S]*?)<\/section>/)?.[1]
-  assert.ok(albo)
-  const photos = [...albo.matchAll(/<img\b[^>]*>/g)].map(([tag]) => attrs(tag))
-  assert.deepEqual(photos.map(img => [img.src, img.width, img.height]), [
-    ['/Cattedra/assets/esito/provincia-aperti.webp', '412', '915'],
-    ['/Cattedra/assets/esito/voce-punteggio.webp', '412', '595'],
-    ['/Cattedra/assets/esito/avvisi-email-attivazione.webp', '412', '287'],
-  ])
-  for (const { src, alt, loading, decoding } of photos) {
-    assert.ok(alt?.trim(), src)
-    assert.equal(loading, 'lazy', src)
-    assert.equal(decoding, 'async', src)
-    const webp = readFileSync(new URL(src.slice(1), root))
-    assert.equal(webp.toString('ascii', 8, 12), 'WEBP', src)
-  }
+  for (const gone of ['Gli avvisi e le fonti', 'Guarda dentro', 'anteprima-video']) assert.ok(!html.includes(gone), gone)
+  const link = [...html.matchAll(/(<a\b[^>]*>)Attiva gli avvisi nell’app<\/a>/g)].map(([, tag]) => attrs(tag).href)
+  assert.deepEqual(link, [app + '/profilo/dati?utm_source=sito&utm_medium=anteprima&utm_campaign=cattedra#notifiche'])
 })
 
 test('la prima schermata è completa prima della scelta e senza JavaScript', () => {
@@ -239,7 +228,7 @@ test('la prima schermata è completa prima della scelta e senza JavaScript', () 
     ['Guarda tutti gli interpelli aperti', app + '/interpelli?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'],
   ])
   assert.ok(html.includes('href="' + app + '/?utm_source=sito&amp;utm_medium=hero&amp;utm_campaign=cattedra"'))
-  assert.match(hero, /Gratis, senza account/)
+  assert.doesNotMatch(hero, /Gratis, senza account/)
   assert.match(html, /<script defer src="\/Cattedra\/assets\/lavagna\.js"><\/script>/)
 })
 
@@ -270,27 +259,30 @@ test('la privacy dichiara l’elenco chiesto all’apertura della pagina', () =>
   assert.match(html, /ricorda la provincia che hai scelto[^<]+sul tuo dispositivo/)
 })
 
-test('video, sitemap, sottotitoli e saluto fanno riferimento ai file locali', () => {
+test('la sezione di Fibbia dice chi è, sta in fondo e accompagna il solo video lungo con sitemap e sottotitoli', () => {
   const html = read('Cattedra/index.html')
   const sitemap = read('Cattedra/sitemap.xml')
+  const sezione = html.match(/<section class="banda" aria-labelledby="titolo-video">([\s\S]*?)<\/section>/)
+  assert.ok(sezione.index > html.indexOf('id="faq"') && sezione.index < html.indexOf('<section class="closing"'))
+  assert.match(sezione[1], /^\s*<div class="wrap video-section">\s*<div class="video-copy">\s*<p class="chi-e">Fibbia, lo zaino di Cattedra<\/p>/)
+  assert.match(sezione[1], /<\/video>\s*<p class="esempio">Nomi e punteggi sono di esempio\.<\/p>/)
   const videos = JSON.parse(html.match(/id="dati-video">([\s\S]*?)<\/script>/)[1])['@graph']
-  assert.equal(videos.length, 2)
-  assert.equal((sitemap.match(/<video:video>/g) ?? []).length, videos.length)
+  assert.equal(videos.length, 1)
+  assert.equal((sitemap.match(/<video:video>/g) ?? []).length, 1)
   const visible = [...html.matchAll(/<video\b[^>]*poster="([^"]+)"[^>]*>\s*<source src="([^"]+)"/g)]
-  assert.equal(visible.length, videos.length)
-  for (const [i, video] of videos.entries()) {
-    const [, poster, source] = visible[i]
-    assert.equal(video['@type'], 'VideoObject')
-    assert.equal(video.contentUrl, origin + source)
-    assert.equal(video.thumbnailUrl, origin + poster)
-    assert.ok(statSync(new URL(source.slice(1), root)).size > 0)
-    assert.ok(statSync(new URL(poster.slice(1), root)).size > 0)
-    assert.ok(sitemap.includes('<video:content_loc>' + video.contentUrl + '</video:content_loc>'))
-    assert.ok(sitemap.includes('<video:thumbnail_loc>' + video.thumbnailUrl + '</video:thumbnail_loc>'))
-  }
+  assert.equal(visible.length, 1)
+  const [[, poster, source]] = visible
+  assert.equal(videos[0]['@type'], 'VideoObject')
+  assert.equal(videos[0].contentUrl, origin + source)
+  assert.equal(videos[0].thumbnailUrl, origin + poster)
+  assert.ok(statSync(new URL(source.slice(1), root)).size > 0)
+  assert.ok(statSync(new URL(poster.slice(1), root)).size > 0)
+  assert.ok(sitemap.includes('<video:content_loc>' + videos[0].contentUrl + '</video:content_loc>'))
+  assert.ok(sitemap.includes('<video:thumbnail_loc>' + videos[0].thumbnailUrl + '</video:thumbnail_loc>'))
   const captions = '/Cattedra/media/captions/launch-cattedra-vertical.it.vtt'
   assert.ok(html.includes('<track src="' + captions + '" kind="captions" srclang="it"'))
   assert.match(read(captions.slice(1)), /^WEBVTT/)
+  assert.match(html, /aria-label="Saluta Fibbia, lo zaino di Cattedra"/)
   assert.match(html, /\/Cattedra\/assets\/fibbia-live\.js/)
   assert.match(html, /\/Cattedra\/assets\/fibbia\.svg/)
   for (const file of ['saluto.webm', 'fibbia-live.js', 'fibbia-440.webp']) {
@@ -355,4 +347,37 @@ test('le guide dicono subito se le prove si sono tenute, se la Carta spetta ai s
   assert.match(guida('interpelli-scuola'), /<h2[^>]*>[^<]*sostegno[^<]*<\/h2>/i)
   const esempio = guida('interpelli-scuola').match(/<section class="tool guide-example"[\s\S]*?<\/section>/)[0]
   assert.match(esempio, /Varese|Milano|Torino|Roma|Napoli|Palermo|Bari/)
+})
+
+test('la privacy ha la testata della pagina principale e dice come chiedere la cancellazione', () => {
+  const nav = file => [...read(file).match(/<nav aria-label="Principale">(.*?)<\/nav>/)[1].matchAll(/>([^<]+)<\/a>/g)].map(([, text]) => text)
+  assert.deepEqual(nav('Cattedra/privacy.html'), nav('Cattedra/index.html'))
+  assert.match(read('Cattedra/privacy.html'), /cancellazione[^<]*<a href="mailto:cattedra\.app@gmail\.com/)
+})
+
+test('la pagina che non esiste sotto /Cattedra/ porta colori, marchio e uscite di Cattedra', () => {
+  const script = read('404.html').match(/<script>([\s\S]*?)<\/script>/)[1]
+  function apri(pathname) {
+    const nodo = (tag, extra) => Object.assign({ tag, figli: [], className: '', textContent: '',
+      replaceChildren(...n) { this.figli = n }, append(...n) { this.figli.push(...n) }, prepend(...n) { this.figli.unshift(...n) } }, extra)
+    const ancora = href => { const a = nodo('a', { href, pathname: href, textContent: href.replaceAll('/', '') || 'Tutte' }); a.parentElement = nodo('li', { figli: [a] }); return a }
+    const sezione = links => {
+      const elenco = nodo('ul')
+      return nodo('section', { elenco, querySelector: q => q === 'ul' ? elenco : q === 'a' ? links[0]
+        : links.find(a => q === 'a[href="' + a.href + '"]') ?? links.find(a => a.href.startsWith('/portfolio/')),
+        querySelectorAll: () => links })
+    }
+    const it = sezione(['/', '/portfolio/it/', '/PumpLog/', '/Carburo/', '/Cattedra/'].map(ancora))
+    const main = nodo('main'), body = nodo('body')
+    runInNewContext(script, { location: { pathname }, document: { documentElement: {}, body, title: '',
+      querySelectorAll: () => [it, sezione([])], querySelector: () => main, createElement: tag => nodo(tag) } })
+    return { body, voci: it.elenco.figli.map(li => li.figli[0]) }
+  }
+  const { body, voci } = apri('/Cattedra/niente')
+  assert.equal(body.className, 'cattedra')
+  assert.deepEqual(voci.map(a => [a.textContent, a.className]), [['Torna a Cattedra', 'primary'], ['Apri gli interpelli', '']])
+  assert.equal(voci[1].href, app + '/interpelli?utm_source=sito&utm_medium=testo&utm_campaign=cattedra')
+  const altrove = apri('/Carburo/niente')
+  assert.equal(altrove.body.className, '')
+  assert.deepEqual(altrove.voci.map(a => a.textContent), ['Torna a Carburo', 'Tutte'])
 })
