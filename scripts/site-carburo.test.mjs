@@ -160,7 +160,9 @@ test('l’auto avanza con lo scorrimento muovendo solo transform e il saluto di 
   const animazioni = [...css.matchAll(/@keyframes ([\w-]+) \{([\s\S]*?\})\s*\}/g)]
   assert.ok(['guida', 'partenza', 'arrivo', 'sorge', 'tramonta'].every(nome => animazioni.some(([, trovata]) => trovata === nome)))
   for (const [, nome, passi] of animazioni) {
-    for (const [, proprieta] of passi.matchAll(/[{;]\s*([\w-]+):/g)) assert.equal(proprieta, 'transform', nome)
+    for (const [, proprieta] of passi.matchAll(/[{;]\s*([\w-]+):/g)) {
+      assert.ok(proprieta === 'transform' || (proprieta === 'opacity' && ['fari', 'luce', 'casa'].includes(nome)), nome)
+    }
   }
   // Fuori dal consenso al movimento non parte niente: la scena resta ferma.
   const [prima, dopo] = css.split('@media (prefers-reduced-motion: no-preference) {')
@@ -171,29 +173,47 @@ test('l’auto avanza con lo scorrimento muovendo solo transform e il saluto di 
   assert.doesNotMatch(greeting, /\sautoplay\b/)
 })
 
-test('senza linea temporale di scorrimento lo script sposta l’auto avanti e indietro', async () => {
+test('senza linea temporale il viaggio segue lo scorrimento ma l’arrivo parte una sola volta in vista', async () => {
   const script = await readFile(join(root, 'Carburo/assets/pagina.js'), 'utf8')
   const stile = () => ({ valori: {}, setProperty(nome, valore) { this.valori[nome] = valore } })
   const pagina = { scrollHeight: 5000, clientHeight: 1000, scrollTop: 0 }
   const tratto = { style: stile(), offsetHeight: 200, getBoundingClientRect: () => ({ top: 2000 - pagina.scrollTop }) }
   const partenza = { style: stile() }, arriva = { style: stile() }
+  const classi = new Set(), arrivo = { classList: {
+    add: nome => classi.add(nome), remove: (...nomi) => nomi.forEach(nome => classi.delete(nome)),
+  }, querySelector: () => arriva }
+  let vista, osservato, riduci
   const body = { style: stile(), classList: { add() {} } }
   const ascolti = {}
   runInNewContext(script, {
-    CSS: { supports: () => false }, matchMedia: () => ({ matches: false }), innerHeight: 1000, window: {},
+    CSS: { supports: () => false }, innerHeight: 1000, window: {},
+    matchMedia: () => ({ matches: false, addEventListener(tipo, fn) { if (tipo === 'change') riduci = fn } }),
+    IntersectionObserver: class {
+      constructor(fn) { vista = visibile => fn([{ isIntersecting: visibile }], this) }
+      observe(nodo) { osservato = nodo }
+      disconnect() { osservato = null }
+    },
     getComputedStyle: () => ({ getPropertyValue: () => '.2' }), requestAnimationFrame: fn => { fn() },
     addEventListener: (tipo, fn) => { ascolti[tipo] = fn },
     document: {
       body, scrollingElement: pagina, getElementById: () => null, querySelectorAll: () => [tratto],
-      querySelector: selettore => ({ '.partenza': partenza, '.arriva': arriva })[selettore] ?? null,
+      querySelector: selettore => ({ '.partenza': partenza, '.arriva': arriva, '.arrivo': arrivo })[selettore] ?? null,
     },
   })
   const passo = scrollTop => { pagina.scrollTop = scrollTop; ascolti.scroll(); return [partenza, tratto, arriva].map(({ style }) => style.valori['--strada']) }
-  assert.deepEqual(passo(0), [0, 0, 0])
+  assert.deepEqual(passo(0), [0, 0, undefined])
   const mezzo = passo(1600)
   assert.ok(Math.abs(mezzo[1] - .5) < .001)
-  assert.deepEqual(passo(4000), [1, 1, 1])
+  assert.deepEqual(passo(4000), [1, 1, undefined])
+  assert.equal(osservato, arriva)
+  vista(false)
+  assert.ok(!classi.has('a-casa'))
+  vista(true)
+  assert.ok(classi.has('a-casa'))
+  assert.equal(osservato, null)
   assert.deepEqual(passo(1600), mezzo)
+  riduci()
+  assert.equal(classi.size, 0)
 })
 
 test('le pagine statiche caricano solo statistiche e script locali', async () => {
@@ -268,7 +288,7 @@ function elemento(value = '', name = '') {
     addEventListener(tipo, fn) { (ascolti[tipo] ??= []).push(fn) },
     removeEventListener(tipo, fn) { ascolti[tipo] = (ascolti[tipo] ?? []).filter(f => f !== fn) },
     emetti(tipo) { for (const fn of ascolti[tipo] ?? []) fn({ preventDefault() {} }) },
-    setAttribute() {}, classList: { toggle() {}, add() {} }, style: { setProperty() {} }, add() {},
+    setAttribute() {}, removeAttribute() {}, classList: { toggle() {}, add() {} }, style: { setProperty() {} }, add() {},
   }
 }
 
@@ -292,15 +312,60 @@ async function pagina(pageFile, nodi, extra = {}) {
 }
 
 async function scontrino(pageFile = 'Carburo/index.html', sessionStorage) {
-  const campi = Object.fromEntries(['litri', 'euro', 'km', 'dichiarato'].map(nome => [nome, elemento()]))
+  const campi = Object.fromEntries(['litri', 'euro', 'km', 'dichiarato'].map(nome => [nome, elemento('', nome)]))
   const nodi = { scontrino: Object.assign(elemento(), { elements: campi, querySelectorAll: () => Object.values(campi) }) }
+  let stampe = 0, riduci
+  const classi = new Set()
+  nodi.scontrino.classList.add = nome => { classi.add(nome); if (nome === 'stampato') stampe++ }
+  nodi.scontrino.classList.remove = nome => classi.delete(nome)
   for (const id of ['km', 'nota', 'l100', 'kml', 'litro', 'eurkm', 'dichiarato', 'avviso']) nodi['esempio-' + id] = elemento()
-  await pagina(pageFile, nodi, { sessionStorage })
-  return { campi, testo: id => nodi['esempio-' + id].textContent, nascosto: id => nodi['esempio-' + id].hidden, scrivi(valori) {
+  await pagina(pageFile, nodi, { sessionStorage, matchMedia: () => ({
+    matches: false, addEventListener(tipo, fn) { if (tipo === 'change') riduci = fn },
+  }) })
+  const volte = () => stampe
+  return { campi, volte, classi, riduci: () => riduci(), testo: id => nodi['esempio-' + id].textContent, nascosto: id => nodi['esempio-' + id].hidden, scrivi(valori) {
     for (const nome of Object.keys(campi)) campi[nome].value = valori[nome] ?? ''
     nodi.scontrino.emetti('input')
   } }
 }
+
+test('la stampa richiede il primo conto completo, mai un esempio, una correzione o il ripristino', async () => {
+  const { volte, scrivi, testo, classi, riduci } = await scontrino()
+  const pieno = { litri: '42', euro: '80,22', km: '630' }
+  for (const euro of ['', '0', 'abc']) scrivi({ ...pieno, euro })
+  scrivi({ ...pieno, km: '63' })
+  assert.equal(volte(), 0)
+  scrivi(pieno)
+  assert.equal(volte(), 1)
+  assert.match(testo('nota'), /12,73 €/)
+  riduci()
+  assert.ok(!classi.has('stampato'))
+  scrivi({ ...pieno, km: '' })
+  scrivi({ ...pieno, km: '650' })
+  assert.match(testo('nota'), /12,34 €/)
+  assert.equal(volte(), 1)
+  const guida = await scontrino('Carburo/guide/consumo-auto/index.html', { getItem: () => JSON.stringify(pieno) })
+  guida.scrivi({ ...pieno, km: '640' })
+  assert.equal(guida.volte(), 0)
+})
+
+test('solo all’uscita si segnala il campo impossibile, correggendolo si toglie subito il segnale', async () => {
+  const ascolti = {}
+  runInNewContext(await readFile(join(root, 'Carburo/assets/numeri.js'), 'utf8'), {
+    document: { addEventListener(tipo, fn) { ascolti[tipo] = fn } },
+  })
+  for (const [name, value, errore] of [['km', '1.000', false], ['extra', '', false], ['persone', '2,5', true],
+    ['prezzo', '0', true], ['litri', 'abc', true], ['consumo-gpl', '40', false], ['dichiarato', '1,9', true]]) {
+    const target = { name, value, matches: () => true, setAttribute(k, v) { this[k] = v }, removeAttribute(k) { delete this[k] } }
+    ascolti.input({ target })
+    assert.notEqual(target['aria-invalid'], 'true')
+    ascolti.focusout({ target })
+    assert.equal(target['aria-invalid'] === 'true', errore, name)
+    target.value = '5'
+    ascolti.input({ target })
+    assert.notEqual(target['aria-invalid'], 'true')
+  }
+})
 
 test('lo scontrino parte dall’esempio, dichiarato come tale, e lo lascia al primo numero', async () => {
   const { campi, testo, nascosto, scrivi } = await scontrino()

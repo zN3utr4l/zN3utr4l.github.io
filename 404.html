@@ -12,11 +12,13 @@
 body { min-height: 100vh; margin: 0; background: #111513; color: #f4ecda; font: 1rem/1.45 system-ui, sans-serif; }
 main { padding: clamp(2.5rem, 8vw, 6rem) max(clamp(1rem, 5vw, 4rem), (100% - 74rem) / 2); }
 section + section { margin-top: 3.5rem; }
-h1 { margin: 0; font: 800 clamp(2.4rem, 7vw, 5rem)/.95 system-ui, sans-serif; letter-spacing: -.035em; }
+h1 { margin: 0; font: 800 clamp(2.4rem, 7vw, 5rem)/.95 system-ui, sans-serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
 p { max-width: 38ch; margin: 1rem 0 0; color: #e0d4bc; font-size: clamp(1rem, 2vw, 1.2rem); }
 ul { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-weight: 600; text-underline-offset: .2em; }
+.primary { padding: .75rem 1.5rem; border-radius: 2rem; background: #e8ad67; color: #111513; text-decoration: none; }
+.primary:hover { background: #f4ecda; }
+a:focus-visible { outline: 3px solid #f4ecda; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -25,7 +27,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 <h1>Pagina non trovata</h1>
 <p>L’indirizzo che hai aperto non esiste o è stato spostato.</p>
 <ul>
-<li><a href="/">Pagina iniziale</a></li>
+<li><a href="/">Tutte le mie app</a></li>
 <li><a href="/portfolio/it/">Portfolio</a></li>
 <li><a href="/PumpLog/">PumpLog</a></li>
 <li><a href="/Carburo/">Carburo</a></li>
@@ -42,5 +44,28 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </ul>
 </section>
 </main>
+<script>
+  const [, site, locale] = location.pathname.split('/')
+  const portfolio = site === 'portfolio'
+  const english = portfolio && locale !== 'it'
+  const [it, en] = document.querySelectorAll('section')
+  const section = english ? en : it
+  const home = it.querySelector('a')
+  const app = [...it.querySelectorAll('a')].find(a => a.pathname === '/' + site + '/')
+  const back = portfolio ? section.querySelector('a[href^="/portfolio/"]') : app
+  if (english) {
+    document.documentElement.lang = 'en'
+    home.textContent = 'All my apps'
+    back.textContent = 'Back to portfolio'
+  } else if (back) {
+    back.textContent = portfolio ? 'Torna al portfolio' : 'Torna a ' + back.textContent
+  }
+  const first = back || home
+  const second = back ? home : it.querySelector('a[href="/portfolio/it/"]')
+  first.className = 'primary'
+  section.querySelector('ul').replaceChildren(first.parentElement, second.parentElement)
+  document.querySelector('main').replaceChildren(section)
+  document.title = section.querySelector('h1').textContent
+</script>
 </body>
 </html>
