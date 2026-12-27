@@ -83,6 +83,7 @@ header p { max-width: 34ch; color: #e0d4bc; font-size: clamp(1rem, 2vw, 1.2rem);
 .carburo { --accent: #00443f; }
 .pump { --accent: #8a381d; }
 .cattedra { --accent: #223f73; }
+.gitopen { --accent: #15573f; }
 .portfolio { --accent: #52374b; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .project:focus-visible { outline-offset: -5px; }
@@ -154,8 +155,8 @@ footer a, footer button { color: inherit; text-underline-offset: .2em; }
   <header>
     <h1>Giuseppe<br>Chirico</h1>
     <div class="who">
-      <p>Sviluppo app per Android e per il web, dedicate all’auto, alla palestra e alla scuola. Di lavoro scrivo software, a Bologna.</p>
-      <p><a href="/portfolio/it/#brief">Chi sono</a> <a href="/portfolio/#brief" lang="en" hreflang="en">About me, in English</a></p>
+      <p>Sviluppo app per Android e per il web, dedicate all’auto, alla palestra e alla scuola. Sono uno sviluppatore full-stack, di base a Bologna. Ti serve un’app?</p>
+      <p><a href="#scrivimi">Scrivimi</a> <a href="/portfolio/it/#brief">Portfolio e CV</a> <a href="/portfolio/#brief" lang="en" hreflang="en">Portfolio in English</a></p>
     </div>
   </header>
   <main>
@@ -249,6 +250,30 @@ footer a, footer button { color: inherit; text-underline-offset: .2em; }
           <path d="M108 59v9" stroke="#f0be65" stroke-width="2"/>
         </svg>
       </a>
+      <a class="project gitopen" href="GitOpen/">
+        <h2>GitOpen</h2>
+        <p>Client Git per Windows e Linux, open source. Lo mantengo con altri.</p>
+        <svg class="art" viewBox="0 0 240 106" width="240" height="106" aria-hidden="true">
+          <ellipse cx="120" cy="98" rx="96" ry="5" fill="#c9c2ad"/>
+          <g fill="none" stroke-width="7" stroke-linecap="round">
+            <path d="M58 62C82 62 80 24 104 24h38c24 0 22 38 46 38" stroke="#3465ba"/>
+            <path d="M94 62c22 0 18 24 40 24h12c22 0 20-24 42-24" stroke="#d0602f"/>
+            <path d="M18 62h204" stroke="#1d7a58"/>
+          </g>
+          <g fill="#f3ecda" stroke-width="5">
+            <path d="M30 53a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm28 0a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm36 0a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z" stroke="#1d7a58"/>
+            <path d="M108 15a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm32 0a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z" stroke="#3465ba"/>
+            <path d="M140 77a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z" stroke="#d0602f"/>
+          </g>
+          <circle cx="192" cy="62" r="14" fill="#1d7a58"/>
+          <path d="m186 62 4.5 4.5 8-9" fill="none" stroke="#f3ecda" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#f3bd72">
+            <circle class="lights" style="--bank:0" cx="58" cy="62" r="4"/>
+            <circle class="lights" style="--bank:1" cx="108" cy="24" r="4"/>
+            <circle class="lights" style="--bank:2" cx="140" cy="24" r="4"/>
+          </g>
+        </svg>
+      </a>
       <a class="project portfolio" href="/portfolio/it/">
         <h2>Portfolio</h2>
         <p>Chi sono, i lavori che ho fatto e come contattarmi.</p>
@@ -287,8 +312,8 @@ footer a, footer button { color: inherit; text-underline-offset: .2em; }
         </ul>
       </nav>
   </main>
-  <footer>
-    <p>Un'app da costruire o un posto da coprire? <strong>Bastano due righe.</strong></p>
+  <footer id="scrivimi">
+    <p>Vuoi realizzare un’app o cerchi uno sviluppatore? <strong>Dimmi che cosa ti serve e per quando.</strong></p>
     <a class="email" href="mailto:giuseppe.chirico.gc1@gmail.com">giuseppe.chirico.gc1<wbr>@gmail.com</a>
     <div class="actions">
       <a href="mailto:giuseppe.chirico.gc1@gmail.com">Scrivimi
