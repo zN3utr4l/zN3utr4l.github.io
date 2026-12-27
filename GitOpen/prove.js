@@ -16,6 +16,17 @@ const say = (el, text) => { if (el.textContent !== text) el.textContent = text }
 const undoKey = e => e.key.toLowerCase() === 'z' && !e.shiftKey && (e.ctrlKey || e.metaKey)
 const reveal = el => el.scrollIntoView({ block: 'nearest', behavior: 'instant' })
 
+/* Preserve the spaces and newlines for Copy, and wrap only between arguments. */
+function command(code, text) {
+  code.replaceChildren(...text.split(/(\s+)/).map(part => {
+    if (!part || /^\s/.test(part)) return part
+    const word = document.createElement('span')
+    word.textContent = part
+    return word
+  }))
+}
+for (const code of document.querySelectorAll('.install .cmd code')) command(code, code.textContent)
+
 function wait(ms, signal) {
   if (signal.aborted) return Promise.resolve(false)
   return new Promise(done => {
@@ -48,7 +59,6 @@ function animate(ms, signal, draw) {
   const history = $('.history', box)
   const tether = $('.tether path', root), says = $('.hero [data-says]')
   const FROM = 'feature/wind-rose', TO = 'main'
-  const YOUR_TURN = says.textContent
   const trial = new BranchDemo()
   const renderConflict = setupConflict(trial, showResult)
   const solve = $('[data-solve]', toast), undo = $('[data-undo]', toast)
@@ -59,7 +69,7 @@ function animate(ms, signal, draw) {
       said: 'The dashed line is the merge that would be made. Nothing has changed yet.' },
     rebase: { title: 'Move on top of main', what: 'Rewrites 3 commits, none pushed yet', expect: '1 conflict expected in src/units.ts', go: 'Rebase', ghosts: ['b', 'c', 'f'], rows: moved,
       cmd: `git rebase ${TO}`,
-      said: 'The dashed stops are your 3 commits, moved on top of main. One of them will need you. Nothing has changed yet.' },
+      said: 'The dashed stops preview your 3 commits on main. Expect one conflict.' },
   }
   let mode = 'merge', opened = null, lifted = null, playback = null, handoff = false
 
@@ -81,7 +91,7 @@ function animate(ms, signal, draw) {
     $('[data-count]', root).textContent = push
   }
 
-  function idle(message, motion = false) {
+  function idle(message = '', motion = false) {
     trial.reset()
     renderConflict()
     handoff = false
@@ -89,7 +99,7 @@ function animate(ms, signal, draw) {
     show(card, false)
     show(toast, false)
     foot(FROM, 1, '3 commits to push', 3)
-    if (message) say(says, message)
+    say(says, message)
     if (!lifted) graph.show(trial.rows, { sel: 'b' }, motion)
   }
 
@@ -103,7 +113,7 @@ function animate(ms, signal, draw) {
     $('[data-what]', card).textContent = how.what
     expect.textContent = how.expect
     expect.classList.toggle('warn', mode === 'rebase')
-    $('[data-cmd]', card).textContent = how.cmd
+    command($('[data-cmd]', card), how.cmd)
     $('[data-go]', card).textContent = how.go
     $(`[value=${mode}]`, card).checked = true
     show(card, true)
@@ -117,7 +127,7 @@ function animate(ms, signal, draw) {
     showResult(motion)
   }
   function showResult(motion = false) {
-    const stopped = trial.state === 'rebase', merge = trial.state === 'merge'
+    const stopped = trial.state === 'rebase', merge = trial.merged
     handoff = false
     close()
     show(card, false)
@@ -222,7 +232,7 @@ function animate(ms, signal, draw) {
     playback = null
     drop()
     handoff = trial.state !== 'idle' && history.contains(e?.target ?? null)
-    if (trial.state !== 'idle' && !handoff && !e?.target?.closest?.('#try :is(.card, .toast)')) idle(YOUR_TURN)
+    if (trial.state !== 'idle' && !handoff && !e?.target?.closest?.('#try :is(.card, .toast), [data-rebase]')) idle()
     else graph.show(graph.rows, graph.view)
   }
   for (const kind of gestures) document.addEventListener(kind, takeOver, { capture: true, passive: true })
@@ -258,7 +268,7 @@ function animate(ms, signal, draw) {
       root.classList.add('dragging')
       lift()
       // Leave main under the pointer until the drop, even after a rebase.
-      if (trial.state !== 'idle' || trial.kept.length) idle(YOUR_TURN)
+      if (trial.state !== 'idle' || trial.kept.length) idle()
     }
     if (!lifted) return
     const b = box.getBoundingClientRect()
@@ -294,12 +304,12 @@ function animate(ms, signal, draw) {
     if (trial.state !== 'idle' && !handoff) return
     const row = e.target.closest('.row')
     if (!row || !HISTORY.some(c => c.i === row.dataset.i)) {
-      if (handoff) idle(YOUR_TURN)
+      if (handoff) idle()
       return
     }
     const msg = $('.msg', row), hadFocus = document.activeElement === msg
     endDrag()
-    if (trial.state !== 'idle') idle(YOUR_TURN)
+    if (trial.state !== 'idle') idle()
     toggle(row.dataset.i)
     if (hadFocus) $('.msg', row).focus({ preventScroll: true })
   })
@@ -343,7 +353,7 @@ function animate(ms, signal, draw) {
     if (!await next(1500)) return
     confirm(true)
     if (!await next(2800)) return
-    idle(YOUR_TURN, true)
+    idle('', true)
   }
   if (!reduced.matches) {
     root.classList.add('auto')
@@ -412,6 +422,9 @@ function animate(ms, signal, draw) {
 function setupConflict(trial, showResult) {
   const root = $('#join'), net = $('.net', root), code = $('.result .code', root), knot = $('.knot', root)
   const order = $('[data-order]', root), next = $('[data-next]', root), says = $('[data-says]', root)
+  const rebase = $('[data-rebase]', root), first = $('.half .btn', root)
+  const title = $('#conflict-title'), intro = $('#conflict > p')
+  const prompt = title.textContent, example = intro.textContent
   const stacked = matchMedia('(max-width: 860px)')
 
   function wires() {
@@ -425,20 +438,25 @@ function setupConflict(trial, showResult) {
     }).join('')
   }
   function render() {
-    const { kept, finished } = trial
+    const { kept, finished, merged } = trial
+    say(title, merged ? 'A clean merge' : prompt)
+    say(intro, merged ? 'This merge had no conflicts. Rebasing the same three commits would stop here.' : example)
     for (const id of Object.keys(SIDES)) {
       const half = $(`[data-side=${id}]`, root), on = kept.includes(id), b = $('.btn', half)
       half.classList.toggle('on', on)
+      b.hidden = merged
       b.setAttribute('aria-pressed', on)
       b.textContent = on ? 'Kept' : 'Keep this'
     }
+    $('.result .head', root).hidden = code.hidden = next.hidden = merged
+    rebase.hidden = !merged
     code.innerHTML = resultHTML(kept)
     order.textContent = kept.length === 2 ? 'In your order' : kept.length ? `Only ${SIDES[kept[0]].n}` : 'Nothing chosen yet'
     knot.classList.toggle('set', kept.length > 0)
     knot.classList.toggle('end', finished)
     next.disabled = !kept.length
     next.textContent = finished ? 'Start again' : 'Continue the rebase'
-    say(says, finished ? 'Rebase finished, 3 commits moved' : kept.length ? 'Conflict 1 of 1, solved' : 'Conflict 1 of 1')
+    say(says, merged ? 'Merged into main' : finished ? 'Rebase finished, 3 commits moved' : kept.length ? 'Conflict 1 of 1, solved' : 'Conflict 1 of 1')
     wires()
   }
   root.addEventListener('click', e => {
@@ -449,9 +467,21 @@ function setupConflict(trial, showResult) {
     if (reopen) showResult()
     else render()
   })
+  function focusFirst() {
+    reveal(first.closest('.half'))
+    first.focus({ preventScroll: true })
+  }
+  rebase.addEventListener('click', () => {
+    if (!trial.merged) return
+    trial.confirm('rebase')
+    showResult()
+    focusFirst()
+  })
   next.addEventListener('click', () => {
+    const restart = trial.finished
     trial.continue()
     showResult()
+    if (restart) focusFirst()
   })
   new ResizeObserver(wires).observe(root)
   return render
@@ -484,7 +514,7 @@ function setupConflict(trial, showResult) {
     FILM.forEach((l, k) => { film[k].classList.toggle('add', isNew(l, n)); film[k].dataset.s = isNew(l, n) ? '+' : ' ' })
     $('[data-name]', about).textContent = VERSIONS[n].m
     $('[data-who]', about).innerHTML = whoHTML(n)
-    $('[data-cmd]', about).textContent = restore(n)
+    command($('[data-cmd]', about), restore(n))
     cursor.setAttribute('aria-valuenow', n + 1)
     cursor.setAttribute('aria-valuetext', `Version ${n + 1} of ${VERSIONS.length}, ${VERSIONS[n].t}: ${VERSIONS[n].m}`)
   }

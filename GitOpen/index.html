@@ -91,6 +91,7 @@
     </div>
   </div>
 
+  <p class="invite js-only">Try this sample repository. Click <span>feature/wind-rose</span>, or drag it onto main.</p>
   <div class="window" id="try" role="group" aria-label="GitOpen, a working model of its History screen">
     <div class="bar" aria-hidden="true"><svg class="mark"><use href="#mark"/></svg><b>meridian</b><span class="path">D:\work\meridian</span><span class="search"><svg><use href="#find"/></svg>Search 1,284 commits</span><span class="pull"><svg><use href="#down"/></svg>Pull</span><span class="push"><svg><use href="#up"/></svg>Push <span data-count>3</span></span><span class="frame"><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg><svg viewBox="0 0 10 10"><path d="M1 1h8v8H1z"/></svg><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8"/></svg></span></div>
     <div class="rail" aria-hidden="true"><span class="on"><svg><use href="#mark"/></svg></span><span><svg><use href="#edit"/></svg><em>7</em></span><span><svg><use href="#pull"/></svg><em>2</em></span><span><svg><use href="#box"/></svg><em>2</em></span><span><svg><use href="#clock"/></svg></span><span class="end"><svg><use href="#gear"/></svg></span></div>
@@ -115,12 +116,12 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <div class="foot" aria-hidden="true"><b data-branch>feature/wind-rose</b><span data-pending>3 commits to push</span><span class="saved">Last fetch 2 min ago</span></div>
   </div>
   <noscript><p class="says">With JavaScript off this is a still picture. Everything else on the page reads the same.</p></noscript>
-  <p class="says js-only" aria-live="polite" data-says>Try this sample repository. Click feature/wind-rose, or drag it onto main.</p>
+  <p class="says js-only" aria-live="polite" data-says></p>
 </section>
 
 <section class="conflict" id="conflict" aria-labelledby="conflict-title">
   <h2 id="conflict-title">Keep one side, or both</h2>
-  <p>The rebase stopped because two people added a line in the same place. To keep both, choose them in the order you want.</p>
+  <p>In this example, a rebase stops where two people added a line in the same place. To keep both, choose them in the order you want.</p>
   <div class="join" id="join">
     <svg class="net" aria-hidden="true"></svg>
     <div class="half on" data-side="mine" style="--c:var(--l1)"><div class="head"><span class="sign" style="--c:var(--l1)" data-b="feature/wind-rose">feature/wind-rose</span><span>Nora, 5 h ago</span><button type="button" class="btn js-only" aria-pressed="true">Kept</button></div><div class="code"><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-s="+">export const toKnots = v => v * 1.94</div></div></div>
@@ -129,7 +130,7 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
       <i class="knot" aria-hidden="true"></i>
       <div class="head"><h3>src/units.ts</h3><span data-order>In your order</span></div>
       <div class="code"><div class="l" data-s=" ">import type { Unit } from './types'</div><div class="l" data-s=" ">export const CALM = 0.5</div><div class="l add" data-from="mine" data-s="+">export const toKnots = v => v * 1.94</div><div class="l add" data-from="main" data-s="+">export const toKmh = v => v * 3.6</div></div>
-      <div class="do"><span aria-live="polite" data-says>Conflict 1 of 1, solved</span><button type="button" class="btn main js-only" data-next>Continue the rebase</button></div>
+      <div class="do"><span aria-live="polite" data-says>Conflict 1 of 1, solved</span><button type="button" class="btn main js-only" data-next>Continue the rebase</button><button type="button" class="btn main" data-rebase hidden>Try the rebase</button></div>
     </div>
   </div>
 </section>
@@ -198,7 +199,7 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <h3>On Windows</h3>
     <p>You need Windows 10 or 11 (64‑bit) and <a href="https://git-scm.com/downloads/win">Git for Windows</a>.</p>
     <ol>
-      <li>Open <span class="file">GitOpen-Setup-1.17.0.exe</span>.</li>
+      <li><a href="#verify">Check the file</a> (optional), then open <span class="file">GitOpen-Setup-1.17.0.exe</span>.</li>
       <li>When you read “Windows protected your PC”, press <strong>More info</strong>.</li>
       <li>Check the file name, then press <strong>Run anyway</strong>.</li>
     </ol>
@@ -219,15 +220,16 @@ git merge feature/wind-rose</code><button type="button" data-copy aria-label="Co
     <div class="cmd"><code>sudo apt install ./gitopen_1.17.0_amd64.deb</code><button type="button" data-copy aria-label="Copy the install command"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
     <p>It installs Git too if it is missing, and adds GitOpen to your applications and a <span class="file">gitopen</span> command.</p>
   </div>
-  <div class="verify">
+  <div class="verify" id="verify">
     <h3>How to check the file</h3>
     <p>GitHub builds GitOpen from the public source. The <a href="https://github.com/samuu98/GitOpen/releases/latest">release page</a> lists the SHA-256 checksum. You can also verify the installer with GitHub’s own command-line tool. This step is optional.</p>
     <div class="cmd"><code>gh attestation verify GitOpen-Setup-1.17.0.exe --repo samuu98/GitOpen</code><button type="button" data-copy aria-label="Copy the verification command"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
   </div>
   <div>
     <h3>How to remove it</h3>
-    <p>On Windows, open Settings, then Apps. Select GitOpen and choose Uninstall. Your repositories stay untouched. Settings remain in <span class="file">%APPDATA%\GitOpen</span> until you delete that folder.</p>
+    <p>On Windows, open Settings, then Apps. Select GitOpen and choose Uninstall. Settings remain in <span class="file">%APPDATA%\GitOpen</span> until you delete that folder.</p>
     <p>On Debian and Ubuntu, run <code>sudo apt remove gitopen</code>.</p>
+    <p>Removing GitOpen leaves your repositories untouched, including the restore points stored inside each one.</p>
   </div>
   <div>
     <h3>What it sends</h3>

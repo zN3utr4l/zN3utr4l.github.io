@@ -144,6 +144,33 @@ test('si può risolvere anche partendo dal conflitto', () => {
   assert.ok(!trial.finished)
 })
 
+test('un merge pulito resta tale finché si sceglie esplicitamente il rebase', () => {
+  const trial = new BranchDemo()
+  assert.equal(trial.merged, false)
+  trial.state = 'preview'
+  assert.equal(trial.merged, false)
+  trial.confirm('merge')
+  trial.keep('mine')
+  trial.continue()
+  assert.deepEqual(trial.rows, merged(true))
+  assert.deepEqual(trial.kept, [])
+  assert.ok(trial.merged)
+  trial.confirm('rebase')
+  assert.equal(trial.merged, false)
+  assert.deepEqual(trial.rows, moved(true))
+  trial.keep('main')
+  trial.continue()
+  assert.ok(trial.finished)
+  assert.equal(trial.merged, false)
+  trial.reset()
+  assert.deepEqual(trial.rows, HISTORY)
+  trial.confirm('merge')
+  trial.reset()
+  assert.equal(trial.merged, false)
+  trial.keep('mine')
+  assert.deepEqual(trial.kept, ['mine'])
+})
+
 test('Play riparte dalla prima versione anche dopo uno stop', async () => {
   const seen = []
   const put = n => seen.push(n)

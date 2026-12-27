@@ -85,6 +85,7 @@ export class BranchDemo {
     this.kept = []
   }
   keep(id) {
+    if (this.merged) return
     if (this.finished) this.state = 'rebase'
     this.kept = this.kept.includes(id) ? this.kept.filter(k => k !== id) : [...this.kept, id]
   }
@@ -92,9 +93,10 @@ export class BranchDemo {
     if (this.finished) this.confirm('rebase')
     else if (this.kept.length) this.state = 'finished'
   }
+  get merged() { return this.state === 'merge' }
   get finished() { return this.state === 'finished' }
   get rows() {
-    if (this.state === 'merge') return merged(true)
+    if (this.merged) return merged(true)
     if (this.state === 'rebase' || this.finished) return moved(true, this.finished)
     return HISTORY
   }
