@@ -1,5 +1,5 @@
 /* Aspetto «Anatomia», lo stesso dell’app: grafite di base, chiaro se lo chiede il sistema.
-   Arancio = muscolo al lavoro e azione, oro = solo record, colori dei dischi = solo dischi. */
+   Arancio = muscolo al lavoro e azione, oro = record e miglioramenti, colori dei dischi = solo dischi. */
 @font-face {
   font-family: Archivo;
   src: url("assets/archivo.woff2") format("woff2");
@@ -117,6 +117,8 @@ p { max-width: 66ch; text-wrap: pretty; }
 .button.outline, .store-nav { background: var(--surface-2); color: var(--text); }
 .button.outline:hover, .store-nav:hover { background: var(--surface-3); }
 .store-nav { font-size: .95rem; font-weight: 600; }
+.store-nav.accesa { background: var(--accent); color: var(--accent-ink); }
+.landing :is(.button, .store-nav) { transition-property: scale; }
 .badge-link { display: inline-block; border-radius: 8px; transition: scale .15s var(--ease), translate .15s var(--ease); }
 /* Il file ufficiale ha un margine trasparente sopra e sotto: qui si compensa. */
 .badge-link img { width: 196px; height: auto; margin-block: -8px; }
@@ -168,6 +170,9 @@ p { max-width: 66ch; text-wrap: pretty; }
 .palco { grid-area: palco; height: 148px; margin: .5rem -16px 0; padding-block: 8px; overflow: clip; background: var(--bg); }
 .escono { pointer-events: none; }
 .palco svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .palco svg { transform: var(--inclinazione, none); transition: transform .18s ease-out; }
+}
 /* Classi semplici: valgono anche nella copia del disegno in fondo alla pagina. */
 #carico text, .closing-carico text, .carico-disegno text, .scena .disco text, .rastrelliera text { font-family: var(--number); font-weight: 760; }
 .palco :is(.disco, .piastra) { cursor: pointer; }
@@ -213,9 +218,12 @@ p { max-width: 66ch; text-wrap: pretty; }
 .anello { position: absolute; top: calc(50% - 16px); left: -5px; width: 32px; height: 32px; border: 2px solid var(--record); border-radius: 50%; opacity: 0; pointer-events: none; }
 
 /* Il corpo */
-.m { fill: var(--riposo, transparent); }
-.secondario { fill: var(--aiuta, transparent); }
-.primario { fill: var(--lavora, transparent); }
+.m { fill: var(--fine, var(--riposo, transparent)); }
+.secondario { fill: var(--fine, var(--aiuta, transparent)); }
+.primario { fill: var(--fine, var(--lavora, transparent)); }
+.m-quadriceps { --fine: var(--migliorato); }
+.m-abs, .m-obliques { --fine: var(--allenato); }
+.m-lower-back, .m-gluteal, .m-hamstring, .m-calves, .m-left-soleus, .m-right-soleus { --fine: var(--supporto); }
 .corpo-base { --riposo: var(--muscle-rest); --aiuta: var(--muscle-rest); --lavora: var(--muscle-rest); }
 .corpo-colore { --riposo: var(--muscle-rest); --aiuta: var(--muscle-secondary); --lavora: var(--accent); }
 .corpo-fibre { --lavora: url(#fibre); }
@@ -286,7 +294,7 @@ p { max-width: 66ch; text-wrap: pretty; }
 .schermata { scroll-snap-align: start; min-width: 0; }
 .ingrandisci { display: block; width: 100%; padding: 0; border: 0; border-radius: 22px; background: none; cursor: zoom-in; }
 .ingrandisci:disabled { cursor: default; }
-.schermata :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 486 / 990; object-fit: cover; border: 1px solid var(--line); border-radius: 22px; background: var(--surface-2); }
+.schermata :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 486 / 1080; object-fit: cover; border: 1px solid var(--line); border-radius: 22px; background: var(--surface-2); }
 .screen { display: block; border-radius: 22px; background: #101214; }
 .schermata h3 { margin-top: 1rem; }
 .schermata figcaption p { margin-top: .3rem; color: var(--muted); font-size: .95rem; }
@@ -395,12 +403,26 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .closing-peso { white-space: nowrap; }
 .closing p { margin-top: 1rem; color: var(--muted); font-size: 1.0625rem; }
 .closing-actions { margin-top: 1.5rem; }
+.riepilogo { max-width: 28rem; margin-top: 1.5rem; }
+.riepilogo svg { display: block; width: 13rem; max-width: 100%; margin: 0 auto 1rem; }
+.riepilogo .corpo-base {
+  --migliorato: var(--record); --allenato: var(--accent); --supporto: var(--muscle-secondary);
+  --lavora: var(--migliorato); --aiuta: var(--supporto);
+}
+.riepilogo .senza-aumento .corpo-base { --lavora: var(--allenato); }
+@media (prefers-color-scheme: light) {
+  .riepilogo .corpo-base { --migliorato: #e0a106; }
+}
+.confronto > div { display: flex; justify-content: space-between; gap: .5rem; padding-block: .5rem; border-top: 1px solid var(--line); }
+.confronto strong { display: block; padding-bottom: .5rem; }
+.confronto span { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.confronto b { color: var(--text); }
 .install-bar {
   position: fixed; inset: auto 8px calc(8px + env(safe-area-inset-bottom)); z-index: 15; display: none; align-items: center; gap: .75rem;
   padding: .5rem; border-radius: 22px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--edge);
-  translate: 0 .75rem; opacity: 0; visibility: hidden; transition: translate .2s var(--ease), opacity .2s var(--ease), visibility 0s .2s;
+  translate: 0 .75rem; visibility: hidden; transition: translate .2s var(--ease);
 }
-.install-bar.on { translate: 0; opacity: 1; visibility: visible; transition-delay: 0s; }
+.install-bar.on { translate: 0; visibility: visible; }
 .install-bar img { border-radius: 10px; }
 .install-bar p { flex: 1; color: var(--muted); font-size: .8125rem; line-height: 1.25; }
 .install-bar b { display: block; color: var(--text); font-size: 1rem; }
@@ -432,6 +454,8 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .fields input:focus-visible { outline-offset: 1px; }
 .fields input:disabled { opacity: .65; }
 .fields input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.fields small { display: block; margin-top: .4rem; color: var(--muted); font-size: .875rem; line-height: 1.35; }
+.fields input[aria-invalid="true"] + small { color: var(--danger); }
 .scelta { display: flex; gap: 4px; margin-top: 1rem; padding: 4px; border-radius: 14px; background: var(--bg); }
 .scelta button { flex: 1; min-height: 48px; padding: 0 .5rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 .scelta button:hover:not(:disabled):not([aria-pressed="true"]) { color: var(--text); }
@@ -527,12 +551,12 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 .legal article > .callout { margin-block: 1.5rem; }
 
 /* Quello che sta sotto la prima schermata si disegna quando ci si avvicina; le altezze sono quelle vere, così le ancore non saltano. */
-.andamento, #schermate, .oltre, .strumenti, .storie, .closing { content-visibility: auto; contain-intrinsic-size: auto var(--alta); }
-.andamento { --alta: 640px; } #schermate { --alta: 665px; } .oltre { --alta: 1210px; } .strumenti { --alta: 1090px; } .storie { --alta: 1085px; } .closing { --alta: 550px; }
+.andamento, #schermate, .oltre, .strumenti { content-visibility: auto; contain-intrinsic-size: auto var(--alta); }
+.andamento { --alta: 640px; } #schermate { --alta: 665px; } .oltre { --alta: 1210px; } .strumenti { --alta: 1090px; }
 @media (min-width: 720px) {
-  .andamento { --alta: 757px; } #schermate { --alta: 686px; } .oltre { --alta: 751px; } .strumenti { --alta: 660px; } .storie { --alta: 780px; } .closing { --alta: 870px; }
+  .andamento { --alta: 757px; } #schermate { --alta: 686px; } .oltre { --alta: 751px; } .strumenti { --alta: 660px; }
 }
-@media print { .andamento, #schermate, .oltre, .strumenti, .storie, .closing { content-visibility: visible; } }
+@media print { .andamento, #schermate, .oltre, .strumenti { content-visibility: visible; } }
 
 /* I documenti di Promo Studio in /social/ usano questo foglio con la loro testata. */
 .nav.shell { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(1240px, calc(100% - 32px)); min-height: 68px; margin-inline: auto; border-bottom: 1px solid var(--line); }
@@ -561,6 +585,8 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
   .curva-scala { display: none; }
 }
 @media (max-width: 379px) {
+  .install-bar { gap: .5rem; }
+  .install-bar .button { padding-inline: .875rem; }
   /* Con quattro voci la prima cede il posto: «L’app» si raggiunge scorrendo. */
   .mast nav a:first-child:nth-last-child(4) { display: none; }
   .hero-actions { flex-direction: column; align-items: flex-start; }
@@ -592,6 +618,9 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
   .footer-inner > :is(.credit, .footer-end) { grid-column: 1 / -1; }
 }
 @media (min-width: 960px) {
+  .closing-inner { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto 1fr; column-gap: 3rem; }
+  .closing h2 { align-self: end; }
+  .riepilogo { grid-area: 1 / 2 / 4; width: 100%; margin: auto; }
   .muscoli { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 4rem; }
   .library { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 5rem; }
   .oltre { gap: 2.5rem; }
@@ -636,6 +665,12 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 
 /* Il movimento segue un cambiamento: il muscolo si riempie, la curva si disegna una volta. */
 @media (prefers-reduced-motion: no-preference) {
+  .confronto.si-muove > div { animation: sale .32s var(--ease) calc(var(--i) * 60ms) backwards; }
+  .fields .verificato[aria-invalid="true"] { animation: scuoti .3s ease-in-out; }
+  @keyframes scuoti {
+    8.33%, 41.67%, 75% { transform: translateX(6px); }
+    25%, 58.33%, 91.67% { transform: translateX(-6px); }
+  }
   :root { scroll-behavior: smooth; }
   /* La barra si carica una volta all’apertura della pagina. */
   .palco:not(.mosso) :is(.disco, .fermo) { animation: dalla-punta .26s var(--ease) both .24s; }

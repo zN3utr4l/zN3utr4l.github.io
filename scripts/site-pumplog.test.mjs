@@ -444,6 +444,25 @@ test('I record contano tutte le serie precedenti e la stima si ferma a 12 ripeti
   assert.deepEqual(dati(record('bil', 102.5, 6, [{ kg: 102.5, rip: 6 }])), [])
 })
 
+test('La chiusura confronta la serie registrata con la prima della volta scorsa', () => {
+  const { confronto, ESERCIZI, serie } = prova()
+  for (const [tipo, e] of Object.entries(ESERCIZI)) {
+    const [kg, rip] = e.scorsa[0]
+    const predefinita = confronto(tipo, [])
+    assert.equal(predefinita.prima, serie(tipo, kg, rip))
+    assert.equal(predefinita.ora, serie(tipo, e.kg, e.rip))
+    for (const [peso, n, migliora] of [[kg, rip, false], [kg, rip + 1, true], [kg - 1, rip + 2, false], [kg + 1, rip - 1, true], [0, rip, false]]) {
+      const esito = confronto(tipo, [{ kg: peso, rip: n }])
+      assert.equal(esito.ora, serie(tipo, peso, n))
+      assert.equal(esito.migliora, migliora)
+    }
+  }
+  const fatta = confronto('bil', [{ kg: 90, rip: 6 }, { kg: 102.5, rip: 8 }, { kg: 95, rip: 4 }])
+  assert.equal(fatta.ora, '102,5 × 8')
+  const { prima, ora } = confronto('bil', [])
+  assert.ok(landing.includes(`${ESERCIZI.bil.nome} <span>${prima} → <b>${ora}</b></span>`))
+})
+
 test('Senza JavaScript la landing mostra la serie disegnata, i muscoli e i dieci allenamenti', () => {
   const { ESERCIZI, disegna, perLato, descrivi, prossima, serie, rastrelliera } = prova()
   const { kg, rip } = ESERCIZI.bil
@@ -488,6 +507,23 @@ test('La landing dichiara l’app Android gratuita', () => {
   assert.equal(app.operatingSystem, 'Android')
   assert.ok(app.applicationCategory)
   assert.equal(app.offers.price, '0')
+})
+
+test('Ogni campo dei due strumenti descrive i propri limiti sotto il valore', () => {
+  for (const [pagina, limiti] of [
+    ['calcolo-massimale', { peso: ['0,01', '1000', 'kg'], ripetizioni: ['1', '10'] }],
+    ['timer-recupero', { durata: ['1', '3.600'] }]
+  ]) {
+    const html = read('PumpLog/strumenti/' + pagina + '/index.html')
+    for (const [id, valori] of Object.entries(limiti)) {
+      const campo = [...html.matchAll(/<input\b[^>]*>/g)].find(([tag]) => attributes(tag).id === id)[0]
+      const aiuto = attributes(campo)['aria-describedby']
+      assert.ok(aiuto, id)
+      const testo = html.split(campo)[1].match(new RegExp('^\\s*<small id="' + aiuto + '">([\\s\\S]*?)</small>'))?.[1]
+      const parole = testo?.replace(/<[^>]+>/g, ' ').match(/\d+(?:[.,]\d+)?|[a-z]+/gi)
+      for (const valore of valori) assert.ok(parole?.includes(valore), id + ' ' + valore)
+    }
+  }
 })
 
 test('La tabella dei carichi arrotonda come l’app, in chili e in libbre', () => {

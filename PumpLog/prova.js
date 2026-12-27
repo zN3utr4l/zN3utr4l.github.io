@@ -84,6 +84,13 @@ var Prova = (() => {
     return kg ? `+${it(kg)} × ${rip}` : `${rip} rip`
   }
 
+  // Come per la scheda, conta la serie più pesante, non l’eventuale aumento proposto.
+  function confronto(tipo, fatte) {
+    const e = ESERCIZI[tipo], [peso, n] = e.scorsa[0]
+    const { kg, rip } = fatte.reduce((a, b) => b.kg > a.kg ? b : a, fatte[0] ?? e)
+    return { kg, prima: serie(tipo, peso, n), ora: serie(tipo, kg, rip), migliora: kg > peso || (kg === peso && rip > n) }
+  }
+
   function suBarra(peso, dischi, vuota, unita) {
     if (peso < vuota) return `Meno della sola barra, che pesa ${vuota} ${unita}`
     return dischi.length ? dischi.map(it).join(' + ') + ' per lato' : `Solo la barra, ${vuota} ${unita}`
@@ -234,7 +241,7 @@ var Prova = (() => {
     if (escono.childElementCount) svg.append(escono)
   }
 
-  return { ESERCIZI, metti, fuori, scala, prossima, record, serie, descrivi, disegna, barra, monta, cambia, perLato, rastrelliera, it, tondo }
+  return { ESERCIZI, metti, fuori, scala, prossima, record, serie, confronto, descrivi, disegna, barra, monta, cambia, perLato, rastrelliera, it, tondo }
 })()
 
 if (typeof document !== 'undefined' && document.getElementById('prova')) {
@@ -339,13 +346,18 @@ if (typeof document !== 'undefined' && document.getElementById('prova')) {
         : 'Registra la serie: qui leggi da che peso riparti.'
     $('annuncio').textContent = serie ? `Serie ${s.fatte.length} registrata: ${Prova.serie(tipo, serie.kg, serie.rip)}.${serie.record.length ? ` Record: ${serie.record.join(' e ')}.` : ''} ${dopo ? `La prossima volta ${it(dopo.kg)} kg. ` : ''}${$('prossima-perche').textContent}` : ''
     // La chiusura segue il peso del visitatore anche dove la scheda non ha una regola (corpo libero).
-    const riparti = dopo ? dopo.kg : Math.max(0, ...s.fatte.map(f => f.kg))
-    if (!riparti) return
-    for (const b of document.querySelectorAll('[data-riparti]')) b.textContent = (tipo === 'cor' ? '+' : '') + it(riparti)
-    $('riparti-esercizio').textContent = ESERCIZI[tipo].nome
+    const e = ESERCIZI[tipo], { kg, prima, ora, migliora } = Prova.confronto(tipo, s.fatte)
+    const riparti = dopo?.kg ?? kg
+    for (const b of document.querySelectorAll('[data-riparti]')) b.textContent = (e.corpo && riparti ? '+' : '') + it(riparti)
+    $('riparti-esercizio').textContent = e.nome
+    $('serie-confronto').innerHTML = `${e.nome} <span>${prima} → <b>${ora}</b></span>`
+    const figura = document.querySelector('.riepilogo svg')
+    figura.classList.toggle('senza-aumento', !migliora)
+    figura.setAttribute('aria-label', `${migliora ? e.nomi[0] + ' e quadricipiti' : 'Quadricipiti'} migliorati in oro, gli altri muscoli allenati in arancione`)
   }
 
   function scegli(quale) {
+    palco.style.removeProperty('--inclinazione')
     tipo = quale
     s = stati[tipo] ??= nuovo(tipo)
     const e = ESERCIZI[tipo]
@@ -536,13 +548,21 @@ if (typeof document !== 'undefined' && document.getElementById('prova')) {
 
   /** Una classe accende i movimenti scritti nel foglio di stile. */
   const conClasse = el => () => { el.classList.add('si-muove'); return el.getAnimations({ subtree: true }) }
-  for (const el of document.querySelectorAll('.curva, .tool-link')) quandoSiVede(el, .4, conClasse(el))
+  for (const el of document.querySelectorAll('.curva, .tool-link, .confronto')) quandoSiVede(el, .4, conClasse(el))
   quandoSiVede($('schermate'), .25, conClasse($('schermate')))
   quandoSiVede($('corpi'), .35, accendi)
 
   // Il badge di Google Play si sporge di pochi pixel verso il puntatore, solo con mouse o trackpad.
   const badge = document.querySelector('.hero .badge-link')
   if (badge && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    // Misura il palco fermo, non il disegno che si inclina.
+    palco.addEventListener('pointermove', e => {
+      if (tipo !== 'bil' || e.pointerType !== 'mouse' || fermo.matches) return
+      const svg = palco.firstElementChild
+      const x = (e.clientX - palco.getBoundingClientRect().left) / svg.clientWidth
+      palco.style.setProperty('--inclinazione', `rotate(${Math.max(-3, Math.min(3, x * 6 - 3))}deg)`)
+    })
+    palco.addEventListener('pointerleave', () => palco.style.removeProperty('--inclinazione'))
     let r
     badge.addEventListener('pointerenter', () => { r = badge.getBoundingClientRect() })
     badge.addEventListener('pointermove', e => {

@@ -74,10 +74,14 @@
       <section class="tool-controls" aria-labelledby="serie"><h2 id="serie">La tua serie</h2>
         <div class="scelta" role="group" aria-label="Unità di misura"><button type="button" data-unita="kg" aria-pressed="true">Chili (kg)</button><button type="button" data-unita="lb" aria-pressed="false">Libbre (lb)</button></div>
         <div class="fields">
-          <label for="peso">Peso (<span data-sigla>kg</span>)<input id="peso" type="text" inputmode="decimal" autocomplete="off" value="60" required></label>
-          <label for="ripetizioni">Ripetizioni<input id="ripetizioni" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required aria-describedby="range"></label>
+          <div><label for="peso">Peso (<span data-sigla>kg</span>)</label>
+            <input id="peso" type="text" inputmode="decimal" autocomplete="off" value="60" required aria-describedby="peso-aiuto">
+            <small id="peso-aiuto">Da 0,01 a <span id="massimo">1000</span> <span data-sigla>kg</span>, fino a 2 decimali.</small></div>
+          <div><label for="ripetizioni">Ripetizioni</label>
+            <input id="ripetizioni" type="number" inputmode="numeric" min="1" max="10" step="1" value="5" required aria-describedby="range">
+            <small id="range">Da 1 a 10, solo numeri interi.</small></div>
         </div>
-        <p class="help" id="range">Usa il carico totale e da 1 a 10 ripetizioni complete.</p>
+        <p class="help">Usa il carico totale e da 1 a 10 ripetizioni complete.</p>
       </section>
       <div class="tool-result"><strong>Massimale stimato</strong><output class="readout" for="peso ripetizioni" aria-label="Massimale stimato"><span id="stima">70</span><small data-sigla>kg</small></output><p id="serie-letta" aria-live="polite">60 kg × 5 ripetizioni</p>
         <table class="percentuali" id="percentuali"><caption>Quanto caricare, per percentuale <span class="tocca">Tocca una riga per vedere la barra carica.</span> <span class="tipiche">Le ripetizioni sono valori tipici: dalla formula possono differire di una o due.</span></caption><thead><tr><th scope="col">Del massimale</th><th scope="col">Peso</th><th scope="col">Ripetizioni</th></tr></thead><tbody><tr><th scope="row"><span>95%</span><i style="--v:0.95"></i></th><td>67,5 kg</td><td>2</td></tr><tr><th scope="row"><span>90%</span><i style="--v:0.9"></i></th><td>62,5 kg</td><td>4</td></tr><tr><th scope="row"><span>85%</span><i style="--v:0.85"></i></th><td>60 kg</td><td>6</td></tr><tr class="scelto"><th scope="row"><span>80%</span><i style="--v:0.8"></i></th><td>55 kg</td><td>8</td></tr><tr><th scope="row"><span>75%</span><i style="--v:0.75"></i></th><td>52,5 kg</td><td>10</td></tr><tr><th scope="row"><span>70%</span><i style="--v:0.7"></i></th><td>50 kg</td><td>12</td></tr><tr><th scope="row"><span>65%</span><i style="--v:0.65"></i></th><td>45 kg</td><td>15<small>poco affidabile</small></td></tr><tr><th scope="row"><span>60%</span><i style="--v:0.6"></i></th><td>42,5 kg</td><td>18<small>poco affidabile</small></td></tr></tbody></table></div>
@@ -121,7 +125,7 @@
     }
   </script>
   <script>
-    let unita = 'kg'
+    let unita = 'kg', massimo = 1000
     const peso = document.getElementById('peso')
     const ripetizioni = document.getElementById('ripetizioni')
     const cifra = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 })
@@ -176,7 +180,6 @@
 
     function aggiornaStima() {
       const kg = leggiPeso()
-      const massimo = unita === 'lb' ? 2200 : 1000
       const reps = ripetizioni.valueAsNumber
       const pesoValido = kg > 0 && kg <= massimo
       const repsValide = Number.isInteger(reps) && reps >= 1 && reps <= 10
@@ -207,8 +210,12 @@
       scelta.addEventListener('click', () => {
         if (scelta.dataset.unita === unita) return
         unita = scelta.dataset.unita
+        massimo = unita === 'lb' ? 2200 : 1000
+        document.getElementById('massimo').textContent = massimo
+        const prima = peso.value
         const fattore = unita === 'lb' ? 2.2046226218 : 1 / 2.2046226218
         if (Number.isFinite(leggiPeso())) peso.value = String(Math.round(leggiPeso() * fattore * 10) / 10).replace('.', ',')
+        if (peso.value !== prima) peso.classList.remove('verificato')
         for (const altra of document.querySelectorAll('[data-unita]')) altra.setAttribute('aria-pressed', String(altra === scelta))
         for (const sigla of document.querySelectorAll('[data-sigla]')) sigla.textContent = unita
         aggiornaStima()
@@ -220,8 +227,10 @@
       percento = Number(pulsante.dataset.percento)
       mostraCarico()
     })
-    peso.addEventListener('input', aggiornaStima)
-    ripetizioni.addEventListener('input', aggiornaStima)
+    for (const campo of [peso, ripetizioni]) {
+      campo.addEventListener('input', () => { campo.classList.remove('verificato'); aggiornaStima() })
+      campo.addEventListener('blur', () => campo.classList.add('verificato'))
+    }
     window.addEventListener('pageshow', aggiornaStima)
     aggiornaStima()
   </script>
