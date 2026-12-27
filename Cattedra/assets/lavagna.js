@@ -45,13 +45,14 @@
   const sceltaMateria = document.getElementById('materia')
   const nomeMateria = document.getElementById('nome-materia')
   const finale = document.getElementById('apri-finale')
+  const notaMateria = document.getElementById('nota-materia')
   const nome = document.getElementById('nome-provincia')
   const preposizione = document.getElementById('preposizione')
   const cerchio = document.getElementById('cerchio')
   const lavagna = document.getElementById('lavagna')
   const italia = document.getElementById('italia')
   const vai = document.getElementById('vai-provincia')
-  const prima = { nome: nome.textContent, href: vai.href, lavagna: [...lavagna.children] }
+  const prima = { nome: nome.textContent, href: vai.href, vai: vai.textContent, lavagna: [...lavagna.children] }
 
   const giorno = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' })
   const orologio = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'long', day: 'numeric',
@@ -83,7 +84,7 @@
     const aperti = prossimi.filter(({ chiude, classe }) => chiude > adesso && (!gruppo || materia.get(classe) === gruppo)).sort((a, b) => a.chiude - b.chiude)
     const quanti = Math.max(aperti.length, voce.open - (prossimi.length - aperti.length))
     const senza = Number.isSafeInteger(voce.undated) && voce.undated >= 0 ? voce.undated : null
-    return { quanti, senza, righe: aperti.slice(0, 3) }
+    return { quanti, senza, righe: aperti }
   }
 
   // Fra elenchi diversi, una riga senza id può coprire una sola occorrenza simile.
@@ -105,7 +106,18 @@
         }
       }
     }
-    return unite.sort((a, b) => a.chiude - b.chiude).slice(0, 3)
+    return unite.sort((a, b) => a.chiude - b.chiude)
+  }
+
+  // Avvisi uguali in tutto ciò che si vede diventano una riga sola, con il loro conto.
+  function raggruppa(righe, quante) {
+    const gruppi = new Map()
+    for (const una of righe) {
+      const chiave = [una.sigla, Math.floor(una.chiude / 60e3), una.ore, una.luogo?.toLowerCase(), una.classe, una.parziale].join('|')
+      if (gruppi.has(chiave)) gruppi.get(chiave).ids.push(una.id)
+      else gruppi.set(chiave, { ...una, ids: [una.id] })
+    }
+    return [...gruppi.values()].slice(0, quante)
   }
   const uguali = ({ chiude, ore, luogo }) => [chiude, ore, luogo?.toLowerCase()].join('|')
 
@@ -118,9 +130,10 @@
       ? conti.reduce((somma, { posti }) => somma + posti.senza, 0) : null
     const note = conti.filter(({ sigla, posti }) => posti.quanti && opzione(sigla))
     const prime = note.sort((a, b) => b.posti.quanti - a.posti.quanti).slice(0, 5)
-    const prossima = note.filter(({ posti }) => posti.righe[0]?.id)
-      .sort((a, b) => a.posti.righe[0].chiude - b.posti.righe[0].chiude)[0]
-    return quanti || senza ? { quanti, senza, prime, prossima } : null
+    const prossime = conti.filter(({ sigla }) => opzione(sigla))
+      .flatMap(({ sigla, posti }) => posti.righe.filter(una => una.id).map(una => ({ ...una, sigla })))
+      .sort((a, b) => a.chiude - b.chiude)
+    return quanti || senza ? { quanti, senza, prime, prossime } : null
   }
 
   async function leggiFeed(file) {
@@ -183,9 +196,9 @@
   function caselle(ore, classe) {
     const gruppo = materia.get(classe)
     const intero = gruppo === 'infant' || classe === 'ADAA' ? 25 : gruppo === 'primary' || classe === 'ADEE' ? 24 : 18
-    const fila = elemento('span', ore ? 'caselle' : 'caselle ignote')
+    const fila = elemento('span', 'caselle')
     fila.setAttribute('aria-hidden', 'true')
-    for (let i = 0; i < Math.min(40, Math.max(intero, Math.ceil(ore ?? 0))); i++) {
+    for (let i = 0; i < Math.min(40, Math.max(intero, Math.ceil(ore))); i++) {
       const casella = elemento('i', ore > i ? 'piena' : '')
       casella.style.setProperty('--parte', Math.min(1, Math.max(0, ore - i)))
       fila.append(casella)
@@ -196,7 +209,7 @@
   const APP = 'https://cattedra.pages.dev'
   const UTM = '?utm_source=sito&utm_medium=provincia&utm_campaign=cattedra'
 
-  function riga({ chiude, ore, luogo, classe, id, parziale }, adesso, sigla) {
+  function riga({ chiude, ore, luogo, classe, id, ids, parziale }, adesso, sigla) {
     const quante = ore && `${ore.toLocaleString('it-IT')} ${ore === 1 ? 'ora' : 'ore'}`
     const cosa = quante && luogo ? `${quante} a ${luogo}`
       : quante ? `${quante}, comune non indicato`
@@ -208,21 +221,22 @@
       if (materia.has(classe)) etichetta.prepend(segno('subject-' + materia.get(classe)))
       dettagli.append(etichetta)
     }
+    if (ids.length > 1) dettagli.append(elemento('span', 'gemelli', `${ids.length} avvisi`))
     // La bacheca per materia può non riportare il dubbio segnalato nell'indice.
     const avverti = () => dettagli.append(elemento('span', 'verifica', 'Da verificare'))
     if (parziale) avverti()
     else if (id && sceltaMateria.value) {
       function verifica(indice) {
         const prossimi = indice?.provinces.find(voce => voce?.province === sigla)?.next
-        if (Array.isArray(prossimi) && prossimi.some(una => una?.id === id && una.verified === false)) avverti()
+        if (Array.isArray(prossimi) && prossimi.some(una => ids.includes(una?.id) && una.verified === false)) avverti()
       }
       if (indiceLetto) verifica(indiceLetto)
       else leggiIndice().then(verifica)
     }
-    dettagli.append(caselle(ore, classe))
+    if (ore) dettagli.append(caselle(ore, classe))
     const apri = elemento('a', 'apri-avviso')
     // Le sole pagine pubbliche leggibili da qui non sempre dicono l'identificativo: senza, l'elenco della classe.
-    apri.href = id ? `${APP}/avvisi/${sigla}-${id}${UTM}`
+    apri.href = id && ids.length === 1 ? `${APP}/avvisi/${sigla}-${id}${UTM}`
       : `${APP}/interpelli${UTM}&provincia=${sigla}&classe=${classe ? encodeURIComponent(classe) : 'TUTTE'}`
     apri.append(elemento('strong', 'quando', scadenza(chiude, adesso)), elemento('span', 'cosa', cosa), dettagli)
     voce.append(apri)
@@ -232,16 +246,25 @@
   const numero = quanti => quanti.toLocaleString('it-IT', { useGrouping: 'always' })
   const conta = ({ quanti, senza }) => senza == null
     ? `${numero(quanti)} ${quanti === 1 ? 'interpello aperto' : 'interpelli aperti'}`
-    : `${numero(quanti)} ${quanti === 1 ? 'aperto' : 'aperti'} · ${numero(senza)} senza scadenza indicata`
+    : `${numero(quanti)} ${quanti === 1 ? 'aperto' : 'aperti'} · ${numero(senza)} ${senza === 1 ? 'uscito' : 'usciti'} negli ultimi 7 giorni senza scadenza`
+
+  const senzaRete = () => typeof navigator !== 'undefined' && navigator.onLine === false
+  const DATI_LETTI = 'Senza rete: questi sono i dati già letti.'
+
+  function scuole(sigla) {
+    const { institutions, hostsOk } = indiceLetto?.provinces.find(una => una?.province === sigla) ?? {}
+    return Number.isSafeInteger(hostsOk) && Number.isSafeInteger(institutions) && institutions > 0
+      ? `Leggo ${numero(hostsOk)} scuole su ${numero(institutions)}.` : ''
+  }
 
   function iniziale() {
     const adesso = Date.now()
-    const prossima = nazionale?.prossima
-    const righe = prossima?.posti.righe.filter(una => una.id && una.chiude > adesso).slice(0, 2)
-    if (!righe?.length) return lavagna.replaceChildren(...prima.lavagna)
+    const righe = raggruppa(nazionale?.prossime.filter(una => una.chiude > adesso) ?? [], 2)
+    if (!righe.length) return lavagna.replaceChildren(...prima.lavagna)
     const elenco = elemento('ul', 'posti')
-    elenco.append(...righe.map(una => riga(una, adesso, prossima.sigla)))
-    lavagna.replaceChildren(elemento('p', 'frase', `In scadenza · ${nomeDi(prossima.sigla)}`), elenco)
+    elenco.append(...righe.map(una => riga(una, adesso, una.sigla)))
+    lavagna.replaceChildren(elemento('p', 'frase', 'Le prime a chiudere in tutta Italia'), elenco)
+    if (senzaRete()) lavagna.append(elemento('p', 'nota', DATI_LETTI))
   }
 
   function scriviNazione(conti) {
@@ -265,8 +288,10 @@
 
   function risposta(indice, sigla, luogo, gruppo, descrizione, adesso) {
     // «Di lettere, a Milano, …»: la frase dice che cosa è stato cercato.
-    const materiaDetta = !gruppo ? '' : /^(sul |in |all’|alla |come )/.test(descrizione)
+    const materiaDetta = !gruppo ? '' : preposta(descrizione)
       ? descrizione[0].toUpperCase() + descrizione.slice(1) : `Di ${descrizione}`
+    const vecchi = letti => sigla && letti.senza != null
+      ? [elemento('p', 'nota', 'Nell’app ci sono anche gli avvisi più vecchi da controllare.')] : []
     if (gruppo && !sigla) return [elemento('p', 'frase', `${materiaDetta}: scegli la provincia e qui scrivo gli interpelli aperti.`)]
     const prima = materiaDetta && `${materiaDetta}, ${luogo}, `
     const voce = indice?.provinces.find(una => una?.province === sigla)
@@ -286,20 +311,36 @@
     const riepilogo = prima ? prima + conta(letti)
       : senza == null ? `${conta(letti)} ${luogo}` : `${nomeDi(sigla)} · ${conta(letti)}`
     if (!quanti) {
-      const { institutions, hostsOk } = indiceLetto?.provinces.find(una => una?.province === sigla) ?? {}
-      const lette = Number.isSafeInteger(hostsOk) && Number.isSafeInteger(institutions) && institutions > 0
-        ? ` Leggo ${numero(hostsOk)} scuole su ${numero(institutions)}.` : ''
-      if (senza != null) return [elemento('p', 'frase', riepilogo + '.' + lette)]
-      return [elemento('p', 'frase', (prima ? `${prima}adesso non vedo interpelli aperti.` : `Adesso non vedo interpelli aperti ${luogo}.`) + lette)]
+      const lette = scuole(sigla) && ' ' + scuole(sigla)
+      const frase = senza != null ? riepilogo + '.'
+        : prima ? `${prima}adesso non vedo interpelli aperti.` : `Adesso non vedo interpelli aperti ${luogo}.`
+      const nodi = [elemento('p', 'frase', frase + lette)]
+      if (gruppo) {
+        const solo = elemento('a', 'testo', `Apri gli interpelli ${zona(sigla)}`)
+        solo.href = `${APP}/provincia/${sigla}${UTM}`
+        const altrove = elemento('p', 'frase')
+        altrove.append(solo)
+        nodi.push(altrove)
+      }
+      return [...nodi, ...vecchi(letti)]
     }
     const materie = !gruppo && bachecaLetta?.provinces.find(una => una?.province === sigla)?.groups
-    const righe = materie
+    const righe = raggruppa(materie
       ? urgenti([letti.righe, ...Object.values(materie).map(una => leggiVoce(una, adesso)?.righe ?? [])])
-      : letti.righe
-    if (!righe.length) return [elemento('p', 'frase', `${riepilogo}. Nell’app trovi le scadenze e l’avviso di ogni scuola.`)]
+      : letti.righe, 3)
+    if (!righe.length) return [elemento('p', 'frase', `${riepilogo}. Nell’app trovi le scadenze e l’avviso di ogni scuola.`), ...vecchi(letti)]
     const elenco = elemento('ul', 'posti')
     elenco.append(...righe.map(una => riga(una, adesso, sigla)))
-    return [elenco, elemento('p', 'conto', riepilogo)]
+    return [elenco, elemento('p', 'conto', riepilogo), ...vecchi(letti)]
+  }
+
+  // Quante scuole sono lette si dice sempre, con una provincia scelta; senza rete si dice che i dati sono di prima.
+  function coda(nodi, sigla) {
+    if (!sigla) return []
+    const lette = scuole(sigla)
+    const righe = [lette && !nodi.some(nodo => nodo.textContent.includes(lette)) ? lette : '',
+      senzaRete() && (indiceLetto || bachecaLetta) ? DATI_LETTI : ''].filter(Boolean)
+    return righe.length ? [elemento('p', 'nota', righe.join(' '))] : []
   }
 
   const opzione = sigla => opzioni.get(sigla)
@@ -327,15 +368,19 @@
     return classe
   }
 
-  function segnaProvincia(sigla, luogo, gruppo) {
+  function zona(sigla) {
+    return DAVANTI[sigla] ? dove(sigla) : sigla === 'AQ' ? 'dell’Aquila' : 'di ' + nomeDi(sigla)
+  }
+  const preposta = descrizione => /^(sul |in |all’|alla |come )/.test(descrizione)
+
+  function segnaProvincia(sigla, luogo, gruppo, descrizione) {
     const classe = porta(sigla, gruppo)
     vai.href = classe ? prima.href + (sigla ? '&provincia=' + sigla : '') + '&classe=' + classe
       : sigla ? `${APP}/provincia/${sigla}${UTM}` : prima.href
-    if (sigla) {
-      const zona = DAVANTI[sigla] ? luogo : sigla === 'AQ' ? 'dell’Aquila' : 'di ' + nomeDi(sigla)
-      finale.textContent = 'Apri gli interpelli ' + zona
-    } else finale.textContent = 'Apri Cattedra'
-    vai.setAttribute('aria-label', sigla ? `${vai.textContent} ${luogo}` : vai.textContent)
+    finale.textContent = sigla ? 'Apri gli interpelli ' + zona(sigla) : 'Apri Cattedra'
+    vai.textContent = !gruppo ? sigla ? 'Apri gli interpelli ' + zona(sigla) : prima.vai
+      : sigla ? `Apri ${preposta(descrizione) ? 'gli interpelli ' : ''}${descrizione} ${luogo}`
+        : `Apri gli interpelli ${preposta(descrizione) ? '' : 'di '}${descrizione}`
     const parola = sigla ? luogo.split(' ')[0] : 'in'
     if (preposizione.textContent !== parola) preposizione.textContent = parola
     nome.textContent = sigla ? nomeDi(sigla) : prima.nome
@@ -351,16 +396,27 @@
     cerchio.classList.remove('evidenzia')
     const sigla = provincia.value
     const gruppo = sceltaMateria.value
-    const descrizione = sceltaMateria.selectedOptions[0].textContent
+    const completa = sceltaMateria.selectedOptions[0].textContent
+    // Fra parentesi la voce del menu dice che cosa comprende: la frase usa solo il nome.
+    const descrizione = completa.replace(/ \(.*\)$/, '')
     if (nomeMateria.textContent !== descrizione) nomeMateria.textContent = descrizione
+    const comprese = gruppo === 'languages' ? 'Lingue: inglese, francese, spagnolo… ' : ''
+    notaMateria.textContent = comprese + 'La classe precisa si sceglie nell’app.'
     const luogo = dove(sigla)
-    segnaProvincia(sigla, luogo, gruppo)
+    segnaProvincia(sigla, luogo, gruppo, descrizione)
 
     if (!sigla && !gruppo) return iniziale()
 
+    let attesa = false
     function mostra(indice) {
       if (mio !== turno) return
       const nodi = risposta(indice, sigla, luogo, gruppo, descrizione, Date.now())
+      nodi.push(...coda(nodi, sigla))
+      // Se l'indice arriva dopo la bacheca, si aggiungono le scuole lette senza riscrivere le righe.
+      if (gruppo && sigla && !indiceLetto && !attesa) {
+        attesa = true
+        leggiIndice().then(letto => { if (letto && mio === turno) lavagna.append(...coda([...lavagna.children], sigla)) })
+      }
       // Quando la bacheca conferma le righe dell'indice, conserva anche il fuoco.
       if (nodi.length === lavagna.children.length && nodi.every((nodo, i) => nodo.isEqualNode(lavagna.children[i]))) return
       lavagna.replaceChildren(...nodi)
@@ -401,11 +457,14 @@
 
   // Una scheda lasciata aperta non mostra scadenze di ieri.
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible' || !lettoAlle || Date.now() - lettoAlle < FRESCO) return
+    if (senzaRete() || document.visibilityState !== 'visible' || !lettoAlle || Date.now() - lettoAlle < FRESCO) return
     memoria = bacheca = indiceLetto = bachecaLetta = null
     leggiIndice()
     if (provincia.value || sceltaMateria.value) scegli()
   })
+
+  // Cambia la rete: la risposta a video lo dice.
+  if (typeof addEventListener === 'function') for (const evento of ['offline', 'online']) addEventListener(evento, () => scegli())
 
   async function apri() {
     try {
