@@ -294,7 +294,7 @@ p { max-width: 66ch; text-wrap: pretty; }
 .schermata { scroll-snap-align: start; min-width: 0; }
 .ingrandisci { display: block; width: 100%; padding: 0; border: 0; border-radius: 22px; background: none; cursor: zoom-in; }
 .ingrandisci:disabled { cursor: default; }
-.schermata :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 486 / 990; object-fit: cover; border: 1px solid var(--line); border-radius: 22px; background: var(--surface-2); }
+.schermata :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 486 / 1080; object-fit: cover; border: 1px solid var(--line); border-radius: 22px; background: var(--surface-2); }
 .screen { display: block; border-radius: 22px; background: #101214; }
 .schermata h3 { margin-top: 1rem; }
 .schermata figcaption p { margin-top: .3rem; color: var(--muted); font-size: .95rem; }
