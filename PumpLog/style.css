@@ -440,7 +440,7 @@ time { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-num
 
 /* Guide e strumenti */
 .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; margin-block: .75rem 1.25rem; color: var(--muted); font-size: .9rem; }
-.crumb a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; }
+.crumb a { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; }
 .crumb a:hover { color: var(--accent); }
 .crumb i { font-style: normal; }
 .page-title { font-size: clamp(2.1rem, 5.6vw, 4.25rem); max-width: 17ch; overflow-wrap: break-word; }
