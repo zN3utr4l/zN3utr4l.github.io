@@ -60,10 +60,10 @@ test('Le pagine legali hanno date, ancore e collegamenti bilingui', () => {
     const en = read('PumpLog/en/' + file)
     const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id)
     assert.deepEqual(ids(en), ids(it), file)
-    const day = file === 'delete-account.html' ? 22 : 24
+    const [itDate, enDate] = ['privacy.html', 'delete-account.html'].includes(file) ? ['2 gennaio 2027', '2 January 2027'] : ['24 dicembre 2026', '24 December 2026']
     for (const [html, lang, other, prefix, date] of [
-      [it, 'it', 'en', 'en/', `${day} dicembre 2026`],
-      [en, 'en', 'it', '../', `${day} December 2026`]
+      [it, 'it', 'en', 'en/', itDate],
+      [en, 'en', 'it', '../', enDate]
     ]) {
       assert.ok(html.includes(`<html lang="${lang}">`), file)
       assert.match(html, new RegExp(`<p class="updated">[^<]*${date}`), file)
