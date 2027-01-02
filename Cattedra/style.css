@@ -95,7 +95,7 @@ a:hover { text-decoration-thickness: .14em; }
 .chalk-progress { position: fixed; z-index: 4; inset: 0 0 auto; height: var(--chalk-rail); overflow: clip; pointer-events: none; background: var(--board-deep); border-bottom: 1px solid #153428; }
 .chalk-progress::before, .chalk-progress::after { content: ""; position: absolute; inset: 0; }
 .chalk-progress::before { background: url("assets/tratto-gesso.svg") left 58% / 160px 8px repeat-x; transform: scaleX(var(--lettura, 0)); transform-origin: left; }
-.chalk-progress::after { background: url("assets/gessetto.svg") right center / 18px 11px no-repeat; transform: translateX(calc((var(--lettura, 0) - 1) * (100% - 13px))); }
+.chalk-progress::after { background: url("assets/gessetto.svg") right center / 18px 11px no-repeat; transform: translateX(calc((var(--lettura, 0) - 1) * 100%)); }
 .chalk-progress + .mast { padding-top: var(--chalk-rail); }
 @supports (animation-timeline: scroll(root block)) {
   .chalk-progress::before { animation: traccia auto linear both; animation-timeline: scroll(root block); }
@@ -110,7 +110,7 @@ a:hover { text-decoration-thickness: .14em; }
   to { transform: scaleX(1); }
 }
 @keyframes disegna {
-  from { transform: translateX(calc(13px - 100%)); }
+  from { transform: translateX(-100%); }
   to { transform: translateX(0); }
 }
 
@@ -168,7 +168,7 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 .cerchio path { opacity: 0; }
 
 .risposta { contain: layout; max-width: min(940px, 100% - clamp(160px, 20vw, 290px)); margin-top: clamp(16px, 3svh, 32px); }
-.js .risposta { min-height: 13rem; }
+.js .risposta { min-height: 10.25rem; }
 /* Il posto del conto è suo da subito: quando arriva, il bottone sotto non si sposta. */
 .js .italia { min-height: 5.5rem; }
 .italia { margin-top: 1rem; }
@@ -209,6 +209,10 @@ body:has(.hero) .mast .wordmark { font-size: 1.5rem; }
 .js .nota-materia { display: block; }
 .conto { margin-block: .65rem 1rem; text-wrap: balance; }
 .fibbia-slot { position: absolute; right: 0; bottom: -7px; z-index: 1; width: clamp(160px, 20vw, 290px); aspect-ratio: 288 / 252; }
+/* Sul computer Fibbia sta in piedi sulla mensola anche quando la lavagna è più alta dello schermo. */
+@media (min-width: 900px) {
+  .fibbia-slot { position: sticky; bottom: 79px; right: auto; --alta: calc(clamp(160px, 20vw, 290px) * 252 / 288); margin: calc(-1 * var(--alta)) 0 -27px auto; }
+}
 #saluta :is(img, svg) { object-fit: cover; object-position: top; }
 .mensola, .closing { border-top: 14px solid var(--wood-light); }
 .mensola { border-color: var(--wood-light); background: linear-gradient(var(--wood), #e8a04a 2px, #cf8630); }
@@ -435,7 +439,10 @@ article section:target > h2 { text-decoration: underline var(--margin-ink); text
   .strap li { min-height: 36px; }
   .hero .board .wrap { padding-top: 84px; }
   .hero .lead { font-size: 1.0625rem; line-height: 1.4; }
+  /* Il testo che passa sotto la mensola sfuma, non resta tagliato a metà riga. */
+  .hero .mensola::before { content: ""; position: absolute; inset: auto 0 calc(100% + 14px); height: 2.25rem; pointer-events: none; background: linear-gradient(#1b402f00, var(--board-deep)); }
   .risposta { margin-top: 1rem; }
+  .js .risposta { min-height: 10.25rem; }
   .conto { font-size: 1.2rem; }
   .totale { font-size: 1.2rem; }
   .totale span { display: block; }
